@@ -33,7 +33,6 @@ import InAppNotifySettings from './notifications/InAppNotifySettings';
 import AutoLaunchSettings from './notifications/AutoLaunchSettings';
 import LogViewer from './logs/LogViewer';
 import LicenseModal from './LicenseModal';
-import { DeviceTelemetryPanel } from './DeviceTelemetryPanel';
 import CloudSettings, { type CloudSection } from './cloud/CloudSettings';
 import CloudMediaSummary from './cloud/CloudMediaSummary';
 import { toCloudSection } from './cloud/cloudUi';
@@ -338,11 +337,8 @@ export default function Settings() {
         {activeTab === 'security' && <LockScreenSettings />}
         {activeTab === 'logs' && <LogViewer />}
         {activeTab === 'license' && (
-          <SettingsPage title={tr('Bản quyền Zagi & Thiết bị')} description={tr('Quản lý gói bản quyền Basancorp và trạng thái thiết bị đang kích hoạt.')}>
-            <div className="space-y-4">
-              <LicenseModal inline />
-              <DeviceTelemetryPanel />
-            </div>
+          <SettingsPage title={tr('Bản quyền Zagi')} description={tr('Quản lý gói bản quyền và trạng thái kích hoạt trên thiết bị này.')}>
+            <LicenseModal inline />
           </SettingsPage>
         )}
         {activeTab === 'proxy' && <ProxySettings />}

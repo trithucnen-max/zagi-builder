@@ -24,7 +24,6 @@ import NotificationCenter from '@/components/erp/notifications/NotificationCente
 import { AlertIcon, BellOffIcon, EyeIcon, KeyIcon, MonitorIcon, PluginIcon, RefreshIcon, StarIcon } from '@/components/common/icons';
 import BrandLogo from '@/components/common/brand/BrandLogo';
 // App icon (same file the installers use), so the top bar follows when the icon changes
-import zagiLogo from '../../../assets/zagi-logo.png';
 import { COMMUNITY_TELEGRAM_URL, GITHUB_REPO_URL, USER_GUIDE_URL } from '@/lib/app/appLinks';
 import { useInAppNotifyStore } from '@/store/chat/inAppNotifyStore';
 import { summarizeInAppNotify } from '@/lib/chat/notifications/inAppNotify';
@@ -551,10 +550,9 @@ export default function TopBar() {
       className="flex items-center justify-between h-9 bg-card border-b border-border flex-shrink-0"
       style={{ WebkitAppRegion: 'drag' } as any}
     >
-      <div className="flex items-center gap-2 px-3" style={{ WebkitAppRegion: 'no-drag', paddingLeft: isMac ? 72 : 12 } as any}>
+      <div className="flex items-center gap-2 px-3" style={{ WebkitAppRegion: 'no-drag', paddingLeft: isMac ? 82 : 12 } as any}>
         <span className="inline-flex items-center gap-1.5">
-          <img src={zagiLogo} alt="Zagi" aria-hidden draggable={false} className="size-5 shrink-0 select-none rounded-md" />
-          <span className="text-blue-500 dark:text-blue-400 font-bold text-sm">Zagi</span>
+          <span className="text-blue-600 dark:text-blue-400 font-extrabold text-sm tracking-tight">Zagi</span>
         </span>
         <span className="text-muted-foreground text-xs">v{APP_VERSION}</span>
         {updateInfo && (updateStatus === 'available' || updateStatus === 'downloading' || updateStatus === 'downloaded') && (
