@@ -33,6 +33,8 @@ import AccountSettings from './accounts/AccountSettings';
 import InAppNotifySettings from './notifications/InAppNotifySettings';
 import AutoLaunchSettings from './notifications/AutoLaunchSettings';
 import LogViewer from './logs/LogViewer';
+import LicenseModal from './LicenseModal';
+import { DeviceTelemetryPanel } from './DeviceTelemetryPanel';
 import CloudSettings, { type CloudSection } from './cloud/CloudSettings';
 import CloudMediaSummary from './cloud/CloudMediaSummary';
 import { toCloudSection } from './cloud/cloudUi';
@@ -46,7 +48,7 @@ import { useUiLanguages } from '@/hooks/i18n/useUiLanguages';
 import { trx } from '@/lib/i18n/trx';
 
 // 'chat' = Hội thoại (how chats look, anti-peeking, statuses sent); 'conversation' = Tin nhắn nhanh/Nhãn (its id predates the split).
-type SettingsTab = 'notifications' | 'accounts' | 'storage' | 'cloud' | 'chat' | 'calls' | 'conversation' | 'employees' | 'workspace' | 'introduction' | 'changelog' | 'appearance' | 'proxy' | 'security' | 'logs';
+type SettingsTab = 'notifications' | 'accounts' | 'storage' | 'cloud' | 'chat' | 'calls' | 'conversation' | 'employees' | 'workspace' | 'introduction' | 'changelog' | 'appearance' | 'proxy' | 'security' | 'logs' | 'license';
 
 interface NavItem { id: SettingsTab; icon: React.ReactNode; label: string; requiredPerm?: string }
 
@@ -81,6 +83,7 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
   {
     label: tr('Hỗ trợ'),
     items: [
+      { id: 'license',      icon: <ShieldIcon className="w-4 h-4" />, label: tr('Bản quyền Zagi') },
       { id: 'introduction', icon: <BookIcon className="w-4 h-4" />, label: tr('Giới thiệu') },
       { id: 'changelog',    icon: <ClipboardIcon className="w-4 h-4" />, label: tr('Log phiên bản') },
       { id: 'logs',         icon: <TerminalIcon className="w-4 h-4" />, label: tr('Nhật ký') },
@@ -343,6 +346,16 @@ export default function Settings() {
         {activeTab === 'conversation' && <ConversationSettings />}
         {activeTab === 'security' && <LockScreenSettings />}
         {activeTab === 'logs' && <LogViewer />}
+        {activeTab === 'license' && (
+          <SettingsPage title={tr('Bản quyền Zagi & Thiết bị')} description={tr('Quản lý gói bản quyền Basancorp và trạng thái thiết bị đang kích hoạt.')}>
+            <div className="space-y-4">
+              <div className="rounded-xl border border-border bg-card p-4">
+                <LicenseModal onClose={() => setActiveTab('chat')} />
+              </div>
+              <DeviceTelemetryPanel />
+            </div>
+          </SettingsPage>
+        )}
         {activeTab === 'proxy' && <ProxySettings />}
         {activeTab === 'employees' && <EmployeeSettings />}
         {activeTab === 'workspace' && <WorkspaceSettings />}

@@ -38,6 +38,8 @@ import AccountInitPanel from './components/common/accounts/AccountInitPanel';
 import AccountSwitcherOverlay from './components/common/accounts/AccountSwitcherOverlay';
 import TelegramIncomingCall from './components/chat/telegram/quick/TelegramIncomingCall';
 import { UpdateNotification } from './components/common/notifications/UpdateNotification';
+import LicenseExpiryBanner from './components/common/LicenseExpiryBanner';
+import { setCustomSalutationMap } from '../shared/salutationUtils';
 import { useAppStore } from './store/app/appStore';
 import { useAccountStore } from './store/accounts/accountStore';
 import { useChatStore } from './store/chat/chatStore';
@@ -1852,6 +1854,7 @@ export default function App() {
   return (
     <div className="h-screen flex flex-col bg-background overflow-hidden">
       <TopBar />
+      <LicenseExpiryBanner />
       <EmployeeConnectionBanner />
       {/* Full view: the main menu becomes a horizontal tab bar above the page */}
       {sidebarExpanded && <MainNavBar />}

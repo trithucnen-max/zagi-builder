@@ -462,10 +462,12 @@ export default function CRMContactList({
           )}
         </button>
         <span className="w-8 flex-shrink-0" />
-        <span className="flex-1 ml-2">{tr('Tên')}</span>
-        <span className="w-16 flex-shrink-0 text-center">{tr('Giới tính')}</span>
-        <span className="w-24 flex-shrink-0 text-center">{tr('Sinh nhật')}</span>
-        <span className="w-28 flex-shrink-0 ">{tr('Điện thoại')}</span>
+        <span className="flex-1 ml-2">{tr('Tên / Biệt danh CRM')}</span>
+        <span className="w-24 flex-shrink-0 hidden xl:block">{tr('Tên thật')}</span>
+        <span className="w-20 flex-shrink-0 hidden md:block text-center">{tr('Xưng hô')}</span>
+        <span className="w-16 flex-shrink-0 hidden lg:block text-center">{tr('Giới tính')}</span>
+        <span className="w-24 flex-shrink-0 hidden lg:block text-center">{tr('Sinh nhật')}</span>
+        <span className="w-28 flex-shrink-0 hidden md:block">{tr('Điện thoại')}</span>
         <span className="w-20 flex-shrink-0 text-right">{tr('Tin nhắn')}</span>
       </div>
 
@@ -483,7 +485,8 @@ export default function CRMContactList({
           </div>
         ) : (
           contacts.map(contact => {
-            const name = contact.alias || contact.display_name || contact.contact_id;
+            const name = contact.crm_nickname || contact.alias || contact.display_name || contact.contact_id;
+            const salutationLabel = contact.custom_salutation || (contact.gender === 0 ? 'Anh' : contact.gender === 1 ? 'Chị' : '');
             const isSelected = selectedIds.has(contact.contact_id);
             const isActive = activeContactId === contact.contact_id;
             const contactLabels = getContactLabels(contact);
@@ -570,6 +573,24 @@ export default function CRMContactList({
                     );
                   })()}
                 </div>
+                {/* Real name column (Zagi CRM) */}
+                <span className="w-24 flex-shrink-0 hidden xl:block text-xs font-medium text-foreground/85 truncate pr-2">
+                  {contact.real_name || '—'}
+                </span>
+                {/* Salutation column (Zagi CRM) */}
+                <span className="w-20 flex-shrink-0 hidden md:block text-center">
+                  {salutationLabel ? (
+                    <span className={`inline-block px-2 py-0.5 rounded-full text-11 font-medium ${
+                      contact.custom_salutation
+                        ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30'
+                        : 'text-muted-foreground'
+                    }`}>
+                      {salutationLabel}
+                    </span>
+                  ) : (
+                    <span className="text-11 text-muted-foreground/50">—</span>
+                  )}
+                </span>
                 {/* Gender column */}
                 <span className="w-16 flex-shrink-0 hidden lg:block text-center">
                   {contact.gender === 0 && <span className="inline-flex items-center gap-0.5 text-11 text-blue-400"><MarsIcon className="size-3 shrink-0" />{tr('Nam')}</span>}

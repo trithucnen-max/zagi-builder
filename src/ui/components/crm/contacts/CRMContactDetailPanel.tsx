@@ -59,6 +59,9 @@ export default function CRMContactDetailPanel({ contact, channel = CHANNEL.ZALO,
   const [manualPhone, setManualPhone] = useState(contact.phone || '');
   const [manualGender, setManualGender] = useState<number | null>(contact.gender ?? null);
   const [manualBirthday, setManualBirthday] = useState(toBirthdayInputValue(contact.birthday));
+  const [manualNickname, setManualNickname] = useState(contact.crm_nickname || '');
+  const [manualRealName, setManualRealName] = useState(contact.real_name || '');
+  const [manualSalutation, setManualSalutation] = useState(contact.custom_salutation || '');
 
   const isGroup = contact.contact_type === 'group';
   const isZalo = channel === CHANNEL.ZALO;
@@ -281,6 +284,15 @@ export default function CRMContactDetailPanel({ contact, channel = CHANNEL.ZALO,
         manualDetails: true,
       });
       if (res?.success === false) throw new Error(res.error || tr('Không thể lưu thông tin liên hệ'));
+      await ipc.crm?.updateContactCrmFields({
+        zaloId: activeAccountId,
+        contactId: contact.contact_id,
+        fields: {
+          crm_nickname: manualNickname.trim(),
+          real_name: manualRealName.trim(),
+          custom_salutation: manualSalutation.trim(),
+        },
+      });
       setManualBirthday(toBirthdayInputValue(birthday));
       setEditingDetails(false);
       showNotification(tr('Đã cập nhật thông tin liên hệ'), 'success');
@@ -296,6 +308,9 @@ export default function CRMContactDetailPanel({ contact, channel = CHANNEL.ZALO,
     setManualPhone(contact.phone || '');
     setManualGender(contact.gender ?? null);
     setManualBirthday(toBirthdayInputValue(contact.birthday));
+    setManualNickname(contact.crm_nickname || '');
+    setManualRealName(contact.real_name || '');
+    setManualSalutation(contact.custom_salutation || '');
     setEditingDetails(false);
   };
 
@@ -397,6 +412,23 @@ export default function CRMContactDetailPanel({ contact, channel = CHANNEL.ZALO,
                   </div>
                   {editingDetails ? (
                     <div className="space-y-2">
+                      <label className="block text-11 text-muted-foreground">
+                        {tr('Biệt danh CRM')}
+                        <Input controlSize="sm" value={manualNickname} onChange={e => setManualNickname(e.target.value)} placeholder={tr('Nhập biệt danh CRM')}
+                          className="mt-1 w-full" />
+                      </label>
+                      <div className="grid grid-cols-2 gap-2">
+                        <label className="block text-11 text-muted-foreground">
+                          {tr('Tên thật')}
+                          <Input controlSize="sm" value={manualRealName} onChange={e => setManualRealName(e.target.value)} placeholder={tr('VD: Hoa, Minh...')}
+                            className="mt-1 w-full" />
+                        </label>
+                        <label className="block text-11 text-muted-foreground">
+                          {tr('Xưng hô ({salutation})')}
+                          <Input controlSize="sm" value={manualSalutation} onChange={e => setManualSalutation(e.target.value)} placeholder={tr('VD: Anh, Chị, Cô...')}
+                            className="mt-1 w-full" />
+                        </label>
+                      </div>
                       <label className="block text-11 text-muted-foreground">
                         {tr('Điện thoại')}
                         <Input controlSize="sm" value={manualPhone} onChange={e => setManualPhone(e.target.value)} type="tel" placeholder={tr('Nhập số điện thoại')}

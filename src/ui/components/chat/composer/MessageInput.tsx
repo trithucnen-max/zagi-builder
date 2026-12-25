@@ -17,6 +17,7 @@ import ClipboardImageStrip from './ClipboardImageStrip';
 import ReplyingFromBar from './ReplyingFromBar';
 import { useConversationNoteCount } from '@/hooks/chat/useConversationNoteCount';
 import Logger from '../../../../utils/Logger';
+import { substituteCampaignVars, genderText } from '../../../../shared/crm/campaignVars';
 import { useShallow } from 'zustand/react/shallow';
 import {useAccountStore} from '@/store/accounts/accountStore';
 import {useAppStore} from '@/store/app/appStore';
@@ -1555,6 +1556,26 @@ export default function MessageInput() {
     setQuickTriggerPos(-1);
     setQuickSelectedIdx(0);
 
+    // Resolve Zagi smart salutation variables ({salutation}, {tu_xung}, {real_name}, {name})
+    const resolveQuickTitle = (rawTitle: string): string => {
+      if (!rawTitle || !/\{(?:salutation|tu_xung|xung_ho|gender_greeting|real_name|name|phone)/i.test(rawTitle)) {
+        return rawTitle;
+      }
+      const chatState: any = useChatStore.getState();
+      const convList: any[] = (activeAccountId && (chatState.conversations?.[activeAccountId] || chatState.threads?.[activeAccountId])) || [];
+      const curConv: any = convList.find((c: any) => c.thread_id === activeThreadId || c.contact_id === activeThreadId);
+      const displayName = curConv?.crm_nickname || curConv?.alias || curConv?.display_name || '';
+      return substituteCampaignVars(rawTitle, {
+        name: displayName,
+        real_name: curConv?.real_name || displayName,
+        salutation: curConv?.custom_salutation || undefined,
+        userId: activeThreadId || '',
+        gender: genderText(curConv?.gender),
+        phone: curConv?.phone || '',
+      });
+    };
+    const resolvedTitle = resolveQuickTitle(item.message.title);
+
     // ── If local media files are attached → preview all then send in background ──
     if (item._localMedia && item._localMedia.length > 0 && activeThreadId && activeAccountId) {
       // Remove the /keyword from text
@@ -1570,7 +1591,7 @@ export default function MessageInput() {
       if (!auth) return;
 
       const localMedia = item._localMedia;
-      const msgTitle = item.message.title.trim();
+      const msgTitle = resolvedTitle.trim();
       const threadId = activeThreadId;
       const threadType = activeThreadType;
       const accountId = activeAccountId;
@@ -1772,8 +1793,8 @@ export default function MessageInput() {
     const curText = getPlainText(el);
     const beforeSlash = curText.slice(0, pos);
     const afterCursor = curText.slice(cursorPos);
-    const newText = beforeSlash + item.message.title + afterCursor;
-    const newCursorPos = pos + item.message.title.length;
+    const newText = beforeSlash + resolvedTitle + afterCursor;
+    const newCursorPos = pos + resolvedTitle.length;
     setText(newText);
     el.textContent = newText;
     setTimeout(() => {

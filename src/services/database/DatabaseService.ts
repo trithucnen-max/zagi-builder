@@ -9399,7 +9399,11 @@ class DatabaseService {
                     `SELECT contact_id, COALESCE(alias,'') as alias, COALESCE(display_name,'') as display_name,
                         COALESCE(avatar_url,'') as avatar, '' as phone,
                         0 as is_friend, COALESCE(last_message_time,0) as last_message_time, 'group' as contact_type,
-                        gender, birthday, COALESCE(info_refreshed_at,0) as info_refreshed_at
+                        gender, birthday, COALESCE(info_refreshed_at,0) as info_refreshed_at,
+                        COALESCE(crm_nickname,'') as crm_nickname,
+                        COALESCE(real_name,'') as real_name,
+                        COALESCE(original_name,'') as original_name,
+                        COALESCE(custom_salutation,'') as custom_salutation
                      FROM contacts WHERE owner_zalo_id=? AND contact_type='group'
                      AND contact_id IS NOT NULL AND contact_id != ''`,
                     [ownerZaloId]
@@ -9413,7 +9417,11 @@ class DatabaseService {
                         COALESCE(c.phone, f.phone,'') as phone,
                         1 as is_friend,
                         COALESCE(c.last_message_time, 0) as last_message_time, 'user' as contact_type,
-                        c.gender, c.birthday, COALESCE(c.info_refreshed_at,0) as info_refreshed_at
+                        c.gender, c.birthday, COALESCE(c.info_refreshed_at,0) as info_refreshed_at,
+                        COALESCE(c.crm_nickname,'') as crm_nickname,
+                        COALESCE(c.real_name,'') as real_name,
+                        COALESCE(c.original_name,'') as original_name,
+                        COALESCE(c.custom_salutation,'') as custom_salutation
                      FROM friends f
                      LEFT JOIN contacts c ON c.owner_zalo_id=f.owner_zalo_id AND c.contact_id=f.user_id
                      WHERE f.owner_zalo_id=?`,
@@ -9428,7 +9436,11 @@ class DatabaseService {
                         COALESCE(c.phone, f.phone,'') as phone,
                         1 as is_friend,
                         COALESCE(c.last_message_time, 0) as last_message_time, 'user' as contact_type,
-                        c.gender, c.birthday, COALESCE(c.info_refreshed_at,0) as info_refreshed_at
+                        c.gender, c.birthday, COALESCE(c.info_refreshed_at,0) as info_refreshed_at,
+                        COALESCE(c.crm_nickname,'') as crm_nickname,
+                        COALESCE(c.real_name,'') as real_name,
+                        COALESCE(c.original_name,'') as original_name,
+                        COALESCE(c.custom_salutation,'') as custom_salutation
                      FROM friends f
                      LEFT JOIN contacts c ON c.owner_zalo_id=f.owner_zalo_id AND c.contact_id=f.user_id
                      WHERE f.owner_zalo_id=?`,
@@ -9440,7 +9452,11 @@ class DatabaseService {
                         COALESCE(avatar_url,'') as avatar, COALESCE(phone,'') as phone,
                         is_friend, COALESCE(last_message_time,0) as last_message_time,
                         COALESCE(contact_type,'user') as contact_type,
-                        gender, birthday, COALESCE(info_refreshed_at,0) as info_refreshed_at
+                        gender, birthday, COALESCE(info_refreshed_at,0) as info_refreshed_at,
+                        COALESCE(crm_nickname,'') as crm_nickname,
+                        COALESCE(real_name,'') as real_name,
+                        COALESCE(original_name,'') as original_name,
+                        COALESCE(custom_salutation,'') as custom_salutation
                      FROM contacts WHERE owner_zalo_id=?
                      AND contact_id IS NOT NULL AND contact_id != ''`,
                     [ownerZaloId]
