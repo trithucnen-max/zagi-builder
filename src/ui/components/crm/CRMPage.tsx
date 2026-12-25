@@ -10,6 +10,7 @@ import { refreshStaleContacts } from '@/lib/contacts/contactRefresh';
 import CRMContactList from './contacts/CRMContactList';
 import CRMContactDetailPanel from './contacts/CRMContactDetailPanel';
 import BulkActionBar from './contacts/BulkActionBar';
+import BulkSalutationModal from './contacts/BulkSalutationModal';
 import CampaignList from './campaigns/CampaignList';
 import CampaignDetail from './campaigns/CampaignDetail';
 import CampaignCreateModal from './campaigns/CampaignCreateModal';
@@ -118,6 +119,7 @@ export default function CRMPage() {
   const [cloneCampaignId, setCloneCampaignId] = useState<number | null>(null);
   const [showBulkLocalModal, setShowBulkLocalModal] = useState(false);
   const [showBulkZaloModal, setShowBulkZaloModal] = useState(false);
+  const [showBulkSalutation, setShowBulkSalutation] = useState(false);
   const [bulkLabelIds, setBulkLabelIds] = useState<number[]>([]);
   const [bulkLocalLabelIds, setBulkLocalLabelIds] = useState<number[]>([]);
   const [applyingBulkLabel, setApplyingBulkLabel] = useState(false);
@@ -946,12 +948,32 @@ export default function CRMPage() {
         onAddToCampaign={handleBulkAddToCampaign}
         onBulkTagLocal={handleBulkTagLocal}
         onBulkTagZalo={handleBulkTagZalo}
+        onBulkSalutation={() => setShowBulkSalutation(true)}
         // Bulk leave is still implemented through Zalo IPC only. Hide it on
         // Telegram until its channel-specific confirmation flow is added.
         onBulkLeaveGroup={activeAccount?.channel === CHANNEL.ZALO ? handleBulkLeaveGroup : undefined}
       />
 
       {/* ── Modals ── */}
+      {showBulkSalutation && (
+        <BulkSalutationModal
+          selectedCount={store.selectedContactIds.size}
+          onClose={() => setShowBulkSalutation(false)}
+          onConfirm={async (salutation, customSelfRef) => {
+            const ids = Array.from(store.selectedContactIds);
+            const res = await ipc.crm.bulkSetContactSalutation({
+              zaloId: activeAccountId || 'all',
+              contactIds: ids,
+              salutation,
+              customSelfRef,
+            });
+            if (res?.success) {
+              store.clearSelection();
+              loadContacts();
+            }
+          }}
+        />
+      )}
       {showCreateCampaign && (
         <CampaignCreateModal
           zaloId={activeAccountId || ''}

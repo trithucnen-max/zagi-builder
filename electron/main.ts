@@ -13,6 +13,7 @@ import { registerZaloIpc } from './ipc/zalo/zaloIpc';
 import { registerDatabaseIpc } from './ipc/database/databaseIpc';
 import { registerFileIpc } from './ipc/file/fileIpc';
 import { registerCRMIpc } from './ipc/crm/crmIpc';
+import { registerLicenseIpc } from './ipc/license/licenseIpc';
 import { registerWorkflowIpc } from './ipc/workflow/workflowIpc';
 import { registerIntegrationIpc } from './ipc/integrations/integrationIpc';
 import { registerMapsIpc } from './ipc/maps/mapsIpc';
@@ -1780,6 +1781,7 @@ app.whenReady().then(async () => {
   registerChatIpc();
   registerFileIpc();
   registerCRMIpc();
+  registerLicenseIpc();
   registerWorkflowIpc();
   registerIntegrationIpc();
   registerMapsIpc();

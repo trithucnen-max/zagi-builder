@@ -1,7 +1,7 @@
 {
-  "name": "Deplao",
-  "version": "26.12.6",
-  "description": "Phần mềm desktop quản lý Zalo, Facebook & Telegram cá nhân Đa tài khoản tích hợp CRM, ERP, POS, Workflow và AI Assistant giúp đội nhóm bán hàng, chăm sóc khách hàng và marketing trên Zalo vận hành tập trung trong một ứng dụng duy nhất.",
+  "name": "zagi",
+  "version": "4.0.0",
+  "description": "Phần mềm desktop Zagi v4 (trên nền Deplao 26.12.6) quản lý Zalo, Facebook, Instagram, WhatsApp & Telegram Đa tài khoản tích hợp Xưng hô thông minh, CRM mở rộng, Bản quyền Basancorp, ERP, Workflow, Plugin SDK và Native MCP.",
   "main": "dist-electron/electron/bootstrap.js",
   "scripts": {
     "postinstall": "node scripts/patch-electron-icon.js",

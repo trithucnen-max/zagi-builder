@@ -8,6 +8,7 @@ import { useAccountStore } from '@/store/accounts/accountStore';
 import AccountMultiDropdown from '../../common/accounts/AccountMultiDropdown';
 import QuickMessageSettings from './QuickMessageSettings';
 import LabelSettings from './LabelSettings';
+import SalutationSettings from './SalutationSettings';
 import { SearchIcon } from '@/components/common/icons';
 import { Input } from '@/components/ui';
 import { SegmentedControl, SettingsPage } from '../settingsUi';
@@ -15,7 +16,7 @@ import { tr, trc } from '../../../../shared/i18n';
 
 
 // ─── Types ────────────────────────────────────────────────────────────────────
-type MainTab = 'quick_msg' | 'labels';
+type MainTab = 'quick_msg' | 'labels' | 'salutation';
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function ConversationSettings() {
@@ -44,6 +45,7 @@ export default function ConversationSettings() {
           options={[
             { value: 'quick_msg', label: tr('Tin nhắn nhanh') },
             { value: 'labels', label: trc('tên mục', 'Nhãn') },
+            { value: 'salutation', label: tr('Xưng hô & Tự xưng') },
           ]}
         />
         <div className="flex-1" />
@@ -82,6 +84,7 @@ export default function ConversationSettings() {
             searchText={searchText}
           />
         )}
+        {activeTab === 'salutation' && <SalutationSettings />}
       </div>
     </SettingsPage>
   );

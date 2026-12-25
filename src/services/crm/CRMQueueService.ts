@@ -410,9 +410,19 @@ class CRMQueueService {
             // ── Template preparation ───────────────────────────────────────
             // {phone}: the number that came with the recipient list (file / "Theo SĐT"), then the CRM contact record,
             // then the profile this send already loaded. {gender}: the CRM record, then the same profile.
-            let crmContact: { phone?: string | null; gender?: number | null } | undefined;
-            try { crmContact = db.getContactById(zaloId, effectiveContactId) as any; } catch { /* CRM row is optional */ }
-            templateVars.name = effectiveDisplayName || item.contact_id;
+            let crmContact: {
+                phone?: string | null;
+                gender?: number | null;
+                custom_salutation?: string | null;
+                real_name?: string | null;
+                crm_nickname?: string | null;
+            } | undefined;
+            try {
+                db.getSalutationMap(); // Sync latest custom salutation rules before substitution
+                crmContact = db.getContactById(zaloId, effectiveContactId) as any;
+            } catch { /* CRM row is optional */ }
+            templateVars.name = crmContact?.crm_nickname?.trim() || effectiveDisplayName || item.contact_id;
+            templateVars.real_name = crmContact?.real_name?.trim() || templateVars.name;
             templateVars.userId = effectiveContactId;
             templateVars.phone = resolveCampaignPhone({
                 filePhone: recipientPhone(item.contact_id, (item as any).phone),
@@ -420,6 +430,7 @@ class CRMQueueService {
                 profilePhone,
             });
             templateVars.gender = genderText(crmContact?.gender) || profileGender;
+            templateVars.salutation = crmContact?.custom_salutation?.trim() || undefined;
             substitute = (tpl: string) => substituteCampaignVars(tpl || '', templateVars);
 
             campaignType = (item as any).campaign_type || 'message';

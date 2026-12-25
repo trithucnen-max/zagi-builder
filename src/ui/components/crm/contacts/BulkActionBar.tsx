@@ -12,6 +12,7 @@ interface BulkActionBarProps {
   onAddToCampaign: () => void;
   onBulkTagLocal: () => void;
   onBulkTagZalo: () => void;
+  onBulkSalutation?: () => void;
   onBulkLeaveGroup?: () => void;
 }
 
@@ -23,6 +24,7 @@ export default function BulkActionBar({
   onAddToCampaign,
   onBulkTagLocal,
   onBulkTagZalo,
+  onBulkSalutation,
   onBulkLeaveGroup,
 }: BulkActionBarProps) {
   const [showMore, setShowMore] = useState(false);
@@ -66,6 +68,15 @@ export default function BulkActionBar({
         </svg>
         {tr('Nhãn Local')}
       </button>
+
+      {/* Zagi Bulk Salutation */}
+      {onBulkSalutation && (
+        <button onClick={onBulkSalutation}
+          className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 px-2 py-1.5 rounded-lg hover:bg-blue-500/10 transition-colors whitespace-nowrap press">
+          <span>🗣️</span>
+          {tr('Gán xưng hô')}
+        </button>
+      )}
 
       {/* ⋯ More actions dropdown */}
       <div ref={moreRef} className="relative flex-shrink-0">

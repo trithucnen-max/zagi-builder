@@ -9,6 +9,7 @@
  */
 
 import { tr } from '../i18n';
+import { applySmartSalutation, getSelfRef } from '../salutationUtils';
 
 export interface CampaignVars {
   /** Display name, or the contact id when no name is known. */
@@ -16,10 +17,24 @@ export interface CampaignVars {
   userId: string;
   gender: string;
   phone: string;
+  /** Customer salutation (e.g. "Anh", "Chị", "Cô", "Sếp") — resolved from custom_salutation or gender. */
+  salutation?: string;
+  /** Sender self-reference (e.g. "em", "con", "cháu") — auto-mapped from salutation when omitted. */
+  tu_xung?: string;
+  /** Extracted first/real name from CRM contact (falls back to `name`). */
+  real_name?: string;
 }
 
 /** Every variable the campaign editor offers as a chip (one place so the chips and the help stay in sync). */
-export const CAMPAIGN_TEMPLATE_VARS = ['{name}', '{userId}', '{gender}', '{phone}'] as const;
+export const CAMPAIGN_TEMPLATE_VARS = [
+  '{salutation}',
+  '{tu_xung}',
+  '{real_name}',
+  '{name}',
+  '{userId}',
+  '{gender}',
+  '{phone}',
+] as const;
 
 /** Zalo stores 0 = male, 1 = female (contacts.gender); anything else is unknown. */
 export function genderText(gender: number | null | undefined): string {
@@ -64,9 +79,24 @@ export function recipientPhone(contactId: string | null | undefined, phone: stri
   return id.startsWith('phone:') ? id.slice(6).trim() : '';
 }
 
-/** Replace `{name}` / `{userId}` / `{gender}` / `{phone}` in one template. */
+/** Derive default Vietnamese salutation from custom_salutation or gender text. */
+export function resolveDefaultSalutation(customSalutation?: string | null, genderLabel?: string | null): string {
+  const custom = String(customSalutation ?? '').trim();
+  if (custom) return custom;
+  const g = String(genderLabel ?? '').trim().toLowerCase();
+  if (g === 'nam' || g === 'male') return 'Anh';
+  if (g === 'nữ' || g === 'nu' || g === 'female') return 'Chị';
+  return 'Anh/Chị';
+}
+
+/** Replace `{salutation}` / `{tu_xung}` / `{real_name}` / `{name}` / `{userId}` / `{gender}` / `{phone}` in one template. */
 export function substituteCampaignVars(template: string, vars: CampaignVars): string {
-  return (template || '')
+  const salutation = resolveDefaultSalutation(vars.salutation, vars.gender);
+  const selfRef = (vars.tu_xung && vars.tu_xung.trim()) || getSelfRef(salutation);
+  const withSalutation = applySmartSalutation(template || '', salutation, selfRef);
+  const realName = (vars.real_name && vars.real_name.trim()) || vars.name || '';
+  return withSalutation
+    .replace(/\{real_name\}/gi, realName)
     .replace(/\{name\}/g, vars.name || '')
     .replace(/\{userId\}/g, vars.userId || '')
     .replace(/\{gender\}/g, vars.gender || '')
@@ -76,6 +106,9 @@ export function substituteCampaignVars(template: string, vars: CampaignVars): st
 /** Placeholder values for the campaign screen preview. */
 export const CAMPAIGN_PREVIEW_VARS: CampaignVars = {
   name: tr('Nguyễn Văn A'),
+  real_name: 'A',
+  salutation: 'Anh',
+  tu_xung: 'em',
   userId: '0987654321',
   gender: tr('Nam'),
   phone: '0987654321',

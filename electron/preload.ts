@@ -527,6 +527,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getQueueStatus: (params: any) => ipcRenderer.invoke('crm:getQueueStatus', params),
     getCampaignStats: (params: any) => ipcRenderer.invoke('crm:getCampaignStats', params),
     getActivityStats: (params: any) => ipcRenderer.invoke('crm:getActivityStats', params),
+    getSalutationMap: () => ipcRenderer.invoke('crm:getSalutationMap'),
+    saveSalutationMap: (params: any) => ipcRenderer.invoke('crm:saveSalutationMap', params),
+    resetSalutationMap: () => ipcRenderer.invoke('crm:resetSalutationMap'),
+    updateContactCrmFields: (params: any) => ipcRenderer.invoke('crm:updateContactCrmFields', params),
+    bulkSetContactSalutation: (params: any) => ipcRenderer.invoke('crm:bulkSetContactSalutation', params),
   },
 
   // ─── Analytics / Reporting ──────────────────────────────────────────
@@ -1456,4 +1461,30 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getForAccount: (zaloId: string)                => ipcRenderer.invoke('proxy:getForAccount', { zaloId }),
     test:          (proxy: any)                    => ipcRenderer.invoke('proxy:test', { proxy }),
   },
+});
+
+// ─── Zagi License API Bridge ─────────────────────────────────────────────────
+contextBridge.exposeInMainWorld('licenseAPI', {
+  verify: (email: string, licenseKey: string | null) =>
+    ipcRenderer.invoke('license:verify', { email, licenseKey }),
+  register: (data: unknown) =>
+    ipcRenderer.invoke('license:register', data),
+  activateAfterRegister: (email: string, licenseKey: string) =>
+    ipcRenderer.invoke('license:activateAfterRegister', { email, licenseKey }),
+  get: () =>
+    ipcRenderer.invoke('license:get'),
+  getPlans: () =>
+    ipcRenderer.invoke('license:getPlans'),
+  startAsEmployee: () =>
+    ipcRenderer.invoke('license:startAsEmployee'),
+  switchToBoss: () =>
+    ipcRenderer.invoke('license:switchToBoss'),
+  isInGracePeriod: () =>
+    ipcRenderer.invoke('license:isInGracePeriod'),
+  isExpiringSoon: () =>
+    ipcRenderer.invoke('license:isExpiringSoon'),
+  recheck: () =>
+    ipcRenderer.invoke('license:recheck'),
+  logout: (options?: { clearData?: boolean }) =>
+    ipcRenderer.invoke('license:logout', options),
 });

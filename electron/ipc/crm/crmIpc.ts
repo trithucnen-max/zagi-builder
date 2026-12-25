@@ -379,6 +379,46 @@ export function registerCRMIpc(): void {
         catch (e: any) { return { success: false, error: e.message }; }
     });
 
+    // ─── Zagi Salutation Rules & Extended CRM Contact Fields ──────────────
+    ipcMain.handle('crm:getSalutationMap', async () => {
+        try {
+            if (isEmployeeMode()) return await proxyToBossWithResult('crm:getSalutationMap', {});
+            return { success: true, map: DatabaseService.getInstance().getSalutationMap() };
+        } catch (e: any) { return { success: false, error: e.message }; }
+    });
+
+    ipcMain.handle('crm:saveSalutationMap', async (_e, { map }: { map: Record<string, string> }) => {
+        try {
+            if (isEmployeeMode()) return await proxyToBossWithResult('crm:saveSalutationMap', { map });
+            const saved = DatabaseService.getInstance().saveSalutationMap(map || {});
+            return { success: true, map: saved };
+        } catch (e: any) { return { success: false, error: e.message }; }
+    });
+
+    ipcMain.handle('crm:resetSalutationMap', async () => {
+        try {
+            if (isEmployeeMode()) return await proxyToBossWithResult('crm:resetSalutationMap', {});
+            const reset = DatabaseService.getInstance().resetSalutationMap();
+            return { success: true, map: reset };
+        } catch (e: any) { return { success: false, error: e.message }; }
+    });
+
+    ipcMain.handle('crm:updateContactCrmFields', async (_e, { zaloId, contactId, fields }: { zaloId: string; contactId: string; fields: any }) => {
+        try {
+            if (isEmployeeMode()) return await proxyToBossWithResult('crm:updateContactCrmFields', { zaloId, contactId, fields });
+            const ok = DatabaseService.getInstance().updateContactCrmFields(zaloId, contactId, fields || {});
+            return { success: ok };
+        } catch (e: any) { return { success: false, error: e.message }; }
+    });
+
+    ipcMain.handle('crm:bulkSetContactSalutation', async (_e, { zaloId, contactIds, salutation, customSelfRef }: { zaloId: string; contactIds: string[]; salutation: string; customSelfRef?: string }) => {
+        try {
+            if (isEmployeeMode()) return await proxyToBossWithResult('crm:bulkSetContactSalutation', { zaloId, contactIds, salutation, customSelfRef });
+            const updated = DatabaseService.getInstance().bulkSetContactSalutation(zaloId, contactIds || [], salutation, customSelfRef);
+            return { success: true, updated };
+        } catch (e: any) { return { success: false, error: e.message }; }
+    });
+
     ipcMain.handle('analytics:shipOrders', async (_e, { zaloId, zaloIds, sinceTs, untilTs }: { zaloId?: string; zaloIds?: string[]; sinceTs: number; untilTs: number }) => {
         try { return { success: true, ...shipOrdersReport(reportDb, { accountIds: reportAccounts(zaloId, zaloIds), sinceTs, untilTs }) }; }
         catch (e: any) { return { success: false, error: e.message }; }

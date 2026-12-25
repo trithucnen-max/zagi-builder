@@ -2,6 +2,12 @@ import * as path from 'path';
 import * as fs from 'fs';
 import { app, safeStorage } from 'electron';
 import Logger from '../../utils/Logger';
+import {
+    DEFAULT_SALUTATION_SELF_REF_MAP,
+    getEffectiveSalutationMap,
+    resetSalutationMapToDefault,
+    setCustomSalutationMap,
+} from '../../shared/salutationUtils';
 import { FB_TEMPLATE_MSG_TYPE, FB_UNDECRYPTABLE_ATTACHMENT, fbTemplateFromAttachments, fbTemplateText, isFbUnavailableTemplate, shouldUpgradeFbTemplate } from '../../shared/facebook/facebookTemplate';
 import { FB_POLL_MSG_TYPE } from '../../shared/facebook/facebookSpecialMessages';
 import BetterSqlite3 from 'better-sqlite3';
@@ -2685,6 +2691,19 @@ class DatabaseService {
                 conn().exec(`ALTER TABLE contacts ADD COLUMN info_refreshed_at INTEGER DEFAULT 0`);
                 Logger.log('[DatabaseService] Migration: added info_refreshed_at to contacts');
                 needSave = true;
+            }
+            const zagiCrmColumns: Array<[string, string]> = [
+                ['crm_nickname', "TEXT DEFAULT ''"],
+                ['real_name', "TEXT DEFAULT ''"],
+                ['original_name', "TEXT DEFAULT ''"],
+                ['custom_salutation', "TEXT DEFAULT ''"],
+            ];
+            for (const [column, definition] of zagiCrmColumns) {
+                if (!names.includes(column)) {
+                    conn().exec(`ALTER TABLE contacts ADD COLUMN ${column} ${definition}`);
+                    Logger.log(`[DatabaseService] Migration: added Zagi CRM column ${column} to contacts`);
+                    needSave = true;
+                }
             }
             const telegramColumns: Array<[string, string]> = [
                 ['telegram_folder_id', 'INTEGER DEFAULT 0'],
@@ -12714,6 +12733,108 @@ class DatabaseService {
         } catch (err: any) {
             Logger.error(`[DB] deleteAIConversation: ${err.message}`);
         }
+    }
+
+    // ─── Zagi Salutation Rules & Extended CRM Contact Fields ──────────────
+
+    public getSalutationMap(): Record<string, string> {
+        if (!this.initialized) return { ...DEFAULT_SALUTATION_SELF_REF_MAP };
+        try {
+            const raw = this.getSetting('salutation_rules_json');
+            if (raw) {
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+                    setCustomSalutationMap(parsed);
+                    return getEffectiveSalutationMap();
+                }
+            }
+        } catch (err: any) {
+            Logger.warn(`[DB] getSalutationMap: ${err.message}`);
+        }
+        return getEffectiveSalutationMap();
+    }
+
+    public saveSalutationMap(map: Record<string, string>): Record<string, string> {
+        setCustomSalutationMap(map);
+        const effective = getEffectiveSalutationMap();
+        if (this.initialized) {
+            this.setSetting('salutation_rules_json', JSON.stringify(effective));
+            this.save();
+        }
+        return effective;
+    }
+
+    public resetSalutationMap(): Record<string, string> {
+        const effective = resetSalutationMapToDefault();
+        if (this.initialized) {
+            this.setSetting('salutation_rules_json', JSON.stringify(effective));
+            this.save();
+        }
+        return effective;
+    }
+
+    public updateContactCrmFields(
+        ownerZaloId: string,
+        contactId: string,
+        fields: {
+            crm_nickname?: string;
+            real_name?: string;
+            original_name?: string;
+            custom_salutation?: string;
+            gender?: number | null;
+            birthday?: string | null;
+            phone?: string;
+        },
+    ): boolean {
+        if (!this.initialized || !ownerZaloId || !contactId) return false;
+        const sets: string[] = [];
+        const params: any[] = [];
+        if (fields.crm_nickname !== undefined) { sets.push('crm_nickname = ?'); params.push(String(fields.crm_nickname ?? '').trim()); }
+        if (fields.real_name !== undefined) { sets.push('real_name = ?'); params.push(String(fields.real_name ?? '').trim()); }
+        if (fields.original_name !== undefined) { sets.push('original_name = ?'); params.push(String(fields.original_name ?? '').trim()); }
+        if (fields.custom_salutation !== undefined) { sets.push('custom_salutation = ?'); params.push(String(fields.custom_salutation ?? '').trim()); }
+        if (fields.gender !== undefined) { sets.push('gender = ?'); params.push(fields.gender); }
+        if (fields.birthday !== undefined) { sets.push('birthday = ?'); params.push(fields.birthday); }
+        if (fields.phone !== undefined) { sets.push('phone = ?'); params.push(String(fields.phone ?? '').trim()); }
+        if (sets.length === 0) return false;
+        params.push(ownerZaloId, contactId);
+        this.run(`UPDATE contacts SET ${sets.join(', ')} WHERE owner_zalo_id = ? AND contact_id = ?`, params);
+        this.save();
+        return true;
+    }
+
+    public bulkSetContactSalutation(
+        ownerZaloId: string,
+        contactIds: string[],
+        salutation: string,
+        customSelfRef?: string,
+    ): number {
+        if (!this.initialized || !contactIds.length) return 0;
+        const cleanSal = String(salutation ?? '').trim();
+        if (!cleanSal) return 0;
+        if (customSelfRef && customSelfRef.trim()) {
+            const current = this.getSalutationMap();
+            current[cleanSal.toLowerCase()] = customSelfRef.trim();
+            this.saveSalutationMap(current);
+        }
+        let updated = 0;
+        for (const cid of contactIds) {
+            if (!cid) continue;
+            if (ownerZaloId && ownerZaloId !== 'all') {
+                this.run(
+                    `UPDATE contacts SET custom_salutation = ? WHERE owner_zalo_id = ? AND contact_id = ?`,
+                    [cleanSal, ownerZaloId, cid],
+                );
+            } else {
+                this.run(
+                    `UPDATE contacts SET custom_salutation = ? WHERE contact_id = ?`,
+                    [cleanSal, cid],
+                );
+            }
+            updated++;
+        }
+        this.save();
+        return updated;
     }
 
     /** Delete all conversations of 1 thread */

@@ -75,6 +75,11 @@ export interface CRMContact {
   birthday?: string | null;
   /** Last time the name/avatar was refreshed in bulk from the API (unix ms); 0/undefined = never */
   info_refreshed_at?: number;
+  /** Zagi extended CRM fields */
+  crm_nickname?: string;
+  real_name?: string;
+  original_name?: string;
+  custom_salutation?: string;
 }
 
 export type CRMTabView = 'contacts' | 'campaigns' | 'history' | 'groups' | 'search' | 'requests';

@@ -829,6 +829,11 @@ declare global {
         getQueueStatus: (params: { zaloId: string }) => Promise<{ success: boolean; status: any }>;
         getCampaignStats: (params: { zaloId: string; limit?: number }) => Promise<{ success: boolean; stats: any[] }>;
         getActivityStats: (params: { zaloId: string; sinceTs: number; untilTs?: number; }) => Promise<{ success: boolean; conversationCount: number; messageCount: number; sentCount: number; receivedCount: number }>;
+        getSalutationMap: () => Promise<{ success: boolean; map?: Record<string, string>; error?: string }>;
+        saveSalutationMap: (params: { map: Record<string, string> }) => Promise<{ success: boolean; map?: Record<string, string>; error?: string }>;
+        resetSalutationMap: () => Promise<{ success: boolean; map?: Record<string, string>; error?: string }>;
+        updateContactCrmFields: (params: { zaloId: string; contactId: string; fields: any }) => Promise<{ success: boolean; error?: string }>;
+        bulkSetContactSalutation: (params: { zaloId: string; contactIds: string[]; salutation: string; customSelfRef?: string }) => Promise<{ success: boolean; updated?: number; error?: string }>;
       };
       analytics: {
         dashboardOverview: (params: { zaloId: string; sinceTs?: number; untilTs?: number; threadType?: number }) => Promise<{
@@ -1666,6 +1671,25 @@ function wrapErpApi<T extends Record<string, any> | undefined>(api: T): T {
     };
   }
   return wrapped as T;
+}
+
+/** Zagi License API exposed on window.licenseAPI */
+declare global {
+  interface Window {
+    licenseAPI?: {
+      verify: (email: string, licenseKey: string | null) => Promise<any>;
+      register: (data: unknown) => Promise<any>;
+      activateAfterRegister: (email: string, licenseKey: string) => Promise<any>;
+      get: () => Promise<any>;
+      getPlans: () => Promise<any>;
+      startAsEmployee: () => Promise<any>;
+      switchToBoss: () => Promise<any>;
+      isInGracePeriod: () => Promise<boolean>;
+      isExpiringSoon: () => Promise<boolean>;
+      recheck: () => Promise<any>;
+      logout: (options?: { clearData?: boolean }) => Promise<any>;
+    };
+  }
 }
 
 /** Settings → Notifications → Launch at startup (main: src/utils/startup/autoLaunch.ts). */
