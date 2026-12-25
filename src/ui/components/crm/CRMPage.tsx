@@ -1,4 +1,4 @@
-import React, { useEffect, useCallback, useRef, useState } from 'react';
+import React, { useEffect, useCallback, useRef, useState, useMemo } from 'react';
 import { useCRMStore, CRMContact } from '@/store/crm/crmStore';
 import { useAccountStore } from '@/store/accounts/accountStore';
 import { useAppStore, LabelData } from '@/store/app/appStore';
@@ -11,6 +11,7 @@ import CRMContactList from './contacts/CRMContactList';
 import CRMContactDetailPanel from './contacts/CRMContactDetailPanel';
 import BulkActionBar from './contacts/BulkActionBar';
 import BulkSalutationModal from './contacts/BulkSalutationModal';
+import UnifiedLabelPickerModal, { type LoadedLabelOption } from './modals/UnifiedLabelPickerModal';
 import CampaignList from './campaigns/CampaignList';
 import CampaignDetail from './campaigns/CampaignDetail';
 import CampaignCreateModal from './campaigns/CampaignCreateModal';
@@ -611,6 +612,147 @@ export default function CRMPage() {
     setShowBulkLocalModal(true);
   };
 
+  // ── Zagi Unified 3-state Label Picker state ──────────────────────────────
+  const [showUnifiedLabelModal, setShowUnifiedLabelModal] = useState(false);
+  const [selectedUnifiedLabelValues, setSelectedUnifiedLabelValues] = useState<string[]>([]);
+  const [indeterminateUnifiedLabelValues, setIndeterminateUnifiedLabelValues] = useState<string[]>([]);
+
+  const unifiedLabelOptions: LoadedLabelOption[] = useMemo(() => {
+    const localOpts: LoadedLabelOption[] = (localLabels || []).map((l: any) => ({
+      value: `local:${l.id}`,
+      label: `${l.emoji || '🏷️'} ${l.name} (Local)`,
+      source: 'local',
+      color: l.color || '#14b8a6',
+      textColor: l.text_color || l.textColor || '#ffffff',
+      emoji: l.emoji || '🏷️',
+      name: l.name,
+      pageIds: l.pageIds || (l.page_ids ? (typeof l.page_ids === 'string' ? l.page_ids.split(',').filter(Boolean) : l.page_ids) : []),
+    }));
+    const zaloOpts: LoadedLabelOption[] = (zaloLabels || []).map(l => ({
+      value: `zalo:${(l as any).zalo_id || (l as any).pageId || activeAccountId || ''}:${l.id}`,
+      label: `${(l as any).emoji || '🏷️'} ${l.text} (Zalo)`,
+      source: 'zalo',
+      color: l.color || '#3b82f6',
+      textColor: '#ffffff',
+      emoji: (l as any).emoji || '🏷️',
+      name: l.text,
+      pageId: (l as any).zalo_id || (l as any).pageId || activeAccountId || '',
+    }));
+    return [...localOpts, ...zaloOpts];
+  }, [localLabels, zaloLabels, activeAccountId]);
+
+  const handleOpenUnifiedLabelModal = () => {
+    const selectedIds = [...store.selectedContactIds];
+    if (selectedIds.length === 0) return;
+
+    const allChecked: string[] = [];
+    const partialChecked: string[] = [];
+
+    for (const l of (localLabels || [])) {
+      let count = 0;
+      for (const cid of selectedIds) {
+        if ((localLabelThreadMap[cid] || []).includes(l.id)) count++;
+      }
+      if (count === selectedIds.length) allChecked.push(`local:${l.id}`);
+      else if (count > 0) partialChecked.push(`local:${l.id}`);
+    }
+
+    for (const l of (zaloLabels || [])) {
+      const val = `zalo:${(l as any).zalo_id || (l as any).pageId || activeAccountId || ''}:${l.id}`;
+      const convs = new Set(l.conversations || []);
+      let count = 0;
+      for (const cid of selectedIds) {
+        if (convs.has(cid) || convs.has(`g${cid}`)) count++;
+      }
+      if (count === selectedIds.length) allChecked.push(val);
+      else if (count > 0) partialChecked.push(val);
+    }
+
+    setSelectedUnifiedLabelValues(allChecked);
+    setIndeterminateUnifiedLabelValues(partialChecked);
+    setShowUnifiedLabelModal(true);
+  };
+
+  const handleApplyUnifiedLabels = async (selectedValues: string[], indeterminateValues: string[] = []) => {
+    if (!activeAccountId) return;
+    setApplyingBulkLabel(true);
+    try {
+      const selectedContactIds = [...store.selectedContactIds];
+      const addLocalIds = new Set<number>();
+      const addZaloIds = new Set<number>();
+      const keepLocalIds = new Set<number>();
+      const keepZaloIds = new Set<number>();
+
+      selectedValues.forEach(val => {
+        if (val.startsWith('local:')) {
+          const id = parseInt(val.replace('local:', ''), 10);
+          if (!isNaN(id)) addLocalIds.add(id);
+        } else if (val.startsWith('zalo:')) {
+          const parts = val.split(':');
+          const id = parseInt(parts[parts.length - 1], 10);
+          if (!isNaN(id)) addZaloIds.add(id);
+        }
+      });
+
+      indeterminateValues.forEach(val => {
+        if (val.startsWith('local:')) {
+          const id = parseInt(val.replace('local:', ''), 10);
+          if (!isNaN(id)) keepLocalIds.add(id);
+        } else if (val.startsWith('zalo:')) {
+          const parts = val.split(':');
+          const id = parseInt(parts[parts.length - 1], 10);
+          if (!isNaN(id)) keepZaloIds.add(id);
+        }
+      });
+
+      for (const contactId of selectedContactIds) {
+        const currentIds = new Set(localLabelThreadMap[contactId] || []);
+        for (const oldId of currentIds) {
+          if (!addLocalIds.has(oldId) && !keepLocalIds.has(oldId)) {
+            await ipc.db?.removeLocalLabelFromThread({ zaloId: activeAccountId, labelId: oldId, threadId: contactId });
+          }
+        }
+        for (const newId of addLocalIds) {
+          if (!currentIds.has(newId)) {
+            await ipc.db?.assignLocalLabelToThread({ zaloId: activeAccountId, labelId: newId, threadId: contactId });
+          }
+        }
+      }
+
+      if (zaloLabels.length > 0 && activeAccount?.channel === CHANNEL.ZALO) {
+        const auth = buildZaloAuth(activeAccount);
+        const freshRes = await ipc.zalo?.getLabels({ auth });
+        const freshLabels: LabelData[] = freshRes?.response?.labelData || zaloLabels;
+        const version: number = freshRes?.response?.version || 0;
+        const selectedSet = new Set(selectedContactIds);
+
+        const updated = freshLabels.map(label => {
+          const existing = new Set(label.conversations || []);
+          if (addZaloIds.has(label.id)) {
+            selectedContactIds.forEach(id => existing.add(id));
+          } else if (!keepZaloIds.has(label.id)) {
+            selectedSet.forEach(id => { existing.delete(id); existing.delete(`g${id}`); });
+          }
+          return { ...label, conversations: [...existing] };
+        });
+
+        const res = await ipc.zalo?.updateLabels({ auth, labelData: updated, version });
+        if (res?.success) {
+          setLabels(activeAccountId, res.response?.labelData || updated);
+        }
+      }
+
+      showNotification(tr('Đã cập nhật nhãn cho {{count}} liên hệ', { count: selectedContactIds.length }), 'success');
+      setShowUnifiedLabelModal(false);
+      store.clearSelection();
+      loadContacts();
+    } catch (err: any) {
+      showNotification('Lỗi: ' + (err?.message || 'Không rõ'), 'error');
+    } finally {
+      setApplyingBulkLabel(false);
+    }
+  };
+
   const handleBulkTagZalo = () => {
     setBulkLabelIds([]);
     setShowBulkZaloModal(true);
@@ -946,6 +1088,7 @@ export default function CRMPage() {
         hasGroupSelected={store.contacts.some(c => store.selectedContactIds.has(c.contact_id) && c.contact_type === 'group')}
         onClearSelection={store.clearSelection}
         onAddToCampaign={handleBulkAddToCampaign}
+        onBulkTagUnified={handleOpenUnifiedLabelModal}
         onBulkTagLocal={handleBulkTagLocal}
         onBulkTagZalo={handleBulkTagZalo}
         onBulkSalutation={() => setShowBulkSalutation(true)}
@@ -955,6 +1098,24 @@ export default function CRMPage() {
       />
 
       {/* ── Modals ── */}
+      {showUnifiedLabelModal && (
+        <UnifiedLabelPickerModal
+          open={showUnifiedLabelModal}
+          onClose={() => setShowUnifiedLabelModal(false)}
+          options={unifiedLabelOptions}
+          selected={selectedUnifiedLabelValues}
+          indeterminate={indeterminateUnifiedLabelValues}
+          onChange={setSelectedUnifiedLabelValues}
+          onIndeterminateChange={setIndeterminateUnifiedLabelValues}
+          onConfirm={handleApplyUnifiedLabels}
+          accounts={accounts as any}
+          selectedCount={store.selectedContactIds.size}
+          applying={applyingBulkLabel}
+          onNewLabelCreated={() => {
+            loadLocalLabels();
+          }}
+        />
+      )}
       {showBulkSalutation && (
         <BulkSalutationModal
           selectedCount={store.selectedContactIds.size}

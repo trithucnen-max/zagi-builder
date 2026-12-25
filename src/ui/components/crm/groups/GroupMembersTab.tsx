@@ -18,6 +18,9 @@ import SharedGroupsCategoryPopup from '@/components/crm/groups/SharedGroupsCateg
 import BulkImportGroupsModal from '@/components/crm/groups/BulkImportGroupsModal';
 import BulkGroupManageModal from '@/components/crm/modals/BulkGroupManageModal';
 import SmartGroupModal from '@/components/crm/modals/SmartGroupModal';
+import UnifiedLabelPickerModal, { type LoadedLabelOption } from '@/components/crm/modals/UnifiedLabelPickerModal';
+import type { LocalLabelItem } from '@/components/common/inputs/LocalLabelSelector';
+import type { LabelData } from '@/store/app/appStore';
 import { ensureHiddenScanConsent, HiddenScanConsentSwitch } from '@/components/crm/groups/HiddenScanConsentDialog';
 import { syncZaloGroups, MemberPlaceholder, SyncGroupsProgress } from '@/lib/zalo/zaloGroupUtils';
 import { classifyZaloJoinResult } from '@/lib/zalo/zaloJoinGroupResult';
@@ -288,6 +291,130 @@ function ZaloGroupMembersTab() {
       setCopyingLink(false);
     }
   }, [activeAccountId, selectedGroupId, copyingLink]);
+
+  // ── Zagi Unified Batch Labeling state (Upsert CRM + Gán nhãn) ────────────
+  const [showBulkLabelModal, setShowBulkLabelModal] = useState(false);
+  const [groupLocalLabels, setGroupLocalLabels] = useState<LocalLabelItem[]>([]);
+  const [selectedUnifiedLabelValues, setSelectedUnifiedLabelValues] = useState<string[]>([]);
+  const [indeterminateUnifiedLabelValues, setIndeterminateUnifiedLabelValues] = useState<string[]>([]);
+  const [applyingBulkLabel, setApplyingBulkLabel] = useState(false);
+
+  const allLabelsMap = useAppStore(s => s.labels);
+  const zaloLabels: LabelData[] = useMemo(() => (activeAccountId && allLabelsMap[activeAccountId]) ? allLabelsMap[activeAccountId] : [], [activeAccountId, allLabelsMap]);
+  const allAccounts = useAccountStore(s => s.accounts);
+
+  const loadGroupLocalLabels = useCallback(async () => {
+    if (!activeAccountId) return;
+    try {
+      const res = await ipc.db?.getLocalLabels({ zaloId: activeAccountId });
+      if (res?.labels) setGroupLocalLabels(res.labels);
+    } catch {}
+  }, [activeAccountId]);
+
+  useEffect(() => {
+    if (activeAccountId) loadGroupLocalLabels();
+  }, [activeAccountId, loadGroupLocalLabels]);
+
+  const unifiedLabelOptions: LoadedLabelOption[] = useMemo(() => {
+    const localOpts: LoadedLabelOption[] = groupLocalLabels.map((l: any) => ({
+      value: `local:${l.id}`,
+      label: `${l.emoji || '🏷️'} ${l.name} (Local)`,
+      source: 'local',
+      color: l.color || '#14b8a6',
+      textColor: l.text_color || l.textColor || '#ffffff',
+      emoji: l.emoji || '🏷️',
+      name: l.name,
+      pageIds: l.pageIds || (l.page_ids ? (typeof l.page_ids === 'string' ? l.page_ids.split(',').filter(Boolean) : l.page_ids) : []),
+    }));
+    const zaloOpts: LoadedLabelOption[] = zaloLabels.map(l => ({
+      value: `zalo:${(l as any).zalo_id || (l as any).pageId || activeAccountId || ''}:${l.id}`,
+      label: `${(l as any).emoji || '🏷️'} ${l.text} (Zalo)`,
+      source: 'zalo',
+      color: l.color || '#3b82f6',
+      textColor: '#ffffff',
+      emoji: (l as any).emoji || '🏷️',
+      name: l.text,
+      pageId: (l as any).zalo_id || (l as any).pageId || activeAccountId || '',
+    }));
+    return [...localOpts, ...zaloOpts];
+  }, [groupLocalLabels, zaloLabels, activeAccountId]);
+
+  const openBulkLabelModal = useCallback(() => {
+    if (selectedMemberIds.size === 0) return;
+    loadGroupLocalLabels();
+    setSelectedUnifiedLabelValues([]);
+    setIndeterminateUnifiedLabelValues([]);
+    setShowBulkLabelModal(true);
+  }, [selectedMemberIds, loadGroupLocalLabels]);
+
+  const handleApplyGroupUnifiedLabels = useCallback(async (selectedValues: string[]) => {
+    if (!activeAccountId || selectedMemberIds.size === 0) return;
+    setApplyingBulkLabel(true);
+    try {
+      const selectedMembersList = members.filter(m => selectedMemberIds.has(m.member_id));
+      const targetIds = selectedMembersList.map(m => m.member_id);
+
+      for (const m of selectedMembersList) {
+        await ipc.db?.updateContactProfile({
+          zaloId: activeAccountId,
+          contactId: m.member_id,
+          displayName: m.display_name || m.member_id,
+          avatarUrl: m.avatar || '',
+          phone: m.phone || '',
+          contactType: 'user',
+        });
+      }
+
+      const addLocalIds = new Set<number>();
+      const addZaloIds = new Set<number>();
+      selectedValues.forEach(val => {
+        if (val.startsWith('local:')) {
+          const id = parseInt(val.replace('local:', ''), 10);
+          if (!isNaN(id)) addLocalIds.add(id);
+        } else if (val.startsWith('zalo:')) {
+          const parts = val.split(':');
+          const id = parseInt(parts[parts.length - 1], 10);
+          if (!isNaN(id)) addZaloIds.add(id);
+        }
+      });
+
+      for (const memberId of targetIds) {
+        for (const labelId of addLocalIds) {
+          await ipc.db?.assignLocalLabelToThread({ zaloId: activeAccountId, labelId, threadId: memberId });
+        }
+      }
+
+      if (addZaloIds.size > 0) {
+        const acc = useAccountStore.getState().getActiveAccount();
+        if (acc) {
+          try {
+            const auth = buildZaloAuth(acc);
+            const freshRes = await ipc.zalo?.getLabels({ auth });
+            const freshLabels: LabelData[] = freshRes?.response?.labelData || zaloLabels;
+            const version: number = freshRes?.response?.version || 0;
+            const updated = freshLabels.map(label => {
+              if (!addZaloIds.has(label.id)) return label;
+              const existing = new Set(label.conversations || []);
+              targetIds.forEach(id => existing.add(id));
+              return { ...label, conversations: [...existing] };
+            });
+            const res = await ipc.zalo?.updateLabels({ auth, labelData: updated, version });
+            if (res?.success) useAppStore.getState().setLabels(activeAccountId, res.response?.labelData || updated);
+          } catch (zaloErr) {
+            console.warn('[GroupMembersTab] Zalo label sync error:', zaloErr);
+          }
+        }
+      }
+
+      useAppStore.getState().showNotification(tr('Đã thêm {{count}} thành viên vào CRM và gán nhãn!', { count: targetIds.length }), 'success');
+      setShowBulkLabelModal(false);
+      setSelectedMemberIds(new Set());
+    } catch (err: any) {
+      useAppStore.getState().showNotification(tr('Lỗi khi gán nhãn: {{v1}}', { v1: err?.message || '' }), 'error');
+    } finally {
+      setApplyingBulkLabel(false);
+    }
+  }, [activeAccountId, selectedMemberIds, members, zaloLabels]);
 
   const selectedGroup = groups.find(g => g.contact_id === selectedGroupId) ?? null;
 
@@ -1683,6 +1810,18 @@ function ZaloGroupMembersTab() {
                   </svg>
                   {tr('Thêm vào chiến dịch')}
                 </button>
+                <button onClick={openBulkLabelModal} disabled={selectedMemberIds.size === 0}
+                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
+                    selectedMemberIds.size === 0
+                      ? 'bg-muted text-subtle-foreground cursor-not-allowed'
+                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  } press`}>
+                  <svg width="0.75rem" height="0.75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+                    <line x1="7" y1="7" x2="7.01" y2="7"/>
+                  </svg>
+                  {tr('Gán nhãn')}
+                </button>
                 <button onClick={() => setShowAddToContacts(true)} disabled={selectedMemberIds.size === 0}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     selectedMemberIds.size === 0
@@ -2072,6 +2211,26 @@ function ZaloGroupMembersTab() {
           onBulkImport={() => {
             setShowSharedGroupsPopup(false);
             setShowBulkImport(true);
+          }}
+        />
+      )}
+
+      {/* ── Zagi Unified Label Picker Modal (Upsert CRM + Gán nhãn) ─────── */}
+      {showBulkLabelModal && (
+        <UnifiedLabelPickerModal
+          open={showBulkLabelModal}
+          onClose={() => setShowBulkLabelModal(false)}
+          options={unifiedLabelOptions}
+          selected={selectedUnifiedLabelValues}
+          indeterminate={indeterminateUnifiedLabelValues}
+          onChange={setSelectedUnifiedLabelValues}
+          onIndeterminateChange={setIndeterminateUnifiedLabelValues}
+          onConfirm={handleApplyGroupUnifiedLabels}
+          accounts={allAccounts as any}
+          selectedCount={selectedMemberIds.size}
+          applying={applyingBulkLabel}
+          onNewLabelCreated={() => {
+            loadGroupLocalLabels();
           }}
         />
       )}

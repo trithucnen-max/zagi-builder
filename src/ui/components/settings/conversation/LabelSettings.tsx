@@ -275,25 +275,29 @@ function LabelModal({ initialData, accounts, filterAccounts, onClose, onSave }: 
 }) {
   const [form, setForm] = useState<Partial<LocalLabel>>(
     initialData
-      ? { ...initialData, shortcut: initialData.shortcut || '' }
-      : { name: '', color: '#3b82f6', text_color: '#ffffff', is_active: 1, sort_order: 0, shortcut: '' }
+      ? { ...initialData, emoji: initialData.emoji || '🏷️', shortcut: initialData.shortcut || '' }
+      : { name: '', color: '#3b82f6', text_color: '#ffffff', emoji: '🏷️', is_active: 1, sort_order: 0, shortcut: '' }
   );
 
   const defaultPages = initialData
     ? (initialData.page_ids ?? '').split(',').filter(Boolean)
     : (filterAccounts.length > 0 ? filterAccounts : accounts.map(a => a.zalo_id));
   const [selectedPages, setSelectedPages] = useState<Set<string>>(new Set(defaultPages));
+  const [isGlobalScope, setIsGlobalScope] = useState<boolean>(
+    initialData ? !(initialData.page_ids || '').trim() : accounts.length === 0
+  );
 
   useEffect(() => {
-    setForm(prev => ({ ...prev, page_ids: Array.from(selectedPages).join(',') }));
-  }, [selectedPages]);
+    setForm(prev => ({ ...prev, page_ids: isGlobalScope ? '' : Array.from(selectedPages).join(',') }));
+  }, [selectedPages, isGlobalScope]);
 
   const togglePage = (id: string) => {
+    setIsGlobalScope(false);
     const s = new Set(selectedPages);
     s.has(id) ? s.delete(id) : s.add(id);
     setSelectedPages(s);
   };
-  const valid = form.name && form.color && selectedPages.size > 0;
+  const valid = !!(form.name?.trim() && form.color && (isGlobalScope || selectedPages.size > 0 || accounts.length === 0));
 
   return (
     <ModalWrapper onClose={onClose} dirty={!initialData && (form.name ?? '') !== ''}>
@@ -305,6 +309,7 @@ function LabelModal({ initialData, accounts, filterAccounts, onClose, onSave }: 
           {/* Preview */}
           <div className="flex justify-center py-2">
             <div className="px-4 py-2 rounded-xl flex items-center gap-2 shadow-lg" style={{ backgroundColor: form.color }}>
+              {form.emoji && <span className="text-base leading-none">{form.emoji}</span>}
               <span className="font-semibold text-sm" style={{ color: form.text_color }}>{form.name || tr('Tên nhãn Demo')}</span>
               {form.shortcut && (
                 <span className="ml-1 px-1.5 py-0.5 bg-black/20 rounded text-10 text-foreground/70 font-mono">
@@ -314,11 +319,38 @@ function LabelModal({ initialData, accounts, filterAccounts, onClose, onSave }: 
             </div>
           </div>
 
-          {/* Name (a label is name + colour) */}
-          <div>
-            <label className="block text-xs text-muted-foreground mb-1.5">{tr('Tên nhãn')}</label>
-            <Input type="text" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} limit={20}
-              className="w-full" />
+          {/* Name + Emoji */}
+          <div className="grid grid-cols-[1fr_5.5rem] gap-2.5">
+            <div>
+              <label className="block text-xs text-muted-foreground mb-1.5">{tr('Tên nhãn')}</label>
+              <Input type="text" value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} limit={20}
+                placeholder={tr('VD: Khách VIP, Đã tư vấn...')}
+                className="w-full" />
+            </div>
+            <div>
+              <label className="block text-xs text-muted-foreground mb-1.5">{tr('Biểu tượng')}</label>
+              <Input type="text" value={form.emoji || ''} onChange={e => setForm({ ...form, emoji: e.target.value })}
+                placeholder="🏷️"
+                className="w-full text-center" />
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-1.5 -mt-2">
+            {['🏷️', '⭐', '🔥', '💎', '✅', '💰', '📞', '🤝', '📌', '❤️', '🚀', '⚠️'].map(em => (
+              <button key={em} type="button" onClick={() => setForm({ ...form, emoji: em })}
+                className={`w-7 h-7 rounded-lg text-sm flex items-center justify-center border transition-colors ${
+                  form.emoji === em ? 'border-blue-500 bg-blue-500/15' : 'border-border hover:bg-muted'
+                }`}>{em}</button>
+            ))}
+          </div>
+
+          {/* Scope toggle: Global vs Per-account */}
+          <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/40 border border-border">
+            <div>
+              <p className="text-xs font-medium text-foreground">{tr('Áp dụng cho tất cả tài khoản (Global)')}</p>
+              <p className="text-[11px] text-muted-foreground">{tr('Hiển thị nhãn này trên mọi tài khoản hiện có và thêm mới sau này')}</p>
+            </div>
+            <input type="checkbox" checked={isGlobalScope} onChange={e => setIsGlobalScope(e.target.checked)}
+              className="w-4 h-4 accent-blue-600 cursor-pointer" />
           </div>
 
           {/* Colors */}

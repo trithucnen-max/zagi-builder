@@ -10,6 +10,7 @@ interface BulkActionBarProps {
   hasGroupSelected?: boolean;
   onClearSelection: () => void;
   onAddToCampaign: () => void;
+  onBulkTagUnified?: () => void;
   onBulkTagLocal: () => void;
   onBulkTagZalo: () => void;
   onBulkSalutation?: () => void;
@@ -22,6 +23,7 @@ export default function BulkActionBar({
   hasGroupSelected,
   onClearSelection,
   onAddToCampaign,
+  onBulkTagUnified,
   onBulkTagLocal,
   onBulkTagZalo,
   onBulkSalutation,
@@ -59,14 +61,14 @@ export default function BulkActionBar({
         </button>
       )}
 
-      {/* Local label */}
-      <button onClick={onBulkTagLocal}
-        className="flex items-center gap-1.5 text-xs text-foreground/80 hover:text-foreground px-2 py-1.5 rounded-lg hover:bg-muted transition-colors whitespace-nowrap press">
+      {/* Unified label picker (Zagi 3-state Local + Zalo) */}
+      <button onClick={onBulkTagUnified || onBulkTagLocal}
+        className="flex items-center gap-1.5 text-xs font-medium text-emerald-400 hover:text-emerald-300 px-2.5 py-1.5 rounded-lg hover:bg-emerald-500/10 transition-colors whitespace-nowrap press">
         <svg width="0.8125rem" height="0.8125rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
           <line x1="7" y1="7" x2="7.01" y2="7"/>
         </svg>
-        {tr('Nhãn Local')}
+        {tr('Gán nhãn')}
       </button>
 
       {/* Zagi Bulk Salutation */}
