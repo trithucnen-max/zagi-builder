@@ -3,8 +3,6 @@ import { useAppStore } from '@/store/app/appStore';
 import { cn } from '@/lib/cn';
 import { DropdownMenu, DropdownMenuItem, DropdownMenuSeparator } from '@/components/ui';
 import { BookIcon, ChevronDownIcon } from '@/components/common/icons';
-import ipc from '@/lib/ipc';
-import { USER_GUIDE_URL } from '@/lib/app/appLinks';
 import { tr } from '../../../../shared/i18n';
 import NavIcon from './NavIcon';
 import { useMainNav, type MainNavEntry } from './useMainNav';
@@ -105,7 +103,10 @@ export default function MainNavBar() {
                 </DropdownMenuItem>
               ))}
               <DropdownMenuSeparator />
-              <DropdownMenuItem icon={<BookIcon className="size-4" />} onSelect={() => ipc.shell?.openExternal(USER_GUIDE_URL)}>
+              <DropdownMenuItem icon={<BookIcon className="size-4" />} onSelect={() => {
+                window.dispatchEvent(new CustomEvent('nav:view', { detail: { view: 'settings' } }));
+                setTimeout(() => window.dispatchEvent(new CustomEvent('nav:settings', { detail: { tab: 'introduction', subtab: 'overview' } })), 80);
+              }}>
                 {tr('Hướng dẫn sử dụng')}
               </DropdownMenuItem>
             </DropdownMenu>

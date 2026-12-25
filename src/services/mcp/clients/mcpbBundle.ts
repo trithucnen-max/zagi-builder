@@ -20,7 +20,7 @@ export const MCPB_FILE_EXT = '.mcpb';
 
 const SERVER_ENTRY = 'server/deplao-mcp.cjs';
 const ICON_ENTRY = 'icon.png';
-const HOMEPAGE = 'https://deplaoapp.com';
+const HOMEPAGE = 'https://basancorp.com';
 /** Environment variables the bridge reads (resources/mcp/deplao-mcp.cjs). */
 const TOKEN_ENV = 'DEPLAO_MCP_TOKEN';
 const URL_ENV = 'DEPLAO_MCP_URL';

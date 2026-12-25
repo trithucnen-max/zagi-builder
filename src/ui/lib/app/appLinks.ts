@@ -1,29 +1,23 @@
 /**
- * Public Deplao links shown or opened in the app, kept in one place: call sites import from here instead of writing the
- * URL. Only project channels, never a personal profile: help goes to the Telegram community / support account or to
- * GitHub Issues.
+ * Public Zagi links kept in one place.
  */
 
 /** GitHub repository (owner/name). */
-export const GITHUB_REPO = 'babyvibe/deplao-builder';
-/** Source code on GitHub (star button, "Hỗ trợ, báo lỗi"). */
+export const GITHUB_REPO = 'trithucnen-max/zagi-builder';
+/** Source / releases on GitHub. */
 export const GITHUB_REPO_URL = `https://github.com/${GITHUB_REPO}`;
-/** Bug reports and ideas. */
+/** Issues URL (kept for compatibility, not linked in UI). */
 export const GITHUB_ISSUES_URL = `${GITHUB_REPO_URL}/issues`;
-/** Form for a new bug report. */
 export const GITHUB_NEW_ISSUE_URL = `${GITHUB_ISSUES_URL}/new`;
 /** Every version: installers and notes. */
 export const GITHUB_RELEASES_URL = `${GITHUB_REPO_URL}/releases`;
-/** Release list of the GitHub API (notes of the versions an update skips). */
+/** Release list of the GitHub API. */
 export const GITHUB_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases`;
 
-/** Deplao support account on Telegram. */
-export const SUPPORT_TELEGRAM_URL = 'https://t.me/babyvibe9';
-/** Deplao user community on Telegram (questions, help when something goes wrong). */
-export const COMMUNITY_TELEGRAM_URL = 'https://t.me/DeplaoCommunity';
-
-/** User guide on the Deplao website ("Hướng dẫn sử dụng" in the Tools menu and in the top bar ⋯ menu). */
-export const USER_GUIDE_URL = 'https://deplaoapp.com/docs';
+/** Basancorp / Zagi support & website. */
+export const SUPPORT_TELEGRAM_URL = 'https://basancorp.com';
+export const COMMUNITY_TELEGRAM_URL = 'https://basancorp.com';
+export const USER_GUIDE_URL = 'https://basancorp.com';
 
 /** One GitHub issue (a known problem a guide points to). */
 export function githubIssueUrl(issue: number): string {

@@ -142,6 +142,12 @@ class TrackingService {
    * Only works in the production build.
    */
   public start(): void {
+    // Disabled in Zagi: Zagi uses its own Supabase TelemetryService instead of deplaoapp.com tracking.
+    Logger.log('[TrackingService] 🔇 Disabled in Zagi (using Supabase TelemetryService)');
+    return;
+  }
+
+  private _legacyStartDisabled(): void {
     // ── Guard: only runs in production ────────────────────────────────
     if (IS_DEV_BUILD) {
       Logger.log('[TrackingService] 🔇 Bỏ qua - đang chạy ở môi trường development');

@@ -15,7 +15,6 @@ import { AccountAvatarImage } from '@/components/common/accounts/AccountAvatarIm
 import { AccountFallbackAvatar } from '@/components/common/accounts/AccountFallbackAvatar';
 import { cn } from '@/lib/cn';
 import ipc from '@/lib/ipc';
-import { USER_GUIDE_URL } from '@/lib/app/appLinks';
 import { useFeatureSeen } from '@/lib/app/settingsSeenTabs';
 import { BookIcon, FolderIcon } from '@/components/common/icons';
 import { CHANNEL } from '@/lib/channels/channelHelper';
@@ -311,7 +310,10 @@ export default function Sidebar({ onAddAccount }: SidebarProps) {
             label={entry.label}
             active={entry.active}
             items={entry.items}
-            onGuide={() => ipc.shell?.openExternal(USER_GUIDE_URL)}
+            onGuide={() => {
+              window.dispatchEvent(new CustomEvent('nav:view', { detail: { view: 'settings' } }));
+              setTimeout(() => window.dispatchEvent(new CustomEvent('nav:settings', { detail: { tab: 'introduction', subtab: 'overview' } })), 80);
+            }}
           />
         ))}
       </div>

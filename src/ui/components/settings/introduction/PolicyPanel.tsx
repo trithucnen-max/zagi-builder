@@ -4,7 +4,6 @@ import { FileTextIcon } from '@/components/common/icons';
 import { BulletList, Card, Paragraph, SectionTitle } from './introUi';
 import { tr } from '../../../../shared/i18n';
 import { trx } from '@/lib/i18n/trx';
-import { GITHUB_ISSUES_URL, linkLabel } from '@/lib/app/appLinks';
 
 
 export function PolicyPanel() {
@@ -59,16 +58,10 @@ export function PolicyPanel() {
       </Card>
 
       <Card>
-        <SectionTitle>{tr('5. Liên hệ & Báo lỗi')}</SectionTitle>
+        <SectionTitle>{tr('5. Hỗ trợ kỹ thuật')}</SectionTitle>
         <BulletList items={[
-          tr('Báo lỗi, góp ý hoặc cần hỗ trợ: <strong class="text-foreground">{{url}}</strong>', { url: linkLabel(GITHUB_ISSUES_URL) }),
+          tr('Cần hỗ trợ cài đặt, kích hoạt bản quyền hoặc báo lỗi: vui lòng liên hệ trực tiếp đội ngũ hỗ trợ kỹ thuật Basancorp.'),
         ]} />
-        <button
-          onClick={() => ipc.shell?.openExternal(GITHUB_ISSUES_URL)}
-          className="text-11 text-primary hover:underline text-left"
-        >
-          {tr('Mở trang Issues trên GitHub →')}
-        </button>
       </Card>
     </div>
   );

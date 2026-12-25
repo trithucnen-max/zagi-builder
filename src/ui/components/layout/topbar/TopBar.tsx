@@ -23,8 +23,6 @@ import { useUpcomingEvents } from '@/hooks/erp/useUpcomingEvents';
 import NotificationCenter from '@/components/erp/notifications/NotificationCenter';
 import { AlertIcon, BellOffIcon, EyeIcon, KeyIcon, MonitorIcon, PluginIcon, RefreshIcon, StarIcon } from '@/components/common/icons';
 import BrandLogo from '@/components/common/brand/BrandLogo';
-// App icon (same file the installers use), so the top bar follows when the icon changes
-import { COMMUNITY_TELEGRAM_URL, GITHUB_REPO_URL, USER_GUIDE_URL } from '@/lib/app/appLinks';
 import { useInAppNotifyStore } from '@/store/chat/inAppNotifyStore';
 import { summarizeInAppNotify } from '@/lib/chat/notifications/inAppNotify';
 import FeatureLauncherPanel from './FeatureLauncherPanel';

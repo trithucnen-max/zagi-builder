@@ -18,7 +18,6 @@ import { trx } from '@/lib/i18n/trx';
 import LanguagePicker from '@/components/common/i18n/LanguagePicker';
 import { Button, Input } from '@/components/ui';
 
-import { GITHUB_REPO_URL } from '@/lib/app/appLinks';
 
 export default function Dashboard() {
   const { updateAccountStatus, reorderAccounts } = useAccountStore();
@@ -161,15 +160,6 @@ export default function Dashboard() {
             className="flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-muted hover:bg-accent text-foreground border border-input transition-colors press"
         >{trx('<0/> Đăng nhập dành cho nhân viên', { 0: <UserIcon className="w-4 h-4 inline" /> })}
         </button>
-        <button
-          onClick={() => ipc.shell?.openExternal(GITHUB_REPO_URL)}
-          className="flex items-center gap-1.5 text-xs text-sky-400 hover:text-sky-300 transition-colors mt-2"
-        >
-          <svg width="0.8125rem" height="0.8125rem" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-          </svg>
-          {tr('Cần hỗ trợ, báo lỗi? Liên hệ Github')}
-        </button>
         {employeeLoginOpen && <EmployeeLoginModal onClose={() => setEmployeeLoginOpen(false)} />}
       </div>
     );
@@ -307,47 +297,6 @@ export default function Dashboard() {
                 </div>
               </div>
               {/* Arrow */}
-              <div className="absolute -top-1.5 right-4 w-3 h-3 bg-card border-l border-t border-input/60 rotate-45" />
-            </div>
-          </div>
-
-          {/* Support button - always visible */}
-          <div className="relative group">
-            <button
-                onClick={() => ipc.shell?.openExternal(GITHUB_REPO_URL)}
-                className="flex text-white items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg bg-sky-700 hover:bg-sky-600 transition-colors press"
-            >
-              <svg width="0.8125rem" height="0.8125rem" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
-              </svg>
-              {tr('Hỗ trợ, báo lỗi')}
-            </button>
-            <div className="absolute top-full right-0 mt-2 w-[18.75rem] bg-card border border-input/60 rounded-xl shadow-2xl p-3.5 z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-opacity duration-200 pointer-events-none">
-              <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">{trx('<0/> Báo lỗi & Đóng góp', { 0: <BugIcon className="w-4 h-4 inline" /> })}</p>
-              <p className="text-11 text-muted-foreground mt-1.5 leading-relaxed">
-                {tr('Gặp lỗi hoặc có góp ý? Hãy gửi trên GitHub - chúng tôi sẽ xử lý nhanh nhất có thể.')}
-              </p>
-              <div className="border-t border-border pt-2 mt-2.5 space-y-1.5">
-                <p className="text-10 text-amber-400 font-medium mb-1">{trx('<0/> Mẹo để được hỗ trợ nhanh:', { 0: <SunIcon className="w-4 h-4 inline" /> })}</p>
-                <div className="flex items-start gap-2 text-10 text-muted-foreground">
-                  <span className="text-amber-400 flex-shrink-0 mt-px">1.</span>
-                  <span>{trx('Mô tả <0>các bước thao tác</0> cụ thể dẫn đến lỗi', { 0: <span className="text-foreground/80" /> })}</span>
-                </div>
-                <div className="flex items-start gap-2 text-10 text-muted-foreground">
-                  <span className="text-amber-400 flex-shrink-0 mt-px">2.</span>
-                  <span>{trx('Đính kèm <0>ảnh chụp màn hình</0> hoặc <1>video quay màn hình</1>', { 0: <span className="text-foreground/80" />, 1: <span className="text-foreground/80" /> })}</span>
-                </div>
-                <div className="flex items-start gap-2 text-10 text-muted-foreground">
-                  <span className="text-amber-400 flex-shrink-0 mt-px">3.</span>
-                  <span>{trx('Ghi rõ <0>phiên bản ứng dụng</0> (góc trái thanh trên)', { 0: <span className="text-foreground/80" /> })}</span>
-                </div>
-              </div>
-              <p className="text-10 text-green-600 font-medium mt-2.5 flex items-center gap-1">
-                <svg width="0.625rem" height="0.625rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <polyline points="20 6 9 17 4 12"/>
-                </svg>
-                {tr('Thông tin càng chi tiết → sửa càng nhanh!')}
-              </p>
               <div className="absolute -top-1.5 right-4 w-3 h-3 bg-card border-l border-t border-input/60 rotate-45" />
             </div>
           </div>
