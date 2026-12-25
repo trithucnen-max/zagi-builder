@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useCallback, useRef, useMemo } from 'react';
 import DataAccessor, { isReadFailure } from '@/lib/data/DataAccessor';
 import { csvLine } from '@/lib/app/csvExport';
 import ipc, { buildZaloAuth } from '@/lib/ipc';
@@ -16,6 +16,8 @@ import LoadFailedNotice from '@/components/crm/LoadFailedNotice';
 import ShareGroupModal from '@/components/crm/groups/ShareGroupModal';
 import SharedGroupsCategoryPopup from '@/components/crm/groups/SharedGroupsCategoryPopup';
 import BulkImportGroupsModal from '@/components/crm/groups/BulkImportGroupsModal';
+import BulkGroupManageModal from '@/components/crm/modals/BulkGroupManageModal';
+import SmartGroupModal from '@/components/crm/modals/SmartGroupModal';
 import { ensureHiddenScanConsent, HiddenScanConsentSwitch } from '@/components/crm/groups/HiddenScanConsentDialog';
 import { syncZaloGroups, MemberPlaceholder, SyncGroupsProgress } from '@/lib/zalo/zaloGroupUtils';
 import { classifyZaloJoinResult } from '@/lib/zalo/zaloJoinGroupResult';
@@ -48,8 +50,8 @@ interface GroupMember {
 /** Role label under the channel's convention (Zalo 2 = owner / 1 = deputy, Telegram 1 = creator / 2 = admin). */
 function roleLabel(role: number, channel?: string) {
   const kind = groupRoleKind(role, channel);
-  if (kind === 'owner') return { text: tr('Trưởng nhóm'), cls: 'text-yellow-400', kind };
-  if (kind === 'admin') return { text: tr('Phó nhóm'), cls: 'text-blue-400', kind };
+  if (kind === 'owner') return { text: tr('👑 Trưởng nhóm'), cls: 'text-amber-400 font-semibold bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/30', kind };
+  if (kind === 'admin') return { text: tr('🛡️ Phó nhóm'), cls: 'text-sky-400 font-semibold bg-sky-500/10 px-2 py-0.5 rounded-md border border-sky-500/30', kind };
   return { text: tr('Thành viên'), cls: 'text-muted-foreground', kind };
 }
 
@@ -221,6 +223,71 @@ function ZaloGroupMembersTab() {
   const [linkJoinLoading, setLinkJoinLoading] = useState(false);
   const [linkJoinStatus, setLinkJoinStatus] = useState<'idle' | 'success' | 'pending' | 'already' | 'error'>('idle');
   const [linkJoinMsg, setLinkJoinMsg] = useState('');
+
+  // ── Zagi Group Management state ──────────────────────────────────────────
+  const [groupFilter, setGroupFilter] = useState<'all' | 'managed' | 'not_managed'>('all');
+  const [selectedGroupIds, setSelectedGroupIds] = useState<Set<string>>(new Set());
+  const [showBulkGroupModal, setShowBulkGroupModal] = useState<'add' | 'remove' | null>(null);
+  const [showSmartGroupModal, setShowSmartGroupModal] = useState(false);
+  const [memberRoleFilter, setMemberRoleFilter] = useState<'all' | 'admin' | 'member'>('all');
+  const [copyingLink, setCopyingLink] = useState(false);
+  const [copiedLinkSuccess, setCopiedLinkSuccess] = useState(false);
+
+  const managedGroupIds = useMemo(() => {
+    const set = new Set<string>();
+    if (!activeAccountId) return set;
+    const cache = groupInfoCache[activeAccountId] || {};
+    for (const [gid, info] of Object.entries<any>(cache)) {
+      if (!info) continue;
+      if (
+        String(info.creatorId || '') === String(activeAccountId) ||
+        (Array.isArray(info.adminIds) && info.adminIds.map(String).includes(String(activeAccountId)))
+      ) {
+        set.add(gid);
+      }
+    }
+    if (selectedGroupId) {
+      const me = members.find(m => String(m.member_id) === String(activeAccountId));
+      if (me && (me.role === 1 || me.role === 2)) set.add(selectedGroupId);
+    }
+    return set;
+  }, [activeAccountId, groupInfoCache, selectedGroupId, members]);
+
+  const toggleGroupSelection = (gid: string, e: React.MouseEvent) => {
+    e.stopPropagation();
+    setSelectedGroupIds(prev => {
+      const next = new Set(prev);
+      next.has(gid) ? next.delete(gid) : next.add(gid);
+      return next;
+    });
+  };
+
+  const handleCopyGroupLink = useCallback(async () => {
+    if (!activeAccountId || !selectedGroupId || copyingLink) return;
+    setCopyingLink(true);
+    try {
+      const activeAcc = useAccountStore.getState().getActiveAccount();
+      const auth = buildZaloAuth(activeAcc);
+      let res: any = await ipc.zalo.getGroupLinkDetail({ ...auth, groupId: selectedGroupId });
+      let link = res?.data?.link || res?.link || '';
+      if (!link) {
+        res = await ipc.zalo.enableGroupLink({ ...auth, groupId: selectedGroupId });
+        link = res?.data?.link || res?.link || '';
+      }
+      if (link) {
+        await navigator.clipboard.writeText(link);
+        setCopiedLinkSuccess(true);
+        setTimeout(() => setCopiedLinkSuccess(false), 2500);
+        useAppStore.getState().showNotification(tr('Đã sao chép link nhóm!'), 'success');
+      } else {
+        useAppStore.getState().showNotification(res?.error || tr('Không lấy được link nhóm'), 'error');
+      }
+    } catch (err: any) {
+      useAppStore.getState().showNotification(err?.message || tr('Không lấy được link nhóm'), 'error');
+    } finally {
+      setCopyingLink(false);
+    }
+  }, [activeAccountId, selectedGroupId, copyingLink]);
 
   const selectedGroup = groups.find(g => g.contact_id === selectedGroupId) ?? null;
 
@@ -749,7 +816,20 @@ function ZaloGroupMembersTab() {
       return next;
     });
   };
-  const selectAllMembers = () => setSelectedMemberIds(new Set(filteredMembers.map(m => m.member_id)));
+  const selectAllMembers = () => {
+    setSelectedMemberIds(prev => {
+      const next = new Set(prev);
+      filteredMembers.forEach(m => next.add(m.member_id));
+      return next;
+    });
+  };
+  const unselectAllFilteredMembers = () => {
+    setSelectedMemberIds(prev => {
+      const next = new Set(prev);
+      filteredMembers.forEach(m => next.delete(m.member_id));
+      return next;
+    });
+  };
   const clearSelection = () => setSelectedMemberIds(new Set());
 
   // ── Campaigns for the picker ──────────────────────────────────────────────
@@ -844,7 +924,7 @@ function ZaloGroupMembersTab() {
     membersSeqRef.current++; // drop the earlier pending result for the group first
     membersOwnerRef.current = null;
     setMembersFailure(null); setMembersReading(false);
-    setMembers([]); setMembersLastFetched(0); setSelectedMemberIds(new Set());
+    setMembers([]); setMembersLastFetched(0); setSelectedMemberIds(new Set()); setMemberRoleFilter('all');
     if (selectedGroupId) loadMembersFromDB(selectedGroupId);
   }, [selectedGroupId]);
 
@@ -876,16 +956,27 @@ function ZaloGroupMembersTab() {
   }, []);
 
   // ── Filtered lists ────────────────────────────────────────────────────────
-  const filteredGroups = groups.filter(g =>
-    !searchGroup.trim() ||
-    g.display_name.toLowerCase().includes(searchGroup.toLowerCase()) ||
-    g.contact_id.includes(searchGroup)
-  );
-  const filteredMembers = members.filter(m =>
-    !searchMember.trim() ||
-    m.display_name.toLowerCase().includes(searchMember.toLowerCase()) ||
-    m.member_id.includes(searchMember)
-  );
+  const managedCount = useMemo(() => groups.filter(g => managedGroupIds.has(g.contact_id)).length, [groups, managedGroupIds]);
+  const filteredGroups = useMemo(() => groups.filter(g => {
+    if (groupFilter === 'managed' && !managedGroupIds.has(g.contact_id)) return false;
+    if (groupFilter === 'not_managed' && managedGroupIds.has(g.contact_id)) return false;
+    return !searchGroup.trim() ||
+      g.display_name.toLowerCase().includes(searchGroup.toLowerCase()) ||
+      g.contact_id.includes(searchGroup);
+  }), [groups, groupFilter, managedGroupIds, searchGroup]);
+
+  const adminMembers = useMemo(() => members.filter(m => m.role === 1 || m.role === 2), [members]);
+  const regularMembers = useMemo(() => members.filter(m => m.role !== 1 && m.role !== 2), [members]);
+  const filteredMembers = useMemo(() => {
+    const base = memberRoleFilter === 'admin' ? adminMembers : memberRoleFilter === 'member' ? regularMembers : members;
+    const q = searchMember.trim().toLowerCase();
+    if (!q) return base;
+    return base.filter(m =>
+      (m.display_name || '').toLowerCase().includes(q) ||
+      m.member_id.includes(q) ||
+      (m.phone || '').includes(q)
+    );
+  }, [members, adminMembers, regularMembers, memberRoleFilter, searchMember]);
 
   const allFilteredSelected = filteredMembers.length > 0 &&
     filteredMembers.every(m => selectedMemberIds.has(m.member_id));
@@ -1240,13 +1331,45 @@ function ZaloGroupMembersTab() {
                   </svg>
                   <span>{tr('Join nhóm theo link')}</span>
                 </button>
+                <div className="my-1 border-t border-border" />
+                <button
+                  onClick={() => { setShowBulkGroupModal('add'); setShowGroupMenu(false); }}
+                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors text-left">
+                  <UserPlusIcon className="size-3.5 text-emerald-400" />
+                  <span>{tr('Thêm người vào nhiều nhóm')}</span>
+                </button>
+                <button
+                  onClick={() => { setShowBulkGroupModal('remove'); setShowGroupMenu(false); }}
+                  className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm text-foreground hover:bg-muted transition-colors text-left">
+                  <svg width="0.75rem" height="0.75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-rose-400">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/>
+                    <line x1="23" y1="11" x2="17" y2="11"/>
+                  </svg>
+                  <span>{tr('Xóa người khỏi nhiều nhóm')}</span>
+                </button>
               </div>
             )}
           </div>
         </div>
 
         {groups.length > 0 && (
-          <div className="px-3 py-2 border-b border-border/50 flex-shrink-0">
+          <div className="px-3 py-2 border-b border-border/50 flex-shrink-0 space-y-2">
+            <div className="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg">
+              {([
+                { key: 'all', label: tr('Tất cả'), count: groups.length },
+                { key: 'managed', label: tr('Quản lý'), count: managedCount },
+                { key: 'not_managed', label: tr('Tham gia'), count: groups.length - managedCount },
+              ] as const).map(tab => (
+                <button key={tab.key} onClick={() => setGroupFilter(tab.key)}
+                  className={`flex-1 py-1 px-1.5 rounded-md text-11 font-medium transition-colors truncate ${
+                    groupFilter === tab.key
+                      ? 'bg-blue-600 text-white shadow-xs'
+                      : 'text-muted-foreground hover:text-foreground'
+                  }`}>
+                  {tab.label} ({tab.count})
+                </button>
+              ))}
+            </div>
             <Input controlSize="sm" type="text" value={searchGroup} onChange={e => setSearchGroup(e.target.value)}
               placeholder={tr('Tìm nhóm...')}
               className="w-full" />
@@ -1268,28 +1391,62 @@ function ZaloGroupMembersTab() {
             <div className="flex items-center justify-center h-16 text-xs text-muted-foreground">{tr('Không tìm thấy nhóm')}</div>
           ) : (
             <div className="py-1">
-              {filteredGroups.map(group => (
-                  <button key={group.contact_id} onClick={() => setSelectedGroupId(group.contact_id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 text-left hover:bg-muted/50 transition-colors
-                    ${selectedGroupId === group.contact_id ? 'bg-blue-500/10 border-r-2 border-blue-500' : ''}`}>
-                  <GroupAvatar
-                    id={group.contact_id}
-                    avatarUrl={group.avatar_url}
-                    groupInfo={activeAccountId ? (groupInfoCache[activeAccountId] || {})[group.contact_id] : undefined}
-                    name={group.display_name}
-                    size="sm"
-                  />
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm text-foreground truncate font-medium">{group.display_name}</p>
-                    <p className="text-11 text-muted-foreground mt-0.5">
-                      {group.memberCount > 0 ? tr('{{memberCount}} thành viên', { memberCount: group.memberCount }) : tr('Chưa có thành viên')}
-                    </p>
+              {filteredGroups.map(group => {
+                const isChecked = selectedGroupIds.has(group.contact_id);
+                const isManaged = managedGroupIds.has(group.contact_id);
+                return (
+                  <div key={group.contact_id}
+                    className={`w-full flex items-center gap-2 px-3 py-2.5 text-left hover:bg-muted/50 transition-colors cursor-pointer
+                      ${selectedGroupId === group.contact_id ? 'bg-blue-500/10 border-r-2 border-blue-500' : ''}`}
+                    onClick={() => setSelectedGroupId(group.contact_id)}>
+                    <div onClick={(e) => toggleGroupSelection(group.contact_id, e)}
+                      className={`w-4 h-4 rounded flex items-center justify-center flex-shrink-0 border transition-colors
+                        ${isChecked ? 'bg-blue-500 border-blue-500' : 'border-input bg-card hover:border-blue-400'}`}>
+                      {isChecked && (
+                        <svg width="0.625rem" height="0.625rem" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
+                          <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                      )}
+                    </div>
+                    <GroupAvatar
+                      id={group.contact_id}
+                      avatarUrl={group.avatar_url}
+                      groupInfo={activeAccountId ? (groupInfoCache[activeAccountId] || {})[group.contact_id] : undefined}
+                      name={group.display_name}
+                      size="sm"
+                    />
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-1">
+                        <p className="text-sm text-foreground truncate font-medium">{group.display_name}</p>
+                        {isManaged && <span title={tr('Nhóm bạn quản lý')} className="text-[10px] flex-shrink-0">👑</span>}
+                      </div>
+                      <p className="text-11 text-muted-foreground mt-0.5">
+                        {group.memberCount > 0 ? tr('{{memberCount}} thành viên', { memberCount: group.memberCount }) : tr('Chưa có thành viên')}
+                      </p>
+                    </div>
                   </div>
-                </button>
-              ))}
+                );
+              })}
             </div>
           )}
         </div>
+
+        {/* Floating bar when multiple groups selected */}
+        {selectedGroupIds.size > 0 && (
+          <div className="p-3 border-t border-border bg-card flex flex-col gap-2 flex-shrink-0">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span>{tr('Đã chọn')}: <strong className="text-blue-400">{selectedGroupIds.size}</strong> {tr('nhóm')}</span>
+              <button onClick={() => setSelectedGroupIds(new Set())} className="hover:text-foreground transition-colors">{tr('Bỏ chọn')}</button>
+            </div>
+            <button onClick={() => setShowSmartGroupModal(true)}
+              className="w-full py-2 px-3 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5 shadow-xs press">
+              <svg width="0.75rem" height="0.75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              {tr('Rời các nhóm đã chọn')}
+            </button>
+          </div>
+        )}
       </div>
 
       {/* ── Right: Members ────────────────────────────────────────────────── */}
@@ -1320,6 +1477,27 @@ function ZaloGroupMembersTab() {
                     : membersFailure === 'members' ? tr('Không tải được dữ liệu thành viên') : tr('Chưa có dữ liệu thành viên')}
                 </p>
               </div>
+              {/* Copy group invite link */}
+              <button onClick={handleCopyGroupLink} disabled={copyingLink}
+                title={tr('Sao chép link tham gia nhóm Zalo')}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-medium transition-colors flex-shrink-0 press">
+                {copyingLink ? SpinIcon : (
+                  <svg width="0.75rem" height="0.75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                )}
+                {copiedLinkSuccess ? tr('Đã sao chép!') : tr('Link nhóm')}
+              </button>
+              {/* Leave group */}
+              <button onClick={() => { setSelectedGroupIds(new Set([selectedGroup.contact_id])); setShowSmartGroupModal(true); }}
+                title={tr('Rời khỏi nhóm này')}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors flex-shrink-0 press">
+                <svg width="0.75rem" height="0.75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                {tr('Rời nhóm')}
+              </button>
               {/* Load members from the shared group scan API: locked until the existing members can be read */}
               <button onClick={fetchMembersFromAPI} disabled={membersLoading || membersFailure === 'members'}
                 title={membersFailure === 'members' ? tr('Chưa đọc được dữ liệu thành viên hiện có — bấm "Thử lại" trước') : undefined}
@@ -1358,10 +1536,29 @@ function ZaloGroupMembersTab() {
               )}
             </div>
 
-            {/* Search + select-all row */}
-            <div className="px-4 py-2 border-b border-border/50 flex items-center gap-2 flex-shrink-0">
+            {/* Role filter tabs + Search + select-all row */}
+            <div className="px-4 py-2 border-b border-border/50 flex flex-col gap-2 flex-shrink-0">
               {members.length > 0 && (
-                <button onClick={allFilteredSelected ? clearSelection : selectAllMembers}
+                <div className="flex items-center gap-1.5">
+                  {([
+                    { key: 'all', label: `${tr('Tất cả')} (${members.length})` },
+                    { key: 'admin', label: `${tr('Quản lý')} (${adminMembers.length})` },
+                    { key: 'member', label: `${tr('Thành viên')} (${regularMembers.length})` },
+                  ] as const).map(tab => (
+                    <button key={tab.key} onClick={() => setMemberRoleFilter(tab.key)}
+                      className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                        memberRoleFilter === tab.key
+                          ? 'bg-blue-600 text-white shadow-xs'
+                          : 'bg-muted/60 text-muted-foreground hover:text-foreground hover:bg-muted'
+                      }`}>
+                      {tab.label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div className="flex items-center gap-2">
+              {members.length > 0 && (
+                <button onClick={allFilteredSelected ? unselectAllFilteredMembers : selectAllMembers}
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap flex-shrink-0 transition-colors border
                     ${allFilteredSelected
                       ? 'bg-blue-600/20 border-blue-500/50 text-blue-300 hover:bg-blue-600/30'
@@ -1380,8 +1577,9 @@ function ZaloGroupMembersTab() {
                 </button>
               )}
               <Input controlSize="sm" type="text" value={searchMember} onChange={e => setSearchMember(e.target.value)}
-                     placeholder={tr('Tìm thành viên...')}
+                     placeholder={tr('Tìm thành viên (tên, SĐT, UID)...')}
                      className="flex-1" />
+              </div>
             </div>
 
             {/* Members list */}
@@ -1463,7 +1661,17 @@ function ZaloGroupMembersTab() {
                 </div>
               )}
               {/* Row 2: Action buttons (always visible, disabled when none selected) */}
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 flex-wrap">
+                {selectedMemberIds.size >= 1 && selectedGroupId && managedGroupIds.has(selectedGroupId) && (
+                  <button onClick={() => setShowBulkGroupModal('remove')}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-medium transition-colors press">
+                    <svg width="0.75rem" height="0.75rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                      <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                      <line x1="18" y1="9" x2="12" y2="15"/><line x1="12" y1="9" x2="18" y2="15"/>
+                    </svg>
+                    {tr('Xóa khỏi các nhóm')}
+                  </button>
+                )}
                 <button onClick={openCampaignPicker} disabled={selectedMemberIds.size === 0}
                   className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                     selectedMemberIds.size === 0
@@ -1864,6 +2072,36 @@ function ZaloGroupMembersTab() {
           onBulkImport={() => {
             setShowSharedGroupsPopup(false);
             setShowBulkImport(true);
+          }}
+        />
+      )}
+
+      {/* ── Zagi Bulk Group Manage & Smart Group Modals ─────────────────── */}
+      {showBulkGroupModal && (
+        <BulkGroupManageModal
+          isOpen={!!showBulkGroupModal}
+          mode={showBulkGroupModal}
+          initialContactIds={showBulkGroupModal === 'remove' ? Array.from(selectedMemberIds) : []}
+          activeAccountId={activeAccountId}
+          groupFilter="managed"
+          onClose={() => setShowBulkGroupModal(null)}
+          onSuccess={() => {
+            setSelectedMemberIds(new Set());
+            loadGroupsFromDB();
+            if (selectedGroupId) loadMembersFromDB(selectedGroupId);
+          }}
+        />
+      )}
+
+      {showSmartGroupModal && activeAccountId && (
+        <SmartGroupModal
+          selectedGroupIds={Array.from(selectedGroupIds)}
+          activeAccountId={activeAccountId}
+          onClose={() => setShowSmartGroupModal(false)}
+          onSuccess={() => {
+            setSelectedGroupIds(new Set());
+            setShowSmartGroupModal(false);
+            loadGroupsFromDB();
           }}
         />
       )}

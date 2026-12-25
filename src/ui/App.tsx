@@ -273,6 +273,12 @@ export default function App() {
   const setActivePluginPanel = useAppStore(s => s.setActivePluginPanel);
   // Plugin: sidebar pages, chat panel, composer buttons of enabled plugins (empty if there is no plugin).
   useEffect(() => initPluginStore(), []);
+  // Preload Zagi custom salutation map so 1:1 quick messages use latest DB rules immediately
+  useEffect(() => {
+    ipc.crm?.getSalutationMap?.().then((res: any) => {
+      if (res?.success && res.map) setCustomSalutationMap(res.map);
+    }).catch(() => {});
+  }, []);
   // deplao.ui.notify from an app backend → toast
   usePluginNotifications();
   const { setAccounts, updateListenerActive, accounts } = useAccountStore(useShallow(s => ({

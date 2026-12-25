@@ -311,6 +311,14 @@ export default function CRMContactList({
 
   const [avatarPopup, setAvatarPopup] = useState<{ userId: string; x: number; y: number } | null>(null);
   const [exportingCSV, setExportingCSV] = useState(false);
+  const [salutationFilter, setSalutationFilter] = useState<string>('all');
+
+  const visibleContacts = useMemo(() => {
+    if (salutationFilter === 'all') return contacts;
+    if (salutationFilter === '__has__') return contacts.filter(c => !!(c.custom_salutation || '').trim());
+    if (salutationFilter === '__empty__') return contacts.filter(c => !(c.custom_salutation || '').trim());
+    return contacts.filter(c => (c.custom_salutation || '').trim().toLowerCase() === salutationFilter.toLowerCase());
+  }, [contacts, salutationFilter]);
 
   const fmt = (ts: number) => {
     if (!ts) return '';
@@ -329,12 +337,15 @@ export default function CRMContactList({
       const allContacts = onExportAll ? await onExportAll() : (contacts || []);
       if (!allContacts?.length) return;
 
-      const headers = [tr('Tên hiển thị'), tr('Biệt danh'), tr('Điện thoại'), 'UID', tr('Loại'), tr('Bạn bè'), tr('Giới tính'), tr('Sinh nhật'), tr('Tin nhắn cuối'), tr('Ghi chú')];
+      const headers = [tr('Biệt danh CRM'), tr('Tên hiển thị'), tr('Tên thật'), tr('Xưng hô'), tr('Biệt danh'), tr('Điện thoại'), 'UID', tr('Loại'), tr('Bạn bè'), tr('Giới tính'), tr('Sinh nhật'), tr('Tin nhắn cuối'), tr('Ghi chú')];
       const rows = allContacts.map((c: any) => {
         const typeLabel = c.contact_type === 'group' ? tr('Nhóm') : c.is_friend === 1 ? tr('Bạn bè') : tr('Chưa là bạn bè');
         const genderLabel = c.gender === 0 ? tr('Nam') : c.gender === 1 ? tr('Nữ') : '';
         return csvLine([
+          c.crm_nickname || '',
           c.display_name || c.contact_id,
+          c.real_name || '',
+          c.custom_salutation || '',
           c.alias || '',
           c.phone || '',
           c.contact_id,
@@ -415,6 +426,22 @@ export default function CRMContactList({
           onChange={v => onFilterChange({ filterBirthday: v, page: 0 })}
         />}
 
+        {/* Salutation filter */}
+        <Select controlSize="sm" wrapperClassName="w-36" value={salutationFilter === 'all' ? '' : salutationFilter}
+          onChange={e => setSalutationFilter(e.target.value || 'all')} placeholder={tr('Xưng hô')}>
+          <option value="all">{tr('Tất cả xưng hô')}</option>
+          <option value="__has__">{tr('Đã có xưng hô')}</option>
+          <option value="__empty__">{tr('Chưa có xưng hô')}</option>
+          <option value="Anh">Anh</option>
+          <option value="Chị">Chị</option>
+          <option value="Em">Em</option>
+          <option value="Cô">Cô</option>
+          <option value="Chú">Chú</option>
+          <option value="Bác">Bác</option>
+          <option value="Bạn">Bạn</option>
+          <option value="Quý khách">Quý khách</option>
+        </Select>
+
         {/* Sort dropdown (styled) */}
         <SortDropdown sortBy={sortBy} sortDir={sortDir} onChange={(sb, sd) => onFilterChange({ sortBy: sb, sortDir: sd, page: 0 })} />
 
@@ -476,7 +503,7 @@ export default function CRMContactList({
       <div className="flex-1 overflow-y-auto">
         {loading ? (
           <PageLoading variant="skeleton" skeletonVariant="table" />
-        ) : contacts.length === 0 ? (
+        ) : visibleContacts.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-muted-foreground">
             <svg width="2.5rem" height="2.5rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="mb-3 opacity-40">
               <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
@@ -484,7 +511,7 @@ export default function CRMContactList({
             <p className="text-sm">{tr('Không có liên hệ nào')}</p>
           </div>
         ) : (
-          contacts.map(contact => {
+          visibleContacts.map(contact => {
             const name = contact.crm_nickname || contact.alias || contact.display_name || contact.contact_id;
             const salutationLabel = contact.custom_salutation || (contact.gender === 0 ? 'Anh' : contact.gender === 1 ? 'Chị' : '');
             const isSelected = selectedIds.has(contact.contact_id);
