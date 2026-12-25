@@ -974,11 +974,12 @@ export default function TopBar() {
               {/* UI language (display settings, next to the font size); picking one reloads the window */}
               <LanguagePicker variant="menu" heading onPicked={() => setMoreOpen(false)} />
 
-              {/* User guide: the docs on the website */}
+              {/* User guide: internal Zagi guide */}
               <button
                 onClick={() => {
                   setMoreOpen(false);
-                  ipc.shell?.openExternal(USER_GUIDE_URL);
+                  window.dispatchEvent(new CustomEvent('nav:view', { detail: { view: 'settings' } }));
+                  setTimeout(() => window.dispatchEvent(new CustomEvent('nav:settings', { detail: { tab: 'introduction', subtab: 'overview' } })), 80);
                 }}
                 className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:bg-muted hover:text-blue-400 transition-colors text-left"
               >
@@ -989,65 +990,6 @@ export default function TopBar() {
                 <div>
                   <p className="text-xs font-medium">{tr('Hướng dẫn sử dụng')}</p>
                   <p className="text-10 text-muted-foreground">{tr('Tính năng & thao tác cơ bản')}</p>
-                </div>
-              </button>
-
-              {/* Report a bug */}
-              <button
-                onClick={() => {
-                  setMoreOpen(false);
-                  window.dispatchEvent(new CustomEvent('nav:view', { detail: { view: 'settings' } }));
-                  setTimeout(() => window.dispatchEvent(new CustomEvent('nav:settings', { detail: { tab: 'introduction', subtab: 'bugreport' } })), 80);
-                }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:bg-muted hover:text-red-400 transition-colors text-left border-t border-border/50"
-              >
-                <svg width="0.875rem" height="0.875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
-                  <path d="M8 2l1.88 1.88M14.12 3.88L16 2M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/>
-                  <path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6z"/>
-                  <path d="M12 20v-9M6.53 9C4.6 8.8 3 7.1 3 5M6 13H2M6 17H2M18 13h4M17.47 9c1.93-.2 3.53-1.9 3.53-4M18 17h4"/>
-                </svg>
-                <div>
-                  <p className="text-xs font-medium">{tr('Báo lỗi')}</p>
-                  <p className="text-10 text-muted-foreground">{tr('Gửi phản hồi & báo cáo lỗi')}</p>
-                </div>
-              </button>
-
-              {/* Community (Telegram group) */}
-              <button
-                onClick={() => {
-                  setMoreOpen(false);
-                  markFeatureSeen('communityTelegram');
-                  ipc.shell?.openExternal(COMMUNITY_TELEGRAM_URL);
-                }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:bg-muted hover:text-blue-400 transition-colors text-left"
-              >
-                <BrandLogo brand="telegram" size={14} mono />
-                <div>
-                  <p className="text-xs font-medium">{tr('Cộng đồng Telegram')}</p>
-                  <p className="text-10 text-muted-foreground">{tr('Hỏi đáp, hỗ trợ khi gặp vấn đề')}</p>
-                </div>
-                {!communitySeen && <span aria-hidden className="ml-auto w-2 h-2 shrink-0 rounded-full bg-red-500" />}
-              </button>
-
-              {/* Donate Coffee */}
-              <button
-                onClick={() => {
-                  setMoreOpen(false);
-                  window.dispatchEvent(new CustomEvent('nav:view', { detail: { view: 'settings' } }));
-                  setTimeout(() => window.dispatchEvent(new CustomEvent('nav:settings', { detail: { tab: 'introduction', subtab: 'donate' } })), 80);
-                }}
-                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm text-foreground/80 hover:bg-muted hover:text-amber-400 transition-colors text-left border-t border-border/50"
-              >
-                <svg width="0.875rem" height="0.875rem" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="flex-shrink-0">
-                  <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
-                  <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
-                  <line x1="6" y1="1" x2="6" y2="4"/>
-                  <line x1="10" y1="1" x2="10" y2="4"/>
-                  <line x1="14" y1="1" x2="14" y2="4"/>
-                </svg>
-                <div>
-                  <p className="text-xs font-medium">{tr('Donate Coffee')}</p>
-                  <p className="text-10 text-muted-foreground">{tr('Các bạn thấy hữu ích có thể ủng hộ dự án nhé!')}</p>
                 </div>
               </button>
             </div>

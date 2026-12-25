@@ -340,9 +340,7 @@ export default function Settings() {
         {activeTab === 'license' && (
           <SettingsPage title={tr('Bản quyền Zagi & Thiết bị')} description={tr('Quản lý gói bản quyền Basancorp và trạng thái thiết bị đang kích hoạt.')}>
             <div className="space-y-4">
-              <div className="rounded-xl border border-border bg-card p-4">
-                <LicenseModal onClose={() => setActiveTab('chat')} />
-              </div>
+              <LicenseModal inline />
               <DeviceTelemetryPanel />
             </div>
           </SettingsPage>

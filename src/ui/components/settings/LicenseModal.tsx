@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useAppStore } from '@/store/app/appStore';
 
 interface LicenseModalProps {
-  onClose: () => void;
+  onClose?: () => void;
+  inline?: boolean;
 }
 
 function maskKey(key: string) {
@@ -39,14 +40,24 @@ function formatDate(dateStr: string) {
   }
 }
 
-export default function LicenseModal({ onClose }: LicenseModalProps) {
+export default function LicenseModal({ onClose, inline = false }: LicenseModalProps) {
   const { showNotification } = useAppStore();
   const [licenseInfo, setLicenseInfo] = useState<any>(null);
   const [loadingLicense, setLoadingLicense] = useState(true);
   const [showKey, setShowKey] = useState(false);
   const [showLogoutModal, setShowLogoutModal] = useState(false);
 
-  useEffect(() => {
+  // Inline activation / trial form state
+  const [authTab, setAuthTab] = useState<'activate' | 'trial'>('activate');
+  const [emailInput, setEmailInput] = useState('');
+  const [keyInput, setKeyInput] = useState('');
+  const [fullNameInput, setFullNameInput] = useState('');
+  const [phoneInput, setPhoneInput] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState('');
+
+  const loadLicense = () => {
+    setLoadingLicense(true);
     if (window.licenseAPI) {
       window.licenseAPI.get().then((res: any) => {
         setLicenseInfo(res);
@@ -57,55 +68,187 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
     } else {
       setLoadingLicense(false);
     }
+  };
+
+  useEffect(() => {
+    loadLicense();
   }, []);
 
-  return (
-    <>
-      {/* Backdrop */}
-      <div
-        className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[9000] flex items-center justify-center p-4"
-        onClick={onClose}
-      >
-        <div
-          className="bg-gray-850 border border-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden"
-          onClick={e => e.stopPropagation()}
-        >
-          {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-border">
-            <div className="flex items-center gap-2.5">
-              <span className="text-xl">🔐</span>
-              <h2 className="text-sm font-semibold text-foreground">Quản lý bản quyền</h2>
-            </div>
-            <button
-              onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
-              </svg>
-            </button>
-          </div>
+  const handleActivate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError('');
+    if (!emailInput.trim() || !keyInput.trim()) {
+      setFormError('Vui lòng nhập đầy đủ Email và Mã bản quyền.');
+      return;
+    }
+    if (!window.licenseAPI?.verify) {
+      setFormError('Không tìm thấy licenseAPI (hãy khởi động lại ứng dụng).');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res: any = await window.licenseAPI.verify(emailInput.trim(), keyInput.trim());
+      if (res?.valid || res?.success) {
+        showNotification('Kích hoạt bản quyền Zagi thành công!', 'success');
+        loadLicense();
+      } else {
+        setFormError(res?.error || res?.message || 'Mã bản quyền hoặc Email không hợp lệ.');
+      }
+    } catch (err: any) {
+      setFormError(err?.message || 'Lỗi kết nối Supabase khi xác thực bản quyền.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
-          {/* Content */}
-          <div className="p-5 space-y-4 overflow-y-auto max-h-[70vh]">
-            {loadingLicense ? (
-              <div className="flex items-center gap-2 py-8 justify-center">
-                <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm text-muted-foreground">Đang tải thông tin bản quyền...</p>
+  const handleRegisterTrial = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setFormError('');
+    if (!emailInput.trim()) {
+      setFormError('Vui lòng nhập Email để đăng ký dùng thử.');
+      return;
+    }
+    if (!window.licenseAPI?.register) {
+      setFormError('Không tìm thấy licenseAPI.');
+      return;
+    }
+    setSubmitting(true);
+    try {
+      const res: any = await window.licenseAPI.register({
+        email: emailInput.trim(),
+        fullName: fullNameInput.trim(),
+        phone: phoneInput.trim(),
+        plan: 'trial',
+      });
+      if (res?.success) {
+        showNotification('Đăng ký dùng thử 14 ngày thành công!', 'success');
+        loadLicense();
+      } else {
+        setFormError(res?.error || 'Không thể đăng ký dùng thử.');
+      }
+    } catch (err: any) {
+      setFormError(err?.message || 'Lỗi kết nối Supabase khi đăng ký.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const cardContent = (
+    <div
+      className={inline
+        ? 'bg-card border border-border rounded-2xl w-full overflow-hidden'
+        : 'bg-card border border-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden'}
+      onClick={e => e.stopPropagation()}
+    >
+      {/* Header */}
+      <div className="flex items-center justify-between px-5 py-3.5 border-b border-border bg-muted/30">
+        <div className="flex items-center gap-2.5">
+          <span className="text-lg">🔐</span>
+          <h2 className="text-sm font-semibold text-foreground">Quản lý bản quyền Zagi</h2>
+        </div>
+        {!inline && onClose && (
+          <button
+            onClick={onClose}
+            className="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors cursor-pointer"
+          >
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className={inline ? 'p-5 space-y-4' : 'p-5 space-y-4 overflow-y-auto max-h-[70vh]'}>
+        {loadingLicense ? (
+          <div className="flex items-center gap-2 py-8 justify-center">
+            <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
+            <p className="text-sm text-muted-foreground">Đang tải thông tin bản quyền...</p>
+          </div>
+        ) : !licenseInfo ? (
+          <div className="space-y-4">
+            <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-3.5 flex gap-3 items-start">
+              <span className="text-lg mt-0.5">🔑</span>
+              <div>
+                <p className="text-sm font-semibold text-foreground">Thiết bị chưa kích hoạt bản quyền</p>
+                <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">
+                  Nhập Email và Mã bản quyền Basancorp (kết nối trực tiếp Supabase) để kích hoạt ngay, hoặc đăng ký dùng thử 14 ngày miễn phí.
+                </p>
               </div>
-            ) : !licenseInfo ? (
-              <div className="space-y-4 py-3">
-                <div className="bg-red-900/20 border border-red-500/40 rounded-xl p-4 flex gap-3 items-start">
-                  <span className="text-xl mt-0.5">⚠️</span>
+            </div>
+
+            <div className="flex gap-1.5 bg-muted/60 p-1 rounded-xl">
+              <button type="button" onClick={() => { setAuthTab('activate'); setFormError(''); }}
+                className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  authTab === 'activate' ? 'bg-blue-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
+                }`}>
+                Kích hoạt bằng mã Key
+              </button>
+              <button type="button" onClick={() => { setAuthTab('trial'); setFormError(''); }}
+                className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                  authTab === 'trial' ? 'bg-blue-600 text-white shadow-xs' : 'text-muted-foreground hover:text-foreground'
+                }`}>
+                Đăng ký dùng thử 14 ngày
+              </button>
+            </div>
+
+            {formError && (
+              <div className="px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-600 dark:text-red-400">
+                {formError}
+              </div>
+            )}
+
+            {authTab === 'activate' ? (
+              <form onSubmit={handleActivate} className="space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   <div>
-                    <p className="text-sm font-semibold text-red-300">Không tìm thấy thông tin bản quyền</p>
-                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
-                      Thiết bị này chưa được kích hoạt bản quyền hoặc file bản quyền bị lỗi. Vui lòng khởi động lại ứng dụng để thực hiện đăng ký hoặc kích hoạt.
-                    </p>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Email đăng ký</label>
+                    <input type="email" value={emailInput} onChange={e => setEmailInput(e.target.value)}
+                      placeholder="ban@basancorp.com"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Mã bản quyền (License Key)</label>
+                    <input type="text" value={keyInput} onChange={e => setKeyInput(e.target.value)}
+                      placeholder="ZAGI-XXXX-YYYY-ZZZZ"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs font-mono text-foreground focus:outline-none focus:border-blue-500" />
                   </div>
                 </div>
-              </div>
+                <button type="submit" disabled={submitting}
+                  className="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  {submitting ? 'Đang xác thực trên Supabase...' : 'Kích hoạt bản quyền'}
+                </button>
+              </form>
             ) : (
+              <form onSubmit={handleRegisterTrial} className="space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Email *</label>
+                    <input type="email" value={emailInput} onChange={e => setEmailInput(e.target.value)}
+                      placeholder="email@domain.com"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Họ và tên</label>
+                    <input type="text" value={fullNameInput} onChange={e => setFullNameInput(e.target.value)}
+                      placeholder="Nguyễn Văn A"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:border-blue-500" />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-medium text-muted-foreground mb-1">Số điện thoại</label>
+                    <input type="text" value={phoneInput} onChange={e => setPhoneInput(e.target.value)}
+                      placeholder="09xxxxxxxx"
+                      className="w-full bg-card border border-input rounded-lg px-3 py-2 text-xs text-foreground focus:outline-none focus:border-blue-500" />
+                  </div>
+                </div>
+                <button type="submit" disabled={submitting}
+                  className="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white text-xs font-semibold transition-colors cursor-pointer">
+                  {submitting ? 'Đang đăng ký trên Supabase...' : 'Đăng ký dùng thử 14 ngày'}
+                </button>
+              </form>
+            )}
+          </div>
+        ) : (
               <div className="space-y-5">
                 {licenseInfo.isEmployeeMode && (
                   <div className="bg-blue-950/40 border border-blue-500/30 rounded-xl p-3.5 flex items-center gap-3">
@@ -224,16 +367,29 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
             )}
           </div>
         </div>
-      </div>
+  );
+
+  return (
+    <>
+      {inline ? (
+        cardContent
+      ) : (
+        <div
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs z-[9000] flex items-center justify-center p-4"
+          onClick={onClose}
+        >
+          {cardContent}
+        </div>
+      )}
 
       {/* Logout confirm modal */}
       {showLogoutModal && (
         <div
-          className="fixed inset-0 bg-black/70 flex items-center justify-center z-[9999] p-4"
+          className="fixed inset-0 bg-black/50 backdrop-blur-xs flex items-center justify-center z-[9999] p-4"
           onClick={() => setShowLogoutModal(false)}
         >
           <div
-            className="bg-muted/40 border border-input rounded-2xl w-full max-w-md shadow-2xl overflow-hidden p-6 space-y-4"
+            className="bg-card border border-border rounded-2xl w-full max-w-md shadow-2xl overflow-hidden p-6 space-y-4"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">

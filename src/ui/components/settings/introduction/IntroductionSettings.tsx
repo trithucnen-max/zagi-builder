@@ -20,8 +20,6 @@ import { EmployeesPanel } from './EmployeesPanel';
 import { CloudPanel } from './CloudPanel';
 import { PolicyPanel } from './PolicyPanel';
 import { CallRecordingPolicyPanel } from './CallRecordingPolicyPanel';
-import { BugReportPanel } from './BugReportPanel';
-import { DonateCoffeePanel } from './DonateCoffeePanel';
 import { SettingsPage } from '../settingsUi';
 import { McpIcon } from '@/components/mcp/McpIcon';
 import { tr } from '../../../../shared/i18n';
@@ -46,9 +44,7 @@ type FeatureId =
   | 'cloud'
   | 'security'
   | 'policy'
-  | 'call-policy'
-  | 'bugreport'
-  | 'donate';
+  | 'call-policy';
 
 interface Feature {
   id: FeatureId;
@@ -77,8 +73,6 @@ const FEATURES: Feature[] = [
   { id: 'security',     icon: <LockIcon className="w-4 h-4" />, label: tr('Bảo mật & Dữ liệu') },
   { id: 'policy',       icon: <FileTextIcon className="w-4 h-4" />, label: tr('Chính sách pháp lý') },
   { id: 'call-policy',  icon: <PhoneIcon className="w-4 h-4" />, label: tr('Chính sách ghi âm cuộc gọi') },
-  { id: 'bugreport',    icon: <BugIcon className="w-4 h-4" />, label: tr('Hướng dẫn báo lỗi') },
-  { id: 'donate',       icon: <CoffeeIcon className="w-4 h-4" />, label: tr('Donate & Ủng hộ') },
 ];
 
 const PANEL_MAP = {
@@ -102,8 +96,6 @@ const PANEL_MAP = {
   security:     SecurityPanel,
   policy:       PolicyPanel,
   'call-policy': CallRecordingPolicyPanel,
-  bugreport:    BugReportPanel,
-  donate:       DonateCoffeePanel,
 } satisfies Record<FeatureId, React.FC>;
 
 // ─── Main component ───────────────────────────────────────────────────────────
