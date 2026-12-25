@@ -78,7 +78,7 @@ function AIFarewellHelper({ onInsert }: { onInsert: (text: string) => void }) {
       <button type="button" onClick={() => setShow(v => !v)}
         className={`flex items-center gap-1.5 text-[10px] px-3 py-1.5 rounded-full font-semibold border transition-colors ${
           show 
-            ? 'bg-[#0068ff] border-[#0068ff] text-foreground' 
+            ? 'bg-[#0068ff] border-[#0068ff] text-white' 
             : 'border-[#0068ff]/30 text-[#0068ff] dark:text-blue-400 hover:bg-[#0068ff]/5 dark:hover:bg-blue-500/5'
         }`}
       >
@@ -92,7 +92,7 @@ function AIFarewellHelper({ onInsert }: { onInsert: (text: string) => void }) {
               className="flex-1 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-border rounded-lg px-2.5 py-1 text-[11px] text-gray-800 dark:text-foreground placeholder-gray-400 dark:placeholder:text-muted-foreground focus:outline-none focus:border-[#0068ff]"
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); generate(); } }} />
             <button type="button" disabled={generating || !prompt.trim()} onClick={generate}
-              className="px-3 py-1 rounded-lg bg-[#0068ff] hover:bg-[#005cd9] disabled:opacity-40 text-foreground text-[10px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors">
+              className="px-3 py-1 rounded-lg bg-[#0068ff] hover:bg-[#005cd9] disabled:opacity-40 text-white text-[10px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors">
               {generating ? <SpinIcon /> : null}
               {generating ? '' : 'Soạn'}
             </button>
@@ -487,7 +487,7 @@ export default function SmartGroupModal({
                         onClick={() => setOwnerGroupActions(prev => ({ ...prev, [g.contact_id]: 'leave' }))}
                         className={`flex-1 py-1 rounded-md text-[10px] font-semibold transition-all ${
                           action === 'leave'
-                            ? 'bg-[#0068ff] text-foreground !text-foreground shadow-sm'
+                            ? 'bg-[#0068ff] text-white !text-white shadow-sm'
                             : 'text-muted-foreground hover:bg-gray-150 dark:hover:bg-muted/40'
                         }`}
                       >

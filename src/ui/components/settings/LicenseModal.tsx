@@ -159,7 +159,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                   <div className="border-t border-border pt-3">
                     <p className="text-xs text-muted-foreground">Khóa kích hoạt (License Key)</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <code className="flex-1 text-xs bg-gray-950 text-foreground/80 font-mono px-3 py-2 rounded-lg border border-border tracking-wider select-all">
+                      <code className="flex-1 text-xs bg-muted text-foreground font-mono px-3 py-2 rounded-lg border border-border tracking-wider select-all">
                         {showKey ? licenseInfo.licenseKey : maskKey(licenseInfo.licenseKey)}
                       </code>
                       <button
@@ -188,7 +188,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                     </span>
                   </div>
 
-                  <div className="h-2.5 w-full bg-gray-950 rounded-full overflow-hidden border border-border">
+                  <div className="h-2.5 w-full bg-muted rounded-full overflow-hidden border border-border">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${getProgressColor(licenseInfo)}`}
                       style={{ width: `${getProgressPercentage(licenseInfo)}%` }}
@@ -253,7 +253,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                     showNotification('Không thể đăng xuất bản quyền: ' + err.message, 'error');
                   }
                 }}
-                className="w-full py-2.5 px-4 bg-gray-700 hover:bg-gray-600/80 text-foreground font-semibold rounded-xl border border-gray-650 transition-colors text-xs text-center"
+                className="w-full py-2.5 px-4 bg-muted hover:bg-accent text-foreground font-semibold rounded-xl border border-border transition-colors text-xs text-center"
               >
                 💾 Chỉ đăng xuất (Giữ lại dữ liệu)
               </button>

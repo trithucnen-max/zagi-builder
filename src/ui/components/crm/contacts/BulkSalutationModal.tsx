@@ -169,7 +169,7 @@ export default function BulkSalutationModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-foreground/80 hover:text-foreground bg-gray-700 hover:bg-gray-600 rounded-xl transition-colors"
+              className="px-4 py-2 text-xs font-medium text-foreground/80 hover:text-foreground bg-muted hover:bg-accent rounded-xl transition-colors"
             >
               Hủy bỏ
             </button>

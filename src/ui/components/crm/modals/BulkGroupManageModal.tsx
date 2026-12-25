@@ -552,7 +552,7 @@ export default function BulkGroupManageModal({
             {/* Progress Bar */}
             {totalOperations > 0 && (
               <div className="mb-3">
-                <div className="h-2 bg-gray-700 rounded-full overflow-hidden">
+                <div className="h-2 bg-muted rounded-full overflow-hidden">
                   <div className="h-full bg-blue-500 rounded-full transition-all duration-300"
                     style={{ width: `${(currentProgress / totalOperations) * 100}%` }} />
                 </div>
@@ -591,7 +591,7 @@ export default function BulkGroupManageModal({
               </button>
               {!isRunning && (
                 <button onClick={onClose}
-                  className="px-5 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-foreground/80 text-xs font-semibold transition-colors">
+                  className="px-5 py-2 rounded-xl bg-muted hover:bg-accent text-foreground/80 text-xs font-semibold transition-colors">
                   Đóng
                 </button>
               )}
@@ -619,7 +619,7 @@ export default function BulkGroupManageModal({
                           className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-xs transition-colors
                             ${isSelected ? 'bg-blue-600 text-white font-medium' : 'text-foreground/80 hover:bg-muted/40'}`}>
                           <div className={`w-3.5 h-3.5 rounded flex items-center justify-center flex-shrink-0 border transition-colors
-                            ${isSelected ? 'bg-blue-500 border-blue-400' : 'border-input bg-gray-700'}`}>
+                            ${isSelected ? 'bg-blue-500 border-blue-400' : 'border-input bg-card'}`}>
                             {isSelected && (
                               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4">
                                 <polyline points="20 6 9 17 4 12"/>
@@ -665,7 +665,7 @@ export default function BulkGroupManageModal({
                 >
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                   Nhóm tôi quản lý
-                  <span className="ml-0.5 px-1 rounded bg-gray-700 text-muted-foreground text-[9px]">{managedCount}</span>
+                  <span className="ml-0.5 px-1 rounded bg-muted text-muted-foreground text-[9px]">{managedCount}</span>
                 </button>
                 <button
                   onClick={() => handleSwitchFilter('not_managed')}
@@ -677,7 +677,7 @@ export default function BulkGroupManageModal({
                 >
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                   Nhóm không quản lý
-                  <span className="ml-0.5 px-1 rounded bg-gray-700 text-muted-foreground text-[9px]">{notManagedCount}</span>
+                  <span className="ml-0.5 px-1 rounded bg-muted text-muted-foreground text-[9px]">{notManagedCount}</span>
                 </button>
               </div>
               
@@ -743,7 +743,7 @@ export default function BulkGroupManageModal({
             {/* Bottom Actions for Selection */}
             <div className="flex gap-2 justify-end flex-shrink-0 pt-2 border-t border-border">
               <button onClick={onClose}
-                className="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-foreground/80 text-xs font-semibold transition-colors">
+                className="px-4 py-2 rounded-lg bg-muted hover:bg-accent text-foreground/80 text-xs font-semibold transition-colors">
                 Hủy
               </button>
               <button

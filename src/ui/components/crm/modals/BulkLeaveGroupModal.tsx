@@ -118,7 +118,7 @@ interface ModeCardProps {
 function ModeCard({ value, current, icon, label, description, color, onChange }: ModeCardProps) {
   const isSelected = current === value;
   const colorMap = {
-    gray:    { border: 'border-gray-500/60', bg: 'bg-gray-700/40', dot: 'bg-gray-400', ring: 'ring-gray-500/50', text: 'text-foreground/80' },
+    gray:    { border: 'border-border', bg: 'bg-muted/60', dot: 'bg-muted-foreground', ring: 'ring-border', text: 'text-foreground/80' },
     blue:    { border: 'border-blue-500/50',  bg: 'bg-blue-500/8',  dot: 'bg-blue-400',  ring: 'ring-blue-500/40',  text: 'text-blue-300'  },
     emerald: { border: 'border-emerald-500/50', bg: 'bg-emerald-500/8', dot: 'bg-emerald-400', ring: 'ring-emerald-500/40', text: 'text-emerald-300' },
   };
