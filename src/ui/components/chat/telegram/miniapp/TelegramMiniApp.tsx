@@ -204,7 +204,7 @@ function TelegramMiniApp({ request, onClose }: { request: MiniAppRequest; onClos
     return () => clearInterval(timer);
   }, [webView?.queryId, accountId, botId, peerId, notify, onClose]);
 
-  // ── Deplao theme changed → notify the Mini App ──
+  // ── Zagi theme changed → notify the Mini App ──
   React.useEffect(() => {
     post('theme_changed', { theme_params: theme });
   }, [theme, post]);
@@ -540,7 +540,7 @@ export function MiniAppPageProblem({ refused, onOpenBrowser, onReload, onClose }
   return (
     <div role="alert" className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-background px-6 text-center">
       <p className="text-sm font-semibold text-foreground">
-        {refused ? tr('Trang này không cho mở trong Deplao') : tr('Không tải được trang')}
+        {refused ? tr('Trang này không cho mở trong Zagi') : tr('Không tải được trang')}
       </p>
       <p className="max-w-80 text-sm text-muted-foreground">
         {refused
@@ -631,7 +631,7 @@ function MiniAppPrompt({ prompt, botName, onAnswer }: {
       : prompt.kind === 'phone'
         ? {
           title: botName,
-          message: tr('{{botName}} muốn biết số điện thoại của bạn. Deplao sẽ gửi số của tài khoản Telegram này cho bot.', { botName }),
+          message: tr('{{botName}} muốn biết số điện thoại của bạn. Zagi sẽ gửi số của tài khoản Telegram này cho bot.', { botName }),
           buttons: [{ id: 'cancel', type: 'cancel', text: tr('Không') }, { id: 'share', type: 'default', text: tr('Chia sẻ') }],
         }
         : {

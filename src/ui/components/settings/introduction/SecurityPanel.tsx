@@ -25,20 +25,20 @@ export function SecurityPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Dữ liệu & phiên đăng nhập', { 0: <LockIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Deplao chạy và lưu dữ liệu ngay trên máy tính của bạn. Đám mây, Public API, Kết nối AI Agent (MCP) hay kết nối nhân viên đều là tuỳ chọn, chỉ hoạt động khi bạn tự bật.')}
+          {tr('Zagi chạy và lưu dữ liệu ngay trên máy tính của bạn. Đám mây, Public API, Kết nối AI Agent (MCP) hay kết nối nhân viên đều là tuỳ chọn, chỉ hoạt động khi bạn tự bật.')}
         </Paragraph>
         <BulletList items={[
           tr('<strong class="text-foreground">Lưu trên máy:</strong> tin nhắn, danh bạ, CRM, cài đặt và ảnh / video / file đều nằm trong thư mục dữ liệu trên máy (xem đường dẫn ở Cài đặt → Lưu trữ).'),
           tr('<strong class="text-foreground">Không qua máy chủ của Deplao:</strong> app kết nối thẳng từ máy bạn tới Zalo, Facebook, Telegram, WhatsApp, Instagram (qua proxy nếu bạn gán); nội dung tin nhắn, danh bạ không được gửi về máy chủ của Deplao.'),
           tr('<strong class="text-foreground">Không lưu mật khẩu tài khoản:</strong> Zalo đăng nhập bằng QR / cookie, WhatsApp bằng QR / mã ghép nối; mật khẩu Facebook, Instagram, Telegram chỉ dùng lúc đăng nhập. App chỉ giữ phiên đăng nhập (cookie, token) trên máy này, mã hoá bằng cơ chế bảo mật của hệ điều hành (phiên Zalo, Telegram, WhatsApp, Instagram, token bot, cookie Facebook); chép thư mục dữ liệu sang máy hoặc tài khoản Windows khác thì phải đăng nhập lại.'),
-          tr('<strong class="text-foreground">Ngoại lệ duy nhất, cần bạn đồng ý:</strong> Quét thành viên nhóm ẩn (Zalo) chạy trên máy chủ Deplao nên phải gửi phiên đăng nhập Zalo (cookie + IMEI) lên deplaoapp.com. Mặc định tắt; app hỏi trước khi gửi, bật / tắt ở CRM → Nhóm → Quét thành viên. Máy chủ không lưu cookie.'),
+          tr('<strong class="text-foreground">Ngoại lệ duy nhất, cần bạn đồng ý:</strong> Quét thành viên nhóm ẩn (Zalo) chạy trên máy chủ Zagi nên phải gửi phiên đăng nhập Zalo (cookie + IMEI) lên deplaoapp.com. Mặc định tắt; app hỏi trước khi gửi, bật / tắt ở CRM → Nhóm → Quét thành viên. Máy chủ không lưu cookie.'),
           tr('<strong class="text-foreground">Máy nhân viên không giữ dữ liệu gốc:</strong> dữ liệu được lấy từ máy Boss qua kết nối; máy nhân viên chỉ có bộ nhớ đệm ảnh / video / file (tự xoá file cũ nhất khi vượt 2 GB).'),
         ]} />
       </Card>
 
       <Card>
         <SectionTitle>{trx('<0/> Khoá màn hình ứng dụng', { 0: <ShieldIcon className="w-4 h-4 inline" /> })}</SectionTitle>
-        <Paragraph>{tr('Đặt mật khẩu để người khác không mở được Deplao trên máy của bạn.')}</Paragraph>
+        <Paragraph>{tr('Đặt mật khẩu để người khác không mở được Zagi trên máy của bạn.')}</Paragraph>
         <StepList steps={[
           { title: tr('Bật khoá'), desc: tr('Cài đặt → <strong class="text-foreground">Bảo mật</strong> → đặt mật khẩu (tối thiểu 4 ký tự), nhập lại → <em>Bật khoá màn hình</em>. Từ đó app hỏi mật khẩu mỗi khi mở.') },
           { title: tr('Lưu mã khôi phục'), desc: tr('App hiện một mã khôi phục: cất ở nơi an toàn, tích <em>Tôi đã lưu mã khôi phục</em> rồi bấm <em>Hoàn tất</em>. Xem lại ở cùng trang này, mục <em>Mã khôi phục</em> → <em>Xem mã khôi phục</em> (cần nhập mật khẩu).') },
@@ -47,7 +47,7 @@ export function SecurityPanel() {
           { title: tr('Đổi hoặc tắt'), desc: tr('Cùng trang Bảo mật: mục <em>Đổi mật khẩu</em> và mục <em>Tắt khoá màn hình</em>, cả hai đều hỏi mật khẩu hiện tại.') },
         ]} />
         <WarningBox title={tr('Khoá màn hình không mã hoá ổ đĩa')}>
-          {tr('Khoá màn hình chỉ chặn người khác mở giao diện Deplao; file dữ liệu trên ổ đĩa không được mã hoá bằng mật khẩu này. Hãy đặt thêm mật khẩu đăng nhập Windows / macOS cho máy.')}
+          {tr('Khoá màn hình chỉ chặn người khác mở giao diện Zagi; file dữ liệu trên ổ đĩa không được mã hoá bằng mật khẩu này. Hãy đặt thêm mật khẩu đăng nhập Windows / macOS cho máy.')}
         </WarningBox>
       </Card>
 
@@ -69,8 +69,8 @@ export function SecurityPanel() {
           {trx('Mặc định mọi dữ liệu nằm trên máy. <0>Cài đặt → Internet & Cloud</0> (chỉ có trên máy chủ, không có ở máy nhân viên) chỉ hoạt động khi bạn tự kết nối.', { 0: <strong className="text-foreground" /> })}
         </Paragraph>
         <BulletList items={[
-          tr('<strong class="text-foreground">Dùng tài khoản của chính bạn:</strong> Cloudflare (địa chỉ Internet cố định, kho R2) hoặc Google Drive. Deplao chỉ tạo tunnel, tên miền con và bucket có tên deplao-…, không đụng tới dữ liệu sẵn có trên Cloudflare; token Cloudflare được lưu mã hoá trên máy.'),
-          tr('<strong class="text-foreground">Google Drive:</strong> đăng nhập Google trên trình duyệt; Deplao chỉ thấy các file do chính Deplao tạo trên Drive của bạn (thư mục "Deplao").'),
+          tr('<strong class="text-foreground">Dùng tài khoản của chính bạn:</strong> Cloudflare (địa chỉ Internet cố định, kho R2) hoặc Google Drive. Zagi chỉ tạo tunnel, tên miền con và bucket có tên deplao-…, không đụng tới dữ liệu sẵn có trên Cloudflare; token Cloudflare được lưu mã hoá trên máy.'),
+          tr('<strong class="text-foreground">Google Drive:</strong> đăng nhập Google trên trình duyệt; Zagi chỉ thấy các file do chính Zagi tạo trên Drive của bạn (thư mục "Zagi").'),
           tr('<strong class="text-foreground">Bản sao lưu dữ liệu được mã hoá ngay trên máy</strong> bằng <em>Mật khẩu sao lưu</em> trước khi tải lên. Quên mật khẩu này thì máy khác không mở được bản sao lưu - hãy ghi lại cẩn thận.'),
           tr('<strong class="text-foreground">Ảnh, video, file</strong> đồng bộ kèm được tải lên kho của bạn dưới dạng file gốc (không mã hoá) - hãy bảo vệ tài khoản Cloudflare / Google bằng mật khẩu mạnh và xác thực hai lớp.'),
         ]} />
@@ -79,7 +79,7 @@ export function SecurityPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Thư mục lưu trữ, dung lượng & Workspace', { 0: <HardDriveIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <WarningBox title={tr('Windows: mặc định dữ liệu nằm ở ổ C - có thể đầy nhanh!')}>
-          {trx('Mặc định toàn bộ tin nhắn, ảnh, video, file được lưu trong thư mục dữ liệu của ứng dụng (Windows: <0>%AppData%\\Deplao</0>). Với nhiều tài khoản và nhiều nhóm gửi ảnh, video, thư mục này có thể lên <1>vài GB đến hàng chục GB</1> sau vài tháng; cài lại Windows cũng xoá sạch dữ liệu trên ổ C.', { 0: <code className={CODE_CLASS} />, 1: <strong className="text-foreground" /> })}
+          {trx('Mặc định toàn bộ tin nhắn, ảnh, video, file được lưu trong thư mục dữ liệu của ứng dụng (Windows: <0>%AppData%\\Zagi</0>). Với nhiều tài khoản và nhiều nhóm gửi ảnh, video, thư mục này có thể lên <1>vài GB đến hàng chục GB</1> sau vài tháng; cài lại Windows cũng xoá sạch dữ liệu trên ổ C.', { 0: <code className={CODE_CLASS} />, 1: <strong className="text-foreground" /> })}
         </WarningBox>
         <BulletList items={[
           tr('<strong class="text-foreground">Đổi thư mục:</strong> Cài đặt → Lưu trữ → <em>Chọn thư mục khác</em> → chọn thư mục ở ổ D, E… hoặc ổ ngoài. Dữ liệu (kể cả ảnh, video, file) được sao chép sang và áp dụng ngay, không cần khởi động lại. Đừng đóng app khi đang sao chép.'),
@@ -93,11 +93,11 @@ export function SecurityPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Khuyến nghị', { 0: <CheckCircleIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <BulletList items={[
-          tr('Đặt thư mục dữ liệu ở ổ riêng và sao lưu định kỳ: bật Đồng bộ dữ liệu lên đám mây, hoặc thoát hẳn app (chuột phải vào biểu tượng Deplao ở khay hệ thống → <em>Thoát hoàn toàn</em>) rồi copy cả thư mục dữ liệu sang ổ ngoài.'),
+          tr('Đặt thư mục dữ liệu ở ổ riêng và sao lưu định kỳ: bật Đồng bộ dữ liệu lên đám mây, hoặc thoát hẳn app (chuột phải vào biểu tượng Zagi ở khay hệ thống → <em>Thoát hoàn toàn</em>) rồi copy cả thư mục dữ liệu sang ổ ngoài.'),
           tr('Không chia sẻ thư mục dữ liệu hay file dữ liệu (.db) cho người khác - trong đó có tin nhắn, danh bạ và phiên đăng nhập của các tài khoản.'),
           tr('Bật khoá màn hình nếu máy dùng chung; giữ kín API key, mật khẩu nhân viên và Mật khẩu sao lưu.'),
           tr('Không dùng một tài khoản nữa: Cài đặt → Tài khoản → <em>Xoá tài khoản…</em> → chọn <em>Chỉ xoá tài khoản</em> (giữ dữ liệu trên máy) hoặc <em>Xoá tất cả dữ liệu</em> (xoá vĩnh viễn tin nhắn, danh bạ, CRM và media của tài khoản đó).'),
-          tr('Deplao là công cụ quản lý tài khoản của chính bạn: hãy tuân thủ điều khoản của Zalo, Facebook, Telegram, WhatsApp, Instagram và quy định về bảo vệ dữ liệu cá nhân; không dùng để gửi tin rác hay thu thập dữ liệu trái phép.'),
+          tr('Zagi là công cụ quản lý tài khoản của chính bạn: hãy tuân thủ điều khoản của Zalo, Facebook, Telegram, WhatsApp, Instagram và quy định về bảo vệ dữ liệu cá nhân; không dùng để gửi tin rác hay thu thập dữ liệu trái phép.'),
         ]} />
       </Card>
     </div>

@@ -1,5 +1,5 @@
 /**
- * Marks before a conversation name: the yellow star of My Documents, the orange pushpin of a pin kept only in Deplao and
+ * Marks before a conversation name: the yellow star of My Documents, the orange pushpin of a pin kept only in Zagi and
  * the blue pushpin of a pin made on the chat app itself; pinned both ways, one pushpin half orange and half blue. The row
  * menu uses the same two pushpins.
  */
@@ -43,7 +43,7 @@ export function PlatformPinIcon({ className = 'size-4' }: { className?: string }
   return <PushPinIcon className={`${className} text-blue-400 fill-blue-400/20`} />;
 }
 
-/** Pinned both ways: one pushpin split along its axis, orange half (Deplao) and blue half (the chat app). */
+/** Pinned both ways: one pushpin split along its axis, orange half (Zagi) and blue half (the chat app). */
 export function BothPinIcon({ className = 'size-4' }: { className?: string }) {
   return (
     <span className={`relative inline-flex shrink-0 ${className}`}>

@@ -70,7 +70,7 @@ export function McpPanel() {
           tr('{{v1}} {{v2}} (AI agent đã nối, địa chỉ MCP), {{v3}} (AI đã làm gì), {{v4}} (cổng, thẻ duyệt, nhật ký, ngắt tất cả) và {{v5}} (các việc AI làm được, xem lại lúc nào cũng được).', { v1: bold(tr('Bật MCP xong, trang có 4 tab:')), v2: bold(trc('tab trang Kết nối AI', 'Kết nối')), v3: bold(tr('Nhật ký')), v4: bold(tr('Cài đặt')), v5: bold(tr('Giới thiệu')) }),
         ]} />
         <Callout tone="info" title={tr('Dữ liệu đi đâu?')}>
-          {tr('Khi bạn nối một AI agent, nó đọc nội dung chat bạn cho phép rồi gửi tới nhà cung cấp AI mà agent đó dùng, theo điều khoản của nhà cung cấp. Deplao không gửi gì về máy chủ của Deplao cho tính năng này.')}
+          {tr('Khi bạn nối một AI agent, nó đọc nội dung chat bạn cho phép rồi gửi tới nhà cung cấp AI mà agent đó dùng, theo điều khoản của nhà cung cấp. Zagi không gửi gì về máy chủ của Zagi cho tính năng này.')}
         </Callout>
       </Card>
 
@@ -86,7 +86,7 @@ export function McpPanel() {
           tr('{{v1}} giao việc cho nhân viên, đặt lịch hẹn với khách.', { v1: bold(tr('Công việc và lịch:')) }),
           tr('{{v1}} tả kịch bản bằng lời, AI dựng workflow đủ bước và để tắt sẵn; chạy workflow có sẵn (bấm tay hoặc gọi qua API), mỗi lần chạy chờ bạn duyệt.', { v1: bold(tr('Workflow:')) }),
           tr('{{v1}} số tin, giờ cao điểm, thời gian trả lời của từng nhân viên, đơn Ship Nhanh, nhãn, chiến dịch, workflow.', { v1: bold(tr('Báo cáo:')) }),
-          tr('{{v1}} trong Cursor, VS Code, Claude Code, AI xem dữ liệu thật rồi viết script hoặc ứng dụng gọi API Deplao (khoá API tạo ở mục Ứng dụng, API &amp; Webhook).', { v1: bold(tr('Viết ứng dụng:')) }),
+          tr('{{v1}} trong Cursor, VS Code, Claude Code, AI xem dữ liệu thật rồi viết script hoặc ứng dụng gọi API Zagi (khoá API tạo ở mục Ứng dụng, API &amp; Webhook).', { v1: bold(tr('Viết ứng dụng:')) }),
         ]} />
       </Card>
 
@@ -138,8 +138,8 @@ export function McpPanel() {
           <ModeTile title={tr('Gửi ngay')} meta={tr('chọn sẵn')} danger desc={tr('AI gửi luôn, không hỏi.')} />
         </div>
         <BulletList items={[
-          tr('AI chỉ gửi được vào hội thoại đã có sẵn trong Deplao, không nhắn người mới. Chiến dịch AI soạn luôn là nháp, chỉ gửi khi bạn tự bấm chạy.'),
-          tr('Tin AI gửi có chữ {{v1}} cạnh giờ gửi, nên bạn và nhân viên biết ngay câu nào do AI trả lời. Chỉ hiện trong Deplao, khách không thấy.', { v1: bold(tr('AI gửi')) }),
+          tr('AI chỉ gửi được vào hội thoại đã có sẵn trong Zagi, không nhắn người mới. Chiến dịch AI soạn luôn là nháp, chỉ gửi khi bạn tự bấm chạy.'),
+          tr('Tin AI gửi có chữ {{v1}} cạnh giờ gửi, nên bạn và nhân viên biết ngay câu nào do AI trả lời. Chỉ hiện trong Zagi, khách không thấy.', { v1: bold(tr('AI gửi')) }),
           tr('Chưa chắc agent thì chọn {{v1}} (mỗi tin chờ bạn duyệt) hoặc {{v2}} (bạn tự bấm Gửi).', { v1: bold(tr('Hỏi trước khi gửi')), v2: bold(tr('Soạn nháp')) }),
         ]} />
       </Card>
@@ -147,7 +147,7 @@ export function McpPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Duyệt trước khi gửi hoặc chạy', { 0: <CheckCircleIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {trx('Ở chế độ <0>Hỏi trước khi gửi</0>, mỗi tin AI muốn gửi và mỗi lần AI muốn chạy workflow hiện thành một thẻ ở góc trên bên phải của mọi trang. Thẻ không chặn app và không có âm thanh; nếu Deplao đang ở nền, biểu tượng trên thanh tác vụ nháy lên.', { 0: <strong className="text-foreground" /> })}
+          {trx('Ở chế độ <0>Hỏi trước khi gửi</0>, mỗi tin AI muốn gửi và mỗi lần AI muốn chạy workflow hiện thành một thẻ ở góc trên bên phải của mọi trang. Thẻ không chặn app và không có âm thanh; nếu Zagi đang ở nền, biểu tượng trên thanh tác vụ nháy lên.', { 0: <strong className="text-foreground" /> })}
         </Paragraph>
         <BulletList items={[
           tr('Thẻ cho biết AI nào muốn gửi, gửi cho ai, từ tài khoản nào, kèm nội dung. Bấm {{v1}} để xem hội thoại trước khi quyết định.', { v1: bold(tr('Mở hội thoại ↗')) }),
@@ -190,7 +190,7 @@ export function McpPanel() {
           tr('{{v1}} ChatGPT (bản cài trên máy, trước đây tên Codex), Antigravity, Windsurf, Cline, Zed, JetBrains: dán đoạn cấu hình vào tệp, hộp thoại chỉ rõ tệp nào.', { v1: bold(tr('Dán cấu hình:')) }),
           tr('{{v1}} Cursor, VS Code Copilot, LM Studio: bấm “Mở … để cài”, agent mở lên với cấu hình đã điền sẵn. Các bước dán vẫn có bên dưới nút, dùng khi nút không mở được agent.', { v1: bold(tr('Một chạm:')) }),
           tr('{{v1}} nối qua một chương trình nhỏ đi kèm app ({{v2}}). Bấm “Tải gói cho Claude Desktop”, mở tệp {{v3}} bằng Claude Desktop rồi dán token khi nó hỏi; hoặc dán đoạn cấu hình có sẵn trong hộp thoại.', { v1: bold(tr('Claude Desktop')), v2: mono('deplao-mcp.cjs'), v3: mono('.mcpb') }),
-          tr('{{v1}} Agent đã cài trên máy này (Claude Desktop, Cursor, VS Code Copilot, Windsurf, Cline, Gemini CLI, Antigravity, Zed, LM Studio) còn có nút {{v2}}: Deplao thêm mục “deplao” vào tệp cấu hình của agent, giữ nguyên các mục khác và lưu bản cũ cạnh tệp (đuôi {{v3}}). Windsurf, Cline, Gemini CLI, Antigravity và Zed không có nút cài một chạm, nên nút này là cách nhanh nhất. Muốn gỡ: bấm ⋯ ở thẻ kết nối → {{v4}}.', { v1: bold(tr('Deplao ghi giúp:')), v2: bold(tr('Ghi cấu hình vào …')), v3: mono('.deplao-backup'), v4: bold(tr('Gỡ khỏi …')) }),
+          tr('{{v1}} Agent đã cài trên máy này (Claude Desktop, Cursor, VS Code Copilot, Windsurf, Cline, Gemini CLI, Antigravity, Zed, LM Studio) còn có nút {{v2}}: Zagi thêm mục “deplao” vào tệp cấu hình của agent, giữ nguyên các mục khác và lưu bản cũ cạnh tệp (đuôi {{v3}}). Windsurf, Cline, Gemini CLI, Antigravity và Zed không có nút cài một chạm, nên nút này là cách nhanh nhất. Muốn gỡ: bấm ⋯ ở thẻ kết nối → {{v4}}.', { v1: bold(tr('Zagi ghi giúp:')), v2: bold(tr('Ghi cấu hình vào …')), v3: mono('.deplao-backup'), v4: bold(tr('Gỡ khỏi …')) }),
           tr('{{v1}} thêm node “MCP Client Tool” rồi điền các ô theo bảng trong hộp thoại. n8n chạy trong Docker thì dùng địa chỉ {{v2}} và bật {{v3}} ở tab Cài đặt.', { v1: bold('n8n:'), v2: mono('http://host.docker.internal:9920/mcp'), v3: bold(tr('Cho máy khác trong mạng nội bộ kết nối')) }),
           tr('{{v1}} chọn mục “Khác”: có sẵn địa chỉ, tên header và giá trị để điền vào agent của bạn, kèm lệnh chạy chương trình nhỏ ở trên cho agent chỉ nối được kiểu đó.', { v1: bold(tr('Agent khác:')) }),
           tr('{{v1}} ChatGPT và Claude trên web, trên điện thoại cần một địa chỉ Internet cố định nên chưa dùng được. Tab Cài đặt ghi “Sắp có”.', { v1: bold(tr('Chưa có:')) }),
@@ -202,7 +202,7 @@ export function McpPanel() {
         <BulletList items={[
           tr('{{v1}} Token đã bị đổi, kết nối đã bị ngắt hoặc đã hết hạn. Token đã đổi hoặc mất: bấm ⋯ → {{v2}} rồi dán token mới vào agent. Kết nối đã ngắt: tạo kết nối mới. Hết hạn: {{v3}} → Hết hạn.', { v1: bold(tr('Agent báo unauthorized (401), token sai hoặc đã thu hồi:')), v2: bold(tr('Tạo lại token')), v3: bold(tr('Sửa quyền')) }),
           tr('{{v1}} Một phần mềm khác đang dùng cổng 9920. Bấm {{v2}} trên thông báo (hoặc mở tab {{v3}}) → {{v4}}, nhập cổng khác, rồi sửa lại địa chỉ trong từng agent đã cài (cổng được ghi cứng trong cấu hình agent).', { v1: bold(tr('Trang báo cổng đang được phần mềm khác dùng:')), v2: bold(tr('Đổi cổng')), v3: bold(tr('Cài đặt')), v4: bold(tr('Cổng MCP')) }),
-          tr('{{v1}} Deplao chưa mở hoặc MCP đang tắt. Mở Deplao, vào Công cụ → Kết nối AI Agent (MCP), bật {{v2}} rồi thử lại.', { v1: bold(tr('Agent báo Deplao chưa mở (“Deplao is not running…”):')), v2: bold(tr('Bật MCP')) }),
+          tr('{{v1}} Zagi chưa mở hoặc MCP đang tắt. Mở Zagi, vào Công cụ → Kết nối AI Agent (MCP), bật {{v2}} rồi thử lại.', { v1: bold(tr('Agent báo Zagi chưa mở (“Zagi is not running…”):')), v2: bold(tr('Bật MCP')) }),
           tr('{{v1}} Khởi động lại agent. Agent chỉ lấy danh sách công cụ một lần, lúc nó kết nối.', { v1: bold(tr('Vừa sửa quyền mà agent chưa thấy công cụ mới:')) }),
           tr('{{v1}} Chế độ của kết nối đang là Soạn nháp hoặc Chỉ đọc. Muốn AI gửi (có duyệt), đổi sang {{v2}} ở Sửa quyền.', { v1: bold(tr('AI nói không gửi được tin:')), v2: bold(tr('Hỏi trước khi gửi')) }),
           tr('{{v1}} Nối phần mềm bán hàng, Casso hoặc SePay ở trang {{v2}}, rồi xem nhóm Bán hàng đã bật ở {{v3}} chưa. Kết nối tạo từ bản cũ mà chỉ dùng vài tài khoản hoặc đã tắt bớt nhóm thì bạn phải tự bật nhóm này.', { v1: bold(tr('AI nói không tra được giá, đơn hay tiền về:')), v2: bold(tr('Tích hợp')), v3: bold(tr('Sửa quyền')) }),

@@ -58,7 +58,7 @@ export function OverviewPanel() {
           <BotIcon className="w-5 h-5" />
         </span>
         <div>
-          <h3 className="text-foreground font-bold text-base">Deplao</h3>
+          <h3 className="text-foreground font-bold text-base">Zagi</h3>
           <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">
             {trx('Phần mềm desktop quản lý nhiều tài khoản <0>Zalo</0> (cá nhân / Business), <1>Facebook Messenger</1>, <2>WhatsApp</2>, <3>Instagram</3>, <4>Telegram</4> (tài khoản cá nhân) và <5>Telegram Bot</5> trong một ứng dụng. Tích hợp CRM, chiến dịch gửi tin, Workflow tự động, Trợ lý AI, POS - vận chuyển - thanh toán và quản lý công việc nội bộ, giúp đội bán hàng, chăm sóc khách hàng và marketing làm việc tập trung.', { 0: <strong className="text-foreground" />, 1: <strong className="text-foreground" />, 2: <strong className="text-foreground" />, 3: <strong className="text-foreground" />, 4: <strong className="text-foreground" />, 5: <strong className="text-foreground" /> })}
           </p>
@@ -124,7 +124,7 @@ export function OverviewPanel() {
           tr('RAM tối thiểu: <strong class="text-foreground">4 GB</strong> (đề xuất 8 GB trở lên)'),
           tr('Ổ đĩa còn nhiều dung lượng trống: tin nhắn, ảnh, video lưu trên máy và tăng dần theo thời gian (chuyển thư mục dữ liệu sang ổ khác ở Cài đặt → Lưu trữ)'),
           tr('Kết nối Internet ổn định để nhận tin nhắn theo thời gian thực'),
-          tr('Để app chạy liên tục <strong class="text-foreground">24/7</strong> nếu dùng workflow, chiến dịch hoặc cho nhân viên kết nối vào máy Boss. Nút × trên thanh tiêu đề chỉ ẩn app xuống khay hệ thống (vẫn nhận tin); muốn tắt hẳn: chuột phải vào biểu tượng Deplao ở khay hệ thống → <em>Thoát hoàn toàn</em>. Deplao tự mở cùng máy nên khởi động lại máy không lỡ tin; tắt hoặc chọn chỉ chạy ngầm ở khay tại Cài đặt → Thông báo → Khởi động cùng máy.'),
+          tr('Để app chạy liên tục <strong class="text-foreground">24/7</strong> nếu dùng workflow, chiến dịch hoặc cho nhân viên kết nối vào máy Boss. Nút × trên thanh tiêu đề chỉ ẩn app xuống khay hệ thống (vẫn nhận tin); muốn tắt hẳn: chuột phải vào biểu tượng Zagi ở khay hệ thống → <em>Thoát hoàn toàn</em>. Zagi tự mở cùng máy nên khởi động lại máy không lỡ tin; tắt hoặc chọn chỉ chạy ngầm ở khay tại Cài đặt → Thông báo → Khởi động cùng máy.'),
           tr('Bộ cài chưa ký chứng chỉ nên lần đầu mở có thể bị cảnh báo: Windows chọn <em>More info</em> → <em>Run anyway</em>; macOS chuột phải → <em>Open</em> (hoặc System Settings → Privacy &amp; Security → <em>Open Anyway</em>).'),
         ]} />
         <div className="flex justify-end">

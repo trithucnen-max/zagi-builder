@@ -20,7 +20,6 @@ import {
 } from '../common/icons';
 import AppFontSetting from './appearance/AppFontSetting';
 import IntroductionSettings from './introduction/IntroductionSettings';
-import ChangelogSettings from './changelog/ChangelogSettings';
 import ConversationSettings from './conversation/ConversationSettings';
 import ChatSettings from './chat/ChatSettings';
 import CallSettings from './calls/CallSettings';
@@ -48,7 +47,7 @@ import { useUiLanguages } from '@/hooks/i18n/useUiLanguages';
 import { trx } from '@/lib/i18n/trx';
 
 // 'chat' = Hội thoại (how chats look, anti-peeking, statuses sent); 'conversation' = Tin nhắn nhanh/Nhãn (its id predates the split).
-type SettingsTab = 'notifications' | 'accounts' | 'storage' | 'cloud' | 'chat' | 'calls' | 'conversation' | 'employees' | 'workspace' | 'introduction' | 'changelog' | 'appearance' | 'proxy' | 'security' | 'logs' | 'license';
+type SettingsTab = 'notifications' | 'accounts' | 'storage' | 'cloud' | 'chat' | 'calls' | 'conversation' | 'employees' | 'workspace' | 'introduction' | 'appearance' | 'proxy' | 'security' | 'logs' | 'license';
 
 interface NavItem { id: SettingsTab; icon: React.ReactNode; label: string; requiredPerm?: string }
 
@@ -85,7 +84,6 @@ const NAV_GROUPS: { label: string; items: NavItem[] }[] = [
     items: [
       { id: 'license',      icon: <ShieldIcon className="w-4 h-4" />, label: tr('Bản quyền Zagi') },
       { id: 'introduction', icon: <BookIcon className="w-4 h-4" />, label: tr('Giới thiệu') },
-      { id: 'changelog',    icon: <ClipboardIcon className="w-4 h-4" />, label: tr('Log phiên bản') },
       { id: 'logs',         icon: <TerminalIcon className="w-4 h-4" />, label: tr('Nhật ký') },
     ],
   },
@@ -102,7 +100,6 @@ export default function Settings() {
   // Internet & Cloud: the section opened by nav:settings { tab: 'cloud', subtab: 'address' | 'sync' } ('media' / 'db' old ids → 'sync')
   const [cloudSubtab, setCloudSubtab] = useState<CloudSection | null>(null);
   const [seenTabs, setSeenTabs] = useState<Set<string>>(() => loadSeenTabs());
-  const [unreadChangelog, setUnreadChangelog] = useState(() => hasUnseenChangelog());
   const [storagePath, setStoragePath] = useState<string>('');
   const [defaultStoragePath, setDefaultStoragePath] = useState<string>('');
   const [actualDbPath, setActualDbPath] = useState<string>('');
@@ -171,11 +168,6 @@ export default function Settings() {
     if (shownTabRef.current.tab !== activeTab) {
       leaveShownTab();
       shownTabRef.current = { tab: activeTab, at: Date.now() };
-    }
-    // Changelog: mark the current version log as read
-    if (activeTab === 'changelog') {
-      markChangelogSeen();
-      setUnreadChangelog(false);
     }
   }, [activeTab]);
   useEffect(() => () => leaveShownTab(), []);
@@ -281,7 +273,6 @@ export default function Settings() {
 
   const dotFor = (id: SettingsTab): string | null => {
     if ((SETTINGS_WATCHLIST as readonly string[]).includes(id) && !seenTabs.has(id)) return tr('Mới');
-    if (id === 'changelog' && unreadChangelog) return tr('Có bản cập nhật mới');
     if (id === 'cloud' && cloudAlert.reasons.length > 0) return cloudAlert.reasons.join(' · ');
     return null;
   };
@@ -362,7 +353,6 @@ export default function Settings() {
         {/* Internet & Cloud (Cloudflare, server only) */}
         {activeTab === 'cloud' && !hideCloud && <CloudSettings initialSubtab={cloudSubtab} />}
         {activeTab === 'introduction' && <IntroductionSettings initialSubtab={introSubtab as any} anchor={introAnchor?.id} anchorNonce={introAnchor?.nonce} />}
-        {activeTab === 'changelog' && <ChangelogSettings />}
       </main>
     </div>
 
@@ -375,7 +365,7 @@ export default function Settings() {
               {trx('<0/> Thư mục đã có dữ liệu', { 0: <FolderIcon className="h-5 w-5 text-primary" /> })}
             </DialogTitle>
             <PathText value={pendingFolder} className="mt-2" />
-            <p className="mt-2 text-xs text-muted-foreground">{tr('Ở đây đã có file dữ liệu Deplao. Bạn muốn làm gì?')}</p>
+            <p className="mt-2 text-xs text-muted-foreground">{tr('Ở đây đã có file dữ liệu Zagi. Bạn muốn làm gì?')}</p>
           </div>
         </DialogHeader>
 
@@ -657,10 +647,10 @@ function NotificationsPage() {
 
 
   return (
-    <SettingsPage title={tr('Thông báo')} description={tr('Cách Deplao báo tin nhắn mới. Lưu riêng trên máy này.')}>
+    <SettingsPage title={tr('Thông báo')} description={tr('Cách Zagi báo tin nhắn mới. Lưu riêng trên máy này.')}>
       <SettingsSection
         title={tr('Popup và âm thanh')}
-        footer={tr('Hội thoại đã tắt thông báo sẽ không báo. Không thấy popup? Bật thông báo cho Deplao trong cài đặt Windows / macOS.')}
+        footer={tr('Hội thoại đã tắt thông báo sẽ không báo. Không thấy popup? Bật thông báo cho Zagi trong cài đặt Windows / macOS.')}
         action={(
           <AccountSelect
             aria-label={tr('Áp dụng cho tài khoản')}
@@ -735,7 +725,7 @@ function NotificationsPage() {
                 onClick={() => {
                   requestNotificationPermission().then(granted => {
                     if (!granted) { showNotification(tr('Cần cấp quyền thông báo'), 'warning'); return; }
-                    showDesktopNotification('Deplao', tr('Đây là thông báo thử nghiệm'));
+                    showDesktopNotification('Zagi', tr('Đây là thông báo thử nghiệm'));
                   });
                 }}>
                 {tr('Popup')}
@@ -749,7 +739,7 @@ function NotificationsPage() {
         <InAppNotifySettings />
       </SettingsSection>
 
-      {/* Start with the computer: after a restart you do not need to open Deplao yourself (saved per machine) */}
+      {/* Start with the computer: after a restart you do not need to open Zagi yourself (saved per machine) */}
       <AutoLaunchSettings />
     </SettingsPage>
   );

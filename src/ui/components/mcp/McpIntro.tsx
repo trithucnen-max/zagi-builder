@@ -1,8 +1,8 @@
 /**
  * The intro of the AI agents (MCP) page, shown while MCP is off and again in its "Giới thiệu" tab:
- *  - a hero with the agents that work with Deplao and the main button;
- *  - "Một ngày với AI agent": real use cases as slides (what the person asks, which Deplao tools the agent calls, what
- *    Deplao does), in the style of the "Một ngày làm việc" section of deplaoapp.com;
+ *  - a hero with the agents that work with Zagi and the main button;
+ *  - "Một ngày với AI agent": real use cases as slides (what the person asks, which Zagi tools the agent calls, what
+ *    Zagi does), in the style of the "Một ngày làm việc" section of deplaoapp.com;
  *  - why the person stays in control, and the three steps to start.
  * The use cases live in introSlides.ts (a test checks that every tool they name exists on the server).
  */
@@ -49,14 +49,14 @@ const twoDigits = (n: number) => String(n).padStart(2, '0');
 function Hero({ cta, note }: { cta: React.ReactNode; note?: React.ReactNode }) {
   return (
     <section className="rounded-2xl border border-border/60 bg-card p-7">
-      <p className="text-13 font-medium text-primary">{tr('Cho AI agent làm việc với Deplao')}</p>
+      <p className="text-13 font-medium text-primary">{tr('Cho AI agent làm việc với Zagi')}</p>
       <h3 className="mt-2 max-w-3xl text-2xl font-semibold leading-tight tracking-[-0.015em] text-foreground">
-        {tr('Ra lệnh bằng lời, AI làm việc trong Deplao')}
+        {tr('Ra lệnh bằng lời, AI làm việc trong Zagi')}
       </h3>
       <p className="mt-3 max-w-3xl text-15 leading-relaxed text-muted-foreground">
-        {tr('Claude, ChatGPT, Gemini, Cursor… đọc tin nhắn, tra khách, tra đơn hàng, dựng workflow, soạn chiến dịch và làm báo cáo giúp bạn. AI nối thẳng vào Deplao trên máy này, bạn quyết định AI được làm gì.')}
+        {tr('Claude, ChatGPT, Gemini, Cursor… đọc tin nhắn, tra khách, tra đơn hàng, dựng workflow, soạn chiến dịch và làm báo cáo giúp bạn. AI nối thẳng vào Zagi trên máy này, bạn quyết định AI được làm gì.')}
       </p>
-      <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label={tr('AI dùng được với Deplao')}>
+      <ul className="mt-5 flex flex-wrap items-center gap-2" aria-label={tr('AI dùng được với Zagi')}>
         {HERO_AGENTS.map((id) => {
           const name = getMcpAgentOrOther(id).name;
           return (
@@ -78,7 +78,7 @@ function Hero({ cta, note }: { cta: React.ReactNode; note?: React.ReactNode }) {
 
 // ─── Use-case slides ─────────────────────────────────────────────────────────
 
-/** The mock agent window: the question, the Deplao tools the agent calls, its answer. */
+/** The mock agent window: the question, the Zagi tools the agent calls, its answer. */
 function AgentWindow({ useCase }: { useCase: McpUseCase }) {
   const agent = getMcpAgentOrOther(useCase.agentId);
   return (
@@ -86,13 +86,13 @@ function AgentWindow({ useCase }: { useCase: McpUseCase }) {
       <div className="flex items-center gap-2.5 border-b border-border/60 px-4 py-2.5">
         <AgentLogo agentId={agent.id} size={22} />
         <span className="min-w-0 truncate text-13 font-medium text-foreground">{agent.name}</span>
-        <span className="ml-auto shrink-0 text-xs text-muted-foreground">{tr('nối với Deplao')}</span>
+        <span className="ml-auto shrink-0 text-xs text-muted-foreground">{tr('nối với Zagi')}</span>
       </div>
       <div className="flex flex-1 flex-col gap-3 p-4">
         <p className="ml-auto max-w-[90%] rounded-2xl rounded-br-md bg-primary px-3.5 py-2.5 text-sm leading-relaxed text-primary-foreground">
           {useCase.prompt}
         </p>
-        <ol className="flex flex-col gap-1.5" aria-label={tr('Công cụ Deplao AI dùng')}>
+        <ol className="flex flex-col gap-1.5" aria-label={tr('Công cụ Zagi AI dùng')}>
           {useCase.tools.map((tool) => (
             <li key={tool} className="flex items-center gap-2 text-13 text-muted-foreground">
               <span aria-hidden="true" className="flex size-4 shrink-0 items-center justify-center rounded-full bg-success/15 text-success">
@@ -169,9 +169,9 @@ function UseCaseSlides() {
   return (
     <section className="rounded-2xl border border-border/60 bg-card p-7">
       <p className="text-13 font-medium text-primary">{tr('Một ngày với AI agent')}</p>
-      <h3 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.01em] text-foreground">{tr('Bạn nói, AI làm trong Deplao')}</h3>
+      <h3 className="mt-2 text-xl font-semibold leading-tight tracking-[-0.01em] text-foreground">{tr('Bạn nói, AI làm trong Zagi')}</h3>
       <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-        {tr('Mỗi thẻ là một việc có thật. Bấm để xem bạn hỏi gì, AI dùng công cụ nào của Deplao và kết quả ra sao.')}
+        {tr('Mỗi thẻ là một việc có thật. Bấm để xem bạn hỏi gì, AI dùng công cụ nào của Zagi và kết quả ra sao.')}
       </p>
 
       <Tabs value={slides[index].id} onValueChange={setCurrent} variant="pills" className="mt-5">
@@ -230,7 +230,7 @@ function ControlSection() {
     { icon: <LightningIcon className="size-[1.125rem]" />, title: tr('Thứ AI tạo ra đều tắt sẵn'), text: tr('Workflow AI dựng luôn tắt, chiến dịch AI soạn luôn là nháp. Bạn xem lại rồi mới bật.') },
     { icon: <FileTextIcon className="size-[1.125rem]" />, title: tr('Nhật ký và ngắt ngay'), text: tr('Tin AI gửi có chữ “AI gửi” cạnh giờ, mọi việc AI làm đều được ghi lại. Ngắt một AI hay tất cả chỉ với một nút.') },
     { icon: <EyeOffIcon className="size-[1.125rem]" />, title: tr('Hội thoại ẩn vẫn kín'), text: tr('Hội thoại Zalo bạn ẩn bằng mã PIN không hiện ra với AI.') },
-    { icon: <LockIcon className="size-[1.125rem]" />, title: tr('Nối thẳng trên máy này'), text: tr('AI nối vào Deplao qua 127.0.0.1, không mở ra Internet. Nội dung AI đọc được gửi tới nhà cung cấp AI bạn dùng.') },
+    { icon: <LockIcon className="size-[1.125rem]" />, title: tr('Nối thẳng trên máy này'), text: tr('AI nối vào Zagi qua 127.0.0.1, không mở ra Internet. Nội dung AI đọc được gửi tới nhà cung cấp AI bạn dùng.') },
   ];
   return (
     <section>
@@ -251,7 +251,7 @@ function ControlSection() {
 
 function StepsSection() {
   const steps = [
-    { title: tr('Bật MCP'), text: tr('Deplao mở một cổng cho AI ngay trên máy này.') },
+    { title: tr('Bật MCP'), text: tr('Zagi mở một cổng cho AI ngay trên máy này.') },
     { title: tr('Chọn AI và quyền'), text: tr('Claude, ChatGPT, Cursor… Mọi quyền bật sẵn, bỏ bớt thứ không cần.') },
     { title: tr('Cài vào AI rồi hỏi thử'), text: tr('Bấm cài một lần hoặc dán cấu hình. Sau đó hỏi AI như hỏi một nhân viên.') },
   ];

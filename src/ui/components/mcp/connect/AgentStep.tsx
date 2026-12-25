@@ -1,7 +1,7 @@
 /**
  * Step 1 of the connect dialog: "Bạn dùng AI nào?". A self-fitting grid of agent tiles (logo, name, small labels).
  * Agents found on this machine come first and say "Có trên máy"; agents that need an Internet address are listed
- * apart, greyed out, with "Sắp có". An agent found here whose config Deplao writes itself says "Một chạm" instead of
+ * apart, greyed out, with "Sắp có". An agent found here whose config Zagi writes itself says "Một chạm" instead of
  * "Dán lệnh" / "Dán cấu hình".
  */
 import React from 'react';
@@ -46,7 +46,7 @@ function AgentTile({ agent, selected, tabbable, detect, onSelect }: {
 }) {
   const disabled = !!agent.disabled;
   const badges: { key: string; label: string; variant: BadgeVariant }[] = [];
-  if (detect?.configured) badges.push({ key: 'configured', label: tr('Đã cài Deplao'), variant: 'success' });
+  if (detect?.configured) badges.push({ key: 'configured', label: tr('Đã cài Zagi'), variant: 'success' });
   else if (detect?.installed) badges.push({ key: 'installed', label: tr('Có trên máy'), variant: 'success' });
   // Found here, and writing its config file is this agent's main way in: one tap ("Ghi cấu hình"), nothing to paste.
   const writesConfig = hasConfigWriter(detect) && !detect.configError && writeConfigIsPrimary(agent.id);

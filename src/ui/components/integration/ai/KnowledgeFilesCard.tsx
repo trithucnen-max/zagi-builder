@@ -52,7 +52,7 @@ export function KnowledgeFilesCard({
       </h2>
       <div className="bg-card rounded-xl p-4 space-y-3">
         <p className="text-13 text-muted-foreground leading-relaxed">
-          {tr('Deplao đọc chữ trong file và gửi kèm cho trợ lý mỗi lần trả lời, không gửi file gốc. Hỗ trợ PDF, Word, Excel, TXT, CSV... (tối đa {{max}} ký tự mỗi file). File scan hoặc ảnh chụp không có chữ để đọc.', { max: maxLabel })}
+          {tr('Zagi đọc chữ trong file và gửi kèm cho trợ lý mỗi lần trả lời, không gửi file gốc. Hỗ trợ PDF, Word, Excel, TXT, CSV... (tối đa {{max}} ký tự mỗi file). File scan hoặc ảnh chụp không có chữ để đọc.', { max: maxLabel })}
         </p>
 
         {files.length > 0 && (

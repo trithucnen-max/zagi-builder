@@ -63,18 +63,18 @@ interface ChannelCopy {
 function channelCopy(channel: HistorySyncChannel): ChannelCopy {
   const checkpointAll = tr('Toàn bộ lịch sử của mọi hội thoại: lâu nhất, gửi nhiều yêu cầu nhất (dễ bị checkpoint nhất). Chỉ chọn khi thật sự cần.');
   const failedGeneric = (count: string) => tr('{{v1}} hội thoại chưa tải được, tải lại để thử tiếp.', { v1: count });
-  const autoOnReconnect = tr('Tin bị lỡ khi Deplao tắt hoặc mất mạng tự tải khi kết nối lại, không cần làm ở đây.');
+  const autoOnReconnect = tr('Tin bị lỡ khi Zagi tắt hoặc mất mạng tự tải khi kết nối lại, không cần làm ở đây.');
   switch (channel) {
     case 'facebook':
       return {
         intro: tr('Tải tin nhắn Messenger trong khoảng thời gian bạn chọn, cho mọi hội thoại có hoạt động trong khoảng đó. Tải lần lượt từng trang, không giới hạn số tin.'),
         notes: [
-          tr('Tin bị lỡ khi Deplao tắt hoặc mất mạng đã tự tải (tối đa 7 ngày), không cần làm ở đây.'),
+          tr('Tin bị lỡ khi Zagi tắt hoặc mất mạng đã tự tải (tối đa 7 ngày), không cần làm ở đây.'),
           tr('Tin đã có được bỏ qua; tin mẫu của Trang trước đây hiện rỗng được sửa lại.'),
-          tr('Hội thoại mã hoá đầu cuối không tải được tin cũ (Facebook không cho thiết bị mới đọc), chỉ có tin nhận khi Deplao đang chạy.'),
+          tr('Hội thoại mã hoá đầu cuối không tải được tin cũ (Facebook không cho thiết bị mới đọc), chỉ có tin nhận khi Zagi đang chạy.'),
         ],
         allHint: checkpointAll,
-        risk: trx('Tin mới và tin bị lỡ vẫn tự về, không cần tải. Tải lịch sử gửi nhiều yêu cầu tới Facebook: Deplao đã giãn nhịp như người dùng thật (nghỉ ngẫu nhiên giữa các trang, nghỉ dài sau 30-50 trang, tối đa khoảng 240 trang / giờ, tự dừng khi Facebook có dấu hiệu hạn chế) nhưng <0>vẫn có thể bị checkpoint</0> (Facebook đòi xác minh hoặc tạm khoá tài khoản). Chọn khoảng thời gian ngắn nhất đủ dùng.', { 0: <strong className="text-orange-300" /> }),
+        risk: trx('Tin mới và tin bị lỡ vẫn tự về, không cần tải. Tải lịch sử gửi nhiều yêu cầu tới Facebook: Zagi đã giãn nhịp như người dùng thật (nghỉ ngẫu nhiên giữa các trang, nghỉ dài sau 30-50 trang, tối đa khoảng 240 trang / giờ, tự dừng khi Facebook có dấu hiệu hạn chế) nhưng <0>vẫn có thể bị checkpoint</0> (Facebook đòi xác minh hoặc tạm khoá tài khoản). Chọn khoảng thời gian ngắn nhất đủ dùng.', { 0: <strong className="text-orange-300" /> }),
         failed: (count) => tr('{{v1}} hội thoại Facebook chưa trả lời, tải lại để thử tiếp.', { v1: count }),
         slowdown: tr('Facebook đang chậm, giãn thêm thời gian'),
       };
@@ -86,7 +86,7 @@ function channelCopy(channel: HistorySyncChannel): ChannelCopy {
           tr('Tin đã có được bỏ qua; chỗ còn thiếu do tự tải dừng sớm được lấp lại.'),
         ],
         allHint: checkpointAll,
-        risk: trx('Tin mới và tin bị lỡ vẫn tự về, không cần tải. Tải lịch sử gửi nhiều yêu cầu tới Instagram: Deplao đã giãn nhịp như người dùng thật và tự dừng khi Instagram có dấu hiệu hạn chế, nhưng <0>vẫn có thể bị checkpoint</0> (Instagram đòi xác minh hoặc tạm khoá tài khoản). Chọn khoảng thời gian ngắn nhất đủ dùng.', { 0: <strong className="text-orange-300" /> }),
+        risk: trx('Tin mới và tin bị lỡ vẫn tự về, không cần tải. Tải lịch sử gửi nhiều yêu cầu tới Instagram: Zagi đã giãn nhịp như người dùng thật và tự dừng khi Instagram có dấu hiệu hạn chế, nhưng <0>vẫn có thể bị checkpoint</0> (Instagram đòi xác minh hoặc tạm khoá tài khoản). Chọn khoảng thời gian ngắn nhất đủ dùng.', { 0: <strong className="text-orange-300" /> }),
         failed: failedGeneric,
         slowdown: tr('Instagram đang chậm, giãn thêm thời gian'),
       };
@@ -106,7 +106,7 @@ function channelCopy(channel: HistorySyncChannel): ChannelCopy {
       return {
         intro: tr('Xin điện thoại gửi tin nhắn cũ cho mọi hội thoại có tin trong khoảng thời gian bạn chọn, mỗi lần 50 tin, đến khi đủ khoảng đó. Mỗi hội thoại tối đa 5.000 tin.'),
         notes: [
-          tr('Tin bị lỡ khi Deplao tắt được WhatsApp gửi lại khi kết nối lại, không cần làm ở đây.'),
+          tr('Tin bị lỡ khi Zagi tắt được WhatsApp gửi lại khi kết nối lại, không cần làm ở đây.'),
           tr('Điện thoại phải bật và có mạng suốt lúc tải: tin cũ do điện thoại gửi, không phải máy chủ WhatsApp.'),
           tr('Tin đã có được bỏ qua.'),
         ],
@@ -265,7 +265,7 @@ export default function HistorySyncDialog({ accountId, accounts, onAccountChange
                 <p className="mt-1 truncate text-13 text-muted-foreground">{trx('Đang tải: {{currentThreadName}}', { currentThreadName: status.currentThreadName })}</p>
               )}
               {status.kind === 'catchup' && (
-                <p className="mt-1 text-13 text-muted-foreground">{tr('Tự tải tin bị lỡ khi Deplao tắt hoặc mất kết nối')}</p>
+                <p className="mt-1 text-13 text-muted-foreground">{tr('Tự tải tin bị lỡ khi Zagi tắt hoặc mất kết nối')}</p>
               )}
               {pausedMs > 0 && (
                 <p className="mt-1 text-13 text-muted-foreground">

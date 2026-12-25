@@ -1,5 +1,5 @@
 /**
- * PluginHub - the "Ứng dụng, API & Webhook" (Apps, API & Webhook) page (Tools → Apps, API & Webhook): everything that exposes Deplao to the outside, in one place.
+ * PluginHub - the "Ứng dụng, API & Webhook" (Apps, API & Webhook) page (Tools → Apps, API & Webhook): everything that exposes Zagi to the outside, in one place.
  *  - Apps (plugins): grid of installed apps, each tile has Open / On; click a tile → detail drawer (intro, settings, logs, uninstall);
  *    the "Phát triển ứng dụng" (App development) button (next to "Cài ứng dụng" (Install app)) opens a drawer: add dev folder, steps, API/SDK docs.
  *  - API (previously under Settings → API): server, remote access, API keys, logs, advanced settings.
@@ -160,7 +160,7 @@ export default function PluginHub() {
     },
     {
       id: 'api', icon: <KeyIcon />, title: 'API',
-      desc: tr('Cho website, phần mềm, n8n… đọc dữ liệu và gửi tin qua Deplao'),
+      desc: tr('Cho website, phần mềm, n8n… đọc dữ liệu và gửi tin qua Zagi'),
       meta: apiState
         ? <Badge size="sm" dot variant={apiState.running ? 'success' : 'default'}>{apiState.running ? tr('Đang chạy · {{port}}', { port: apiState.port }) : tr('Đang tắt')}</Badge>
         : null,

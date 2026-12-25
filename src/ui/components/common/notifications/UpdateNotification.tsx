@@ -76,12 +76,12 @@ function UpdateActions({ version }: { version: string }) {
           title={installing ? tr('Đang cài bản mới...') : tr('Đã tải xong, sẵn sàng cài đặt')}
         >
           {isMac ? (
-            // macOS gives the update up when it finds Deplao running at the moment it swaps the app
+            // macOS gives the update up when it finds Zagi running at the moment it swaps the app
             <>
-              <p>{tr('Deplao sẽ đóng khoảng một phút rồi tự mở lại. Trong lúc đó đừng tự mở Deplao, nếu không bản mới sẽ không cài được.')}</p>
-              <p>{tr('Khi mở lại, macOS có thể hỏi mật khẩu của máy Mac để Deplao đọc dữ liệu đã mã hoá. Nhập mật khẩu rồi bấm "Luôn cho phép" (Always Allow).')}</p>
+              <p>{tr('Zagi sẽ đóng khoảng một phút rồi tự mở lại. Trong lúc đó đừng tự mở Zagi, nếu không bản mới sẽ không cài được.')}</p>
+              <p>{tr('Khi mở lại, macOS có thể hỏi mật khẩu của máy Mac để Zagi đọc dữ liệu đã mã hoá. Nhập mật khẩu rồi bấm "Luôn cho phép" (Always Allow).')}</p>
             </>
-          ) : <p>{tr('Deplao sẽ đóng khoảng một phút rồi tự mở lại.')}</p>}
+          ) : <p>{tr('Zagi sẽ đóng khoảng một phút rồi tự mở lại.')}</p>}
         </StatusText>
         <div className="flex flex-wrap justify-end gap-3">
           {installing ? null : <Button variant="secondary" onClick={dismiss}>{tr('Để sau')}</Button>}
@@ -103,7 +103,7 @@ function UpdateActions({ version }: { version: string }) {
         <StatusText
           icon={<AlertIcon className="size-5 text-destructive" />}
           title={error?.reason === 'read-only'
-            ? tr('Deplao đang chạy từ tệp .dmg hoặc thư mục Tải về nên không tự cập nhật được. Hãy kéo Deplao vào thư mục Ứng dụng (Applications), mở lại từ đó rồi cập nhật.')
+            ? tr('Zagi đang chạy từ tệp .dmg hoặc thư mục Tải về nên không tự cập nhật được. Hãy kéo Zagi vào thư mục Ứng dụng (Applications), mở lại từ đó rồi cập nhật.')
             : tr('Chưa cập nhật được. Bạn có thể thử lại, hoặc tải bản mới về cài tay.')}
         >
           {error?.message && !error.reason ? <p className="max-h-20 overflow-y-auto break-words">{error.message}</p> : null}

@@ -33,7 +33,7 @@ function formatDuration(ms: number): string {
 }
 
 function micErrorText(name: string | null): string {
-    if (name === 'NotAllowedError' || name === 'SecurityError') return tr('Deplao chưa được phép dùng micro');
+    if (name === 'NotAllowedError' || name === 'SecurityError') return tr('Zagi chưa được phép dùng micro');
     if (name === 'NotFoundError' || name === 'OverconstrainedError') return tr('Không tìm thấy micro');
     if (name === 'NotReadableError' || name === 'AbortError') return tr('Micro đang bận hoặc không phản hồi');
     if (name === AUDIO_SETUP_ERROR) return tr('Không khởi động được âm thanh cuộc gọi');
@@ -41,7 +41,7 @@ function micErrorText(name: string | null): string {
 }
 
 function cameraErrorText(name: string): string {
-    if (name === 'NotAllowedError' || name === 'SecurityError') return tr('Deplao chưa được phép dùng camera');
+    if (name === 'NotAllowedError' || name === 'SecurityError') return tr('Zagi chưa được phép dùng camera');
     if (name === 'NotFoundError' || name === 'OverconstrainedError') return tr('Không tìm thấy camera');
     if (name === 'NotReadableError' || name === 'AbortError') return tr('Camera đang bị ứng dụng khác dùng');
     return tr('Không mở được camera');

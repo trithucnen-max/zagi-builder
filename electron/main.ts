@@ -14,6 +14,7 @@ import { registerDatabaseIpc } from './ipc/database/databaseIpc';
 import { registerFileIpc } from './ipc/file/fileIpc';
 import { registerCRMIpc } from './ipc/crm/crmIpc';
 import { registerLicenseIpc } from './ipc/license/licenseIpc';
+import TelemetryService from '../src/services/telemetry/TelemetryService';
 import { registerWorkflowIpc } from './ipc/workflow/workflowIpc';
 import { registerIntegrationIpc } from './ipc/integrations/integrationIpc';
 import { registerMapsIpc } from './ipc/maps/mapsIpc';
@@ -1782,6 +1783,7 @@ app.whenReady().then(async () => {
   registerFileIpc();
   registerCRMIpc();
   registerLicenseIpc();
+  TelemetryService.init(app.getPath('userData'));
   registerWorkflowIpc();
   registerIntegrationIpc();
   registerMapsIpc();

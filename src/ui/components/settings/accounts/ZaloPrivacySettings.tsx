@@ -1,5 +1,5 @@
 /**
- * Settings → Accounts → the "Quyền riêng tư Zalo" (Zalo privacy) section on a Zalo account's page (ZL-02, Deplao SRS): reads getSettings every
+ * Settings → Accounts → the "Quyền riêng tư Zalo" (Zalo privacy) section on a Zalo account's page (ZL-02, Zagi SRS): reads getSettings every
  * time the account opens, changes each item with updateSettings, then reads back to confirm (the two camelCase keys of zca-js are not yet verified on a
  * real account). Switching to "Chỉ bạn bè" (Friends only) under Messaging / Calls needs confirmation, because non-friends can no longer reach the user.
  * `deferMs` waits before the first read, so moving fast through the accounts only asks Zalo for the one that stays open.

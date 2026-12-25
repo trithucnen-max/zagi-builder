@@ -198,7 +198,7 @@ export default function BulkImportGroupsModal({ pageId, onClose, onImported }: B
       useAppStore.getState().showNotification(tr('Không tìm thấy tài khoản Zalo đang đăng nhập'), 'warning');
       return;
     }
-    // Counting members of each group = scanning through the Deplao server (sends the Zalo cookie) → ask consent once for the whole import run
+    // Counting members of each group = scanning through the Zagi server (sends the Zalo cookie) → ask consent once for the whole import run
     if (!(await ensureHiddenScanConsent({ accountName: acc.full_name || acc.zalo_id }))) return;
 
     setStep('importing');

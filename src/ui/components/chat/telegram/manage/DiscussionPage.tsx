@@ -24,7 +24,7 @@ export default function DiscussionPage({ view, hidden, onBack }: ManagePageProps
     if (res?.needsHistory && group) {
       const ok = await showConfirm({
         title: tr('Cho thành viên mới xem tin cũ?'),
-        message: tr('Nhóm "{{title}}" đang ẩn tin cũ với thành viên mới. Nhóm thảo luận phải cho xem, Deplao sẽ bật rồi gắn nhóm vào kênh.', { title: group.title }),
+        message: tr('Nhóm "{{title}}" đang ẩn tin cũ với thành viên mới. Nhóm thảo luận phải cho xem, Zagi sẽ bật rồi gắn nhóm vào kênh.', { title: group.title }),
         confirmText: tr('Bật và gắn nhóm'),
         variant: 'info',
       });

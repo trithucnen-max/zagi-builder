@@ -1,6 +1,6 @@
 /**
  * Messenger does not let the account reply (contacts.fb_cannot_reply): "blocked" = the account blocked the person's
- * messages on Messenger (or from Deplao), with an Unblock button; any other reason only says why replies fail.
+ * messages on Messenger (or from Zagi), with an Unblock button; any other reason only says why replies fail.
  */
 import React from 'react';
 import { Spinner } from '@/components/common/PageLoading';
@@ -47,7 +47,7 @@ export default function FacebookBlockedBar({ accountId, threadId, reason }: {
           {blocked ? tr('Bạn đã chặn tin nhắn của người này trên Messenger') : tr('Messenger không cho trả lời cuộc trò chuyện này')}
         </p>
         <p className="text-xs text-muted-foreground truncate">
-          {blocked ? tr('Bỏ chặn để nhắn tin lại') : tr('Tin gửi từ Deplao sẽ không tới người nhận')}
+          {blocked ? tr('Bỏ chặn để nhắn tin lại') : tr('Tin gửi từ Zagi sẽ không tới người nhận')}
         </p>
       </div>
       {blocked && (

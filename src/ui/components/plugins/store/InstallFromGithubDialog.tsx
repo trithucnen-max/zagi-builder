@@ -37,7 +37,7 @@ export default function InstallFromGithubDialog({ onClose }: { onClose: () => vo
       <form onSubmit={submit} noValidate>
         <DialogHeader><DialogTitle>{tr('Cài từ link GitHub')}</DialogTitle></DialogHeader>
         <DialogBody>
-          <FormField label={tr('Link GitHub của ứng dụng')} hint={tr('Deplao tải gói .zip của bản phát hành mới nhất')} error={error}>
+          <FormField label={tr('Link GitHub của ứng dụng')} hint={tr('Zagi tải gói .zip của bản phát hành mới nhất')} error={error}>
             <Input
               autoFocus
               value={value}

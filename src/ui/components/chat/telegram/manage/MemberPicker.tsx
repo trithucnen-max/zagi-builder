@@ -1,5 +1,5 @@
 /**
- * Picks one member of the group: search and pages come from the people Deplao has stored (a group can have tens of thousands). An empty
+ * Picks one member of the group: search and pages come from the people Zagi has stored (a group can have tens of thousands). An empty
  * store is filled from Telegram once.
  */
 import React, { useEffect, useState } from 'react';

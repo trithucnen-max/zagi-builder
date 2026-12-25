@@ -16,7 +16,7 @@ export function DonateCoffeePanel() {
         <div>
           <h3 className="text-foreground font-bold text-base">{tr('Donate & Ủng hộ')}</h3>
           <p className="text-muted-foreground text-xs mt-0.5 leading-relaxed">
-            {trx('Dự án phát triển bởi <0>Deplao</0> với mục tiêu mang công cụ all-in-one tất cả mọi thứ người dùng cần để quản lý và marketing trên Zalo, Facebook, Telegram, WhatsApp, Instagram đến mọi cá nhân và doanh nghiệp nhỏ hoàn toàn <1>miễn phí</1>. Mỗi ly cà phê của bạn giúp tụi mình có thêm token AI, duy trì server và phát triển tính năng mới.', { 0: <strong className="text-foreground" />, 1: <strong className="text-success" /> })}
+            {trx('Dự án phát triển bởi <0>Zagi</0> với mục tiêu mang công cụ all-in-one tất cả mọi thứ người dùng cần để quản lý và marketing trên Zalo, Facebook, Telegram, WhatsApp, Instagram đến mọi cá nhân và doanh nghiệp nhỏ hoàn toàn <1>miễn phí</1>. Mỗi ly cà phê của bạn giúp tụi mình có thêm token AI, duy trì server và phát triển tính năng mới.', { 0: <strong className="text-foreground" />, 1: <strong className="text-success" /> })}
           </p>
         </div>
       </div>
@@ -29,7 +29,7 @@ export function DonateCoffeePanel() {
         <div className="flex justify-center mt-3">
           <img
             src={qrCodeImg}
-            alt={tr('Mã QR chuyển khoản ủng hộ Deplao')}
+            alt={tr('Mã QR chuyển khoản ủng hộ Zagi')}
             className="w-60 rounded-2xl border border-border object-contain select-none"
           />
         </div>
@@ -39,7 +39,7 @@ export function DonateCoffeePanel() {
       <Card>
         <SectionTitle>{trx('<0/> Nhận dự án - Team nhận làm phần mềm theo yêu cầu', { 0: <FolderIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Ngoài Deplao, team còn nhận phát triển phần mềm theo yêu cầu riêng (custom software development). Nếu bạn cần một công cụ quản lý, tự động hoá hoặc bất cứ giải pháp công nghệ nào, đừng ngần ngại liên hệ!')}
+          {tr('Ngoài Zagi, team còn nhận phát triển phần mềm theo yêu cầu riêng (custom software development). Nếu bạn cần một công cụ quản lý, tự động hoá hoặc bất cứ giải pháp công nghệ nào, đừng ngần ngại liên hệ!')}
         </Paragraph>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-1">
           {[

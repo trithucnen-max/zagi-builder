@@ -1,5 +1,5 @@
 /**
- * "Deplao × Ship Nhanh" block under the Ship Nhanh action list of the quick panel: what it is, the carriers, what it does.
+ * "Zagi × Ship Nhanh" block under the Ship Nhanh action list of the quick panel: what it is, the carriers, what it does.
  * Flat text and white logo tiles (no brand colours); the ship.nhanh.vn link opens in the OS browser.
  */
 import React from 'react';
@@ -63,7 +63,7 @@ export interface ShipNhanhIntroProps {
 export default function ShipNhanhIntro({ className, onConnect }: ShipNhanhIntroProps) {
   return (
     <section className={cn('rounded-xl border border-border bg-card/40 px-3 py-3', className)}>
-      <h4 className="text-sm font-semibold text-foreground">{tr('Deplao × Ship Nhanh')}</h4>
+      <h4 className="text-sm font-semibold text-foreground">{tr('Zagi × Ship Nhanh')}</h4>
       <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
         {trx('Phần mềm giao hàng của Nhanh.vn, <0>miễn phí sử dụng</0>: một tài khoản, gửi qua nhiều hãng.', { 0: <span className="font-medium text-foreground" /> })}
       </p>

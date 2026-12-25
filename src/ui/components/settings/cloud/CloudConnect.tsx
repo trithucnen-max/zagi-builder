@@ -148,7 +148,7 @@ export function ConnectForm({ onConnected, initialAccountId = '', onCancel }: Co
         <Step
           n={3}
           title={tr('Kết nối')}
-          description={tr('Deplao kiểm tra token, đọc danh sách tên miền và thử quyền của từng tính năng. Token lưu mã hoá trên máy này.')}
+          description={tr('Zagi kiểm tra token, đọc danh sách tên miền và thử quyền của từng tính năng. Token lưu mã hoá trên máy này.')}
         >
           <div className="flex flex-wrap items-center gap-2">
             <Button type="submit" loading={busy === 'connect'}>{tr('Kết nối')}</Button>
@@ -201,7 +201,7 @@ export function ConnectCard({ title = tr('Kết nối Cloudflare'), className, .
         <div className="min-w-0">
           <p className="text-sm font-semibold text-foreground">{title}</p>
           <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-            {tr('Dùng tài khoản Cloudflare của bạn. Deplao chỉ tạo tunnel, tên miền con và bucket có tên deplao-… (ứng dụng được cấp quyền chỉ tạo Worker, D1 mang tên của ứng dụng); dữ liệu đã có trên Cloudflare không bị đụng tới.')}
+            {tr('Dùng tài khoản Cloudflare của bạn. Zagi chỉ tạo tunnel, tên miền con và bucket có tên deplao-… (ứng dụng được cấp quyền chỉ tạo Worker, D1 mang tên của ứng dụng); dữ liệu đã có trên Cloudflare không bị đụng tới.')}
           </p>
         </div>
       </div>

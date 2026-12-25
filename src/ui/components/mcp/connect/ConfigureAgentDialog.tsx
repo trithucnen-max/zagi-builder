@@ -1,5 +1,5 @@
 /**
- * "Ghi cấu hình vào <agent>?": the confirmation before Deplao edits a file that belongs to another program. It names the file,
+ * "Ghi cấu hình vào <agent>?": the confirmation before Zagi edits a file that belongs to another program. It names the file,
  * says the old one is kept as <name>.deplao-backup and that only the "deplao" entry is added (or replaced), and tells the person
  * to restart the agent. While it writes the button keeps its text and shows a spinner; a failure stays in the dialog, with the
  * way out (paste the config by hand, the steps are on the page behind).
@@ -44,8 +44,8 @@ export function ConfigureAgentDialogView({ open, agent, detect, saving, error, o
         <div className="flex flex-col gap-3">
           <p className="text-sm text-foreground">
             {configured
-              ? tr('Tệp cấu hình của {{name}} đã có mục "deplao". Deplao thay mục đó bằng token mới, các mục khác giữ nguyên.', { name: agent.name })
-              : tr('Deplao thêm mục "deplao" vào tệp cấu hình của {{name}}, các mục khác giữ nguyên.', { name: agent.name })}
+              ? tr('Tệp cấu hình của {{name}} đã có mục "deplao". Zagi thay mục đó bằng token mới, các mục khác giữ nguyên.', { name: agent.name })
+              : tr('Zagi thêm mục "deplao" vào tệp cấu hình của {{name}}, các mục khác giữ nguyên.', { name: agent.name })}
           </p>
           {file && (
             <code className="block break-all rounded-lg bg-muted px-3 py-2 font-mono text-13 text-foreground" title={file}>{file}</code>

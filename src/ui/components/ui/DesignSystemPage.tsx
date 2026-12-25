@@ -1,5 +1,5 @@
 /**
- * DesignSystemPage: gallery of the Deplao UI kit. Shows the tokens and every component in each state,
+ * DesignSystemPage: gallery of the Zagi UI kit. Shows the tokens and every component in each state,
  * in both themes. Does not depend on store/electronAPI; mounted in Settings → Appearance →
  * "Hệ thống giao diện" and the ds-preview harness. Keep it in step with README.md when an API changes.
  */
@@ -263,7 +263,7 @@ export function DesignSystemPage() {
                 <Input id="ds-sm" controlSize="sm" placeholder={tr('Tìm trong bảng')} />
               </FormField>
               <FormField label={tr('Cỡ vừa (md)')} htmlFor="ds-md" required hint={tr('Tên này hiện với khách hàng.')}>
-                <Input id="ds-md" placeholder={tr('VD: Deplao Support')} defaultValue="Deplao Support" />
+                <Input id="ds-md" placeholder={tr('VD: Zagi Support')} defaultValue="Zagi Support" />
               </FormField>
               <FormField label={tr('Cỡ lớn (lg)')} htmlFor="ds-lg">
                 <Input id="ds-lg" controlSize="lg" placeholder={tr('Email đăng nhập')} />

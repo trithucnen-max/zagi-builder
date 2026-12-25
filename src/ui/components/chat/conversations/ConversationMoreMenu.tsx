@@ -262,7 +262,7 @@ export default function ConversationMoreMenu({
           </div>
         )}
 
-        {/* Has notes: conversations with a note saved in Deplao, optionally by when the notes were written */}
+        {/* Has notes: conversations with a note saved in Zagi, optionally by when the notes were written */}
         <NotesFilterMenuItem value={notesFilter} onChange={onNotesFilterChange} onDone={onClose} />
 
         {/* Has appointments: conversations linked to an ERP calendar event */}

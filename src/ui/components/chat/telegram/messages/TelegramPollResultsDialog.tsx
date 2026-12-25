@@ -31,7 +31,7 @@ export default function TelegramPollResultsDialog({
   options: PollResultsOption[];
   total: number;
   quiz: boolean;
-  /** Names and pictures Deplao already has (contacts, group members), used when Telegram's answer has no picture. */
+  /** Names and pictures Zagi already has (contacts, group members), used when Telegram's answer has no picture. */
   getPerson?: (id: string) => PollPerson;
 }) {
   const [byOption, setByOption] = React.useState<Record<string, OptionVoters>>({});

@@ -3,7 +3,7 @@
  *
  * Adding a section later is one entry in SHIP_CENTER_SECTIONS: the frame draws the tab, hands the section a
  * ShipCenterContext (page filter, appOrderId / orderCode, group, openSection) and shows nothing for a section it does not have.
- * "Đối soát" is not a section: it opens ship.nhanh.vn in the OS browser (Deplao holds no money).
+ * "Đối soát" is not a section: it opens ship.nhanh.vn in the OS browser (Zagi holds no money).
  */
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/cn';
@@ -225,7 +225,7 @@ export default function ShipCenter({
             action={<Button variant="outline" size="sm" onClick={handleGuide}>{tr('Hướng dẫn')}</Button>}
             className="max-w-md"
           >
-            {tr('Liên hệ Deplao để mở lại kết nối. Dữ liệu đơn đã tạo vẫn được giữ.')}
+            {tr('Liên hệ Zagi để mở lại kết nối. Dữ liệu đơn đã tạo vẫn được giữ.')}
           </Notice>
         </div>
       ) : (
@@ -240,7 +240,7 @@ export default function ShipCenter({
             </div>
           ) : null}
 
-          {/* Section tabs; "Đối soát" opens the Nhanh Ship website, Deplao keeps no money. */}
+          {/* Section tabs; "Đối soát" opens the Nhanh Ship website, Zagi keeps no money. */}
           <div className="flex flex-shrink-0 flex-wrap items-center gap-x-1 gap-y-1 border-b border-border px-4 py-2" role="tablist">
             {WORK_SECTIONS.map(renderTab)}
             <div className="mx-1 h-5 w-px flex-shrink-0 bg-border" aria-hidden="true" />

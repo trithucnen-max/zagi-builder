@@ -34,7 +34,7 @@ export function HistorySyncPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Đồng bộ tin nhắn cũ - Khi nào cần?', { 0: <RefreshIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Tin nhắn mới tự về Deplao khi app đang chạy, không cần làm gì thêm. Chỉ khi cần xem lại tin nhắn cũ chưa có trong app (ví dụ tin từ trước khi bạn đăng nhập tài khoản vào Deplao) mới dùng tính năng đồng bộ — mỗi kênh một cách:')}
+          {tr('Tin nhắn mới tự về Zagi khi app đang chạy, không cần làm gì thêm. Chỉ khi cần xem lại tin nhắn cũ chưa có trong app (ví dụ tin từ trước khi bạn đăng nhập tài khoản vào Zagi) mới dùng tính năng đồng bộ — mỗi kênh một cách:')}
         </Paragraph>
         <BulletList items={[
           tr('{{v1}} nút {{v2}} mở {{v3}}: lấy lịch sử từ Zalo trên điện thoại.', { v1: b('Zalo:'), v2: b(tr('Tải tin nhắn cũ')), v3: b(tr('Đồng bộ tin nhắn từ điện thoại')) }),
@@ -92,13 +92,13 @@ export function HistorySyncPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Facebook, Telegram, Instagram, WhatsApp - Tin bị lỡ và tin nhắn cũ', { 0: <HistoryIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Tin đến lúc Deplao tắt, máy ngủ hoặc mất mạng tự tải khi kết nối lại, không cần bấm gì: Facebook tối đa 7 ngày, Telegram và Instagram tải tiếp từ chỗ dừng, WhatsApp do máy chủ gửi lại.')}
+          {tr('Tin đến lúc Zagi tắt, máy ngủ hoặc mất mạng tự tải khi kết nối lại, không cần bấm gì: Facebook tối đa 7 ngày, Telegram và Instagram tải tiếp từ chỗ dừng, WhatsApp do máy chủ gửi lại.')}
         </Paragraph>
         <Paragraph>
           {tr('Cần tin cũ hơn thì dùng "Tải tin nhắn cũ": tải mọi hội thoại có hoạt động trong khoảng thời gian bạn chọn, từng trang tới hết khoảng, chạy nền và huỷ được.')}
         </Paragraph>
         <Callout tone="warning" icon={<AlertIcon className="w-4 h-4" />} title={tr('Không cần tin nhắn cũ thì đừng tải')}>
-          {trx('Tin mới và tin bị lỡ vẫn tự về, không cần tải. Tải lịch sử gửi nhiều yêu cầu tới Facebook: Deplao đã giãn nhịp như người dùng thật (nghỉ ngẫu nhiên giữa các trang, nghỉ dài sau 30-50 trang, tối đa khoảng 240 trang / giờ, tự dừng khi Facebook có dấu hiệu hạn chế) nhưng <0>vẫn có thể bị checkpoint</0> (Facebook đòi xác minh hoặc tạm khoá tài khoản). Chọn khoảng thời gian ngắn nhất đủ dùng.', { 0: <strong className="text-foreground" /> })}
+          {trx('Tin mới và tin bị lỡ vẫn tự về, không cần tải. Tải lịch sử gửi nhiều yêu cầu tới Facebook: Zagi đã giãn nhịp như người dùng thật (nghỉ ngẫu nhiên giữa các trang, nghỉ dài sau 30-50 trang, tối đa khoảng 240 trang / giờ, tự dừng khi Facebook có dấu hiệu hạn chế) nhưng <0>vẫn có thể bị checkpoint</0> (Facebook đòi xác minh hoặc tạm khoá tài khoản). Chọn khoảng thời gian ngắn nhất đủ dùng.', { 0: <strong className="text-foreground" /> })}
         </Callout>
         <StepList steps={[
           {

@@ -38,7 +38,7 @@ export function IntegrationShippingPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Ship Nhanh.vn - giao hàng nhiều hãng, miễn phí', { 0: <BrandLogo brand="ship-nhanh" size={20} className="inline-block align-middle" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Ship Nhanh là dịch vụ giao hàng của Nhanh.vn, miễn phí và giao qua nhiều hãng (SPX Express, GHN, J&T Express, Viettel Post...). Deplao kết nối bằng tài khoản Ship Nhanh của shop qua máy chủ Deplao, không phải dán khoá API.')}
+          {tr('Ship Nhanh là dịch vụ giao hàng của Nhanh.vn, miễn phí và giao qua nhiều hãng (SPX Express, GHN, J&T Express, Viettel Post...). Zagi kết nối bằng tài khoản Ship Nhanh của shop qua máy chủ Zagi, không phải dán khoá API.')}
         </Paragraph>
         <Tip>
           {tr('Kết nối một lần trên máy chủ shop: máy nhân viên dùng chung kết nối đó và chỉ thấy page được giao.')}
@@ -59,11 +59,11 @@ export function IntegrationShippingPanel() {
         <SectionTitle>{trx('<0/> Cách kết nối', { 0: <WrenchIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <StepList steps={[
           { title: tr('Mở Công cụ → Tích hợp'), desc: tr('Nhóm <strong class="text-foreground">Vận chuyển</strong> → thẻ <strong class="text-foreground">Ship Nhanh.vn</strong> → bấm <strong class="text-foreground">Kết nối Ship Nhanh</strong>.') },
-          { title: tr('Đăng nhập và cấp quyền'), desc: tr('Cửa sổ ship.nhanh.vn mở ra, đăng nhập bằng tài khoản Giám đốc rồi bấm đồng ý. Xong là Deplao tự kết nối, không cần quay lại trang này.') },
+          { title: tr('Đăng nhập và cấp quyền'), desc: tr('Cửa sổ ship.nhanh.vn mở ra, đăng nhập bằng tài khoản Giám đốc rồi bấm đồng ý. Xong là Zagi tự kết nối, không cần quay lại trang này.') },
           { title: tr('Gắn page chat'), desc: tr('Trong Trung tâm Ship Nhanh → <strong class="text-foreground">Cài đặt</strong>, gắn từng page (tài khoản chat) với Ship Nhanh. Sang tab <strong class="text-foreground">Kho lấy hàng</strong> để thêm kho và gắn một kho cho một hoặc nhiều page; mỗi page dùng kho đã gắn khi tạo đơn. Kho khai tên, số điện thoại và địa chỉ 3 cấp Tỉnh / Quận / Phường; ô có dấu * là bắt buộc.') },
         ]} />
         <Paragraph>
-          {tr('Token của Ship Nhanh có hạn; khi hết hạn Deplao báo trong Trung tâm và cho bấm Kết nối lại, không phải làm lại 3 bước chuẩn bị.')}
+          {tr('Token của Ship Nhanh có hạn; khi hết hạn Zagi báo trong Trung tâm và cho bấm Kết nối lại, không phải làm lại 3 bước chuẩn bị.')}
         </Paragraph>
       </Card>
 
@@ -74,7 +74,7 @@ export function IntegrationShippingPanel() {
         </Paragraph>
         <BulletList items={[
           tr('Đủ mục như ship.nhanh.vn: <strong class="text-foreground">Tổng quan, Vận đơn, Tạo vận đơn, Tra cước, Khiếu nại, Chăm sóc tự động, Cài đặt</strong>. Vận đơn lọc theo trạng thái, page, hãng, nhân viên, ngày.'),
-          tr('Đơn cập nhật <strong class="text-foreground">realtime</strong> qua máy chủ Deplao; thông báo trong app (và trên máy tính nếu bật) khi đơn đổi trạng thái.'),
+          tr('Đơn cập nhật <strong class="text-foreground">realtime</strong> qua máy chủ Zagi; thông báo trong app (và trên máy tính nếu bật) khi đơn đổi trạng thái.'),
           tr('Chỉ hiện đơn tạo qua Deplao. Đơn tạo trên ship.nhanh.vn xem tại đó; cuối danh sách Vận đơn có ghi rõ.'),
         ]} />
       </Card>
@@ -94,7 +94,7 @@ export function IntegrationShippingPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Tiền và vận hành', { 0: <DollarIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('COD, cước, đối soát và khiếu nại về tiền là việc giữa shop và Ship Nhanh; Deplao không giữ tiền. Mục Đối soát trong Trung tâm mở thẳng ship.nhanh.vn.')}
+          {tr('COD, cước, đối soát và khiếu nại về tiền là việc giữa shop và Ship Nhanh; Zagi không giữ tiền. Mục Đối soát trong Trung tâm mở thẳng ship.nhanh.vn.')}
         </Paragraph>
         <WebLink label={tr('Hỗ trợ Ship Nhanh')} />
       </Card>

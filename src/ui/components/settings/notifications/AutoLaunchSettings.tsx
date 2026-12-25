@@ -1,5 +1,5 @@
 /**
- * Settings → Notifications → Start with the machine: opens Deplao when the machine boots (on by default) so no message is missed after a reboot;
+ * Settings → Notifications → Start with the machine: opens Zagi when the machine boots (on by default) so no message is missed after a reboot;
  * the window opens like a normal start, or stays in the tray when "Chạy ngầm ở khay" is on (off by default). Saved per machine, handled in main
  * (src/utils/startup/autoLaunch.ts).
  */
@@ -12,9 +12,9 @@ import { tr } from '../../../../shared/i18n';
 
 /** The OS is blocking the auto-start entry: this shows where to turn it back on. */
 export function autoLaunchBlockedHint(platform: string): string {
-  if (platform === 'win32') return tr('Windows đang tắt Deplao ở Task Manager → Ứng dụng khởi động. Tắt rồi bật lại công tắc trên để mở lại.');
+  if (platform === 'win32') return tr('Windows đang tắt Zagi ở Task Manager → Ứng dụng khởi động. Tắt rồi bật lại công tắc trên để mở lại.');
   if (platform === 'darwin') return tr('macOS cần cho phép: Cài đặt hệ thống → Chung → Mục đăng nhập → bật Deplao.');
-  return tr('Hệ điều hành đang tắt Deplao trong Ứng dụng khởi động. Tắt rồi bật lại công tắc trên để mở lại.');
+  return tr('Hệ điều hành đang tắt Zagi trong Ứng dụng khởi động. Tắt rồi bật lại công tắc trên để mở lại.');
 }
 
 export default function AutoLaunchSettings() {
@@ -56,11 +56,11 @@ export default function AutoLaunchSettings() {
   return (
     <SettingsSection title={tr('Khởi động cùng máy')}>
       <SettingsRow
-        title={tr('Tự mở Deplao khi bật máy')}
+        title={tr('Tự mở Zagi khi bật máy')}
         description={tr('Không lỡ tin nhắn sau khi khởi động lại máy.')}
         control={(
           <Switch
-            aria-label={tr('Tự mở Deplao khi bật máy')}
+            aria-label={tr('Tự mở Zagi khi bật máy')}
             checked={status.enabled}
             disabled={locked}
             onCheckedChange={(on) => void update({ enabled: on })}

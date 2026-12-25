@@ -10,7 +10,7 @@ import {
 
 // ─── NoteViewModal ────────────────────────────────────────────────────────────
 /**
- * Zalo group note (the group board, every member sees it): view a pinned note, create or edit one. Notes kept only in Deplao
+ * Zalo group note (the group board, every member sees it): view a pinned note, create or edit one. Notes kept only in Zagi
  * live in the conversation notes panel (components/chat/notes).
  */
 export function NoteViewModal({ topicId, initialTitle, groupId, onClose, onNotePinned, creatorName, createTime, activeAccountId: activeAccountIdProp }: {

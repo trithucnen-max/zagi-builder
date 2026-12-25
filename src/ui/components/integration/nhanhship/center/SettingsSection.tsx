@@ -78,7 +78,7 @@ export default function SettingsSection({ ctx }: ShipCenterSectionProps) {
           hint={state.realtime === 'live'
             ? tr('Đơn đổi trạng thái ngay khi hãng báo')
             : state.realtime === 'polling'
-              ? tr('Deplao kiểm tra trạng thái mỗi phút')
+              ? tr('Zagi kiểm tra trạng thái mỗi phút')
               : tr('Không nhận cập nhật cho tới khi kết nối lại')}
         />
       </div>
@@ -111,7 +111,7 @@ export default function SettingsSection({ ctx }: ShipCenterSectionProps) {
             <CardHeader>
               <CardTitle>{tr('Đối soát')}</CardTitle>
               <CardDescription>
-                {tr('Tiền COD, cước và đối soát làm trực tiếp với Ship Nhanh trên ship.nhanh.vn. Deplao không giữ tiền.')}
+                {tr('Tiền COD, cước và đối soát làm trực tiếp với Ship Nhanh trên ship.nhanh.vn. Zagi không giữ tiền.')}
               </CardDescription>
             </CardHeader>
             <CardContent>

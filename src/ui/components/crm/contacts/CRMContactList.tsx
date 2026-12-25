@@ -147,7 +147,7 @@ interface CRMContactListProps {
   onImportPhones?: () => void;
 }
 
-/** Label filter: Deplao and Zalo labels in one list (tabs Tất cả / Deplao / Zalo, same names merged). */
+/** Label filter: Zagi and Zalo labels in one list (tabs Tất cả / Zagi / Zalo, same names merged). */
 function LabelFilterDropdown({ allLabels, filterLabelIds, filterLocalLabelIds, onChange, localLabels, supportsZaloLabels }: {
   allLabels: LabelData[];
   filterLabelIds: number[];

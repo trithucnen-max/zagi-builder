@@ -1,5 +1,5 @@
 /**
- * Encrypted Messenger chat whose older messages Deplao cannot load yet: offers to unlock them with the Messenger PIN
+ * Encrypted Messenger chat whose older messages Zagi cannot load yet: offers to unlock them with the Messenger PIN
  * (the PIN goes to the bridge for one recovery call and is never stored). Shown after loading older messages stopped
  * with "E2EE" for this conversation (facebook/chatWindow.ts fires FB_ENCRYPTED_HISTORY_LOCKED).
  */
@@ -78,7 +78,7 @@ export default function FacebookEncryptedHistoryBar({ accountId, threadId }: { a
       {open && (
         <form onSubmit={submit} className="flex flex-col gap-2 pl-10">
           <p className="text-xs text-muted-foreground">
-            {tr('Mã PIN là mã bạn đặt cho tin nhắn mã hoá trên Messenger. Deplao không lưu mã này. Nhập sai nhiều lần có thể bị Messenger khoá.')}
+            {tr('Mã PIN là mã bạn đặt cho tin nhắn mã hoá trên Messenger. Zagi không lưu mã này. Nhập sai nhiều lần có thể bị Messenger khoá.')}
           </p>
           <div className="flex items-center gap-2">
             <Input

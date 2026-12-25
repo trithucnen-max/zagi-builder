@@ -74,7 +74,7 @@ export default function StoreAppDetail({ app, onClose }: { app: StoreApp; onClos
             </section>
           )}
 
-          <p className="text-xs text-subtle-foreground">{tr('Tải từ GitHub. Trước khi cài, Deplao cho bạn xem quyền ứng dụng xin.')}</p>
+          <p className="text-xs text-subtle-foreground">{tr('Tải từ GitHub. Trước khi cài, Zagi cho bạn xem quyền ứng dụng xin.')}</p>
         </div>
       </aside>
     </div>

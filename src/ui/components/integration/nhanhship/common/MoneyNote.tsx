@@ -6,7 +6,7 @@ import { tr } from '../../../../../shared/i18n';
 import { trx } from '@/lib/i18n/trx';
 
 /**
- * Money belongs to Nhanh Ship: Deplao never holds COD, fees or payouts.
+ * Money belongs to Nhanh Ship: Zagi never holds COD, fees or payouts.
  * One line with the support link, shown on every connection screen.
  */
 export default function MoneyNote({ className }: { className?: string }) {

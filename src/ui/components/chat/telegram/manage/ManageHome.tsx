@@ -305,7 +305,7 @@ function Limits({ view, settings }: ManageSectionProps) {
       ? tr('Telegram không cho bot đổi các cài đặt khác (chế độ chậm, duyệt thành viên, cảm xúc…). Bạn đổi trong app Telegram.')
       : channel ? tr('Bot chưa là quản trị viên của kênh nên chưa đổi được gì. Bạn đặt bot làm quản trị viên trong app Telegram.')
         : tr('Bot chưa là quản trị viên của nhóm nên chưa đổi được gì. Bạn đặt bot làm quản trị viên trong app Telegram.')
-    : !view.manage ? tr('Máy Boss đang chạy bản Deplao cũ nên mới có vài mục. Cập nhật Deplao trên máy Boss để thấy đủ cài đặt.')
+    : !view.manage ? tr('Máy Boss đang chạy bản Zagi cũ nên mới có vài mục. Cập nhật Zagi trên máy Boss để thấy đủ cài đặt.')
       : settings.isAdmin ? ''
         : channel ? tr('Chỉ quản trị viên đổi được cài đặt của kênh.') : tr('Chỉ quản trị viên đổi được các cài đặt khác của nhóm.');
   return text ? <ManageSection><ManageHint>{text}</ManageHint></ManageSection> : null;

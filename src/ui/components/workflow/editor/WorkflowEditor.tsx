@@ -582,7 +582,7 @@ export default function WorkflowEditor({ workflowId, onBack }: Props) {
       try {
         const data = JSON.parse(ev.target?.result as string);
         if (!data._deplaoWorkflow) {
-          showNotification(tr('File không phải workflow Deplao hợp lệ'), 'error');
+          showNotification(tr('File không phải workflow Zagi hợp lệ'), 'error');
           return;
         }
         // Old file without a channel → defaults to Zalo

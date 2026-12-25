@@ -1,9 +1,9 @@
 /**
- * "Ghi cấu hình vào <agent>" in the install guide: the button that lets Deplao put its entry into the agent's own config
+ * "Ghi cấu hình vào <agent>" in the install guide: the button that lets Zagi put its entry into the agent's own config
  * file, the line under it, and the confirmation dialog it opens. Only drawn for an agent found on this computer, with a token to write.
  * Claude Code, Windsurf, Cline, Gemini CLI, Antigravity, Zed and ChatGPT have no install link, so the button is their main one; Claude
  * Desktop, Cursor, VS Code and LM Studio have "Mở … để cài" (or the package) and this is a quiet second way. A config file
- * Deplao will not touch (a symbolic link, bigger than 5 MB, not valid JSON or TOML) gets the reason instead of the button.
+ * Zagi will not touch (a symbolic link, bigger than 5 MB, not valid JSON or TOML) gets the reason instead of the button.
  * When such an agent (no other way in) is not found on this computer, InstallPanel says so in a line instead.
  */
 import React, { useState } from 'react';
@@ -30,7 +30,7 @@ export function ConfigureHint({ agent, detect, written }: { agent: McpAgent; det
     <p className="text-13 text-muted-foreground">
       {detect.configured
         ? tr('{{name}} đã có mục "deplao". Ghi lại để dùng token này.', { name: agent.name })
-        : tr('Deplao ghi sẵn vào tệp cấu hình của {{name}}, bạn không phải dán.', { name: agent.name })}
+        : tr('Zagi ghi sẵn vào tệp cấu hình của {{name}}, bạn không phải dán.', { name: agent.name })}
     </p>
   );
 }

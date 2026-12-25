@@ -292,7 +292,7 @@ export function compareVersions(a: string, b: string): number {
   return 0;
 }
 
-/** A backup made by a newer Deplao than the running one (the schema may be newer). Unknown version → do not block. */
+/** A backup made by a newer Zagi than the running one (the schema may be newer). Unknown version → do not block. */
 export function isNewerThanApp(version: string, appVersion: string = APP_VERSION): boolean {
   if (!version || !appVersion || !/\d/.test(appVersion)) return false;
   return compareVersions(version, appVersion) > 0;

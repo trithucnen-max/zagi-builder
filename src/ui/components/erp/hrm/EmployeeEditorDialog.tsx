@@ -209,7 +209,7 @@ export default function EmployeeEditorDialog({ employee, profile, departments, p
         <section className="space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <h3 className={SECTION_TITLE}>{tr('Quyền module Deplao')}</h3>
+              <h3 className={SECTION_TITLE}>{tr('Quyền module Zagi')}</h3>
               <p className="mt-1 text-13 text-muted-foreground">{tr('Áp dụng cho các module ngoài ERP khi nhân viên đăng nhập.')}</p>
             </div>
             {!canConfigureModulePermissions && <Badge size="sm">{tr('Chỉ quản lý mới được chỉnh')}</Badge>}

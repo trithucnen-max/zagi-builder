@@ -72,7 +72,7 @@ export function TextMessageBody({ ctx, msg, isSent, content, richBlocks, telegra
           })()}
         </>
       )}
-      {/* Expired self-deleting message: Zalo deletes it on Zalo devices, Deplao keeps the content (FR-ZL05.6) */}
+      {/* Expired self-deleting message: Zalo deletes it on Zalo devices, Zagi keeps the content (FR-ZL05.6) */}
       <TtlExpiredNote ttl={(msg as any).ttl} sentAt={msg.timestamp} />
       {/* Translation (menu "Dịch" or "Tự dịch tin đến"); the send time then sits on the line below it */}
       {content ? <MessageTranslationBlock msg={msg} text={content} isSent={isSent} /> : null}

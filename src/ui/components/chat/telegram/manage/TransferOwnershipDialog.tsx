@@ -72,7 +72,7 @@ export default function TransferOwnershipDialog({ view, person, onClose, onDone 
         </p>
         {askPassword && (
           <FormField label={tr('Mật khẩu xác minh 2 bước')} htmlFor="tg-transfer-password" error={passwordError}
-            hint={tr('Mật khẩu của tài khoản Telegram này. Deplao chỉ gửi cho Telegram, không lưu lại.')}>
+            hint={tr('Mật khẩu của tài khoản Telegram này. Zagi chỉ gửi cho Telegram, không lưu lại.')}>
             <Input id="tg-transfer-password" ref={passwordRef} type="password" autoFocus autoComplete="off" value={password}
               onChange={(event) => { setPassword(event.target.value); setPasswordError(''); }}
               onKeyDown={(event) => { if (event.key === 'Enter' && !busy) void send(); }} />

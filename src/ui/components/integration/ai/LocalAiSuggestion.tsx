@@ -1,5 +1,5 @@
 /**
- * LocalAiSuggestion: offers the app "Trợ lý AI trên máy" as a way to run Deplao's AI on the ChatGPT / Claude /
+ * LocalAiSuggestion: offers the app "Trợ lý AI trên máy" as a way to run Zagi's AI on the ChatGPT / Claude /
  * Google plan the user already has. The card walks through install -> turn on -> set up, and disappears once an assistant uses the app.
  * The install itself is the store flow (StoreInstallHost must be mounted by the page).
  */

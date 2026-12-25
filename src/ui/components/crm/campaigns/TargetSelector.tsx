@@ -242,7 +242,7 @@ export default function TargetSelector({ zaloId, channel = CHANNEL.ZALO, allLabe
     [allContacts, existingContactIds]
   );
 
-  // Chosen labels grouped by name (same name on Deplao and Zalo = one label)
+  // Chosen labels grouped by name (same name on Zagi and Zalo = one label)
   const labelPickerZalo = useMemo(
     () => (supportsZaloLabels ? allLabels : []).map(l => ({ id: l.id, name: l.text, color: l.color })),
     [allLabels, supportsZaloLabels],
@@ -266,7 +266,7 @@ export default function TargetSelector({ zaloId, channel = CHANNEL.ZALO, allLabe
     if (mode === 'friends_only') list = list.filter(c => c.is_friend === 1);
     if (mode === 'groups_only') list = list.filter(c => c.contact_type === 'group');
     if (mode === 'by_label') {
-      // A contact must have every chosen label NAME; inside one name, the Deplao OR the Zalo label is enough.
+      // A contact must have every chosen label NAME; inside one name, the Zagi OR the Zalo label is enough.
       // Zalo labels store group IDs with a "g" prefix (e.g. "g4579..."), while contact_id in the CRM does not
       // without the prefix → normalize both sides before matching.
       if (chosenLabelGroups.length === 0) {

@@ -1,7 +1,7 @@
 /**
- * LabelMultiSelect: shared label picker for filters that match Deplao labels and Zalo labels.
+ * LabelMultiSelect: shared label picker for filters that match Zagi labels and Zalo labels.
  * Built on the kit MultiSelect (one line, "Đã chọn N nhãn"). When both sources have labels the list has three tabs:
- * Tất cả (labels with the same name merged into one row), Deplao, Zalo. Every time the list opens it starts on Tất cả.
+ * Tất cả (labels with the same name merged into one row), Zagi, Zalo. Every time the list opens it starts on Tất cả.
  * With one source only, there are no tabs. The value stays ids per source; a merged row stands for all of its ids.
  *
  * ```tsx
@@ -94,7 +94,7 @@ export default function LabelMultiSelect({
     const state = rowState(row);
     let meta: string | undefined;
     if (activeTab === 'all' && hasBoth) {
-      meta = row.deplaoIds.length > 0 && row.zaloIds.length > 0 ? `${tr('Deplao')} + ${tr('Zalo')}` : row.deplaoIds.length > 0 ? tr('Deplao') : tr('Zalo');
+      meta = row.deplaoIds.length > 0 && row.zaloIds.length > 0 ? `${tr('Zagi')} + ${tr('Zalo')}` : row.deplaoIds.length > 0 ? tr('Zagi') : tr('Zalo');
     }
     return {
       value: row.key,
@@ -148,7 +148,7 @@ export default function LabelMultiSelect({
         onValueChange={setTab}
         items={[
           { value: 'all', label: tr('Tất cả') },
-          { value: 'deplao', label: tr('Deplao') },
+          { value: 'deplao', label: tr('Zagi') },
           { value: 'zalo', label: tr('Zalo') },
         ]}
       />

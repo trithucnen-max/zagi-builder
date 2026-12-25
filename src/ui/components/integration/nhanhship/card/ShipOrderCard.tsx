@@ -1,5 +1,5 @@
 /**
- * Ship Nhanh order card: drawn as its own row in the Deplao chat (never sent to the customer) and reused by the Trung tâm.
+ * Ship Nhanh order card: drawn as its own row in the Zagi chat (never sent to the customer) and reused by the Trung tâm.
  * Buttons are always there ("Gửi cho khách", "Chi tiết", "Huỷ đơn"); Huỷ needs the integration module permission.
  */
 import React, { useState } from 'react';

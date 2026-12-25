@@ -3,9 +3,9 @@
  * the one-time token, and a line that turns green when the agent makes its first call.
  * Above the steps sits the one-tap install when the agent has one: "Mở <agent> để cài" (install link, needs the token) or
  * "Tải gói cho Claude Desktop" (the .mcpb package, never holds a token); the steps stay as the way in by hand.
- * An agent found on this computer also gets "Ghi cấu hình vào <agent>": Deplao writes the entry into the agent's own config
+ * An agent found on this computer also gets "Ghi cấu hình vào <agent>": Zagi writes the entry into the agent's own config
  * file (the confirmation dialog names the file), which needs the token, so it is only offered while the token is known. On a
- * re-install (no token) the "Tạo lại token" notice says that a new token lets Deplao write the file.
+ * re-install (no token) the "Tạo lại token" notice says that a new token lets Zagi write the file.
  * Used by step 3 of the connect dialog and by the re-install / new token dialog.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -76,15 +76,15 @@ export default function InstallPanel({ agentId, token, status, connectionId, sin
   const usable = !guide.unavailable;
 
   // The agent as found on this computer (its config file, whether it already has the entry). The write button needs the token,
-  // so without one (re-install) the notice at the bottom only says that a new token lets Deplao write the file.
+  // so without one (re-install) the notice at the bottom only says that a new token lets Zagi write the file.
   const clients = useMcpClients(usable);
   const detect = clients.find((client) => client.id === agent.id);
   const offersWrite = usable && !!token && hasConfigWriter(detect);
-  // Deplao could write this agent's config, but the agent is not on this computer yet. Said only for agents whose main way in
+  // Zagi could write this agent's config, but the agent is not on this computer yet. Said only for agents whose main way in
   // is that write; the others have their install link or package above. The list reloads when the window gets the focus
   // back, so the button appears once the agent is installed and opened.
   const notFound = usable && !!token && !!detect && detect.autoConfig === true && !detect.installed && writeConfigIsPrimary(agent.id);
-  // Re-install without the token, of an agent whose file Deplao can write: a new token brings the write button back.
+  // Re-install without the token, of an agent whose file Zagi can write: a new token brings the write button back.
   const writableLater = usable && !token && hasConfigWriter(detect) && !detect.configError;
 
   // One-tap install. An install link carries the token, so it is only offered while the token is known; the package never
@@ -185,7 +185,7 @@ export default function InstallPanel({ agentId, token, status, connectionId, sin
 
       {notFound && (
         <p className="text-13 text-muted-foreground">
-          {tr('Chưa thấy {{name}} trên máy này. Cài và mở {{name}} một lần rồi quay lại, Deplao sẽ ghi cấu hình giúp bạn.', { name: agent.name })}
+          {tr('Chưa thấy {{name}} trên máy này. Cài và mở {{name}} một lần rồi quay lại, Zagi sẽ ghi cấu hình giúp bạn.', { name: agent.name })}
         </p>
       )}
 
@@ -226,7 +226,7 @@ export default function InstallPanel({ agentId, token, status, connectionId, sin
           action={onRotate ? <Button variant="secondary" size="sm" onClick={onRotate}>{tr('Tạo lại token')}</Button> : undefined}
         >
           {writableLater
-            ? tr('Token chỉ hiện một lần lúc tạo. Bấm Tạo lại token để Deplao ghi cấu hình vào {{name}} giúp bạn (token cũ sẽ ngừng dùng được).', { name: agent.name })
+            ? tr('Token chỉ hiện một lần lúc tạo. Bấm Tạo lại token để Zagi ghi cấu hình vào {{name}} giúp bạn (token cũ sẽ ngừng dùng được).', { name: agent.name })
             : tr('Token chỉ hiện một lần lúc tạo, nên các đoạn trên đang ghi {{placeholder}}. Cần token mới thì bấm Tạo lại token (token cũ sẽ ngừng dùng được).', { placeholder: MCP_TOKEN_PLACEHOLDER })}
         </Notice>
       )}

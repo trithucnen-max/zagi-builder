@@ -5,7 +5,7 @@
  * Everything goes through waIpc. Members only see what they can change: the description and the disappearing timer when the
  * group info is not locked (WhatsApp refuses the rest), a locked description shows as plain text.
  *
- * Member names: a saved conversation name, then the name the main process found in Deplao's people table, then the group
+ * Member names: a saved conversation name, then the name the main process found in Zagi's people table, then the group
  * member cache (event:groupInfoUpdate), then the phone number.
  */
 import React from 'react';
@@ -48,7 +48,7 @@ export function nameIndex(entries: Array<{ id: string; name: unknown }>): Map<st
   return map;
 }
 
-/** Shown name of a member: saved conversation name > name from Deplao (main process) > group member cache > phone. */
+/** Shown name of a member: saved conversation name > name from Zagi (main process) > group member cache > phone. */
 export function waMemberName(p: Person, contactNames: Map<string, string>, memberNames: Map<string, string>): string {
   const keys = [userPart(p.jid), userPart(p.lid || ''), p.phone || ''].filter(Boolean);
   const pick = (map: Map<string, string>) => keys.map((k) => map.get(k)).find(Boolean) || '';

@@ -65,7 +65,7 @@ export function MessagingPanel() {
           tr('{{v1}} tính theo tin cuối của hội thoại: của bạn (gửi từ app hay máy khác) là đã trả lời, của khách là chưa trả lời. Thông báo hệ thống, tin OA, cuộc gọi đã nghe, thẻ sinh nhật và nhắc hẹn không tính. Bộ lọc Chưa trả lời chỉ gồm hội thoại 1:1, đã đọc hay chưa đều tính.', { v1: b(tr('Đã trả lời / Chưa trả lời:')) }),
           tr('{{v1}} khi tin cuối là của bạn, góc phải hội thoại hiện ✓ đã gửi, ✓✓ xám đã nhận, ✓✓ xanh đã xem (Telegram cá nhân, Messenger, WhatsApp, Instagram). Zalo, Telegram Bot, kênh phát tin Telegram và My Documents hiện mũi tên đã trả lời.', { v1: b(tr('Khách xem tin chưa:')) }),
           tr('{{v1}} hội thoại có tin mới mở ra đúng ở tin chưa đọc đầu tiên, phía trên có vạch "Tin nhắn chưa đọc" (trừ nhóm Telegram có chủ đề).', { v1: b(tr('Đọc tiếp chỗ đang dở:')) }),
-          tr('{{v1}} mở hội thoại (bấm trong danh sách, bấm thông báo, phím Tab, Chat nhanh) là báo đã đọc lên nền tảng; đang chat thì tin mới cũng được báo — khi hội thoại đang hiện, cửa sổ đang mở và bạn có thao tác chuột / phím trong 1 phút (bỏ máy đi thì báo khi bạn quay lại). Đang ở trang khác (Tổng quan, CRM, Cài đặt…) thì tin mới vẫn là chưa đọc. Chiều ngược lại: đọc trên Zalo (điện thoại, Zalo PC) hay Telegram ở máy khác thì Deplao tự bỏ số chưa đọc của hội thoại đó. Telegram Bot không có trạng thái đã đọc.', { v1: b(tr('Đã đọc trên Zalo, Facebook, Telegram, WhatsApp, Instagram:')) }),
+          tr('{{v1}} mở hội thoại (bấm trong danh sách, bấm thông báo, phím Tab, Chat nhanh) là báo đã đọc lên nền tảng; đang chat thì tin mới cũng được báo — khi hội thoại đang hiện, cửa sổ đang mở và bạn có thao tác chuột / phím trong 1 phút (bỏ máy đi thì báo khi bạn quay lại). Đang ở trang khác (Tổng quan, CRM, Cài đặt…) thì tin mới vẫn là chưa đọc. Chiều ngược lại: đọc trên Zalo (điện thoại, Zalo PC) hay Telegram ở máy khác thì Zagi tự bỏ số chưa đọc của hội thoại đó. Telegram Bot không có trạng thái đã đọc.', { v1: b(tr('Đã đọc trên Zalo, Facebook, Telegram, WhatsApp, Instagram:')) }),
           tr('{{v1}} tin mới hiện thành thẻ ở góc trên bên phải (ảnh và tên tài khoản, tên hội thoại, tin tối đa 2 dòng) trong 2 giây, tối đa 3 thẻ; bấm thẻ để mở hội thoại, ✕ để tắt nhanh, rê chuột để giữ lại. Không hiện với hội thoại đã tắt thông báo, ở thư mục Khác, đang mở, hoặc tin tải lại / đồng bộ lại. Bật / tắt từng tài khoản hoặc tất cả (cả tài khoản thêm sau): chuông trên thanh tiêu đề → ⚙, Cài đặt → Thông báo, hoặc Cài đặt → Tài khoản → chọn tài khoản → Thông báo trong app.', { v1: b(tr('Thông báo tin nhắn trong app:')) }),
           tr('{{v1}} (menu ⋮ → Tự động): chọn thời gian tin nhắn cuối, xem trước số hội thoại chưa trả lời rồi đánh dấu đã trả lời mà không cần gửi tin (chỉ trong app). Khách nhắn tiếp thì hội thoại tự chuyển lại Chưa trả lời.', { v1: b(tr('Đánh dấu đã trả lời hàng loạt')) }),
           tr('{{v1}} (menu ⋮ → Tự động): đánh dấu đã đọc hàng loạt các hội thoại chưa đọc theo thời gian tin nhắn cuối (Tất cả · Hôm nay · 7 ngày qua · 30 ngày qua · Cũ hơn 7 ngày · Tuỳ chọn), có thể gồm cả Khác (lưu trữ) và đồng bộ "đã đọc" lên Zalo, Facebook, Telegram, WhatsApp, Instagram. Xem trước số hội thoại rồi bấm Bắt đầu; đóng popup vẫn chạy nền.', { v1: b(tr('Tự động đánh dấu đã đọc')) }),
@@ -117,7 +117,7 @@ export function MessagingPanel() {
         <BulletList items={[
           tr('{{v1}} gõ / và vài chữ của từ khoá hoặc nội dung → chọn bằng ↑ ↓ → {{v2}} hoặc {{v3}} để chèn. Hoặc bấm nút "Tin nhắn nhanh" trên thanh công cụ.', { v1: b(tr('Dùng:')), v2: kbd('Enter'), v3: kbd('Tab') }),
           tr('{{v1}} mẫu Local gửi được nhiều ảnh và video cùng nội dung (ảnh / video gửi trước, chữ gửi sau).', { v1: b(tr('Kèm ảnh / video:')) }),
-          tr('{{v1}} Local — lưu trong Deplao, không bị Zalo giới hạn số lượng; Zalo — lưu trên Zalo, dùng được cả trên điện thoại nhưng có thể bị giới hạn nếu không dùng gói trả phí của Zalo. Các kênh khác dùng Local.', { v1: b(tr('Hai chế độ với Zalo:')) }),
+          tr('{{v1}} Local — lưu trong Zagi, không bị Zalo giới hạn số lượng; Zalo — lưu trên Zalo, dùng được cả trên điện thoại nhưng có thể bị giới hạn nếu không dùng gói trả phí của Zalo. Các kênh khác dùng Local.', { v1: b(tr('Hai chế độ với Zalo:')) }),
           tr('{{v1}} Cài đặt → Tin nhắn nhanh/Nhãn → Tin nhắn nhanh: thêm / sửa / xoá, lưu một mẫu cho nhiều tài khoản cùng lúc, sao chép tin nhắn nhanh từ tài khoản này sang tài khoản khác.', { v1: b(tr('Quản lý tập trung:')) }),
           tr('Phím tắt gõ đúng đứng đầu danh sách, tin đang tắt không hiện. Lưu một phím tắt đã có tin khác dùng thì app hiện tin đó, chỉ thay khi bạn bấm {{v1}}.', { v1: b(tr('Ghi đè bằng bản này')) }),
           tr('Khi chat với bot trên Telegram, gõ / sẽ hiện danh sách lệnh của bot thay cho tin nhắn nhanh. Bấm vào lệnh hoặc nhấn {{v1}} là gửi luôn; nhấn {{v2}} để điền lệnh vào ô rồi viết thêm.', { v1: kbd('Enter'), v2: kbd('Tab') }),
@@ -144,7 +144,7 @@ export function MessagingPanel() {
           tr('Chuột phải vào tin → Chuyển tiếp, hoặc chọn nhiều tin rồi bấm Chuyển tiếp.'),
           tr('Trong hộp chuyển tiếp: thêm lời nhắn kèm, chọn {{v1}}, tìm người nhận theo tên / SĐT / ID hoặc theo tab Gần nhất · Bạn bè · Nhóm · Nhãn; chọn nhiều người nhận rồi bấm {{v2}}.', { v1: b(tr('Tài khoản gửi')), v2: b(tr('Chuyển tiếp (n)')) }),
           tr('Zalo: chuyển tiếp đúng mọi loại tin — chữ có định dạng, link, danh thiếp, sticker, tin thoại, video, album, cả ảnh chưa tải về máy.'),
-          tr('Telegram: sang hội thoại khác của cùng tài khoản, tin mới ghi "Chuyển tiếp từ …" như trong app Telegram, album và bình chọn giữ nguyên. Tin gốc đã bị xoá, hoặc nhóm / kênh nguồn chặn chuyển tiếp, thì Deplao gửi lại nội dung thành tin mới, không có dòng đó.'),
+          tr('Telegram: sang hội thoại khác của cùng tài khoản, tin mới ghi "Chuyển tiếp từ …" như trong app Telegram, album và bình chọn giữ nguyên. Tin gốc đã bị xoá, hoặc nhóm / kênh nguồn chặn chuyển tiếp, thì Zagi gửi lại nội dung thành tin mới, không có dòng đó.'),
           tr('Không chuyển tiếp được cuộc gọi, bình chọn (trừ Telegram), thẻ thông báo, bản tin OA, tin hệ thống: app tự bỏ qua và báo cho bạn.'),
         ]} />
       </Card>
@@ -153,8 +153,8 @@ export function MessagingPanel() {
         <SectionTitle>{trx('<0/> Zalo: trạng thái truy cập, tự xoá tin, hội thoại ẩn, sản phẩm', { 0: <ShieldIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <BulletList items={[
           tr('{{v1}} (Zalo 1:1): bấm avatar trên đầu khung chat hoặc mở chi tiết hội thoại → "Trực tuyến", "Truy cập 14:05" hoặc "Đã ẩn trạng thái truy cập" (theo Zalo, hỏi lại tối đa mỗi phút). Dòng dưới tên trên đầu khung chat nhắc lại trạng thái đã biết.', { v1: b(tr('Trạng thái truy cập')) }),
-          tr('{{v1}} (Zalo): chi tiết hội thoại hoặc Quản lý nhóm → Tắt · 1 ngày · 7 ngày · 14 ngày. Zalo xoá tin trên điện thoại và Zalo PC của mọi người; {{v2}}. Đồng hồ cạnh tên hội thoại và cạnh giờ của tin có hẹn tự xoá. Tin gửi từ Deplao vào hội thoại đang bật (trừ sticker) cũng tự xoá trên Zalo. Tin đã quá hạn: đồng hồ gạch chéo và "(đã tự xoá trên Zalo)" — nội dung vẫn còn trong Deplao.', { v1: b(tr('Tự xoá tin nhắn')), v2: b(tr('Deplao vẫn giữ nguyên tin trên máy này')) }),
-          tr('{{v1}} (Zalo, dùng chung mã PIN với app Zalo): chuột phải → Ẩn hội thoại (mã PIN), lần đầu đặt PIN 4 số. Kính lúp của ô tìm kiếm màu đỏ = tài khoản có hội thoại ẩn; gõ đúng 4 số PIN vào ô tìm kiếm thì danh sách chỉ còn các hội thoại ẩn — bấm kính lúp đỏ hoặc ✕ ở dòng "Hội thoại ẩn" để ẩn lại. Tự ẩn lại khi khoá app, đổi tài khoản hoặc 5 phút không thao tác. Hội thoại ẩn không phát âm thanh, không thông báo, không tính chưa đọc. Quên mã PIN: Cài đặt → Tài khoản → chọn tài khoản Zalo → Hội thoại ẩn → "Quên mã PIN? Đặt lại" (hỏi 2 lần, khoá màn hình đang bật thì nhập lại mật khẩu; Zalo có thể xoá tin của các hội thoại đang ẩn trên điện thoại, Deplao vẫn giữ). Đổi / xoá mã PIN trên điện thoại: bấm kính lúp đỏ để Deplao đọc lại từ Zalo — xoá PIN thì các hội thoại hiện lại như thường.', { v1: b(tr('Hội thoại ẩn')) }),
+          tr('{{v1}} (Zalo): chi tiết hội thoại hoặc Quản lý nhóm → Tắt · 1 ngày · 7 ngày · 14 ngày. Zalo xoá tin trên điện thoại và Zalo PC của mọi người; {{v2}}. Đồng hồ cạnh tên hội thoại và cạnh giờ của tin có hẹn tự xoá. Tin gửi từ Zagi vào hội thoại đang bật (trừ sticker) cũng tự xoá trên Zalo. Tin đã quá hạn: đồng hồ gạch chéo và "(đã tự xoá trên Zalo)" — nội dung vẫn còn trong Deplao.', { v1: b(tr('Tự xoá tin nhắn')), v2: b(tr('Zagi vẫn giữ nguyên tin trên máy này')) }),
+          tr('{{v1}} (Zalo, dùng chung mã PIN với app Zalo): chuột phải → Ẩn hội thoại (mã PIN), lần đầu đặt PIN 4 số. Kính lúp của ô tìm kiếm màu đỏ = tài khoản có hội thoại ẩn; gõ đúng 4 số PIN vào ô tìm kiếm thì danh sách chỉ còn các hội thoại ẩn — bấm kính lúp đỏ hoặc ✕ ở dòng "Hội thoại ẩn" để ẩn lại. Tự ẩn lại khi khoá app, đổi tài khoản hoặc 5 phút không thao tác. Hội thoại ẩn không phát âm thanh, không thông báo, không tính chưa đọc. Quên mã PIN: Cài đặt → Tài khoản → chọn tài khoản Zalo → Hội thoại ẩn → "Quên mã PIN? Đặt lại" (hỏi 2 lần, khoá màn hình đang bật thì nhập lại mật khẩu; Zalo có thể xoá tin của các hội thoại đang ẩn trên điện thoại, Zagi vẫn giữ). Đổi / xoá mã PIN trên điện thoại: bấm kính lúp đỏ để Zagi đọc lại từ Zalo — xoá PIN thì các hội thoại hiện lại như thường.', { v1: b(tr('Hội thoại ẩn')) }),
           tr('{{v1}} (tài khoản Zalo Business): nút túi hàng trên thanh soạn tin → chọn danh mục, chọn sản phẩm (chọn nhiều thì gửi cách nhau 2 giây) → gửi link sản phẩm kèm tên và giá. Bấm Quản lý để thêm / sửa / xoá danh mục và sản phẩm (tối đa 5 ảnh).', { v1: b(tr('Gửi sản phẩm')) }),
           tr('{{v1}}: Cài đặt → Tài khoản → chọn tài khoản Zalo → mục Quyền riêng tư Zalo (ngày sinh, trạng thái truy cập, "Đã xem", ai được nhắn tin / gọi điện, nguồn kết bạn); mục Hội thoại ẩn để đặt / đổi / đặt lại mã PIN.', { v1: b(tr('Quyền riêng tư Zalo')) }),
         ]} />
@@ -220,7 +220,7 @@ export function MessagingPanel() {
         <SectionTitle>{trx('<0/> Cài đặt → Hội thoại: che nội dung, ẩn đã xem, dịch, hình nền', { 0: <EyeOffIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <BulletList items={[
           tr('{{v1}} làm mờ tin nhắn gần nhất, tin trong cuộc trò chuyện, ảnh đại diện hoặc tên, rê chuột vào để xem. Bật tắt nhanh tất cả bằng {{v2}}. Đang che thì thông báo trên màn hình cũng ẩn nội dung tin.', { v1: b(tr('Chống nhìn trộm:')), v2: kbd('Ctrl+Shift+H') }),
-          tr('{{v1}} người bên kia không thấy bạn đang gõ, không biết bạn đã xem; trong Deplao hội thoại vẫn tính là đã đọc. Điện thoại vẫn theo cài đặt của ứng dụng trên điện thoại.', { v1: b(tr('Ẩn "Đang soạn tin", Ẩn "Đã xem":')) }),
+          tr('{{v1}} người bên kia không thấy bạn đang gõ, không biết bạn đã xem; trong Zagi hội thoại vẫn tính là đã đọc. Điện thoại vẫn theo cài đặt của ứng dụng trên điện thoại.', { v1: b(tr('Ẩn "Đang soạn tin", Ẩn "Đã xem":')) }),
           tr('{{v1}} chuột phải vào tin → Dịch. Chọn ngôn ngữ ở Dịch sang; bật Tự dịch tin đến để dịch luôn tin nhận được trong hội thoại đang mở. Khi dịch, chữ của tin được gửi tới Google Dịch.', { v1: b(tr('Dịch tin nhắn:')) }),
           tr('{{v1}} 6 mẫu có sẵn hoặc ảnh từ máy. Cỡ chữ tin nhắn chỉnh riêng chữ trong khung chat.', { v1: b(tr('Hình nền hội thoại:')) }),
           tr('{{v1}} hội thoại vừa được workflow có bước AI hoặc plugin trợ lý AI trả lời vẫn hiện như tin chưa đọc để bạn xem lại.', { v1: b(tr('AI trả lời xong thì để chưa đọc:')) }),
@@ -241,11 +241,11 @@ export function MessagingPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Riêng cho Messenger', { 0: <ChatIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <BulletList items={[
-          tr('{{v1}} cuộn lên đầu khung chat, bấm {{v2}}, nhập mã PIN bạn đặt cho tin nhắn mã hoá trên Messenger, rồi mở lại hội thoại và cuộn lên để tải. Deplao không lưu mã này; nhập sai nhiều lần có thể bị Messenger khoá.', { v1: b(tr('Tin cũ của hội thoại mã hoá:')), v2: b(tr('Mở khoá bằng mã PIN')) }),
+          tr('{{v1}} cuộn lên đầu khung chat, bấm {{v2}}, nhập mã PIN bạn đặt cho tin nhắn mã hoá trên Messenger, rồi mở lại hội thoại và cuộn lên để tải. Zagi không lưu mã này; nhập sai nhiều lần có thể bị Messenger khoá.', { v1: b(tr('Tin cũ của hội thoại mã hoá:')), v2: b(tr('Mở khoá bằng mã PIN')) }),
           tr('{{v1}} tin từ người lạ nằm ở Khác (lưu trữ); mở ra có thanh để Chấp nhận hoặc Xóa.', { v1: b(tr('Tin nhắn chờ:')) }),
           tr('{{v1}} thêm, xoá thành viên, đặt quản trị viên, đổi tên và ảnh nhóm, rời nhóm.', { v1: b(tr('Quản lý nhóm Messenger:')) }),
-          tr('{{v1}} xem ngay trong Deplao, không phải mở trình duyệt.', { v1: b(tr('Reel, video được chia sẻ:')) }),
-          tr('{{v1}} (hội thoại mã hoá) Messenger xoá khi hết hạn; Deplao vẫn giữ tin trên máy này và chỉ hiện thời hạn.', { v1: b(tr('Tin tự huỷ')) }),
+          tr('{{v1}} xem ngay trong Zagi, không phải mở trình duyệt.', { v1: b(tr('Reel, video được chia sẻ:')) }),
+          tr('{{v1}} (hội thoại mã hoá) Messenger xoá khi hết hạn; Zagi vẫn giữ tin trên máy này và chỉ hiện thời hạn.', { v1: b(tr('Tin tự huỷ')) }),
         ]} />
       </Card>
 
@@ -259,23 +259,23 @@ export function MessagingPanel() {
           tr('{{v1}} (nút Sticker · GIF trên thanh công cụ) đồng bộ với tài khoản: bộ đã thêm, gần đây, yêu thích, GIF đã lưu; tìm bộ sticker / GIF; bấm sticker trong chat để xem và thêm cả bộ.', { v1: b(tr('Bảng Emoji · Sticker · GIF')) }),
           tr('{{v1}} thẻ link hiện tên trang, tiêu đề, mô tả; link có video (TikTok…) phát ngay trong thẻ — tự phát không tiếng, bật tiếng tại chỗ. Video trong chat từ 10 MB trở xuống tự tải, lớn hơn thì bấm để tải rồi phát.', { v1: b(tr('Xem trước link:')) }),
           tr('Cảm xúc đủ bộ và đồng bộ 2 chiều; nhóm có chủ đề hiện danh sách Chủ đề như Telegram (tin mới nhất, chưa đọc, chủ đề ghim ở đầu); chat với bot: gõ / để xem lệnh của bot.'),
-          tr('{{v1}} nút dưới tin của bot bấm được ngay trong chat. Mini App mở trong Deplao, có Thu gọn, Phóng to, Tải lại; trang nào không cho mở trong ứng dụng khác thì có nút Mở trong trình duyệt. Trang web xin đăng nhập bằng tài khoản Telegram thì Deplao hỏi bạn trước.', { v1: b(tr('Bot và Mini App:')) }),
+          tr('{{v1}} nút dưới tin của bot bấm được ngay trong chat. Mini App mở trong Zagi, có Thu gọn, Phóng to, Tải lại; trang nào không cho mở trong ứng dụng khác thì có nút Mở trong trình duyệt. Trang web xin đăng nhập bằng tài khoản Telegram thì Zagi hỏi bạn trước.', { v1: b(tr('Bot và Mini App:')) }),
         ]} />
       </Card>
 
       <Card>
         <SectionTitle>{trx('<0/> Hạn chế cần lưu ý', { 0: <AlertIcon className="w-4 h-4 inline" /> })}</SectionTitle>
-        <Callout tone="warning" icon={<AlertIcon className="w-4 h-4" />} title={tr('Nghe / gọi thoại, video trong Deplao')}>
-          {tr('Zalo đã hỗ trợ gọi và nghe thoại/video 1-1 ngay trong Deplao: bấm nút điện thoại hoặc máy quay ở đầu hội thoại; cuộc gọi đến hiện cửa sổ riêng hoặc ở góc màn hình. Có thể ghi âm cuộc gọi Zalo để nghe lại trong hội thoại (xem Chính sách ghi âm cuộc gọi). Messenger, WhatsApp và Instagram chưa hỗ trợ gọi trong Deplao. Với Telegram, Deplao chỉ hiện nhật ký cuộc gọi và báo khi có cuộc gọi đến (để từ chối hoặc mở hội thoại) — hãy nghe máy trên điện thoại hoặc Telegram Desktop.')}
+        <Callout tone="warning" icon={<AlertIcon className="w-4 h-4" />} title={tr('Nghe / gọi thoại, video trong Zagi')}>
+          {tr('Zalo đã hỗ trợ gọi và nghe thoại/video 1-1 ngay trong Deplao: bấm nút điện thoại hoặc máy quay ở đầu hội thoại; cuộc gọi đến hiện cửa sổ riêng hoặc ở góc màn hình. Có thể ghi âm cuộc gọi Zalo để nghe lại trong hội thoại (xem Chính sách ghi âm cuộc gọi). Messenger, WhatsApp và Instagram chưa hỗ trợ gọi trong Deplao. Với Telegram, Zagi chỉ hiện nhật ký cuộc gọi và báo khi có cuộc gọi đến (để từ chối hoặc mở hội thoại) — hãy nghe máy trên điện thoại hoặc Telegram Desktop.')}
         </Callout>
         <BulletList items={[
           tr('Ghim tin Zalo: mỗi hội thoại chỉ đồng bộ tối đa 3 tin ghim lên Zalo.'),
           tr('WhatsApp: sửa tin trong 15 phút, thu hồi trong 48 giờ (hoặc khi bạn là quản trị nhóm). Tin Trạng thái và kênh chỉ để xem, không soạn được.'),
           tr('Instagram: mỗi tin tối đa 1000 ký tự, sửa tối đa 5 lần trong 15 phút. Tin từ người chưa theo dõi vào mục tin nhắn chờ: chọn Chấp nhận, Xóa hoặc Chặn.'),
-          tr('Messenger: hội thoại mã hoá đầu cuối chỉ có sẵn tin nhận khi Deplao đang chạy; tin cũ hơn cần mã PIN (xem Riêng cho Messenger).'),
+          tr('Messenger: hội thoại mã hoá đầu cuối chỉ có sẵn tin nhận khi Zagi đang chạy; tin cũ hơn cần mã PIN (xem Riêng cho Messenger).'),
           tr('Zalo: ảnh / video cũ có thể đã hết hạn trên máy chủ Zalo và không xem lại được.'),
           tr('Telegram Bot: không có trạng thái "đã đọc", và Telegram không cho bot tải lại lịch sử chat cũ.'),
-          tr('Xóa hội thoại / Xoá lịch sử trò chuyện trong Deplao chỉ xoá trên máy này. Muốn xóa cả trên Zalo, Messenger hoặc Instagram thì tích ô "Xóa cả trên ..." khi xóa hội thoại.'),
+          tr('Xóa hội thoại / Xoá lịch sử trò chuyện trong Zagi chỉ xoá trên máy này. Muốn xóa cả trên Zalo, Messenger hoặc Instagram thì tích ô "Xóa cả trên ..." khi xóa hội thoại.'),
         ]} />
       </Card>
     </div>

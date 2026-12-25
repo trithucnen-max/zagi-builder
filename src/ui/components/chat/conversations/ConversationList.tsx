@@ -2351,7 +2351,7 @@ export default function ConversationList() {
       return;
     }
     if (isInstagram(ch2)) {
-      // A message request moves to the main inbox on Instagram too; other conversations only change folder in Deplao
+      // A message request moves to the main inbox on Instagram too; other conversations only change folder in Zagi
       const igContact = (useChatStore.getState().contacts[zId] || []).find(c => c.contact_id === contactId);
       if (Number((igContact as any)?.fb_request) === 1) {
         void acceptIgRequest(zId, contactId).then(err => {
@@ -2494,7 +2494,7 @@ export default function ConversationList() {
     const zId = overrideZaloId || activeAccountId;
     if (!zId) return;
     const accObj = useAccountStore.getState().accounts.find(a => a.zalo_id === zId);
-    // Deplao deletes its own copy; the conversation is deleted on Zalo / Messenger too only when the box is ticked
+    // Zagi deletes its own copy; the conversation is deleted on Zalo / Messenger too only when the box is ticked
     const platformName = accObj && isZalo(accObj.channel) ? 'Zalo' : accObj && isFacebook(accObj.channel) ? 'Messenger' : accObj && isInstagram(accObj.channel) ? 'Instagram' : '';
     const dialog = {
       title: tr('Xóa hội thoại này?'),
@@ -2535,13 +2535,13 @@ export default function ConversationList() {
         }
       } catch {}
     }
-    // Facebook: delete it from the Messenger inbox too (the other people keep it); Deplao deletes its copy either way
+    // Facebook: delete it from the Messenger inbox too (the other people keep it); Zagi deletes its copy either way
     if (alsoOnPlatform && accObj && isFacebook(accObj.channel)) {
       const err = await deleteFacebookThread(zId, contactId);
       if (err) showNotification(err, 'warning');
     }
 
-    // Instagram: delete it from the Instagram inbox too (the other people keep it); Deplao deletes its copy either way
+    // Instagram: delete it from the Instagram inbox too (the other people keep it); Zagi deletes its copy either way
     if (alsoOnPlatform && accObj && isInstagram(accObj.channel)) {
       const err = await deleteIgChat(zId, contactId);
       if (err) showNotification(err, 'warning');

@@ -311,7 +311,7 @@ export default function WaMessageBubble({ msg, isSelf, onMentionClick }: {
     case 'contact': body = <ContactCards meta={m} fallbackName={String(msg.content || '')} />; break;
     case 'event': body = <EventCard msg={msg} meta={m} />; break;
     case 'unavailable': body = <UndecryptableNote msg={msg} />; break;
-    case 'unsupported': body = <p className="text-sm italic opacity-80">{String(msg.content || tr('Tin nhắn này chưa xem được trong Deplao, hãy mở WhatsApp trên điện thoại'))}</p>; break;
+    case 'unsupported': body = <p className="text-sm italic opacity-80">{String(msg.content || tr('Tin nhắn này chưa xem được trong Zagi, hãy mở WhatsApp trên điện thoại'))}</p>; break;
     case 'viewOnce': body = <ViewOnceMedia msg={msg} />; break;
     default: {
       const tpl = m.template;

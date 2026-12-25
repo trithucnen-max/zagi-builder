@@ -541,7 +541,7 @@ function ProxySelectStep({
 
 /**
  * zca-js cancels the QR code 100 s after it is created. It used to count 60 s: a code that could still be used was hidden and reported as expired, and the user
- * clicked Refresh, which cancelled the exact attempt just scanned → the phone reported a successful login but Deplao had no account.
+ * clicked Refresh, which cancelled the exact attempt just scanned → the phone reported a successful login but Zagi had no account.
  */
 const QR_TIMEOUT_SECONDS = 100;
 
@@ -820,12 +820,12 @@ function friendlyMessengerLiteError(raw: string | undefined): string {
   const text = String(raw || '');
   const screen = /(?:unexpected new screen|can't handle new screen)\s+([a-z0-9_.-]+)/i.exec(text);
   if (screen) {
-    return tr('Facebook yêu cầu một bước đăng nhập Deplao chưa hỗ trợ ({{screen}}). Hãy thử lại, đăng nhập trước trên facebook.com, hoặc gửi ảnh lỗi này cho Deplao.', {
+    return tr('Facebook yêu cầu một bước đăng nhập Zagi chưa hỗ trợ ({{screen}}). Hãy thử lại, đăng nhập trước trên facebook.com, hoặc gửi ảnh lỗi này cho Deplao.', {
       screen: screen[1].replace(/^com\.bloks\.www\./, ''),
     });
   }
   if (/couldn't find accounts on account selection page/i.test(text)) {
-    return tr('Facebook yêu cầu chọn tài khoản nhưng Deplao không đọc được danh sách. Hãy thử lại, hoặc đăng nhập trước trên facebook.com rồi quay lại đây.');
+    return tr('Facebook yêu cầu chọn tài khoản nhưng Zagi không đọc được danh sách. Hãy thử lại, hoặc đăng nhập trước trên facebook.com rồi quay lại đây.');
   }
   return text;
 }

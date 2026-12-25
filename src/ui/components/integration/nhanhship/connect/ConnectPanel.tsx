@@ -97,7 +97,7 @@ export default function ConnectPanel({ compact = false, onChanged }: ConnectPane
         <div className="min-w-0">
           <p className="text-xs font-semibold text-foreground">{tr('Kết nối Ship Nhanh đang bị khoá')}</p>
           <p className="mt-0.5 text-11 leading-relaxed text-muted-foreground">
-            {tr('Liên hệ Deplao để mở lại kết nối. Đơn đang có vẫn xem được.')}
+            {tr('Liên hệ Zagi để mở lại kết nối. Đơn đang có vẫn xem được.')}
           </p>
           {guideLink}
         </div>
@@ -110,7 +110,7 @@ export default function ConnectPanel({ compact = false, onChanged }: ConnectPane
       <>
         <p className="text-sm font-semibold text-foreground">{tr('Đang chờ bạn xác nhận trên trình duyệt')}</p>
         <p className="text-11 leading-relaxed text-muted-foreground">
-          {trx('Đăng nhập Ship Nhanh bằng tài khoản Giám đốc và bấm đồng ý. Xong là Deplao tự kết nối, bạn không cần quay lại trang này.')}
+          {trx('Đăng nhập Ship Nhanh bằng tài khoản Giám đốc và bấm đồng ý. Xong là Zagi tự kết nối, bạn không cần quay lại trang này.')}
           {countdown && <span className="text-foreground"> {tr('Còn {{countdown}}.', { countdown })}</span>}
         </p>
         {isBoss ? (
@@ -160,7 +160,7 @@ export default function ConnectPanel({ compact = false, onChanged }: ConnectPane
       <div>
         <h3 className="text-sm font-semibold text-foreground">{tr('Kết nối Ship Nhanh')}</h3>
         <p className="mt-0.5 text-11 leading-relaxed text-muted-foreground">
-          {tr('Miễn phí, giao qua nhiều hãng. Deplao kết nối bằng tài khoản Ship Nhanh của bạn, không cần dán khoá.')}
+          {tr('Miễn phí, giao qua nhiều hãng. Zagi kết nối bằng tài khoản Ship Nhanh của bạn, không cần dán khoá.')}
         </p>
       </div>
 

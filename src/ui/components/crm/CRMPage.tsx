@@ -111,7 +111,7 @@ export default function CRMPage() {
   const channelCap = getCapability((activeAccount?.channel || CHANNEL.ZALO) as Channel);
 
   const zaloLabels: LabelData[] = (activeAccountId && labels[activeAccountId]) || NO_LABELS;
-  // Merging same-name Deplao + Zalo labels needs the label names and the Zalo conversation lists, so pass them whenever any label filter is set
+  // Merging same-name Zagi + Zalo labels needs the label names and the Zalo conversation lists, so pass them whenever any label filter is set
   const labelFilterOn = store.filterLabelIds.length > 0 || store.filterLocalLabelIds.length > 0;
   const labelsForFilter = labelFilterOn ? zaloLabels : NO_LABELS;
 

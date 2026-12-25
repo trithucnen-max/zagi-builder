@@ -63,7 +63,7 @@ export default function StoreInstallHost() {
               )}
               {modal.kind === 'credentials' && (
                 <div className="p-4 space-y-3">
-                  <OneTimeSecret title={tr('API key cho "{{name}}" (server {{baseUrl}} dùng để gọi ngược Deplao)', { name: modal.name, baseUrl: modal.baseUrl })} value={modal.apiKey || tr('(ứng dụng không xin quyền API nào)')} onDone={() => undefined} />
+                  <OneTimeSecret title={tr('API key cho "{{name}}" (server {{baseUrl}} dùng để gọi ngược Zagi)', { name: modal.name, baseUrl: modal.baseUrl })} value={modal.apiKey || tr('(ứng dụng không xin quyền API nào)')} onDone={() => undefined} />
                   <OneTimeSecret title={tr('Secret ký request (cấu hình ở server của ứng dụng để kiểm tra X-Deplao-Signature)')} value={modal.secret} onDone={() => setModal(null)} />
                 </div>
               )}

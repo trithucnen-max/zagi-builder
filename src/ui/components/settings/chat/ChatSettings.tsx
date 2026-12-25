@@ -181,7 +181,7 @@ export default function ChatSettings() {
 
       <SettingsSection
         title={tr('Trạng thái gửi cho người khác')}
-        footer={tr('Deplao không gửi "Đã nhận". Điện thoại của bạn vẫn gửi trạng thái theo cài đặt của ứng dụng trên điện thoại.')}
+        footer={tr('Zagi không gửi "Đã nhận". Điện thoại của bạn vẫn gửi trạng thái theo cài đặt của ứng dụng trên điện thoại.')}
       >
         <SettingsRow
           title={tr('Ẩn "Đang soạn tin"')}
@@ -190,7 +190,7 @@ export default function ChatSettings() {
         />
         <SettingsRow
           title={tr('Ẩn "Đã xem"')}
-          description={tr('Đọc tin không báo đã xem cho người gửi. Trong Deplao hội thoại vẫn tính là đã đọc.')}
+          description={tr('Đọc tin không báo đã xem cho người gửi. Trong Zagi hội thoại vẫn tính là đã đọc.')}
           control={<Switch aria-label={tr('Ẩn "Đã xem"')} checked={prefs.hideSeen} onCheckedChange={(v) => set({ hideSeen: v })} />}
         />
       </SettingsSection>
@@ -267,7 +267,7 @@ export default function ChatSettings() {
         bodyClassName="p-4"
         footer={prefs.wallpaperImage ? (
           <span className="inline-flex flex-wrap items-center gap-x-2">
-            {tr('Ảnh được chép vào thư mục dữ liệu của Deplao trên máy này.')}
+            {tr('Ảnh được chép vào thư mục dữ liệu của Zagi trên máy này.')}
             <button
               type="button"
               className="font-medium text-primary hover:underline"

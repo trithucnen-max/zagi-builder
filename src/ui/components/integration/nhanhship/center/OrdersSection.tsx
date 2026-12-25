@@ -4,7 +4,7 @@
  * A row opens its detail right under it (OrderDetail). Drafts can be selected and sent to the carrier in one go, and the
  * filtered list exports to Excel.
  *
- * Only orders created through Deplao are here: Nhanh returns what the app asked for; orders typed on ship.nhanh.vn stay there.
+ * Only orders created through Zagi are here: Nhanh returns what the app asked for; orders typed on ship.nhanh.vn stay there.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { cn } from '@/lib/cn';

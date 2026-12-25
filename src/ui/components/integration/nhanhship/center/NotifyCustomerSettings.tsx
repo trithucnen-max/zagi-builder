@@ -1,7 +1,7 @@
 /**
  * Trung tâm Ship Nhanh → Chăm sóc tự động: ONE set of customer notices (six texts + master auto-send switch +
  * one "Tự gửi" switch per status) attached to one or more pages.
- * The set is stored flat in each page's settings on the Deplao server (`page.notifyCustomer`, a
+ * The set is stored flat in each page's settings on the Zagi server (`page.notifyCustomer`, a
  * Record<string, string>: group key = template, `_enabled` / `_auto:<group>` = '1' when on), so every shop machine
  * shares it. Pages whose normalised set is the same form a group and are selected together when the screen opens
  * (see @/lib/integrations/nhanhship/carePages). A selected page with another set is a conflict: saving asks once

@@ -161,8 +161,8 @@ export default function CustomerOrdersList({ accountId, threadId, onCreateOrder 
         ) : null}
         <li className="flex-shrink-0 pt-1 text-center text-xs text-muted-foreground">
           {total > items.length
-            ? tr('{{shown}}/{{total}} đơn mới nhất, tạo qua Deplao trong hội thoại này', { shown: items.length, total })
-            : tr('Đơn tạo qua Deplao trong hội thoại này')}
+            ? tr('{{shown}}/{{total}} đơn mới nhất, tạo qua Zagi trong hội thoại này', { shown: items.length, total })
+            : tr('Đơn tạo qua Zagi trong hội thoại này')}
         </li>
       </ul>
     </div>

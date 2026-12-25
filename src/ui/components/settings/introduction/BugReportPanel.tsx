@@ -54,7 +54,7 @@ export function BugReportPanel() {
           },
           {
             title: tr('Ghi thông tin môi trường'),
-            desc: tr('Phiên bản Deplao (cạnh chữ Deplao ở góc trên bên trái, hoặc Cài đặt → Log phiên bản); hệ điều hành (Windows 10/11, macOS Intel / Apple Silicon, Linux); kênh và loại tài khoản gặp lỗi (Zalo cá nhân / Business, Facebook, Telegram, Telegram Bot, WhatsApp, Instagram); dùng trên máy Boss, máy nhân viên hay dùng một mình; tính năng liên quan.'),
+            desc: tr('Phiên bản Zagi (cạnh chữ Zagi ở góc trên bên trái, hoặc Cài đặt → Log phiên bản); hệ điều hành (Windows 10/11, macOS Intel / Apple Silicon, Linux); kênh và loại tài khoản gặp lỗi (Zalo cá nhân / Business, Facebook, Telegram, Telegram Bot, WhatsApp, Instagram); dùng trên máy Boss, máy nhân viên hay dùng một mình; tính năng liên quan.'),
           },
           {
             title: tr('Tạo issue trên GitHub và theo dõi'),
@@ -93,7 +93,7 @@ export function BugReportPanel() {
             </ol>
           </div>
           <p className="text-muted-foreground leading-relaxed">
-            {trx('<0>Môi trường:</0> Deplao v26.12.6, Windows 11, Zalo cá nhân, dùng một mình (không có nhân viên). Đã thử 50 người (bình thường), 100 người (bình thường), 150 người (lỗi). Đính kèm: ảnh chụp + file nhật ký.', { 0: <strong className="text-foreground" /> })}
+            {trx('<0>Môi trường:</0> Zagi v26.12.6, Windows 11, Zalo cá nhân, dùng một mình (không có nhân viên). Đã thử 50 người (bình thường), 100 người (bình thường), 150 người (lỗi). Đính kèm: ảnh chụp + file nhật ký.', { 0: <strong className="text-foreground" /> })}
           </p>
           <div className="bg-success/10 border border-success/30 rounded-lg p-2 mt-2">
             <p className="text-11 text-success">

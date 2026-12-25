@@ -57,7 +57,7 @@ export default function NhanhShipPage({ onBack }: NhanhShipPageProps) {
               title={tr('Kết nối Ship Nhanh đang bị khoá')}
               action={<Button variant="outline" size="sm" onClick={openShipGuide}>{tr('Hướng dẫn')}</Button>}
             >
-              {tr('Liên hệ Deplao để mở lại kết nối. Dữ liệu đơn đã tạo vẫn được giữ.')}
+              {tr('Liên hệ Zagi để mở lại kết nối. Dữ liệu đơn đã tạo vẫn được giữ.')}
             </Notice>
           )}
 

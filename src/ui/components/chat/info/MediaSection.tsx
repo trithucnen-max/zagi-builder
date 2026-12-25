@@ -860,7 +860,7 @@ function ImageThumb({ msg, onClickImage }: { msg: any; onClickImage?: () => void
           </svg>
         </button>
       )}
-      {/* Local file: open the Deplao media folder containing it */}
+      {/* Local file: open the Zagi media folder containing it */}
       {localFilePath && (
         <button
           onClick={async e => {
@@ -963,7 +963,7 @@ function FileRow({ msg }: { msg: any }) {
           </svg>
         </button>
       )}
-      {/* Local file: open the Deplao media folder containing it */}
+      {/* Local file: open the Zagi media folder containing it */}
       {localPath && (
         <button
           onClick={async () => {

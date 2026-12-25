@@ -152,7 +152,7 @@ const CATALOG: Record<string, CatalogItem[]> = {
         { key: 'appId',     label: tr('App ID (khuyên dùng)'), placeholder: tr('open.casso.vn → tạo App → bật quyền đọc giao dịch, tài khoản'), optional: true },
         { key: 'appSecret', label: tr('App Secret'), secret: true, placeholder: tr('Đi kèm App ID'), optional: true },
         { key: 'apiKey',    label: tr('API Key (cách cũ, chỉ còn chạy đến 31/12/2026)'), secret: true, placeholder: tr('Bỏ trống nếu dùng App ID + App Secret'), optional: true },
-        // Key set → Deplao only accepts webhooks with a valid signature (X-Casso-Signature / secure-token)
+        // Key set → Zagi only accepts webhooks with a valid signature (X-Casso-Signature / secure-token)
         { key: 'secretKey', label: tr('Secret Key (webhook)'), secret: true, optional: true, placeholder: tr('Key bảo mật của tích hợp Webhook V2 trong Casso (khuyên dùng)') },
       ],
       credentialAlternatives: [
@@ -166,14 +166,14 @@ const CATALOG: Record<string, CatalogItem[]> = {
       desc: tr('Nhận webhook giao dịch từ SePay. Kích hoạt workflow tự động khi nhận tiền.'),
       credentialFields: [
         { key: 'apiKey',          label: tr('API Key'), secret: true, placeholder: tr('SePay API Key') },
-        // Key set → Deplao only accepts webhooks with a valid signature (X-SePay-Signature / Authorization: Apikey)
+        // Key set → Zagi only accepts webhooks with a valid signature (X-SePay-Signature / Authorization: Apikey)
         { key: 'webhookSecretKey', label: tr('Webhook Secret'), secret: true, optional: true, placeholder: tr('Secret Key (HMAC-SHA256, khuyên dùng) hoặc API Key ở bước Bảo mật của webhook SePay') },
       ],
     },
   ],
   shipping: [
     {
-      // Ship Nhanh has no key field: the shop connects with its Nhanh Ship account through Deplao (OAuth).
+      // Ship Nhanh has no key field: the shop connects with its Nhanh Ship account through Zagi (OAuth).
       type: NHANH_SHIP_TYPE, name: 'Ship Nhanh', priority: 'p0',
       icon: <TruckIcon className="w-4 h-4" />, color: 'bg-sky-600',
       desc: tr('Giao hàng nhiều hãng, tạo vận đơn ngay trong hội thoại. Kết nối bằng tài khoản Ship Nhanh, không cần dán khoá.'),
@@ -392,7 +392,7 @@ function WebhookAddressCard({ webhookPort, tunnelUrl, savedList }: {
           {trx('<0/> Địa chỉ nhận webhook', { 0: <GlobeIcon className="h-4 w-4" /> })}
         </h3>
         <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-          {tr('Casso và SePay gửi giao dịch chuyển khoản vào Deplao qua địa chỉ Internet này để chạy workflow “Khi nhận thanh toán”; KiotViet, Haravan, Sapo, Nhanh.vn, Pancake POS gửi đơn hàng / khách hàng để chạy workflow “Khi phần mềm bán hàng gửi webhook” (cần đặt khoá xác thực webhook trong trang tích hợp). Đơn vị vận chuyển không gửi dữ liệu vào đây — Deplao tự hỏi khi bạn tra cứu. Chỉ chạy khi Deplao đang mở.')}
+          {tr('Casso và SePay gửi giao dịch chuyển khoản vào Zagi qua địa chỉ Internet này để chạy workflow “Khi nhận thanh toán”; KiotViet, Haravan, Sapo, Nhanh.vn, Pancake POS gửi đơn hàng / khách hàng để chạy workflow “Khi phần mềm bán hàng gửi webhook” (cần đặt khoá xác thực webhook trong trang tích hợp). Đơn vị vận chuyển không gửi dữ liệu vào đây — Zagi tự hỏi khi bạn tra cứu. Chỉ chạy khi Zagi đang mở.')}
           {!pub.serverManaged && (
             <> {trx('Bật, tắt hoặc đổi địa chỉ ở <0>Cài đặt → Internet & Cloud → Địa chỉ Internet</0>.', { 0: <strong className="text-foreground" /> })}</>
           )}
@@ -411,7 +411,7 @@ function WebhookAddressCard({ webhookPort, tunnelUrl, savedList }: {
             {trx('<0/> Đã kết nối {{v1}} nhưng chưa bật địa chỉ nhận', { 0: <AlertIcon className="inline h-4 w-4 text-warning" />, v1: receivers.join(', ') })}
           </p>
           <p className="mt-0.5 text-11 text-muted-foreground">
-            {tr('Webhook chưa vào được Deplao (thanh toán tự động, workflow theo webhook chưa chạy). Bật ở Cài đặt → Internet & Cloud → Địa chỉ Internet.')}
+            {tr('Webhook chưa vào được Zagi (thanh toán tự động, workflow theo webhook chưa chạy). Bật ở Cài đặt → Internet & Cloud → Địa chỉ Internet.')}
           </p>
         </div>
       )}

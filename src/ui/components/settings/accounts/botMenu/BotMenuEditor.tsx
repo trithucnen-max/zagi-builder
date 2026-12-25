@@ -126,11 +126,11 @@ export default function BotMenuEditor({ editing, addCommand, onOpenWorkflow }: {
           <>
             <Button variant="outline" size="sm" loading={busy === 'accept'} onClick={() => void run('accept', () => acceptCurrent(accountId))}>{tr('Giữ menu này')}</Button>
             <Button variant="outline" size="sm" onClick={() => edit((current) => replaceCommands(current, replaced.commands, replaced.button))}>
-              {tr('Lấy lại menu của Deplao')}
+              {tr('Lấy lại menu của Zagi')}
             </Button>
           </>
         )}>
-          <NoticeText>{tr('BotFather hoặc phần mềm khác đã thay menu mà Deplao cập nhật lúc {{time}}. Khách đang thấy menu bên dưới.', { time: fmtWhen(replaced.at) })}</NoticeText>
+          <NoticeText>{tr('BotFather hoặc phần mềm khác đã thay menu mà Zagi cập nhật lúc {{time}}. Khách đang thấy menu bên dưới.', { time: fmtWhen(replaced.at) })}</NoticeText>
         </Notice>
       )}
       {separate.length > 0 && (
@@ -187,7 +187,7 @@ export default function BotMenuEditor({ editing, addCommand, onOpenWorkflow }: {
             <AlertIcon className="mt-0.5 size-4 flex-shrink-0 text-warning" />
             <span className="min-w-0">{tr('Bot đang mất kết nối nên chưa trả lời khách được. Menu vẫn cập nhật được.')}</span>
           </p>
-        ) : <p>{tr('Bot trả lời khi Deplao đang mở. Lúc tắt, khách vẫn thấy menu; mở lại trong 24 giờ thì bot trả lời bù.')}</p>}
+        ) : <p>{tr('Bot trả lời khi Zagi đang mở. Lúc tắt, khách vẫn thấy menu; mở lại trong 24 giờ thì bot trả lời bù.')}</p>}
         {groups.kind === 'other' && <p>{tr('Trong nhóm chat, thành viên thấy một menu khác ({{count}} mục).', { count: groups.commands.length })}</p>}
         {groups.kind === 'none' && <p>{tr('Trong nhóm chat, bot không hiện menu.')}</p>}
         {sharedWith.length > 0 && answersWorkflow && (

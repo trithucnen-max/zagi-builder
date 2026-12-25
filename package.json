@@ -103,8 +103,8 @@
     "zustand": "^5.0.12"
   },
   "build": {
-    "appId": "com.Deplao.app",
-    "productName": "Deplao",
+    "appId": "com.zagi.app",
+    "productName": "Zagi",
     "forceCodeSigning": false,
     "npmRebuild": false,
     "publish": [],
@@ -224,7 +224,7 @@
       "signAndEditExecutable": false
     },
     "protocols": {
-      "name": "Deplao Deep Link",
+      "name": "Zagi Deep Link",
       "schemes": [
         "deplao"
       ]
@@ -248,12 +248,12 @@
       "hardenedRuntime": false,
       "gatekeeperAssess": false,
       "extendInfo": {
-        "NSMicrophoneUsageDescription": "Deplao uses the microphone for Zalo voice and video calls.",
-        "NSCameraUsageDescription": "Deplao uses the camera for Zalo video calls."
+        "NSMicrophoneUsageDescription": "Zagi uses the microphone for Zalo voice and video calls.",
+        "NSCameraUsageDescription": "Zagi uses the camera for Zalo video calls."
       }
     },
     "dmg": {
-      "title": "Deplao"
+      "title": "Zagi"
     },
     "linux": {
       "target": [

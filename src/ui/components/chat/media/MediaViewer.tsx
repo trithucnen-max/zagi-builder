@@ -459,7 +459,7 @@ export default function MediaViewer({
               }
             </button>
             )}
-            {/* Open the Deplao media folder containing this image */}
+            {/* Open the Zagi media folder containing this image */}
             {!inMemory && localPath && (
             <button onClick={() => { void handleShowInFolder(); }} title={tr('Mở thư mục')}
               className="w-8 h-8 rounded-lg bg-foreground/10 hover:bg-foreground/20 flex items-center justify-center text-foreground/80 hover:text-foreground transition-colors press-sm">

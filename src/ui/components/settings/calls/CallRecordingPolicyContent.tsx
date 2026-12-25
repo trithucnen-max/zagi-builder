@@ -10,7 +10,7 @@ export function CallRecordingPolicyContent() {
     return (
         <div className="space-y-3">
             <Paragraph>
-                {tr('Khi sử dụng tính năng ghi âm cuộc gọi, bạn phải tuân thủ đúng quy định của pháp luật hiện hành về quyền riêng tư và bí mật thông tin. Deplao từ chối mọi trách nhiệm nếu bạn dùng sai mục đích, gây thiệt hại hoặc vi phạm pháp luật.')}
+                {tr('Khi sử dụng tính năng ghi âm cuộc gọi, bạn phải tuân thủ đúng quy định của pháp luật hiện hành về quyền riêng tư và bí mật thông tin. Zagi từ chối mọi trách nhiệm nếu bạn dùng sai mục đích, gây thiệt hại hoặc vi phạm pháp luật.')}
             </Paragraph>
             <BulletList items={[
                 tr('Ghi âm lén cuộc gọi của người khác: Bạn không tham gia cuộc gọi nhưng dùng thiết bị hoặc phần mềm nghe lén, thu âm cuộc đàm thoại riêng tư giữa hai người khác.'),

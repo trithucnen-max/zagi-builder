@@ -35,7 +35,7 @@ type TelegramPoll = {
   closed: boolean;
   multipleChoice: boolean;
   quiz: boolean;
-  /** Voters shown by name (null = not known: polls saved before Deplao kept it) */
+  /** Voters shown by name (null = not known: polls saved before Zagi kept it) */
   publicVoters: boolean | null;
   /** The account made this poll (Telegram shows it the voters without voting) */
   creator: boolean;
@@ -107,7 +107,7 @@ export default function TelegramPollBubble({ msg, isSent, accountId, readOnly = 
   const showResults = voted || poll.closed || !canVote;
   const total = poll.totalVoters || poll.options.reduce((sum, option) => sum + option.voters, 0);
   const hasCounts = poll.options.some(option => option.voters > 0);
-  // Who voted: public polls (or not known yet: saved before Deplao kept the flag), as Telegram allows: after voting, once closed, or the
+  // Who voted: public polls (or not known yet: saved before Zagi kept the flag), as Telegram allows: after voting, once closed, or the
   // poll's maker. Personal account only (a bot cannot ask), the old group's polls included
   const canSeeVoters = poll.publicVoters !== false && total > 0 && isTelegramUser(msg?.channel) && !!accountId && !!msg?.thread_id
     && /^\d+$/.test(String(msg?.msg_id || '')) && poll.options.every(option => !!option.option) && (voted || poll.closed || poll.creator);

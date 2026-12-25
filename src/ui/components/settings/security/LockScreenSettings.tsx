@@ -12,7 +12,7 @@ import { tr } from '../../../../shared/i18n';
 
 type Tab = 'security' | 'recovery' | 'disable';
 
-const PAGE_DESCRIPTION = tr('Khoá Deplao bằng mật khẩu khi mở app hoặc khi bạn rời máy.');
+const PAGE_DESCRIPTION = tr('Khoá Zagi bằng mật khẩu khi mở app hoặc khi bạn rời máy.');
 
 function StatusPill({ on }: { on: boolean }) {
   return (

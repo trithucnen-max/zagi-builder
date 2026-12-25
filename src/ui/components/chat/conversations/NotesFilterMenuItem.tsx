@@ -54,7 +54,7 @@ export default function NotesFilterMenuItem({ value, onChange, onDone }: {
           type="button"
           onClick={toggle}
           aria-expanded={open}
-          title={tr('Hội thoại có ghi chú lưu trong Deplao')}
+          title={tr('Hội thoại có ghi chú lưu trong Zagi')}
           className={cn(FILTER_MENU_ROW, 'flex-1')}
         >
           <span><FileTextIcon className="w-4 h-4" /></span>

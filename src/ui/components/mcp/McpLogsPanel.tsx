@@ -36,7 +36,7 @@ interface RowModel {
   threadName: string | null;
   /** What the agent said, for a message that went out. */
   said: string;
-  /** Account to open the conversation with; null = no click (no conversation, a hidden one, an account no longer in Deplao). */
+  /** Account to open the conversation with; null = no click (no conversation, a hidden one, an account no longer in Zagi). */
   openWith: string | null;
 }
 

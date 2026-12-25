@@ -17,14 +17,14 @@ import { Button, Input, NumberInput, Select, Textarea } from '@/components/ui';
 export const STATUS: Record<PluginInfo['status'], { label: string; tone: 'green' | 'gray' | 'red' | 'yellow'; hint: string }> = {
   enabled: { label: tr('Đang bật'), tone: 'green', hint: tr('Ứng dụng đang chạy và hiện trong Deplao.') },
   disabled: { label: tr('Đang tắt'), tone: 'gray', hint: tr('Ứng dụng không chạy, không hiện trong Deplao. Dữ liệu vẫn giữ.') },
-  invalid: { label: tr('Lỗi gói'), tone: 'red', hint: tr('Gói ứng dụng hỏng hoặc không hợp lệ với bản Deplao này.') },
-  disabled_crash: { label: tr('Tắt do lỗi'), tone: 'red', hint: tr('Ứng dụng lỗi nhiều lần liên tiếp nên Deplao đã tự tắt nó.') },
+  invalid: { label: tr('Lỗi gói'), tone: 'red', hint: tr('Gói ứng dụng hỏng hoặc không hợp lệ với bản Zagi này.') },
+  disabled_crash: { label: tr('Tắt do lỗi'), tone: 'red', hint: tr('Ứng dụng lỗi nhiều lần liên tiếp nên Zagi đã tự tắt nó.') },
 };
 
 export const RUNTIME: Record<PluginInfo['runtime'], { label: string; hint: string }> = {
-  web: { label: tr('Chỉ giao diện'), hint: tr('Chỉ có giao diện chạy trong Deplao, không chạy code nền.') },
+  web: { label: tr('Chỉ giao diện'), hint: tr('Chỉ có giao diện chạy trong Zagi, không chạy code nền.') },
   local: { label: tr('Chạy trên máy'), hint: tr('Có phần chạy nền trên máy này, trong tiến trình riêng tách khỏi Deplao.') },
-  remote: { label: tr('Dịch vụ ngoài'), hint: tr('Phần xử lý chạy trên server của nhà cung cấp; Deplao gọi tới qua HTTPS có chữ ký.') },
+  remote: { label: tr('Dịch vụ ngoài'), hint: tr('Phần xử lý chạy trên server của nhà cung cấp; Zagi gọi tới qua HTTPS có chữ ký.') },
 };
 
 /** Uninstall an app: asks for confirmation, then asks whether to delete its data (like the old action in Settings). Returns true if uninstalled. */
@@ -266,7 +266,7 @@ export function PluginLogs({ pluginId }: { pluginId: string }) {
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
-        <p className="text-11 text-subtle-foreground">{tr('300 dòng gần nhất (console.log của ứng dụng, lỗi, cảnh báo của Deplao).')}</p>
+        <p className="text-11 text-subtle-foreground">{tr('300 dòng gần nhất (console.log của ứng dụng, lỗi, cảnh báo của Zagi).')}</p>
         <button type="button" className={btn.link} onClick={load}>{tr('Tải lại')}</button>
       </div>
       {rows === null ? (

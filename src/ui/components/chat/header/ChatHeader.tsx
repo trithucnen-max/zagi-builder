@@ -834,17 +834,17 @@ export default function ChatHeader() {
                   </svg>
               }
             </button>
-            {/* Auto-delete messages is on in Zalo (ZL-05): Deplao still keeps the messages */}
+            {/* Auto-delete messages is on in Zalo (ZL-05): Zagi still keeps the messages */}
             {isZalo(activeAccount?.channel) && Number(contact?.zalo_auto_delete_ttl) > 0 && (
               <span className="flex-shrink-0 text-muted-foreground ml-1"
-                title={tr('Zalo tự xoá tin nhắn mới sau {{v1}} — Deplao vẫn giữ tin trên máy này', { v1: zaloAutoDeleteLabel(Number(contact?.zalo_auto_delete_ttl)) })}>
+                title={tr('Zalo tự xoá tin nhắn mới sau {{v1}} — Zagi vẫn giữ tin trên máy này', { v1: zaloAutoDeleteLabel(Number(contact?.zalo_auto_delete_ttl)) })}>
                 <ClockIcon className="w-3.5 h-3.5" />
               </span>
             )}
-            {/* Disappearing messages are on in an encrypted Messenger chat: Messenger deletes, Deplao keeps the messages */}
+            {/* Disappearing messages are on in an encrypted Messenger chat: Messenger deletes, Zagi keeps the messages */}
             {isFacebook(activeAccount?.channel) && Number(contact?.fb_disappearing_ttl) > 0 && (
               <span className="flex-shrink-0 text-muted-foreground ml-1"
-                title={tr('Messenger tự xóa tin nhắn mới sau {{v1}}. Deplao vẫn giữ tin trên máy này', { v1: disappearingLabel(Number(contact?.fb_disappearing_ttl)) })}>
+                title={tr('Messenger tự xóa tin nhắn mới sau {{v1}}. Zagi vẫn giữ tin trên máy này', { v1: disappearingLabel(Number(contact?.fb_disappearing_ttl)) })}>
                 <ClockIcon className="w-3.5 h-3.5" />
               </span>
             )}

@@ -1,5 +1,5 @@
 /**
- * Tools → Kết nối AI Agent (MCP): lets AI agents (Claude, ChatGPT, Gemini CLI, Cursor, VS Code…) work with Deplao through its MCP server.
+ * Tools → Kết nối AI Agent (MCP): lets AI agents (Claude, ChatGPT, Gemini CLI, Cursor, VS Code…) work with Zagi through its MCP server.
  * Off: the intro (use cases as slides) and one button. On: tabs Kết nối (status + connected agents), Nhật ký, Cài đặt and
  * Giới thiệu (the same intro, to read again).
  * Design: docs/mcp/design.md section 6. Data and actions go through ipc.mcp (src/shared/mcp/types.ts).

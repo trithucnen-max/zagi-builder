@@ -17,7 +17,7 @@ import { tr, dateTimeFormat } from '../../../../shared/i18n';
 /** Status of MY sent message being drawn (ChatWindow provides it per message); null = no tick drawn (received messages / channel does not support it). */
 export const MessageStatusContext = React.createContext<OutgoingStatus | null>(null);
 
-/** Zalo self-delete timer for the message being drawn (ms, ZL-05); 0 = none. Deplao does not delete messages by TTL, it only shows the clock. */
+/** Zalo self-delete timer for the message being drawn (ms, ZL-05); 0 = none. Zagi does not delete messages by TTL, it only shows the clock. */
 export const MessageTtlContext = React.createContext<number>(0);
 
 /** Channel of the message being drawn: the clock names the platform that deletes it ('facebook' = Messenger, otherwise Zalo). */
@@ -29,7 +29,7 @@ export const MessageTtlChannelContext = React.createContext<string>('');
  */
 export const MessageTimeElsewhereContext = React.createContext<boolean>(false);
 
-/** Name of the AI agent connection (MCP) that sent the message being drawn; '' = a person, a workflow or Deplao itself sent it. */
+/** Name of the AI agent connection (MCP) that sent the message being drawn; '' = a person, a workflow or Zagi itself sent it. */
 export const MessageAgentContext = React.createContext<string>('');
 
 const MAX_TIMER_MS = 2_147_000_000;
@@ -50,7 +50,7 @@ export function useZaloTtlExpired(sentAt?: number | string | null, ttl?: number 
 
 /**
  * Small clock next to the sent time when the message has a Zalo self-delete timer; once expired → a crossed-out clock with "Đã tự xoá trên Zalo" (Deleted on Zalo)
- * (Deplao still keeps the content, FR-ZL05.6). `sentAt` = sent time (ms).
+ * (Zagi still keeps the content, FR-ZL05.6). `sentAt` = sent time (ms).
  */
 export function TtlMark({ ttl, sentAt, className = '' }: { ttl?: number | null; sentAt?: number | string | null; className?: string }) {
   const value = Number(ttl) || 0;
@@ -59,11 +59,11 @@ export function TtlMark({ ttl, sentAt, className = '' }: { ttl?: number | null; 
   if (value <= 0) return null;
   const label = messenger
     ? (expired
-      ? tr('Đã tự xóa trên Messenger (sau {{v1}}). Deplao vẫn giữ tin này trên máy này', { v1: disappearingLabel(value) })
-      : tr('Messenger tự xóa tin này sau {{v1}}. Deplao vẫn giữ trên máy này', { v1: disappearingLabel(value) }))
+      ? tr('Đã tự xóa trên Messenger (sau {{v1}}). Zagi vẫn giữ tin này trên máy này', { v1: disappearingLabel(value) })
+      : tr('Messenger tự xóa tin này sau {{v1}}. Zagi vẫn giữ trên máy này', { v1: disappearingLabel(value) }))
     : expired
-      ? tr('{{ZALO_TTL_EXPIRED_LABEL}} (sau {{v1}}) — Deplao vẫn giữ tin này trên máy', { ZALO_TTL_EXPIRED_LABEL, v1: zaloAutoDeleteLabel(value) })
-      : tr('Zalo tự xoá tin này sau {{v1}} — Deplao vẫn giữ trên máy này', { v1: zaloAutoDeleteLabel(value) });
+      ? tr('{{ZALO_TTL_EXPIRED_LABEL}} (sau {{v1}}) — Zagi vẫn giữ tin này trên máy', { ZALO_TTL_EXPIRED_LABEL, v1: zaloAutoDeleteLabel(value) })
+      : tr('Zalo tự xoá tin này sau {{v1}} — Zagi vẫn giữ trên máy này', { v1: zaloAutoDeleteLabel(value) });
   return (
     <svg viewBox="0 0 12 12" width="0.625rem" height="0.625rem" aria-label={label} className={`inline-block flex-shrink-0 ${className}`}
       fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round">
@@ -83,14 +83,14 @@ export function TtlExpiredNote({ ttl, sentAt }: { ttl?: number | null; sentAt?: 
   if (messenger) {
     return (
       <span className="ml-1 text-10 opacity-60 select-none font-normal"
-        title={tr('Messenger đã xóa tin này theo hẹn tự hủy; Deplao vẫn giữ trên máy này')}>
+        title={tr('Messenger đã xóa tin này theo hẹn tự hủy; Zagi vẫn giữ trên máy này')}>
         ({tr('đã tự xóa trên Messenger')})
       </span>
     );
   }
   return (
     <span className="ml-1 text-10 opacity-60 select-none font-normal"
-      title={tr('Zalo đã xoá tin này trên điện thoại và Zalo PC theo hẹn tự xoá; Deplao vẫn giữ trên máy này')}>
+      title={tr('Zalo đã xoá tin này trên điện thoại và Zalo PC theo hẹn tự xoá; Zagi vẫn giữ trên máy này')}>
       ({ZALO_TTL_EXPIRED_LABEL.charAt(0).toLowerCase() + ZALO_TTL_EXPIRED_LABEL.slice(1)})
     </span>
   );

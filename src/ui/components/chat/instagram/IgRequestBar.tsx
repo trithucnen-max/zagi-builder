@@ -1,6 +1,6 @@
 /**
  * Instagram message request (contacts.fb_request = 1 on an Instagram chat): the chat is in Instagram's "Tin nhắn chờ" and in
- * Deplao's "Khác". Accept moves it to the main inbox (both sides); Delete removes it from Instagram and Deplao; Block blocks the
+ * Zagi's "Khác". Accept moves it to the main inbox (both sides); Delete removes it from Instagram and Zagi; Block blocks the
  * person and removes the request.
  */
 import React from 'react';

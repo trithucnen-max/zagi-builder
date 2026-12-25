@@ -567,7 +567,7 @@ function ZaloGroupMembersTab() {
   }, [activeAccountId, loadGroupsFromDB, groupsLoadFailed]);
 
   // ── Fetch members from the shared scan API ─────────────────────────────
-  // Scanning through the Deplao server = sends the Zalo cookie → ask for consent first if not given yet (useGroupMemberSync, askConsent)
+  // Scanning through the Zagi server = sends the Zalo cookie → ask for consent first if not given yet (useGroupMemberSync, askConsent)
   const fetchMembersFromAPI = useCallback(async () => {
     if (!activeAccountId || !selectedGroupId) return;
     // Existing members (owner / deputy roles) could not be read → no scan yet: saving now would be based on incomplete data
@@ -1166,7 +1166,7 @@ function ZaloGroupMembersTab() {
               <p className="text-sm text-muted-foreground mt-1">{tr('Tiếp cận hàng nghìn khách hàng tiềm năng từ các nhóm Zalo chất lượng')}</p>
             </div>
 
-            {/* Send the Zalo cookie to the Deplao server only when turned on (off by default; turning it on must go through the consent dialog) */}
+            {/* Send the Zalo cookie to the Zagi server only when turned on (off by default; turning it on must go through the consent dialog) */}
             <HiddenScanConsentSwitch />
 
             {/* Feature cards */}
