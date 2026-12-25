@@ -302,17 +302,22 @@ function LabelModal({ initialData, accounts, filterAccounts, onClose, onSave }: 
   return (
     <ModalWrapper onClose={onClose} dirty={!initialData && (form.name ?? '') !== ''}>
       <DialogHeader>
-        <DialogTitle>{initialData ? tr('Sửa nhãn') : tr('Thêm nhãn mới')}</DialogTitle>
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center shadow-2xs flex-shrink-0">
+            <span className="text-base">{form.emoji || '🏷️'}</span>
+          </div>
+          <DialogTitle>{initialData ? tr('Sửa nhãn') : tr('Thêm nhãn mới')}</DialogTitle>
+        </div>
         <DialogClose />
       </DialogHeader>
-      <DialogBody className="space-y-4">
-          {/* Preview */}
-          <div className="flex justify-center py-2">
-            <div className="px-4 py-2 rounded-xl flex items-center gap-2 shadow-lg" style={{ backgroundColor: form.color }}>
-              {form.emoji && <span className="text-base leading-none">{form.emoji}</span>}
-              <span className="font-semibold text-sm" style={{ color: form.text_color }}>{form.name || tr('Tên nhãn Demo')}</span>
+      <DialogBody className="space-y-3.5">
+          {/* Preview (matches UnifiedLabelPickerModal pill style) */}
+          <div className="flex justify-center py-1.5 bg-muted/30 rounded-xl border border-border/70">
+            <div className="px-3.5 py-1.5 rounded-lg flex items-center gap-1.5 shadow-2xs" style={{ backgroundColor: form.color }}>
+              {form.emoji && <span className="text-sm leading-none">{form.emoji}</span>}
+              <span className="font-semibold text-xs" style={{ color: form.text_color }}>{form.name || tr('Tên nhãn Demo')}</span>
               {form.shortcut && (
-                <span className="ml-1 px-1.5 py-0.5 bg-black/20 rounded text-10 text-foreground/70 font-mono">
+                <span className="ml-1 px-1.5 py-0.5 bg-black/20 rounded text-10 font-mono" style={{ color: form.text_color }}>
                   {form.shortcut}
                 </span>
               )}
@@ -334,19 +339,19 @@ function LabelModal({ initialData, accounts, filterAccounts, onClose, onSave }: 
                 className="w-full text-center" />
             </div>
           </div>
-          <div className="flex flex-wrap gap-1.5 -mt-2">
-            {['🏷️', '⭐', '🔥', '💎', '✅', '💰', '📞', '🤝', '📌', '❤️', '🚀', '⚠️'].map(em => (
+          <div className="flex flex-wrap gap-1.5 -mt-1.5">
+            {['🏷️', '🎯', '🔥', '⭐', '📢', '💡', '✅', '💰', '📞', '🤝', '📌', '⚠️'].map(em => (
               <button key={em} type="button" onClick={() => setForm({ ...form, emoji: em })}
-                className={`w-7 h-7 rounded-lg text-sm flex items-center justify-center border transition-colors ${
+                className={`w-7 h-7 rounded-lg text-sm flex items-center justify-center border transition-colors cursor-pointer ${
                   form.emoji === em ? 'border-blue-500 bg-blue-500/15' : 'border-border hover:bg-muted'
                 }`}>{em}</button>
             ))}
           </div>
 
           {/* Scope toggle: Global vs Per-account */}
-          <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-muted/40 border border-border">
+          <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-muted/35 border border-border">
             <div>
-              <p className="text-xs font-medium text-foreground">{tr('Áp dụng cho tất cả tài khoản (Global)')}</p>
+              <p className="text-xs font-medium text-foreground">🌐 {tr('Tất cả Zalo (Global)')}</p>
               <p className="text-[11px] text-muted-foreground">{tr('Hiển thị nhãn này trên mọi tài khoản hiện có và thêm mới sau này')}</p>
             </div>
             <input type="checkbox" checked={isGlobalScope} onChange={e => setIsGlobalScope(e.target.checked)}

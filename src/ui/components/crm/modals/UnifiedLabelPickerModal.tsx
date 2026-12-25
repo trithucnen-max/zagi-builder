@@ -15,7 +15,7 @@ function AccountAvatar({ account, size = 'sm' }: { account: { avatar_url?: strin
       <img
         src={avatarUrl}
         alt={displayName || ''}
-        className={`${sizeClasses[size]} rounded-full object-cover flex-shrink-0 border border-gray-700`}
+        className={`${sizeClasses[size]} rounded-full object-cover flex-shrink-0 border border-border`}
         onError={(e) => {
           (e.target as HTMLElement).style.display = 'none';
         }}
@@ -411,26 +411,26 @@ export default function UnifiedLabelPickerModal({
   return (
     <div className="fixed inset-0 z-[9999] flex items-center justify-center">
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" onClick={onClose} />
+      <div className="absolute inset-0 bg-black/45 backdrop-blur-xs" onClick={onClose} />
 
       {/* Modal */}
-      <div className="relative bg-gray-900 border border-gray-700 rounded-2xl shadow-2xl w-[720px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden">
+      <div className="relative bg-card border border-border rounded-2xl shadow-2xl w-[740px] max-w-[95vw] max-h-[85vh] flex flex-col overflow-hidden text-foreground">
         {/* Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-gray-700 bg-gray-800/50">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-border bg-muted/40">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-500 to-blue-600 flex items-center justify-center shadow-sm">
               <span className="text-xl">🏷️</span>
             </div>
             <div>
-              <h2 className="text-base font-semibold text-white">Chọn nhãn</h2>
-              <p className="text-xs text-gray-400">
+              <h2 className="text-base font-semibold text-foreground">Chọn nhãn</h2>
+              <p className="text-xs text-muted-foreground">
                 {mode === 'single'
                   ? 'Chọn 1 nhãn'
                   : isThreeState
                   ? 'Có thể chọn nhiều nhãn (Hỗ trợ 3 trạng thái)'
                   : 'Chọn một hoặc nhiều nhãn để gán'}
                 {selectedCount !== undefined && selectedCount > 0 && (
-                  <span> • Áp dụng cho <span className="text-blue-400 font-semibold">{selectedCount}</span> liên hệ</span>
+                  <span> • Áp dụng cho <span className="text-blue-600 dark:text-blue-400 font-semibold">{selectedCount}</span> liên hệ</span>
                 )}
                 {draftSelected.length > 0 && ` • Đã chọn: ${draftSelected.length}`}
               </p>
@@ -438,7 +438,7 @@ export default function UnifiedLabelPickerModal({
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-gray-700/50 hover:bg-gray-600 flex items-center justify-center text-gray-400 hover:text-white transition-colors"
+            className="w-8 h-8 rounded-lg bg-muted hover:bg-accent flex items-center justify-center text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -449,9 +449,9 @@ export default function UnifiedLabelPickerModal({
         {/* Body */}
         <div className="flex flex-1 min-h-0">
           {/* ─── Left: Account Sidebar ─── */}
-          <div className="w-60 border-r border-gray-700 bg-gray-800/30 flex flex-col">
-            <div className="px-3 py-2.5 border-b border-gray-700/50">
-              <span className="text-[10px] text-gray-500 uppercase tracking-wide font-medium">
+          <div className="w-60 border-r border-border bg-muted/25 flex flex-col">
+            <div className="px-3.5 py-2.5 border-b border-border/70">
+              <span className="text-[10px] text-muted-foreground uppercase tracking-wide font-semibold">
                 Tài khoản
               </span>
             </div>
@@ -460,18 +460,18 @@ export default function UnifiedLabelPickerModal({
               <button
                 type="button"
                 onClick={() => setSelectedAccountId('all')}
-                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${
+                className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
                   selectedAccountId === 'all'
-                    ? 'bg-blue-500/20 border border-blue-500/40 text-gray-900 dark:text-gray-100'
-                    : 'hover:bg-gray-700/50 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-transparent'
+                    ? 'bg-blue-500/12 border border-blue-500/35 text-foreground shadow-2xs'
+                    : 'hover:bg-muted text-muted-foreground hover:text-foreground border border-transparent'
                 }`}
               >
-                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white text-sm">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-cyan-500 flex items-center justify-center text-white text-sm flex-shrink-0">
                   📋
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="text-xs font-semibold truncate text-gray-900 dark:text-gray-100">Tất cả</div>
-                  <div className="text-[10px] text-gray-500">
+                  <div className="text-xs font-semibold truncate text-foreground">Tất cả</div>
+                  <div className="text-[10px] text-muted-foreground">
                     {(activeTab === 'local' ? localOpts : zaloOpts).length} nhãn
                   </div>
                 </div>
@@ -485,32 +485,32 @@ export default function UnifiedLabelPickerModal({
                     key={acc.zalo_id}
                     type="button"
                     onClick={() => setSelectedAccountId(acc.zalo_id)}
-                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all ${
+                    className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left transition-all cursor-pointer ${
                       isActive
-                        ? 'bg-teal-500/20 border border-teal-500/40 text-gray-900 dark:text-gray-100'
-                        : 'hover:bg-gray-700/50 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200 border border-transparent'
+                        ? 'bg-teal-500/12 border border-teal-500/35 text-foreground shadow-2xs'
+                        : 'hover:bg-muted text-muted-foreground hover:text-foreground border border-transparent'
                     }`}
                   >
                     <AccountAvatar account={acc as any} size="md" />
                     <div className="flex-1 min-w-0">
-                      <div className="text-xs font-semibold truncate text-gray-900 dark:text-gray-100">
+                      <div className="text-xs font-semibold truncate text-foreground">
                         {formatAccountDisplayName(acc)}
                       </div>
-                      <div className="flex items-center gap-1.5 text-[10px] text-gray-500">
+                      <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                         {acc.phone && <span>{formatPhoneDisplay(acc.phone)}</span>}
                         <span>•</span>
                         <span>{acc.labelCount} nhãn</span>
                       </div>
                     </div>
                     {isActive && (
-                      <div className="w-2 h-2 rounded-full bg-teal-400" />
+                      <div className="w-2 h-2 rounded-full bg-teal-500 flex-shrink-0" />
                     )}
                   </button>
                 );
               })}
 
               {accountsWithLabels.length === 0 && (
-                <div className="px-3 py-4 text-center text-xs text-gray-500">
+                <div className="px-3 py-4 text-center text-xs text-muted-foreground">
                   Không có tài khoản nào có nhãn {activeTab === 'local' ? 'Local' : 'Zalo'}
                 </div>
               )}
@@ -518,23 +518,23 @@ export default function UnifiedLabelPickerModal({
           </div>
 
           {/* ─── Right: Labels Panel ─── */}
-          <div className="flex-1 flex flex-col min-w-0">
+          <div className="flex-1 flex flex-col min-w-0 bg-card">
             {/* Tabs */}
-            <div className="flex bg-gray-800/60 border-b border-gray-700/50">
+            <div className="flex bg-muted/40 border-b border-border">
               <button
                 type="button"
                 onClick={() => setActiveTab('local')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition-all border-b-2 ${
+                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition-all border-b-2 cursor-pointer ${
                   activeTab === 'local'
-                    ? 'border-teal-500 text-gray-900 dark:text-gray-100 bg-teal-500/5'
-                    : 'border-transparent text-gray-500 hover:text-gray-900 dark:hover:text-gray-300 hover:bg-gray-700/30'
+                    ? 'border-teal-500 text-foreground bg-card'
+                    : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60'
                 }`}
               >
                 <span>💾</span>
-                <span className="text-gray-900 dark:text-gray-100">Nhãn Local</span>
+                <span>Nhãn Local</span>
                 {localOpts.length > 0 && (
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${
-                    activeTab === 'local' ? 'bg-teal-500/20 text-gray-900 dark:text-gray-100 font-bold' : 'bg-gray-700 text-gray-500'
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
+                    activeTab === 'local' ? 'bg-teal-500/15 text-teal-700 dark:text-teal-300' : 'bg-muted text-muted-foreground'
                   }`}>
                     {localOpts.length}
                   </span>
@@ -543,17 +543,17 @@ export default function UnifiedLabelPickerModal({
               <button
                 type="button"
                 onClick={() => setActiveTab('zalo')}
-                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition-all border-b-2 ${
+                className={`flex-1 flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold transition-all border-b-2 cursor-pointer ${
                   activeTab === 'zalo'
-                    ? 'border-blue-500 text-gray-900 dark:text-gray-100 bg-blue-500/5'
-                    : 'border-transparent text-gray-500 hover:text-gray-900 dark:hover:text-gray-300 hover:bg-gray-700/30'
+                    ? 'border-blue-500 text-foreground bg-card'
+                    : 'border-transparent text-muted-foreground hover:text-foreground hover:bg-muted/60'
                 }`}
               >
                 <span>☁️</span>
-                <span className="text-gray-900 dark:text-gray-100">Nhãn Zalo</span>
+                <span>Nhãn Zalo</span>
                 {zaloOpts.length > 0 && (
-                  <span className={`text-xs px-2 py-0.5 rounded-full ${
-                    activeTab === 'zalo' ? 'bg-blue-500/20 text-gray-900 dark:text-gray-100 font-bold' : 'bg-gray-700 text-gray-500'
+                  <span className={`text-xs px-2 py-0.5 rounded-full font-semibold ${
+                    activeTab === 'zalo' ? 'bg-blue-500/15 text-blue-700 dark:text-blue-300' : 'bg-muted text-muted-foreground'
                   }`}>
                     {zaloOpts.length}
                   </span>
@@ -563,19 +563,19 @@ export default function UnifiedLabelPickerModal({
 
             {/* Quick create local label */}
             {activeTab === 'local' && (
-              <div className="px-3.5 py-2.5 border-b border-gray-700 bg-gray-800/40 flex flex-wrap sm:flex-nowrap items-center gap-1.5 flex-shrink-0">
+              <div className="px-3.5 py-2.5 border-b border-border bg-muted/25 flex flex-wrap sm:flex-nowrap items-center gap-1.5 flex-shrink-0">
                 <input
                   type="text"
                   placeholder="+ Tên nhãn mới..."
                   value={newLocalLabelName}
                   onChange={e => setNewLocalLabelName(e.target.value)}
                   onKeyDown={e => { if (e.key === 'Enter' && newLocalLabelName.trim() && !creating) handleCreateLocalLabel(); }}
-                  className="flex-1 min-w-[100px] bg-gray-900 border border-gray-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                  className="flex-1 min-w-[100px] bg-card border border-input rounded-lg px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue-500"
                 />
                 <select
                   value={targetScopeAccountId}
                   onChange={e => setTargetScopeAccountId(e.target.value)}
-                  className="max-w-[125px] bg-gray-900 border border-gray-700 rounded-lg px-2 py-1.5 text-xs font-semibold text-gray-200 focus:outline-none focus:border-blue-500 cursor-pointer flex-shrink-0 truncate"
+                  className="max-w-[130px] bg-card border border-input rounded-lg px-2 py-1.5 text-xs font-medium text-foreground focus:outline-none focus:border-blue-500 cursor-pointer flex-shrink-0 truncate"
                   title="Chọn phạm vi tài khoản sử dụng nhãn này"
                 >
                   <option value="all">🌐 Tất cả Zalo</option>
@@ -588,9 +588,9 @@ export default function UnifiedLabelPickerModal({
                 <select
                   value={newLocalLabelEmoji}
                   onChange={e => setNewLocalLabelEmoji(e.target.value)}
-                  className="w-10 bg-gray-900 border border-gray-700 rounded-lg px-1 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 cursor-pointer flex-shrink-0 text-center"
+                  className="w-11 bg-card border border-input rounded-lg px-1 py-1.5 text-xs text-foreground focus:outline-none focus:border-blue-500 cursor-pointer flex-shrink-0 text-center"
                 >
-                  {['🏷️', '🎯', '🔥', '⭐', '📢', '💡', '✅', '❌', '⚠️'].map(em => (
+                  {['🏷️', '🎯', '🔥', '⭐', '📢', '💡', '✅', '💰', '📞', '🤝', '📌', '⚠️'].map(em => (
                     <option key={em} value={em}>{em}</option>
                   ))}
                 </select>
@@ -598,14 +598,14 @@ export default function UnifiedLabelPickerModal({
                   type="color"
                   value={newLocalLabelColor}
                   onChange={e => setNewLocalLabelColor(e.target.value)}
-                  className="w-7 h-7 rounded border border-gray-700 bg-transparent p-0.5 cursor-pointer flex-shrink-0"
+                  className="w-7 h-7 rounded-md border border-input bg-card p-0.5 cursor-pointer flex-shrink-0"
                   title="Chọn màu nhãn"
                 />
                 <button
                   type="button"
                   onClick={handleCreateLocalLabel}
                   disabled={creating || !newLocalLabelName.trim()}
-                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 disabled:bg-gray-700 disabled:opacity-40 text-white rounded-lg text-xs font-semibold transition-all flex-shrink-0 shadow-xs flex items-center gap-1"
+                  className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 disabled:bg-muted disabled:text-muted-foreground disabled:opacity-60 text-white rounded-lg text-xs font-semibold transition-all flex-shrink-0 shadow-xs flex items-center gap-1 cursor-pointer"
                 >
                   {creating ? 'Đang tạo...' : '+ Tạo nhãn'}
                 </button>
@@ -615,9 +615,9 @@ export default function UnifiedLabelPickerModal({
             {/* Labels List */}
             <div className="flex-1 overflow-y-auto p-3">
               {filteredLabels.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 text-gray-500">
+                <div className="flex flex-col items-center justify-center py-12 text-muted-foreground">
                   <span className="text-4xl mb-3">🏷️</span>
-                  <p className="text-sm">Không có nhãn nào</p>
+                  <p className="text-sm font-medium text-foreground">Không có nhãn nào</p>
                   <p className="text-xs mt-1">
                     {selectedAccountId !== 'all'
                       ? 'Tài khoản này chưa có nhãn'
@@ -651,14 +651,14 @@ export default function UnifiedLabelPickerModal({
                         }
                         className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl border text-left transition-all cursor-pointer ${
                           isSelected
-                            ? 'ring-2 ring-offset-1 ring-offset-gray-900'
+                            ? 'ring-2 ring-offset-1 ring-offset-card'
                             : isIndet
-                            ? 'bg-gray-800/80 border-amber-500/40'
-                            : 'bg-gray-800/40 border-gray-700/40 hover:border-gray-600 hover:bg-gray-800/60'
+                            ? 'bg-amber-500/8 border-amber-500/40'
+                            : 'bg-muted/25 border-border hover:border-border-strong hover:bg-muted/60'
                         }`}
                         style={isSelected ? {
-                          backgroundColor: `${bgColor}15`,
-                          borderColor: `${bgColor}60`,
+                          backgroundColor: `${bgColor}14`,
+                          borderColor: `${bgColor}66`,
                           '--tw-ring-color': bgColor,
                         } as React.CSSProperties : undefined}
                       >
@@ -671,10 +671,10 @@ export default function UnifiedLabelPickerModal({
                               borderColor: bgColor,
                               color: textColor,
                             } : isIndet ? {
-                              backgroundColor: `${bgColor}30`,
+                              backgroundColor: `${bgColor}26`,
                               borderColor: bgColor,
                               color: bgColor,
-                            } : { borderColor: '#4b5563' }
+                            } : { borderColor: 'var(--border)' }
                           }
                         >
                           {isSelected ? (
@@ -694,7 +694,7 @@ export default function UnifiedLabelPickerModal({
 
                         {/* Label badge */}
                         <span
-                          className="text-xs px-2.5 py-1 rounded-md font-medium shadow-sm flex items-center gap-1"
+                          className="text-xs px-2.5 py-1 rounded-lg font-medium shadow-2xs flex items-center gap-1.5"
                           style={{ backgroundColor: bgColor, color: textColor }}
                         >
                           <span>{opt.emoji || '🏷️'}</span>
@@ -703,12 +703,12 @@ export default function UnifiedLabelPickerModal({
 
                         {/* State Status Tag */}
                         {isIndet && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/30 text-amber-400 font-medium flex-shrink-0">
+                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-amber-500/12 border border-amber-500/35 text-amber-700 dark:text-amber-300 font-medium flex-shrink-0">
                             [-] Giữ nguyên nhãn cũ
                           </span>
                         )}
                         {isSelected && isThreeState && (
-                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-500/10 border border-blue-500/30 text-blue-400 font-medium flex-shrink-0">
+                          <span className="text-[10px] px-2 py-0.5 rounded-md bg-blue-500/12 border border-blue-500/35 text-blue-700 dark:text-blue-300 font-medium flex-shrink-0">
                             [✓] Gán cho tất cả
                           </span>
                         )}
@@ -716,13 +716,13 @@ export default function UnifiedLabelPickerModal({
                         {/* Account info or Global Badge on the right-hand side */}
                         {selectedAccountId === 'all' && (
                           isGlobalLocal ? (
-                            <span className="text-[11px] px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700/60 border border-gray-300 dark:border-gray-600 text-gray-900 dark:text-gray-100 font-medium ml-auto flex-shrink-0">
+                            <span className="text-[11px] px-2.5 py-0.5 rounded-full bg-muted border border-border text-foreground font-medium ml-auto flex-shrink-0">
                               🌐 Tất cả Zalo
                             </span>
                           ) : (accId || displayAccName) ? (
                             <div className="flex items-center gap-2 ml-auto flex-shrink-0">
                               <AccountAvatar account={effectiveAcc} size="sm" />
-                              <span className="text-xs font-medium text-gray-300">
+                              <span className="text-xs font-medium text-foreground/80">
                                 {displayAccName}
                               </span>
                             </div>
@@ -738,32 +738,32 @@ export default function UnifiedLabelPickerModal({
         </div>
 
         {/* Footer */}
-        <div className="flex flex-col gap-2.5 px-5 py-3.5 border-t border-gray-700 bg-gray-800/60">
+        <div className="flex flex-col gap-2.5 px-5 py-3.5 border-t border-border bg-muted/40">
           {/* 3-State Legend Banner (only shown in 3-State mode) */}
           {isThreeState && (
-            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-gray-900/80 rounded-xl border border-gray-700/50 text-[11px] text-gray-300">
-              <span className="font-semibold text-gray-400">Chú thích trạng thái:</span>
-              <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 bg-card rounded-xl border border-border text-[11px] text-muted-foreground">
+              <span className="font-semibold text-foreground/80">Chú thích trạng thái:</span>
+              <div className="flex items-center gap-3 flex-wrap">
                 <span className="flex items-center gap-1">
-                  <span className="w-3.5 h-3.5 rounded bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-[9px] text-amber-400 font-bold">➖</span>
-                  <span className="text-amber-300 font-medium font-mono">[-]</span> Giữ nguyên nhãn cũ
+                  <span className="w-3.5 h-3.5 rounded bg-amber-500/20 border border-amber-500/50 flex items-center justify-center text-[9px] text-amber-600 dark:text-amber-400 font-bold">➖</span>
+                  <span className="text-amber-600 dark:text-amber-400 font-medium font-mono">[-]</span> Giữ nguyên nhãn cũ
                 </span>
                 <span className="flex items-center gap-1">
                   <span className="w-3.5 h-3.5 rounded bg-blue-600 flex items-center justify-center text-[9px] text-white font-bold">✓</span>
-                  <span className="text-blue-400 font-medium font-mono">[✓]</span> Gán cho tất cả
+                  <span className="text-blue-600 dark:text-blue-400 font-medium font-mono">[✓]</span> Gán cho tất cả
                 </span>
                 <span className="flex items-center gap-1">
-                  <span className="w-3.5 h-3.5 rounded border border-gray-600 flex items-center justify-center text-[9px]"></span>
-                  <span className="text-gray-400 font-medium font-mono">[ ]</span> Gỡ khỏi tất cả
+                  <span className="w-3.5 h-3.5 rounded border border-input bg-card flex items-center justify-center text-[9px]"></span>
+                  <span className="text-muted-foreground font-medium font-mono">[ ]</span> Gỡ khỏi tất cả
                 </span>
               </div>
             </div>
           )}
 
           <div className="flex items-center justify-between">
-            <div className="text-xs text-gray-400">
+            <div className="text-xs text-muted-foreground">
               {selectedCount !== undefined && selectedCount > 0 ? (
-                <span>Số liên hệ xử lý: <strong className="text-blue-400">{selectedCount}</strong></span>
+                <span>Số liên hệ xử lý: <strong className="text-blue-600 dark:text-blue-400">{selectedCount}</strong></span>
               ) : null}
             </div>
 
@@ -772,7 +772,7 @@ export default function UnifiedLabelPickerModal({
                 <button
                   type="button"
                   onClick={() => setShowConfirmClearAll(true)}
-                  className="px-3 py-1.5 text-xs font-medium text-red-400 hover:text-red-300 hover:bg-red-500/10 rounded-lg transition-colors border border-red-500/20 cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-medium text-red-600 dark:text-red-400 hover:bg-red-500/10 rounded-lg transition-colors border border-red-500/25 cursor-pointer"
                 >
                   🗑️ Xóa tất cả nhãn
                 </button>
@@ -780,7 +780,7 @@ export default function UnifiedLabelPickerModal({
                 <button
                   type="button"
                   onClick={handleQuickClearSelection}
-                  className="px-3 py-1.5 text-xs font-medium text-gray-400 hover:text-gray-200 hover:bg-gray-700/50 rounded-lg transition-colors border border-gray-700 cursor-pointer"
+                  className="px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors border border-border cursor-pointer"
                 >
                   Bỏ chọn tất cả
                 </button>
@@ -788,7 +788,7 @@ export default function UnifiedLabelPickerModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="px-4 py-2 text-xs font-medium text-gray-300 hover:text-white bg-gray-700 hover:bg-gray-600 rounded-lg transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-foreground/80 hover:text-foreground bg-muted hover:bg-accent rounded-lg transition-colors cursor-pointer"
               >
                 Hủy
               </button>
@@ -796,7 +796,7 @@ export default function UnifiedLabelPickerModal({
                 type="button"
                 disabled={applying}
                 onClick={handleConfirmAction}
-                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 disabled:opacity-50 rounded-lg transition-colors shadow-lg flex items-center gap-1.5 cursor-pointer"
+                className="px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50 rounded-lg transition-colors shadow-sm flex items-center gap-1.5 cursor-pointer"
               >
                 {applying && (
                   <svg className="animate-spin w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
@@ -812,30 +812,30 @@ export default function UnifiedLabelPickerModal({
 
       {/* Confirmation Dialog for Clear All */}
       {showConfirmClearAll && (
-        <div className="fixed inset-0 z-[10000] bg-black/70 flex items-center justify-center p-4">
-          <div className="bg-gray-800 border border-red-500/40 rounded-2xl p-5 max-w-md w-full shadow-2xl text-center space-y-4">
-            <div className="w-12 h-12 rounded-full bg-red-500/20 border border-red-500/40 text-red-400 flex items-center justify-center mx-auto text-2xl">
+        <div className="fixed inset-0 z-[10000] bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-card border border-red-500/40 rounded-2xl p-5 max-w-md w-full shadow-2xl text-center space-y-4">
+            <div className="w-12 h-12 rounded-full bg-red-500/15 border border-red-500/35 text-red-500 flex items-center justify-center mx-auto text-2xl">
               ⚠️
             </div>
             <div>
-              <h3 className="text-base font-bold text-white">Xác nhận XÓA TẤT CẢ NHÃN?</h3>
-              <p className="text-xs text-gray-300 mt-2 leading-relaxed">
+              <h3 className="text-base font-bold text-foreground">Xác nhận XÓA TẤT CẢ NHÃN?</h3>
+              <p className="text-xs text-muted-foreground mt-2 leading-relaxed">
                 Hành động này sẽ <strong>XÓA TOÀN BỘ NHÃN</strong> (cả Local & Zalo) khỏi{' '}
-                <strong className="text-red-400">{selectedCount || 'các'} liên hệ</strong> đã chọn. Bạn có chắc chắn muốn tiếp tục?
+                <strong className="text-red-500">{selectedCount || 'các'} liên hệ</strong> đã chọn. Bạn có chắc chắn muốn tiếp tục?
               </p>
             </div>
             <div className="flex items-center justify-center gap-3 pt-2">
               <button
                 type="button"
                 onClick={() => setShowConfirmClearAll(false)}
-                className="px-4 py-2 text-xs font-medium text-gray-300 hover:text-white bg-gray-700 hover:bg-gray-600 rounded-xl transition-colors cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-foreground/80 hover:text-foreground bg-muted hover:bg-accent rounded-xl transition-colors cursor-pointer"
               >
                 Hủy bỏ
               </button>
               <button
                 type="button"
                 onClick={handleExecuteClearAll}
-                className="px-5 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-500 rounded-xl shadow-lg transition-colors cursor-pointer"
+                className="px-5 py-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 rounded-xl shadow-sm transition-colors cursor-pointer"
               >
                 Đồng ý xóa hết
               </button>
