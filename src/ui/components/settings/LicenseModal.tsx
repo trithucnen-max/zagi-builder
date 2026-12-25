@@ -67,18 +67,18 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
         onClick={onClose}
       >
         <div
-          className="bg-gray-850 border border-gray-700 rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden"
+          className="bg-gray-850 border border-border rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden"
           onClick={e => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-5 py-4 border-b border-gray-700">
+          <div className="flex items-center justify-between px-5 py-4 border-b border-border">
             <div className="flex items-center gap-2.5">
               <span className="text-xl">🔐</span>
-              <h2 className="text-sm font-semibold text-white">Quản lý bản quyền</h2>
+              <h2 className="text-sm font-semibold text-foreground">Quản lý bản quyền</h2>
             </div>
             <button
               onClick={onClose}
-              className="w-7 h-7 flex items-center justify-center text-gray-400 hover:text-white hover:bg-gray-700 rounded-lg transition-colors"
+              className="w-7 h-7 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-muted rounded-lg transition-colors"
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                 <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
@@ -91,7 +91,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
             {loadingLicense ? (
               <div className="flex items-center gap-2 py-8 justify-center">
                 <div className="w-5 h-5 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-                <p className="text-sm text-gray-400">Đang tải thông tin bản quyền...</p>
+                <p className="text-sm text-muted-foreground">Đang tải thông tin bản quyền...</p>
               </div>
             ) : !licenseInfo ? (
               <div className="space-y-4 py-3">
@@ -99,7 +99,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                   <span className="text-xl mt-0.5">⚠️</span>
                   <div>
                     <p className="text-sm font-semibold text-red-300">Không tìm thấy thông tin bản quyền</p>
-                    <p className="text-xs text-gray-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-muted-foreground mt-1 leading-relaxed">
                       Thiết bị này chưa được kích hoạt bản quyền hoặc file bản quyền bị lỗi. Vui lòng khởi động lại ứng dụng để thực hiện đăng ký hoặc kích hoạt.
                     </p>
                   </div>
@@ -112,16 +112,16 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                     <span className="text-xl">💻</span>
                     <div>
                       <p className="text-xs font-semibold text-blue-300">Chế độ Máy Nhân Viên (Remote Client)</p>
-                      <p className="text-[11px] text-gray-400 mt-0.5">Bản quyền của ứng dụng được quản lý trực tiếp bởi máy BOSS.</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5">Bản quyền của ứng dụng được quản lý trực tiếp bởi máy BOSS.</p>
                     </div>
                   </div>
                 )}
                 {/* License Info Card */}
-                <div className="bg-gray-900/40 border border-gray-700/60 rounded-xl p-5 space-y-4">
-                  <div className="flex items-center justify-between border-b border-gray-800 pb-3">
+                <div className="bg-card border border-border rounded-xl p-5 space-y-4">
+                  <div className="flex items-center justify-between border-b border-border pb-3">
                     <div>
-                      <h3 className="text-sm font-semibold text-white">Trạng thái kích hoạt</h3>
-                      <p className="text-xs text-gray-400 mt-0.5">Thông tin chi tiết về giấy phép sử dụng</p>
+                      <h3 className="text-sm font-semibold text-foreground">Trạng thái kích hoạt</h3>
+                      <p className="text-xs text-muted-foreground mt-0.5">Thông tin chi tiết về giấy phép sử dụng</p>
                     </div>
                     <span className={`text-xs px-3 py-1 rounded-full font-medium ${
                       licenseInfo.status === 'active'
@@ -134,19 +134,19 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <p className="text-xs text-gray-500">Email đăng ký</p>
-                      <p className="text-sm text-gray-200 font-medium mt-0.5">{licenseInfo.email}</p>
+                      <p className="text-xs text-muted-foreground">Email đăng ký</p>
+                      <p className="text-sm text-foreground font-medium mt-0.5">{licenseInfo.email}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500">Họ và tên</p>
-                      <p className="text-sm text-gray-200 font-medium mt-0.5">{licenseInfo.fullName || 'N/A'}</p>
+                      <p className="text-xs text-muted-foreground">Họ và tên</p>
+                      <p className="text-sm text-foreground font-medium mt-0.5">{licenseInfo.fullName || 'N/A'}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500">Số điện thoại</p>
-                      <p className="text-sm text-gray-200 font-medium mt-0.5">{licenseInfo.phone || 'N/A'}</p>
+                      <p className="text-xs text-muted-foreground">Số điện thoại</p>
+                      <p className="text-sm text-foreground font-medium mt-0.5">{licenseInfo.phone || 'N/A'}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-gray-500">Gói bản quyền</p>
+                      <p className="text-xs text-muted-foreground">Gói bản quyền</p>
                       <p className="text-sm text-blue-400 font-semibold mt-0.5">
                         {licenseInfo.isLifetime ? '✨ Vĩnh viễn' :
                          licenseInfo.plan === 'trial' ? 'Dùng thử 14 ngày' :
@@ -156,15 +156,15 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                     </div>
                   </div>
 
-                  <div className="border-t border-gray-800 pt-3">
-                    <p className="text-xs text-gray-500">Khóa kích hoạt (License Key)</p>
+                  <div className="border-t border-border pt-3">
+                    <p className="text-xs text-muted-foreground">Khóa kích hoạt (License Key)</p>
                     <div className="flex items-center gap-2 mt-1">
-                      <code className="flex-1 text-xs bg-gray-950 text-gray-300 font-mono px-3 py-2 rounded-lg border border-gray-800 tracking-wider select-all">
+                      <code className="flex-1 text-xs bg-gray-950 text-foreground/80 font-mono px-3 py-2 rounded-lg border border-border tracking-wider select-all">
                         {showKey ? licenseInfo.licenseKey : maskKey(licenseInfo.licenseKey)}
                       </code>
                       <button
                         onClick={() => setShowKey(!showKey)}
-                        className="p-2 text-gray-400 hover:text-gray-200 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors border border-gray-700/60"
+                        className="p-2 text-muted-foreground hover:text-foreground bg-muted/40 hover:bg-muted rounded-lg transition-colors border border-border"
                         title={showKey ? 'Ẩn khóa' : 'Hiện khóa'}
                       >
                         {showKey ? '👁️' : '🕶️'}
@@ -176,7 +176,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                 {/* Progress Bar & Warnings */}
                 <div className="space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-gray-400 font-medium">Thời hạn sử dụng</span>
+                    <span className="text-muted-foreground font-medium">Thời hạn sử dụng</span>
                     <span className={`font-mono font-semibold ${
                       licenseInfo.isLifetime ? 'text-emerald-400' :
                       (licenseInfo.daysLeft ?? 0) <= 5 ? 'text-rose-400 animate-pulse' :
@@ -188,7 +188,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                     </span>
                   </div>
 
-                  <div className="h-2.5 w-full bg-gray-950 rounded-full overflow-hidden border border-gray-800">
+                  <div className="h-2.5 w-full bg-gray-950 rounded-full overflow-hidden border border-border">
                     <div
                       className={`h-full rounded-full transition-all duration-500 ${getProgressColor(licenseInfo)}`}
                       style={{ width: `${getProgressPercentage(licenseInfo)}%` }}
@@ -196,19 +196,19 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                   </div>
 
                   {!licenseInfo.isLifetime && licenseInfo.expiryDate && (
-                    <p className="text-[11px] text-gray-500">
-                      Ngày hết hạn: <span className="text-gray-400 font-medium">{formatDate(licenseInfo.expiryDate)}</span>
+                    <p className="text-[11px] text-muted-foreground">
+                      Ngày hết hạn: <span className="text-muted-foreground font-medium">{formatDate(licenseInfo.expiryDate)}</span>
                     </p>
                   )}
                 </div>
 
                 {/* Danger Zone */}
-                <div className="border-t border-gray-800 pt-4 mt-2">
+                <div className="border-t border-border pt-4 mt-2">
                   <p className="text-xs font-semibold text-red-400/90 mb-2">Vùng nguy hiểm</p>
                   <div className="flex items-center justify-between p-3.5 bg-red-950/10 border border-red-500/20 rounded-xl">
                     <div className="flex-1 pr-4">
-                      <p className="text-xs font-medium text-gray-300">Đăng xuất bản quyền</p>
-                      <p className="text-[11px] text-gray-500 mt-0.5 leading-relaxed">
+                      <p className="text-xs font-medium text-foreground/80">Đăng xuất bản quyền</p>
+                      <p className="text-[11px] text-muted-foreground mt-0.5 leading-relaxed">
                         Xóa khóa kích hoạt hiện tại, toàn bộ dữ liệu cơ sở dữ liệu cục bộ và bộ nhớ cache. Sau khi đăng xuất, ứng dụng sẽ tự động đóng và mở lại cửa sổ kích hoạt bản quyền.
                       </p>
                     </div>
@@ -233,14 +233,14 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
           onClick={() => setShowLogoutModal(false)}
         >
           <div
-            className="bg-gray-800 border border-gray-600 rounded-2xl w-full max-w-md shadow-2xl overflow-hidden p-6 space-y-4"
+            className="bg-muted/40 border border-input rounded-2xl w-full max-w-md shadow-2xl overflow-hidden p-6 space-y-4"
             onClick={e => e.stopPropagation()}
           >
             <div className="flex items-center gap-3">
               <span className="text-2xl">🔐</span>
-              <h3 className="text-base font-semibold text-white">Đăng xuất bản quyền</h3>
+              <h3 className="text-base font-semibold text-foreground">Đăng xuất bản quyền</h3>
             </div>
-            <p className="text-xs text-gray-400 leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Bạn muốn xử lý dữ liệu hiện tại (tin nhắn, tài khoản chat và CRM) như thế nào sau khi đăng xuất bản quyền?
             </p>
             <div className="space-y-2.5 pt-2">
@@ -253,7 +253,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
                     showNotification('Không thể đăng xuất bản quyền: ' + err.message, 'error');
                   }
                 }}
-                className="w-full py-2.5 px-4 bg-gray-700 hover:bg-gray-600/80 text-gray-200 font-semibold rounded-xl border border-gray-650 transition-colors text-xs text-center"
+                className="w-full py-2.5 px-4 bg-gray-700 hover:bg-gray-600/80 text-foreground font-semibold rounded-xl border border-gray-650 transition-colors text-xs text-center"
               >
                 💾 Chỉ đăng xuất (Giữ lại dữ liệu)
               </button>
@@ -272,7 +272,7 @@ export default function LicenseModal({ onClose }: LicenseModalProps) {
               </button>
               <button
                 onClick={() => setShowLogoutModal(false)}
-                className="w-full py-2 px-4 bg-transparent hover:bg-gray-750 text-gray-400 hover:text-gray-300 transition-colors text-[10px] text-center"
+                className="w-full py-2 px-4 bg-transparent hover:bg-gray-750 text-muted-foreground hover:text-foreground/80 transition-colors text-[10px] text-center"
               >
                 Hủy bỏ
               </button>

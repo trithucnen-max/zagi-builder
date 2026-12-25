@@ -170,7 +170,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
   return (
     <div className="space-y-6 max-w-5xl pb-10">
       {/* Header */}
-      <div className={`p-5 rounded-2xl border ${isLight ? 'bg-white border-gray-200' : 'bg-gray-900 border-gray-800'}`}>
+      <div className={`p-5 rounded-2xl border ${isLight ? 'bg-white border-gray-200' : 'bg-card border-border'}`}>
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white text-xl shadow-lg shadow-blue-500/20">
@@ -178,7 +178,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
             </div>
             <div>
               <h3 className="text-base font-bold">Thống Kê Thiết Bị & Máy Cài Đặt (Admin Telemetry)</h3>
-              <p className="text-xs text-gray-500 dark:text-gray-400">
+              <p className="text-xs text-muted-foreground dark:text-muted-foreground">
                 Báo cáo số lượng máy tính đang cài đặt Zagi, hệ điều hành và các tài khoản Zalo active theo từng máy.
               </p>
             </div>
@@ -188,7 +188,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
             <button
               onClick={fetchRemoteDevices}
               disabled={fetchingDevices}
-              className="px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 bg-gray-100 hover:bg-gray-200 dark:bg-gray-800 dark:hover:bg-gray-700 rounded-xl transition-all border border-gray-300 dark:border-gray-700 flex items-center gap-1.5"
+              className="px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-foreground bg-gray-100 hover:bg-gray-200 dark:bg-muted/40 dark:hover:bg-muted rounded-xl transition-all border border-gray-300 dark:border-border flex items-center gap-1.5"
             >
               {fetchingDevices ? '⏳ Đang tải...' : '🔄 Tải lại dữ liệu'}
             </button>
@@ -205,18 +205,18 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
         {/* Thông tin máy hiện tại */}
         {localDevice && (
           <div className={`mt-4 p-3.5 rounded-xl border text-xs grid grid-cols-1 md:grid-cols-3 gap-3 ${
-            isLight ? 'bg-gray-50 border-gray-200 text-gray-700' : 'bg-gray-800/60 border-gray-700 text-gray-300'
+            isLight ? 'bg-gray-50 border-gray-200 text-gray-700' : 'bg-muted/40 border-border text-foreground/80'
           }`}>
             <div>
-              <span className="font-semibold text-gray-500 block text-[11px]">MACHINE ID (MÁY NÀY):</span>
+              <span className="font-semibold text-muted-foreground block text-[11px]">MACHINE ID (MÁY NÀY):</span>
               <code className="font-mono text-blue-600 dark:text-blue-400 font-bold">{localDevice.machine_id}</code>
             </div>
             <div>
-              <span className="font-semibold text-gray-500 block text-[11px]">HỆ ĐIỀU HÀNH & CPU:</span>
+              <span className="font-semibold text-muted-foreground block text-[11px]">HỆ ĐIỀU HÀNH & CPU:</span>
               <span className="font-medium">{localDevice.os_name}</span>
             </div>
             <div>
-              <span className="font-semibold text-gray-500 block text-[11px]">PHIÊN BẢN & ZALO ACTIVE:</span>
+              <span className="font-semibold text-muted-foreground block text-[11px]">PHIÊN BẢN & ZALO ACTIVE:</span>
               <span className="font-medium">v{localDevice.app_version} ({localDevice.account_ids?.length || 0} tài khoản active)</span>
             </div>
           </div>
@@ -238,7 +238,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
       )}
 
       {/* Bảng Điều Khiển & Thống Kê Các Thiết Bị (Admin Main View) */}
-      <div className={`p-5 rounded-2xl border ${isLight ? 'bg-white border-gray-200' : 'bg-gray-900 border-gray-800'}`}>
+      <div className={`p-5 rounded-2xl border ${isLight ? 'bg-white border-gray-200' : 'bg-card border-border'}`}>
         <div className="flex items-center justify-between mb-4">
           <div>
             <h4 className="text-sm font-bold flex items-center gap-2">
@@ -247,7 +247,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                 {allDevices.length} máy
               </span>
             </h4>
-            <p className="text-xs text-gray-500 dark:text-gray-400">
+            <p className="text-xs text-muted-foreground dark:text-muted-foreground">
               Dữ liệu được cập nhật tự động từ Supabase Server cho riêng Admin.
             </p>
           </div>
@@ -256,31 +256,31 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
         {/* Các thẻ Thống Kê Tổng Quan */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-5">
           <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-blue-50/50 border-blue-100' : 'bg-blue-950/20 border-blue-900/40'}`}>
-            <span className="text-[11px] font-semibold text-gray-500 uppercase block mb-0.5">Tổng Số Máy Active</span>
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase block mb-0.5">Tổng Số Máy Active</span>
             <span className="text-2xl font-black text-blue-600 dark:text-blue-400">{allDevices.length}</span>
           </div>
 
-          <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-gray-50 border-gray-200' : 'bg-gray-800/40 border-gray-800'}`}>
-            <span className="text-[11px] font-semibold text-gray-500 uppercase block mb-0.5">🍎 Máy macOS</span>
-            <span className="text-2xl font-black text-gray-800 dark:text-gray-200">{macCount}</span>
+          <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-gray-50 border-gray-200' : 'bg-muted/30 border-border'}`}>
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase block mb-0.5">🍎 Máy macOS</span>
+            <span className="text-2xl font-black text-gray-800 dark:text-foreground">{macCount}</span>
           </div>
 
-          <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-gray-50 border-gray-200' : 'bg-gray-800/40 border-gray-800'}`}>
-            <span className="text-[11px] font-semibold text-gray-500 uppercase block mb-0.5">🪟 Máy Windows</span>
-            <span className="text-2xl font-black text-gray-800 dark:text-gray-200">{winCount}</span>
+          <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-gray-50 border-gray-200' : 'bg-muted/30 border-border'}`}>
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase block mb-0.5">🪟 Máy Windows</span>
+            <span className="text-2xl font-black text-gray-800 dark:text-foreground">{winCount}</span>
           </div>
 
-          <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-gray-50 border-gray-200' : 'bg-gray-800/40 border-gray-800'}`}>
-            <span className="text-[11px] font-semibold text-gray-500 uppercase block mb-0.5">🐧 Máy Linux</span>
-            <span className="text-2xl font-black text-gray-800 dark:text-gray-200">{linuxCount}</span>
+          <div className={`p-3.5 rounded-xl border text-center ${isLight ? 'bg-gray-50 border-gray-200' : 'bg-muted/30 border-border'}`}>
+            <span className="text-[11px] font-semibold text-muted-foreground uppercase block mb-0.5">🐧 Máy Linux</span>
+            <span className="text-2xl font-black text-gray-800 dark:text-foreground">{linuxCount}</span>
           </div>
         </div>
 
         {/* Bảng Danh Sách Máy */}
-        <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-gray-800">
+        <div className="overflow-x-auto rounded-xl border border-gray-200 dark:border-border">
           <table className="w-full text-left text-xs">
             <thead className={`uppercase font-semibold tracking-wider ${
-              isLight ? 'bg-gray-100 text-gray-600' : 'bg-gray-800/80 text-gray-400'
+              isLight ? 'bg-gray-100 text-gray-600' : 'bg-muted/60 text-muted-foreground'
             }`}>
               <tr>
                 <th className="p-3">Mã Máy (Machine ID)</th>
@@ -290,16 +290,16 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                 <th className="p-3 text-right">Hoạt Động Gần Nhất</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
+            <tbody className="divide-y divide-gray-200 dark:divide-border">
               {allDevices.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="p-8 text-center text-gray-400 italic">
+                  <td colSpan={5} className="p-8 text-center text-muted-foreground italic">
                     {fetchingDevices ? 'Đang tải danh sách thiết bị từ Supabase...' : 'Chưa có dữ liệu máy nào. Hãy bấm "⚡ Gửi Ping Báo Danh".'}
                   </td>
                 </tr>
               ) : (
                 allDevices.map((dev) => (
-                  <tr key={dev.machine_id} className={`hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors ${
+                  <tr key={dev.machine_id} className={`hover:bg-gray-50 dark:hover:bg-muted/40 transition-colors ${
                     dev.machine_id === localDevice?.machine_id ? 'bg-blue-50/30 dark:bg-blue-950/20' : ''
                   }`}>
                     <td className="p-3 font-mono font-bold text-blue-600 dark:text-blue-400">
@@ -311,14 +311,14 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                       )}
                     </td>
                     <td className="p-3">
-                      <div className="font-semibold text-gray-800 dark:text-gray-200">
+                      <div className="font-semibold text-gray-800 dark:text-foreground">
                         {dev.os_platform === 'darwin' ? '🍎 ' : dev.os_platform === 'win32' ? '🪟 ' : '🐧 '}
                         {dev.hostname}
                       </div>
-                      <div className="text-[11px] text-gray-500">{dev.os_name}</div>
+                      <div className="text-[11px] text-muted-foreground">{dev.os_name}</div>
                     </td>
                     <td className="p-3 font-medium">
-                      <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-800 font-mono text-[11px]">
+                      <span className="px-2 py-0.5 rounded-full bg-gray-100 dark:bg-muted/40 font-mono text-[11px]">
                         v{dev.app_version}
                       </span>
                     </td>
@@ -332,10 +332,10 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                           ))}
                         </div>
                       ) : (
-                        <span className="text-gray-400 italic">Chưa kết nối tài khoản</span>
+                        <span className="text-muted-foreground italic">Chưa kết nối tài khoản</span>
                       )}
                     </td>
-                    <td className="p-3 text-right font-mono text-[11px] text-gray-500">
+                    <td className="p-3 text-right font-mono text-[11px] text-muted-foreground">
                       {new Date(dev.last_seen_at).toLocaleString('vi-VN')}
                     </td>
                   </tr>
@@ -347,10 +347,10 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
       </div>
 
       {/* Collapsible: Cấu hình nâng cao Supabase & Lệnh SQL (Dành cho Admin) */}
-      <div className={`p-4 rounded-2xl border ${isLight ? 'bg-white border-gray-200' : 'bg-gray-900 border-gray-800'}`}>
+      <div className={`p-4 rounded-2xl border ${isLight ? 'bg-white border-gray-200' : 'bg-card border-border'}`}>
         <button
           onClick={() => setShowAdvancedConfig(!showAdvancedConfig)}
-          className="flex items-center justify-between w-full text-left font-bold text-sm text-gray-700 dark:text-gray-300"
+          className="flex items-center justify-between w-full text-left font-bold text-sm text-gray-700 dark:text-foreground/80"
         >
           <span className="flex items-center gap-2">
             <span>⚙️ Cấu Hình Nâng Cao Supabase Server (Project URL & Keys)</span>
@@ -361,11 +361,11 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
         </button>
 
         {showAdvancedConfig && (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-200 dark:border-gray-800">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4 pt-4 border-t border-gray-200 dark:border-border">
             {/* Form Cấu hình Supabase */}
             <div className="space-y-3.5">
               <div>
-                <label className="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">
+                <label className="block text-xs font-semibold mb-1 text-gray-700 dark:text-foreground/80">
                   Supabase Project URL
                 </label>
                 <input
@@ -374,13 +374,13 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                   value={config.supabaseUrl}
                   onChange={e => setConfig({ ...config, supabaseUrl: e.target.value })}
                   className={`w-full text-xs px-3 py-2 rounded-xl border font-mono outline-none transition-colors ${
-                    isLight ? 'bg-gray-50 border-gray-300 focus:border-blue-500' : 'bg-gray-800 border-gray-700 focus:border-blue-500'
+                    isLight ? 'bg-gray-50 border-gray-300 focus:border-blue-500' : 'bg-muted/40 border-border focus:border-blue-500'
                   }`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">
+                <label className="block text-xs font-semibold mb-1 text-gray-700 dark:text-foreground/80">
                   Supabase Publishable API Key (Anon Key)
                 </label>
                 <textarea
@@ -389,13 +389,13 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                   value={config.supabaseAnonKey}
                   onChange={e => setConfig({ ...config, supabaseAnonKey: e.target.value })}
                   className={`w-full text-xs px-3 py-2 rounded-xl border font-mono outline-none transition-colors ${
-                    isLight ? 'bg-gray-50 border-gray-300 focus:border-blue-500' : 'bg-gray-800 border-gray-700 focus:border-blue-500'
+                    isLight ? 'bg-gray-50 border-gray-300 focus:border-blue-500' : 'bg-muted/40 border-border focus:border-blue-500'
                   }`}
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-semibold mb-1 text-gray-700 dark:text-gray-300">
+                <label className="block text-xs font-semibold mb-1 text-gray-700 dark:text-foreground/80">
                   Supabase Secret Key (Service Role Key - Dành riêng Admin)
                 </label>
                 <textarea
@@ -404,7 +404,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                   value={config.supabaseServiceKey || ''}
                   onChange={e => setConfig({ ...config, supabaseServiceKey: e.target.value })}
                   className={`w-full text-xs px-3 py-2 rounded-xl border font-mono outline-none transition-colors ${
-                    isLight ? 'bg-gray-50 border-gray-300 focus:border-blue-500' : 'bg-gray-800 border-gray-700 focus:border-blue-500'
+                    isLight ? 'bg-gray-50 border-gray-300 focus:border-blue-500' : 'bg-muted/40 border-border focus:border-blue-500'
                   }`}
                 />
               </div>
@@ -417,7 +417,7 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                   onChange={e => setConfig({ ...config, autoPingEnabled: e.target.checked })}
                   className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                 />
-                <label htmlFor="autoPing" className="text-xs text-gray-700 dark:text-gray-300 cursor-pointer">
+                <label htmlFor="autoPing" className="text-xs text-gray-700 dark:text-foreground/80 cursor-pointer">
                   Tự động gửi Telemetry Ping định kỳ 6h/lần
                 </label>
               </div>
@@ -445,18 +445,18 @@ CREATE POLICY "Allow client ping write only" ON device_telemetry FOR ALL TO anon
                     {copiedSql ? '✓ Đã Copy SQL' : '📋 Copy SQL'}
                   </button>
                 </div>
-                <p className="text-xs text-gray-500 dark:text-gray-400 mb-3">
+                <p className="text-xs text-muted-foreground dark:text-muted-foreground mb-3">
                   Lệnh SQL khởi tạo bảng `device_telemetry` trên Supabase (Đã tạo xong trên server).
                 </p>
 
                 <pre className={`p-3 rounded-xl border text-[11px] font-mono leading-relaxed overflow-x-auto max-h-48 scrollbar-thin ${
-                  isLight ? 'bg-gray-900 text-gray-100 border-gray-800' : 'bg-black/60 text-emerald-400 border-gray-800'
+                  isLight ? 'bg-card text-foreground border-border' : 'bg-black/60 text-emerald-400 border-border'
                 }`}>
                   {supabaseSqlSnippet}
                 </pre>
               </div>
 
-              <p className="text-[11px] text-gray-400 mt-3 italic">
+              <p className="text-[11px] text-muted-foreground mt-3 italic">
                 * Bảng CSDL `device_telemetry` lưu trữ mã máy, OS, và số tài khoản Zalo active cho riêng Admin quản lý.
               </p>
             </div>

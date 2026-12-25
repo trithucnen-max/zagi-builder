@@ -78,7 +78,7 @@ Chỉ trả về nội dung tin nhắn, không có bất kỳ lời dẫn nhập
               value={prompt}
               onChange={e => setPrompt(e.target.value)}
               placeholder="VD: cảm ơn nhóm, rời vì không còn hoạt động trong lĩnh vực này..."
-              className="flex-1 bg-gray-900 border border-gray-600 rounded-lg px-2.5 py-1.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-emerald-500 transition-colors"
+              className="flex-1 bg-card border border-input rounded-lg px-2.5 py-1.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-emerald-500 transition-colors"
               onKeyDown={e => {
                 if (e.key === 'Enter') { e.preventDefault(); generate(); }
               }}
@@ -118,7 +118,7 @@ interface ModeCardProps {
 function ModeCard({ value, current, icon, label, description, color, onChange }: ModeCardProps) {
   const isSelected = current === value;
   const colorMap = {
-    gray:    { border: 'border-gray-500/60', bg: 'bg-gray-700/40', dot: 'bg-gray-400', ring: 'ring-gray-500/50', text: 'text-gray-300' },
+    gray:    { border: 'border-gray-500/60', bg: 'bg-gray-700/40', dot: 'bg-gray-400', ring: 'ring-gray-500/50', text: 'text-foreground/80' },
     blue:    { border: 'border-blue-500/50',  bg: 'bg-blue-500/8',  dot: 'bg-blue-400',  ring: 'ring-blue-500/40',  text: 'text-blue-300'  },
     emerald: { border: 'border-emerald-500/50', bg: 'bg-emerald-500/8', dot: 'bg-emerald-400', ring: 'ring-emerald-500/40', text: 'text-emerald-300' },
   };
@@ -131,12 +131,12 @@ function ModeCard({ value, current, icon, label, description, color, onChange }:
       className={`w-full flex items-start gap-3 p-3 rounded-xl border-2 transition-all text-left ${
         isSelected
           ? `${c.border} ${c.bg} ring-1 ${c.ring}`
-          : 'border-gray-700/50 hover:border-gray-600'
+          : 'border-border hover:border-input'
       }`}
     >
       {/* Radio dot */}
       <div className={`mt-0.5 w-4 h-4 rounded-full border-2 flex items-center justify-center flex-shrink-0 transition-all ${
-        isSelected ? `${c.border} ${c.bg}` : 'border-gray-600'
+        isSelected ? `${c.border} ${c.bg}` : 'border-input'
       }`}>
         {isSelected && <div className={`w-2 h-2 rounded-full ${c.dot}`} />}
       </div>
@@ -145,9 +145,9 @@ function ModeCard({ value, current, icon, label, description, color, onChange }:
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5">
           <span className="text-base leading-none">{icon}</span>
-          <span className={`text-xs font-semibold ${isSelected ? c.text : 'text-gray-300'}`}>{label}</span>
+          <span className={`text-xs font-semibold ${isSelected ? c.text : 'text-foreground/80'}`}>{label}</span>
         </div>
-        <p className="text-[10px] text-gray-500 mt-0.5 leading-relaxed">{description}</p>
+        <p className="text-[10px] text-muted-foreground mt-0.5 leading-relaxed">{description}</p>
       </div>
     </button>
   );
@@ -178,11 +178,11 @@ export default function BulkLeaveGroupModal({
       onClick={() => { if (!isLoading) onClose(); }}
     >
       <div
-        className="bg-gray-900 border border-gray-700 rounded-2xl w-full max-w-[420px] shadow-2xl overflow-hidden"
+        className="bg-card border border-border rounded-2xl w-full max-w-[420px] shadow-2xl overflow-hidden"
         onClick={e => e.stopPropagation()}
       >
         {/* ── Header ── */}
-        <div className="flex items-center gap-3 px-5 py-4 border-b border-gray-800">
+        <div className="flex items-center gap-3 px-5 py-4 border-b border-border">
           <div className="w-9 h-9 rounded-xl bg-red-500/15 border border-red-500/30 flex items-center justify-center flex-shrink-0">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#f87171" strokeWidth="2.5">
               <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
@@ -191,15 +191,15 @@ export default function BulkLeaveGroupModal({
             </svg>
           </div>
           <div className="flex-1">
-            <h3 className="font-bold text-white text-sm">Rời nhóm hàng loạt</h3>
-            <p className="text-[11px] text-gray-400 mt-0.5">
+            <h3 className="font-bold text-foreground text-sm">Rời nhóm hàng loạt</h3>
+            <p className="text-[11px] text-muted-foreground mt-0.5">
               {groupCount} nhóm được chọn · Hành động không thể hoàn tác
             </p>
           </div>
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-500 hover:text-gray-300 hover:bg-gray-800 transition-colors disabled:opacity-40"
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-foreground/80 hover:bg-muted/40 transition-colors disabled:opacity-40"
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -209,7 +209,7 @@ export default function BulkLeaveGroupModal({
 
         {/* ── Leave Mode Selection ── */}
         <div className="px-5 pt-4 pb-3 space-y-2">
-          <p className="text-[10px] text-gray-500 uppercase tracking-wider font-semibold mb-3">
+          <p className="text-[10px] text-muted-foreground uppercase tracking-wider font-semibold mb-3">
             Chọn cách rời nhóm
           </p>
 
@@ -254,7 +254,7 @@ export default function BulkLeaveGroupModal({
                 onChange={e => setFarewellMessage(e.target.value)}
                 placeholder="Nhập lời chào tạm biệt... (sẽ được gửi đến từng nhóm trước khi rời)"
                 rows={3}
-                className="w-full bg-gray-800 border border-gray-700 rounded-xl px-3 py-2.5 text-xs text-gray-200 placeholder-gray-500 focus:outline-none focus:border-emerald-500 resize-none transition-colors leading-relaxed"
+                className="w-full bg-muted/40 border border-border rounded-xl px-3 py-2.5 text-xs text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-emerald-500 resize-none transition-colors leading-relaxed"
               />
               <div className="flex items-center justify-between">
                 <AIFarewellHelper onInsert={text => setFarewellMessage(text)} />
@@ -282,11 +282,11 @@ export default function BulkLeaveGroupModal({
             className={`w-full flex items-center gap-3 p-3 rounded-xl border transition-all text-left ${
               blockAfterLeave
                 ? 'border-amber-500/40 bg-amber-500/8'
-                : 'border-gray-700/50 hover:border-gray-600'
+                : 'border-border hover:border-input'
             }`}
           >
             <div className={`relative w-10 h-5 rounded-full border-2 flex-shrink-0 transition-all ${
-              blockAfterLeave ? 'border-amber-500 bg-amber-500' : 'border-gray-600 bg-gray-800'
+              blockAfterLeave ? 'border-amber-500 bg-amber-500' : 'border-input bg-muted/40'
             }`}>
               <div className={`absolute top-0.5 w-3 h-3 rounded-full shadow transition-all ${
                 blockAfterLeave ? 'left-[1.375rem] bg-white' : 'left-0.5 bg-gray-500'
@@ -295,11 +295,11 @@ export default function BulkLeaveGroupModal({
             <div>
               <div className="flex items-center gap-1.5">
                 <span>🚫</span>
-                <span className={`text-xs font-semibold ${blockAfterLeave ? 'text-amber-300' : 'text-gray-300'}`}>
+                <span className={`text-xs font-semibold ${blockAfterLeave ? 'text-amber-300' : 'text-foreground/80'}`}>
                   Chặn thêm vào nhóm
                 </span>
               </div>
-              <p className="text-[10px] text-gray-500 mt-0.5">
+              <p className="text-[10px] text-muted-foreground mt-0.5">
                 Block admin/owner nhóm đó để ngăn họ thêm lại bạn
               </p>
             </div>
@@ -307,8 +307,8 @@ export default function BulkLeaveGroupModal({
         </div>
 
         {/* ── Summary ── */}
-        <div className="mx-5 mb-4 p-3 bg-gray-800/60 border border-gray-700/60 rounded-xl">
-          <p className="text-[11px] text-gray-400 leading-relaxed">
+        <div className="mx-5 mb-4 p-3 bg-muted/40 border border-border rounded-xl">
+          <p className="text-[11px] text-muted-foreground leading-relaxed">
             Sắp thực hiện:
             <span className="text-red-300 font-semibold"> rời {groupCount} nhóm</span>
             {mode === 'silent' && <span className="text-blue-300"> · im lặng</span>}
@@ -323,7 +323,7 @@ export default function BulkLeaveGroupModal({
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="flex-1 py-2.5 rounded-xl bg-gray-800 border border-gray-700 text-gray-300 text-sm hover:bg-gray-700 hover:text-white disabled:opacity-40 transition-colors font-medium"
+            className="flex-1 py-2.5 rounded-xl bg-muted/40 border border-border text-foreground/80 text-sm hover:bg-muted hover:text-foreground disabled:opacity-40 transition-colors font-medium"
           >
             Hủy
           </button>

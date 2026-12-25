@@ -78,21 +78,21 @@ function AIFarewellHelper({ onInsert }: { onInsert: (text: string) => void }) {
       <button type="button" onClick={() => setShow(v => !v)}
         className={`flex items-center gap-1.5 text-[10px] px-3 py-1.5 rounded-full font-semibold border transition-colors ${
           show 
-            ? 'bg-[#0068ff] border-[#0068ff] text-white' 
+            ? 'bg-[#0068ff] border-[#0068ff] text-foreground' 
             : 'border-[#0068ff]/30 text-[#0068ff] dark:text-blue-400 hover:bg-[#0068ff]/5 dark:hover:bg-blue-500/5'
         }`}
       >
         ✨ AI soạn lời chào
       </button>
       {show && (
-        <div className="mt-2 p-2.5 bg-white dark:bg-[#161616] border border-gray-200 dark:border-gray-800 rounded-xl space-y-1.5 shadow-sm">
+        <div className="mt-2 p-2.5 bg-white dark:bg-[#161616] border border-gray-200 dark:border-border rounded-xl space-y-1.5 shadow-sm">
           <div className="flex gap-1.5">
             <input value={prompt} onChange={e => setPrompt(e.target.value)}
               placeholder="VD: cảm ơn nhóm, rời vì không còn hoạt động..."
-              className="flex-1 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 rounded-lg px-2.5 py-1 text-[11px] text-gray-800 dark:text-gray-200 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:border-[#0068ff]"
+              className="flex-1 bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-border rounded-lg px-2.5 py-1 text-[11px] text-gray-800 dark:text-foreground placeholder-gray-400 dark:placeholder:text-muted-foreground focus:outline-none focus:border-[#0068ff]"
               onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); generate(); } }} />
             <button type="button" disabled={generating || !prompt.trim()} onClick={generate}
-              className="px-3 py-1 rounded-lg bg-[#0068ff] hover:bg-[#005cd9] disabled:opacity-40 text-white text-[10px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors">
+              className="px-3 py-1 rounded-lg bg-[#0068ff] hover:bg-[#005cd9] disabled:opacity-40 text-foreground text-[10px] font-semibold flex items-center gap-1 flex-shrink-0 transition-colors">
               {generating ? <SpinIcon /> : null}
               {generating ? '' : 'Soạn'}
             </button>
@@ -417,25 +417,25 @@ export default function SmartGroupModal({
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-[2px] flex items-center justify-center z-50 p-4"
       onClick={() => { if (!globalRunning) onClose(); }}>
-      <div className="bg-[#f4f4f4] dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 rounded-xl w-full max-w-[440px] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
+      <div className="bg-[#f4f4f4] dark:bg-[#1a1a1a] border border-gray-200 dark:border-border rounded-xl w-full max-w-[440px] shadow-2xl flex flex-col max-h-[90vh] overflow-hidden"
         onClick={e => e.stopPropagation()}>
 
         {/* ── Header ── */}
-        <div className="bg-white dark:bg-[#161616] flex items-center justify-between px-5 py-4 border-b border-gray-200/60 dark:border-gray-800 flex-shrink-0">
+        <div className="bg-white dark:bg-[#161616] flex items-center justify-between px-5 py-4 border-b border-gray-200/60 dark:border-border flex-shrink-0">
           <div className="flex-1 min-w-0">
-            <h3 className="font-medium text-gray-900 dark:text-white text-sm">
+            <h3 className="font-medium text-gray-900 dark:text-foreground text-sm">
               {isSingle 
                 ? (isOwner ? 'Rời nhóm và chuyển quyền Trưởng nhóm?' : 'Rời nhóm và xóa trò chuyện này?')
                 : 'Rời nhóm hàng loạt'}
             </h3>
-            <p className="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 font-normal">
+            <p className="text-[11px] text-muted-foreground dark:text-muted-foreground mt-0.5 font-normal">
               {isSingle 
                 ? (targetGroup?.display_name || 'Đang xác định nhóm...') 
                 : `Rời khỏi ${selectedGroupIds.length} nhóm đã tích chọn`}
             </p>
           </div>
           <button onClick={onClose} disabled={globalRunning}
-            className="w-7 h-7 rounded-lg flex items-center justify-center text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors disabled:opacity-40">
+            className="w-7 h-7 rounded-lg flex items-center justify-center text-muted-foreground hover:text-gray-700 dark:hover:text-foreground/80 hover:bg-gray-100 dark:hover:bg-muted/40 transition-colors disabled:opacity-40">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
               <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
             </svg>
@@ -444,7 +444,7 @@ export default function SmartGroupModal({
 
         {/* ── Loading ── */}
         {loading ? (
-          <div className="flex-1 flex items-center justify-center py-16 text-gray-400 gap-2 bg-white dark:bg-[#161616]">
+          <div className="flex-1 flex items-center justify-center py-16 text-muted-foreground gap-2 bg-white dark:bg-[#161616]">
             <SpinIcon /><span className="text-xs">Đang tải cấu trúc nhóm...</span>
           </div>
         ) : (
@@ -454,14 +454,14 @@ export default function SmartGroupModal({
               
               {/* Single Group Details */}
               {isSingle && targetGroup && (
-                <div className="flex items-center gap-3 p-3.5 bg-white dark:bg-[#161616] border border-gray-200/80 dark:border-gray-800 rounded-xl shadow-sm">
+                <div className="flex items-center gap-3 p-3.5 bg-white dark:bg-[#161616] border border-gray-200/80 dark:border-border rounded-xl shadow-sm">
                   <Avatar src={targetGroup.avatar_url} name={targetGroup.display_name} size={40} />
                   <div className="flex-1 min-w-0">
-                    <h4 className="text-sm font-semibold text-gray-900 dark:text-gray-200 truncate">{targetGroup.display_name}</h4>
-                    <p className="text-[11px] text-gray-500 dark:text-gray-455 mt-0.5">
+                    <h4 className="text-sm font-semibold text-gray-900 dark:text-foreground truncate">{targetGroup.display_name}</h4>
+                    <p className="text-[11px] text-muted-foreground dark:text-gray-455 mt-0.5">
                       {targetGroup.memberCount ? `${targetGroup.memberCount} thành viên` : 'Chưa có thông tin thành viên'}
-                      <span className="mx-1.5 text-gray-300 dark:text-gray-700">·</span>
-                      <span className={isOwner ? 'text-yellow-600 dark:text-yellow-450 font-semibold' : isAdmin ? 'text-blue-600 dark:text-blue-450 font-semibold' : 'text-gray-500 dark:text-gray-400'}>
+                      <span className="mx-1.5 text-foreground/80 dark:text-gray-700">·</span>
+                      <span className={isOwner ? 'text-yellow-600 dark:text-yellow-450 font-semibold' : isAdmin ? 'text-blue-600 dark:text-blue-450 font-semibold' : 'text-muted-foreground dark:text-muted-foreground'}>
                         {isOwner ? 'Trưởng nhóm' : isAdmin ? 'Phó nhóm' : 'Thành viên'}
                       </span>
                     </p>
@@ -475,23 +475,23 @@ export default function SmartGroupModal({
                 const hasMembers = members.length > 0;
                 const action = ownerGroupActions[g.contact_id] || 'leave';
                 return (
-                  <div key={g.contact_id} className="space-y-3 p-3.5 bg-white dark:bg-[#161616] border border-gray-200/80 dark:border-gray-800 rounded-xl shadow-sm">
+                  <div key={g.contact_id} className="space-y-3 p-3.5 bg-white dark:bg-[#161616] border border-gray-200/80 dark:border-border rounded-xl shadow-sm">
                     <div className="text-[10px] text-yellow-600 dark:text-yellow-500 font-semibold uppercase tracking-wider flex items-center gap-1">
                       👑 Lựa chọn tác vụ {isSingle ? '' : `cho "${g.display_name}"`}
                     </div>
                     
                     {/* Selector chọn hành động */}
-                    <div className="flex gap-2 p-1 bg-gray-50 dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-gray-800 flex-shrink-0">
+                    <div className="flex gap-2 p-1 bg-gray-50 dark:bg-[#1a1a1a] rounded-lg border border-gray-200 dark:border-border flex-shrink-0">
                       <button
                         type="button"
                         onClick={() => setOwnerGroupActions(prev => ({ ...prev, [g.contact_id]: 'leave' }))}
                         className={`flex-1 py-1 rounded-md text-[10px] font-semibold transition-all ${
                           action === 'leave'
-                            ? 'bg-[#0068ff] text-white !text-white shadow-sm'
-                            : 'text-gray-500 hover:bg-gray-150 dark:hover:bg-gray-800'
+                            ? 'bg-[#0068ff] text-foreground !text-foreground shadow-sm'
+                            : 'text-muted-foreground hover:bg-gray-150 dark:hover:bg-muted/40'
                         }`}
                       >
-                        <span className={action === 'leave' ? 'text-white !text-white' : ''}>👑 Nhượng quyền & Rời</span>
+                        <span className={action === 'leave' ? 'text-foreground !text-foreground' : ''}>👑 Nhượng quyền & Rời</span>
                       </button>
                       <button
                         type="button"
@@ -499,16 +499,16 @@ export default function SmartGroupModal({
                         className={`flex-1 py-1 rounded-md text-[10px] font-semibold transition-all ${
                           action === 'disperse'
                             ? 'bg-red-600 text-white !text-white shadow-sm'
-                            : 'text-gray-500 hover:bg-gray-150 dark:hover:bg-gray-800'
+                            : 'text-muted-foreground hover:bg-gray-150 dark:hover:bg-muted/40'
                         }`}
                       >
-                        <span className={action === 'disperse' ? 'text-white !text-white' : ''}>❌ Giải tán nhóm</span>
+                        <span className={action === 'disperse' ? 'text-foreground !text-foreground' : ''}>❌ Giải tán nhóm</span>
                       </button>
                     </div>
 
                     {action === 'leave' ? (
                       <>
-                        <p className="text-[11px] text-gray-500 dark:text-gray-400 leading-relaxed">
+                        <p className="text-[11px] text-muted-foreground dark:text-muted-foreground leading-relaxed">
                           Bạn bắt buộc phải chuyển quyền Trưởng nhóm cho một thành viên khác trước khi rời.
                         </p>
                         {hasMembers ? (
@@ -516,7 +516,7 @@ export default function SmartGroupModal({
                             value={appointedOwners[g.contact_id] || ''}
                             onChange={e => setAppointedOwners(prev => ({ ...prev, [g.contact_id]: e.target.value }))}
                             disabled={globalRunning}
-                            className="w-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-gray-800 rounded-lg px-2.5 py-1.5 text-xs text-gray-800 dark:text-gray-200 focus:outline-none focus:border-[#0068ff] disabled:opacity-50"
+                            className="w-full bg-white dark:bg-[#1a1a1a] border border-gray-200 dark:border-border rounded-lg px-2.5 py-1.5 text-xs text-gray-800 dark:text-foreground focus:outline-none focus:border-[#0068ff] disabled:opacity-50"
                           >
                             <option value="">-- Chọn thành viên nhận quyền Trưởng nhóm --</option>
                             {members.map(m => (
@@ -548,19 +548,19 @@ export default function SmartGroupModal({
 
               {/* Tùy chọn rời nhóm (Zalo style) */}
               <div className="space-y-2.5">
-                <p className="text-[10px] text-gray-500 dark:text-gray-400 uppercase font-semibold tracking-wider pl-0.5">Tùy chọn rời nhóm</p>
+                <p className="text-[10px] text-muted-foreground dark:text-muted-foreground uppercase font-semibold tracking-wider pl-0.5">Tùy chọn rời nhóm</p>
                 
-                <div className="border border-gray-200/80 dark:border-gray-800 bg-white dark:bg-[#161616] rounded-xl overflow-hidden divide-y divide-gray-100 dark:divide-gray-850 shadow-sm">
+                <div className="border border-gray-200/80 dark:border-border bg-white dark:bg-[#161616] rounded-xl overflow-hidden divide-y divide-gray-100 dark:divide-gray-850 shadow-sm">
                   {/* Checkbox: Rời trong im lặng */}
                   {hasNonOwner && (
                     <div 
                       onClick={() => !globalRunning && handleSilentChange(mode !== 'silent')}
-                      className="flex items-start gap-3 p-3.5 hover:bg-gray-50 dark:hover:bg-gray-800/10 transition-colors cursor-pointer"
+                      className="flex items-start gap-3 p-3.5 hover:bg-gray-50 dark:hover:bg-muted/40/10 transition-colors cursor-pointer"
                     >
                       <div className={`mt-0.5 w-4.5 h-4.5 rounded border flex items-center justify-center flex-shrink-0 transition-all ${
                         mode === 'silent' 
                           ? 'bg-[#0068ff] border-[#0068ff]' 
-                          : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a]'
+                          : 'border-gray-300 dark:border-input bg-white dark:bg-[#1a1a1a]'
                       }`}>
                         {mode === 'silent' && (
                           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
@@ -569,10 +569,10 @@ export default function SmartGroupModal({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`text-xs font-semibold ${mode === 'silent' ? 'text-[#0068ff] dark:text-blue-400 font-bold' : 'text-gray-800 dark:text-gray-200 font-medium'}`}>
+                        <span className={`text-xs font-semibold ${mode === 'silent' ? 'text-[#0068ff] dark:text-blue-400 font-bold' : 'text-gray-800 dark:text-foreground font-medium'}`}>
                           Rời nhóm trong im lặng
                         </span>
-                        <p className="text-[10px] text-gray-500 dark:text-gray-450 mt-0.5">Chỉ trưởng và phó nhóm biết bạn rời nhóm</p>
+                        <p className="text-[10px] text-muted-foreground dark:text-gray-450 mt-0.5">Chỉ trưởng và phó nhóm biết bạn rời nhóm</p>
                       </div>
                     </div>
                   )}
@@ -581,12 +581,12 @@ export default function SmartGroupModal({
                   {hasNonOwner && (
                     <div 
                       onClick={() => !globalRunning && setBlockAfterLeave(!blockAfterLeave)}
-                      className="flex items-start gap-3 p-3.5 hover:bg-gray-50 dark:hover:bg-gray-800/10 transition-colors cursor-pointer"
+                      className="flex items-start gap-3 p-3.5 hover:bg-gray-50 dark:hover:bg-muted/40/10 transition-colors cursor-pointer"
                     >
                       <div className={`mt-0.5 w-4.5 h-4.5 rounded border flex items-center justify-center flex-shrink-0 transition-all ${
                         blockAfterLeave 
                           ? 'bg-[#0068ff] border-[#0068ff]' 
-                          : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a]'
+                          : 'border-gray-300 dark:border-input bg-white dark:bg-[#1a1a1a]'
                       }`}>
                         {blockAfterLeave && (
                           <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
@@ -595,10 +595,10 @@ export default function SmartGroupModal({
                         )}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <span className={`text-xs font-semibold ${blockAfterLeave ? 'text-[#0068ff] dark:text-blue-400 font-bold' : 'text-gray-800 dark:text-gray-200 font-medium'}`}>
+                        <span className={`text-xs font-semibold ${blockAfterLeave ? 'text-[#0068ff] dark:text-blue-400 font-bold' : 'text-gray-800 dark:text-foreground font-medium'}`}>
                           Chặn thêm vào nhóm này
                         </span>
-                        <p className="text-[10px] text-gray-500 dark:text-gray-455 mt-0.5">Người khác phải mời bạn qua link</p>
+                        <p className="text-[10px] text-muted-foreground dark:text-gray-455 mt-0.5">Người khác phải mời bạn qua link</p>
                       </div>
                     </div>
                   )}
@@ -606,12 +606,12 @@ export default function SmartGroupModal({
                   {/* Checkbox: Gửi lời chào trước khi rời */}
                   <div 
                     onClick={() => !globalRunning && handleFarewellChange(mode !== 'farewell')}
-                    className="flex items-start gap-3 p-3.5 hover:bg-gray-50 dark:hover:bg-gray-800/10 transition-colors cursor-pointer"
+                    className="flex items-start gap-3 p-3.5 hover:bg-gray-50 dark:hover:bg-muted/40/10 transition-colors cursor-pointer"
                   >
                     <div className={`mt-0.5 w-4.5 h-4.5 rounded border flex items-center justify-center flex-shrink-0 transition-all ${
                       mode === 'farewell' 
                         ? 'bg-[#0068ff] border-[#0068ff]' 
-                        : 'border-gray-300 dark:border-gray-600 bg-white dark:bg-[#1a1a1a]'
+                        : 'border-gray-300 dark:border-input bg-white dark:bg-[#1a1a1a]'
                     }`}>
                       {mode === 'farewell' && (
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="3">
@@ -620,10 +620,10 @@ export default function SmartGroupModal({
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <span className={`text-xs font-semibold ${mode === 'farewell' ? 'text-[#0068ff] dark:text-blue-400 font-bold' : 'text-gray-800 dark:text-gray-200 font-medium'}`}>
+                      <span className={`text-xs font-semibold ${mode === 'farewell' ? 'text-[#0068ff] dark:text-blue-400 font-bold' : 'text-gray-800 dark:text-foreground font-medium'}`}>
                         Gửi lời chào trước khi rời nhóm
                       </span>
-                      <p className="text-[10px] text-gray-500 dark:text-gray-455 mt-0.5">Gửi tin nhắn tạm biệt trước khi rời (Hỗ trợ AI soạn tin)</p>
+                      <p className="text-[10px] text-muted-foreground dark:text-gray-455 mt-0.5">Gửi tin nhắn tạm biệt trước khi rời (Hỗ trợ AI soạn tin)</p>
                     </div>
                   </div>
                 </div>
@@ -635,10 +635,10 @@ export default function SmartGroupModal({
                       disabled={globalRunning}
                       placeholder="Nhập lời chào tạm biệt..."
                       rows={3}
-                      className="w-full bg-white dark:bg-[#161616] border border-gray-200 dark:border-gray-800 rounded-xl px-3 py-2.5 text-xs text-gray-800 dark:text-gray-200 placeholder-gray-450 focus:outline-none focus:border-[#0068ff] resize-none transition-colors leading-relaxed disabled:opacity-50" />
+                      className="w-full bg-white dark:bg-[#161616] border border-gray-200 dark:border-border rounded-xl px-3 py-2.5 text-xs text-gray-800 dark:text-foreground placeholder-gray-450 focus:outline-none focus:border-[#0068ff] resize-none transition-colors leading-relaxed disabled:opacity-50" />
                     <div className="flex items-center justify-between">
                       <AIFarewellHelper onInsert={text => setFarewellMessage(text)} />
-                      {farewellMessage && <span className="text-[10px] text-gray-500">{farewellMessage.length} ký tự</span>}
+                      {farewellMessage && <span className="text-[10px] text-muted-foreground">{farewellMessage.length} ký tự</span>}
                     </div>
                     {!farewellMessage.trim() && (
                       <p className="text-[10px] text-amber-600 dark:text-amber-500 font-semibold flex items-center gap-1 pl-0.5">
@@ -654,12 +654,12 @@ export default function SmartGroupModal({
 
               {/* Progress bar */}
               {globalRunning && total > 0 && (
-                <div className="space-y-1.5 pt-2 border-t border-gray-200 dark:border-gray-800">
-                  <div className="flex justify-between text-[10px] text-gray-400">
+                <div className="space-y-1.5 pt-2 border-t border-gray-200 dark:border-border">
+                  <div className="flex justify-between text-[10px] text-muted-foreground">
                     <span className="flex items-center gap-1.5"><SpinIcon /> Đang xử lý rời nhóm...</span>
-                    <span className="font-semibold text-gray-800 dark:text-white">{progress}/{total}</span>
+                    <span className="font-semibold text-gray-800 dark:text-foreground">{progress}/{total}</span>
                   </div>
-                  <div className="h-1.5 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-gray-200 dark:bg-muted/40 rounded-full overflow-hidden">
                     <div className="h-full bg-[#0068ff] rounded-full transition-all duration-300" style={{ width: `${(progress / total) * 100}%` }} />
                   </div>
                 </div>
@@ -668,13 +668,13 @@ export default function SmartGroupModal({
 
             {/* ── Log panel ── */}
             {logs.length > 0 && (
-              <div className="border-t border-gray-200 dark:border-gray-800 bg-[#f4f4f4] dark:bg-[#161616]/40 flex-shrink-0">
+              <div className="border-t border-gray-200 dark:border-border bg-[#f4f4f4] dark:bg-[#161616]/40 flex-shrink-0">
                 <div className="px-5 py-3 max-h-32 overflow-y-auto font-mono text-[10px] space-y-0.5">
                   {logs.map((log, i) => {
-                    const color = log.status === 'success' ? 'text-green-600 dark:text-green-400' : log.status === 'error' ? 'text-red-600 dark:text-red-400' : log.status === 'warning' ? 'text-amber-600 dark:text-yellow-400' : 'text-gray-500';
+                    const color = log.status === 'success' ? 'text-green-600 dark:text-green-400' : log.status === 'error' ? 'text-red-600 dark:text-red-400' : log.status === 'warning' ? 'text-amber-600 dark:text-yellow-400' : 'text-muted-foreground';
                     return (
                       <div key={i} className="flex gap-2">
-                        <span className="text-gray-400 flex-shrink-0">[{log.time}]</span>
+                        <span className="text-muted-foreground flex-shrink-0">[{log.time}]</span>
                         <span className={color}>{log.text}</span>
                       </div>
                     );
@@ -685,9 +685,9 @@ export default function SmartGroupModal({
             )}
 
             {/* ── Footer ── */}
-            <div className="px-5 py-3 border-t border-gray-200/50 dark:border-gray-800/50 bg-[#f4f4f4] dark:bg-[#161616]/80 flex gap-2 flex-shrink-0">
+            <div className="px-5 py-3 border-t border-gray-200/50 dark:border-border bg-[#f4f4f4] dark:bg-[#161616]/80 flex gap-2 flex-shrink-0">
               <button onClick={onClose} disabled={globalRunning}
-                className="flex-1 py-2 rounded-xl bg-[#dfdfdf] dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-xs hover:bg-[#d5d5d5] dark:hover:bg-gray-700/80 transition-colors font-medium">
+                className="flex-1 py-2 rounded-xl bg-[#dfdfdf] dark:bg-muted/40 text-gray-700 dark:text-foreground/80 text-xs hover:bg-[#d5d5d5] dark:hover:bg-muted transition-colors font-medium">
                 Hủy
               </button>
               {(() => {
@@ -701,8 +701,8 @@ export default function SmartGroupModal({
                 const btnBg = 'bg-red-600 hover:bg-red-700';
                 return (
                   <button onClick={executeLeave} disabled={!canExecute}
-                    className={`flex-1 py-2 rounded-xl text-white !text-white text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-sm cursor-pointer ${btnBg}`}>
-                    <span className="text-white !text-white font-semibold">{buttonText}</span>
+                    className={`flex-1 py-2 rounded-xl text-foreground !text-foreground text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-1.5 shadow-sm cursor-pointer ${btnBg}`}>
+                    <span className="text-foreground !text-foreground font-semibold">{buttonText}</span>
                   </button>
                 );
               })()}

@@ -493,25 +493,25 @@ export default function BulkGroupManageModal({
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={() => { if (!isRunning) onClose(); }}>
-      <div className="bg-gray-800 border border-gray-700 rounded-2xl w-[500px] max-w-full p-5 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-white"
+      <div className="bg-muted/40 border border-border rounded-2xl w-[500px] max-w-full p-5 shadow-2xl flex flex-col max-h-[90vh] overflow-hidden text-foreground"
         onClick={e => e.stopPropagation()}>
         
         {/* Header */}
-        <div className="flex items-center justify-between mb-3 flex-shrink-0 border-b border-gray-700 pb-2.5">
+        <div className="flex items-center justify-between mb-3 flex-shrink-0 border-b border-border pb-2.5">
           <div>
-            <h3 className="font-semibold text-white text-base">
+            <h3 className="font-semibold text-foreground text-base">
               {mode === 'add' ? 'Thêm người vào nhiều nhóm' : 'Xóa thành viên khỏi nhóm'}
             </h3>
-            <p className="text-xs text-gray-400 mt-0.5">
+            <p className="text-xs text-muted-foreground mt-0.5">
               Đang chọn <span className="text-blue-400 font-semibold">{selectedContacts.length}</span> liên hệ
             </p>
           </div>
           <button onClick={onClose} disabled={isRunning}
-            className="text-gray-400 hover:text-white text-sm px-2 py-1 rounded hover:bg-gray-700 transition-colors disabled:opacity-40">✕</button>
+            className="text-muted-foreground hover:text-foreground text-sm px-2 py-1 rounded hover:bg-muted transition-colors disabled:opacity-40">✕</button>
         </div>
 
         {loading ? (
-          <div className="flex-1 flex flex-col items-center justify-center py-12 text-gray-400 gap-2">
+          <div className="flex-1 flex flex-col items-center justify-center py-12 text-muted-foreground gap-2">
             {SpinIcon}
             <span className="text-xs">Đang tải dữ liệu...</span>
           </div>
@@ -519,10 +519,10 @@ export default function BulkGroupManageModal({
           /* Execution View */
           <div className="flex-1 flex flex-col overflow-hidden min-h-[350px]">
             {/* Stats bar */}
-            <div className="grid grid-cols-3 gap-2 mb-3 bg-gray-900/50 p-2.5 rounded-xl border border-gray-700/50 text-center">
+            <div className="grid grid-cols-3 gap-2 mb-3 bg-card p-2.5 rounded-xl border border-border text-center">
               <div>
-                <span className="text-[10px] text-gray-400 block uppercase font-semibold">Tác vụ</span>
-                <span className="text-sm font-bold text-white">{currentProgress} / {totalOperations}</span>
+                <span className="text-[10px] text-muted-foreground block uppercase font-semibold">Tác vụ</span>
+                <span className="text-sm font-bold text-foreground">{currentProgress} / {totalOperations}</span>
               </div>
               <div>
                 <span className="text-[10px] text-green-400 block uppercase font-semibold">Thành công</span>
@@ -542,7 +542,7 @@ export default function BulkGroupManageModal({
                   <span className="font-bold">Tiếp tục sau {restCountdown}s</span>
                 </div>
               ) : (
-                <div className="text-gray-200 font-medium truncate flex items-center gap-2">
+                <div className="text-foreground font-medium truncate flex items-center gap-2">
                   {SpinIcon}
                   <span>{activeTaskMsg || 'Đang chuẩn bị...'}</span>
                 </div>
@@ -560,9 +560,9 @@ export default function BulkGroupManageModal({
             )}
 
             {/* Real-time log list */}
-            <div className="flex-1 bg-gray-900 border border-gray-700 rounded-xl p-3 overflow-y-auto font-mono text-[11px] leading-relaxed text-gray-300 space-y-1 mb-4 min-h-[160px]">
+            <div className="flex-1 bg-card border border-border rounded-xl p-3 overflow-y-auto font-mono text-[11px] leading-relaxed text-foreground/80 space-y-1 mb-4 min-h-[160px]">
               {logs.map((log, index) => {
-                let colorClass = 'text-gray-400';
+                let colorClass = 'text-muted-foreground';
                 if (log.status === 'success') colorClass = 'text-green-400';
                 if (log.status === 'error') colorClass = 'text-red-400';
                 if (log.status === 'warning') colorClass = 'text-yellow-400';
@@ -578,7 +578,7 @@ export default function BulkGroupManageModal({
             </div>
 
             {/* Bottom Actions for Running */}
-            <div className="flex justify-end gap-2 flex-shrink-0 pt-2 border-t border-gray-700">
+            <div className="flex justify-end gap-2 flex-shrink-0 pt-2 border-t border-border">
               <button
                 onClick={handleStop}
                 disabled={stopRef.current}
@@ -591,7 +591,7 @@ export default function BulkGroupManageModal({
               </button>
               {!isRunning && (
                 <button onClick={onClose}
-                  className="px-5 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-semibold transition-colors">
+                  className="px-5 py-2 rounded-xl bg-gray-700 hover:bg-gray-600 text-foreground/80 text-xs font-semibold transition-colors">
                   Đóng
                 </button>
               )}
@@ -603,23 +603,23 @@ export default function BulkGroupManageModal({
             {/* Step 1: Select Users (Only visible if initialContactIds was empty) */}
             {(!initialContactIds || initialContactIds.length === 0) && (
               <div className="mb-3.5 flex flex-col overflow-hidden min-h-[150px] max-h-[180px]">
-                <span className="text-xs font-semibold text-gray-300 mb-1.5 block">1. Chọn liên hệ</span>
+                <span className="text-xs font-semibold text-foreground/80 mb-1.5 block">1. Chọn liên hệ</span>
                 <input type="text" value={searchContact} onChange={e => setSearchContact(e.target.value)}
                   placeholder="Tìm theo tên hoặc SĐT..."
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-500 mb-2 focus:outline-none focus:border-blue-500" />
+                  className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground mb-2 focus:outline-none focus:border-blue-500" />
                 
-                <div className="flex-1 overflow-y-auto border border-gray-700 rounded-lg p-1 bg-gray-900/50 space-y-0.5">
+                <div className="flex-1 overflow-y-auto border border-border rounded-lg p-1 bg-card space-y-0.5">
                   {filteredContacts.length === 0 ? (
-                    <div className="text-center py-4 text-xs text-gray-500">Không tìm thấy liên hệ nào</div>
+                    <div className="text-center py-4 text-xs text-muted-foreground">Không tìm thấy liên hệ nào</div>
                   ) : (
                     filteredContacts.map(c => {
                       const isSelected = selectedContacts.some(sc => sc.contact_id === c.contact_id);
                       return (
                         <button key={c.contact_id} onClick={() => handleToggleContact(c)}
                           className={`w-full flex items-center gap-2 px-2 py-1.5 rounded-lg text-left text-xs transition-colors
-                            ${isSelected ? 'bg-blue-600 text-white font-medium' : 'text-gray-300 hover:bg-gray-800'}`}>
+                            ${isSelected ? 'bg-blue-600 text-white font-medium' : 'text-foreground/80 hover:bg-muted/40'}`}>
                           <div className={`w-3.5 h-3.5 rounded flex items-center justify-center flex-shrink-0 border transition-colors
-                            ${isSelected ? 'bg-blue-500 border-blue-400' : 'border-gray-600 bg-gray-700'}`}>
+                            ${isSelected ? 'bg-blue-500 border-blue-400' : 'border-input bg-gray-700'}`}>
                             {isSelected && (
                               <svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="4">
                                 <polyline points="20 6 9 17 4 12"/>
@@ -629,7 +629,7 @@ export default function BulkGroupManageModal({
                           <Avatar src={c.avatar_url || c.avatar} name={c.display_name} size={22} />
                           <div className="flex-1 min-w-0">
                             <p className="truncate font-medium">{c.display_name || c.contact_id}</p>
-                            {c.phone && <p className={`text-[10px] truncate ${isSelected ? 'text-blue-100' : 'text-gray-500'}`}>{c.phone}</p>}
+                            {c.phone && <p className={`text-[10px] truncate ${isSelected ? 'text-blue-100' : 'text-muted-foreground'}`}>{c.phone}</p>}
                           </div>
                         </button>
                       );
@@ -642,7 +642,7 @@ export default function BulkGroupManageModal({
             {/* Step 2: Select Groups */}
             <div className="mb-4 flex flex-col overflow-hidden flex-1 min-h-[220px]">
               <div className="flex items-center justify-between mb-2 flex-shrink-0">
-                <span className="text-xs font-semibold text-gray-300">
+                <span className="text-xs font-semibold text-foreground/80">
                   {(!initialContactIds || initialContactIds.length === 0) ? '2. Chọn nhóm' : 'Chọn các nhóm muốn áp dụng'}
                 </span>
                 <div className="flex gap-2">
@@ -650,7 +650,7 @@ export default function BulkGroupManageModal({
                     className="text-[10px] text-blue-400 hover:text-blue-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-medium">Chọn tất cả</button>
                   <span className="text-gray-600 text-[10px]">|</span>
                   <button onClick={handleDeselectAllGroups} disabled={selectedContacts.length === 0}
-                    className="text-[10px] text-gray-400 hover:text-gray-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-medium">Bỏ chọn</button>
+                    className="text-[10px] text-muted-foreground hover:text-foreground/80 disabled:opacity-40 disabled:cursor-not-allowed transition-colors font-medium">Bỏ chọn</button>
                 </div>
               </div>
               {/* Filter tabs: Managed / Not Managed */}
@@ -660,37 +660,37 @@ export default function BulkGroupManageModal({
                   className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-lg text-[10px] font-semibold transition-colors border ${
                     activeGroupFilter === 'managed'
                       ? 'bg-blue-600/20 border-blue-500/50 text-blue-300'
-                      : 'bg-gray-800 border-gray-700 text-gray-500 hover:text-gray-300 hover:bg-gray-700'
+                      : 'bg-muted/40 border-border text-muted-foreground hover:text-foreground/80 hover:bg-muted'
                   }`}
                 >
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
                   Nhóm tôi quản lý
-                  <span className="ml-0.5 px-1 rounded bg-gray-700 text-gray-400 text-[9px]">{managedCount}</span>
+                  <span className="ml-0.5 px-1 rounded bg-gray-700 text-muted-foreground text-[9px]">{managedCount}</span>
                 </button>
                 <button
                   onClick={() => handleSwitchFilter('not_managed')}
                   className={`flex-1 flex items-center justify-center gap-1 py-1 rounded-lg text-[10px] font-semibold transition-colors border ${
                     activeGroupFilter === 'not_managed'
                       ? 'bg-amber-500/20 border-amber-500/50 text-amber-300'
-                      : 'bg-gray-800 border-gray-700 text-gray-500 hover:text-gray-300 hover:bg-gray-700'
+                      : 'bg-muted/40 border-border text-muted-foreground hover:text-foreground/80 hover:bg-muted'
                   }`}
                 >
                   <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
                   Nhóm không quản lý
-                  <span className="ml-0.5 px-1 rounded bg-gray-700 text-gray-400 text-[9px]">{notManagedCount}</span>
+                  <span className="ml-0.5 px-1 rounded bg-gray-700 text-muted-foreground text-[9px]">{notManagedCount}</span>
                 </button>
               </div>
               
               <input type="text" value={searchGroup} onChange={e => setSearchGroup(e.target.value)}
                 placeholder="Lọc nhóm theo tên..."
                 disabled={selectedContacts.length === 0}
-                className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-1.5 text-xs text-white placeholder-gray-500 mb-2 focus:outline-none focus:border-blue-500 disabled:opacity-50" />
+                className="w-full bg-card border border-border rounded-lg px-3 py-1.5 text-xs text-foreground placeholder:text-muted-foreground mb-2 focus:outline-none focus:border-blue-500 disabled:opacity-50" />
 
-              <div className="flex-1 overflow-y-auto border border-gray-700 rounded-lg p-1 bg-gray-900/50 space-y-0.5">
+              <div className="flex-1 overflow-y-auto border border-border rounded-lg p-1 bg-card space-y-0.5">
                 {selectedContacts.length === 0 ? (
-                  <div className="text-center py-8 text-xs text-gray-500 italic">Vui lòng chọn liên hệ trước</div>
+                  <div className="text-center py-8 text-xs text-muted-foreground italic">Vui lòng chọn liên hệ trước</div>
                 ) : filteredGroups.length === 0 ? (
-                  <div className="text-center py-8 text-xs text-gray-500">
+                  <div className="text-center py-8 text-xs text-muted-foreground">
                     {mode === 'remove'
                       ? `Không có nhóm ${activeGroupFilter === 'managed' ? 'quản lý' : 'không quản lý'} nào có chứa các liên hệ này.`
                       : `Không có nhóm ${activeGroupFilter === 'managed' ? 'tôi quản lý' : 'không quản lý'} phù hợp.`}
@@ -727,12 +727,12 @@ export default function BulkGroupManageModal({
                         handleToggleGroup(g.contact_id);
                       }}
                         className={`flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs transition-colors select-none
-                          ${isDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-gray-800 cursor-pointer'}`}>
+                          ${isDisabled ? 'opacity-40 cursor-not-allowed' : 'hover:bg-muted/40 cursor-pointer'}`}>
                         <input type="checkbox" checked={isChecked || (mode === 'add' && allJoined)} disabled={isDisabled} onChange={() => {}}
-                          className={`rounded bg-gray-800 border-gray-600 focus:ring-blue-500 ${checkboxColor}`} />
+                          className={`rounded bg-muted/40 border-input focus:ring-blue-500 ${checkboxColor}`} />
                         <GroupAvatar avatarUrl={g.avatar_url} name={g.display_name} size="xs" />
-                        <span className="flex-1 truncate text-gray-200">{g.display_name}</span>
-                        {statusLabel && <span className="text-[10px] text-gray-500 font-medium whitespace-nowrap">{statusLabel}</span>}
+                        <span className="flex-1 truncate text-foreground">{g.display_name}</span>
+                        {statusLabel && <span className="text-[10px] text-muted-foreground font-medium whitespace-nowrap">{statusLabel}</span>}
                       </div>
                     );
                   })
@@ -741,15 +741,15 @@ export default function BulkGroupManageModal({
             </div>
 
             {/* Bottom Actions for Selection */}
-            <div className="flex gap-2 justify-end flex-shrink-0 pt-2 border-t border-gray-700">
+            <div className="flex gap-2 justify-end flex-shrink-0 pt-2 border-t border-border">
               <button onClick={onClose}
-                className="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-gray-300 text-xs font-semibold transition-colors">
+                className="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-foreground/80 text-xs font-semibold transition-colors">
                 Hủy
               </button>
               <button
                 onClick={handleExecute}
                 disabled={selectedContacts.length === 0 || checkedGroupIds.size === 0}
-                className={`px-4 py-2 rounded-lg text-white text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm ${
+                className={`px-4 py-2 rounded-lg text-foreground text-xs font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed shadow-sm ${
                   mode === 'add' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-red-600 hover:bg-red-700'
                 }`}
               >

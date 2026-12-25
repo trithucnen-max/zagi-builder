@@ -76,19 +76,19 @@ export default function BulkSalutationModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="bg-gray-800 border border-gray-700 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
+      <div className="bg-muted/40 border border-border rounded-2xl shadow-2xl w-full max-w-md overflow-hidden">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-700 bg-gray-850">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-border bg-gray-850">
           <div className="flex items-center gap-2.5">
             <span className="text-xl">🗣️</span>
             <div>
-              <h3 className="font-semibold text-white text-base">Gán xưng hô hàng loạt</h3>
-              <p className="text-xs text-gray-400">Đang chọn <span className="text-blue-400 font-bold">{selectedCount}</span> liên hệ</p>
+              <h3 className="font-semibold text-foreground text-base">Gán xưng hô hàng loạt</h3>
+              <p className="text-xs text-muted-foreground">Đang chọn <span className="text-blue-400 font-bold">{selectedCount}</span> liên hệ</p>
             </div>
           </div>
           <button
             onClick={onClose}
-            className="text-gray-400 hover:text-white transition-colors p-1 rounded-lg hover:bg-gray-700"
+            className="text-muted-foreground hover:text-foreground transition-colors p-1 rounded-lg hover:bg-muted"
           >
             ✕
           </button>
@@ -97,13 +97,13 @@ export default function BulkSalutationModal({
         {/* Form Body */}
         <form onSubmit={handleSubmit} className="p-6 space-y-4">
           <div>
-            <label className="block text-xs font-medium text-gray-300 mb-1.5">
+            <label className="block text-xs font-medium text-foreground/80 mb-1.5">
               Chọn xưng hô của khách hàng
             </label>
             <select
               value={isCustomMode ? '__custom__' : selectedKey}
               onChange={e => handleSelectChange(e.target.value)}
-              className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 transition-colors"
+              className="w-full bg-card border border-border rounded-xl px-3.5 py-2.5 text-sm text-foreground focus:outline-none focus:border-blue-500 transition-colors"
             >
               {Object.keys(salutationMap).map(k => {
                 const titleKey = capitalizeVietnamese(k);
@@ -131,7 +131,7 @@ export default function BulkSalutationModal({
                   placeholder="Ví dụ: Sếp, Thầy, Cô giáo..."
                   required
                   autoFocus
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue-500"
                 />
               </div>
 
@@ -145,7 +145,7 @@ export default function BulkSalutationModal({
                   onChange={e => setCustomSelfRef(e.target.value)}
                   placeholder="Ví dụ: em, trò, cháu..."
                   required
-                  className="w-full bg-gray-900 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-blue-500"
+                  className="w-full bg-card border border-border rounded-lg px-3 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:border-blue-500"
                 />
               </div>
               <p className="text-[11px] text-blue-300/80 leading-relaxed">
@@ -155,11 +155,11 @@ export default function BulkSalutationModal({
           )}
 
           {/* Preview Card */}
-          <div className="p-3.5 bg-gray-900/80 border border-gray-750 rounded-xl flex items-center justify-between text-xs">
-            <span className="text-gray-400">Xem trước giao tiếp:</span>
+          <div className="p-3.5 bg-card border border-gray-750 rounded-xl flex items-center justify-between text-xs">
+            <span className="text-muted-foreground">Xem trước giao tiếp:</span>
             <div className="text-right font-medium">
               <span className="text-blue-400">{isCustomMode ? (customSalutation.trim() || 'Khách') : selectedKey}</span>
-              <span className="text-gray-500 mx-1.5">↔</span>
+              <span className="text-muted-foreground mx-1.5">↔</span>
               <span className="text-emerald-400">{currentSelfRef || 'em'}</span>
             </div>
           </div>
@@ -169,7 +169,7 @@ export default function BulkSalutationModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-medium text-gray-300 hover:text-white bg-gray-700 hover:bg-gray-600 rounded-xl transition-colors"
+              className="px-4 py-2 text-xs font-medium text-foreground/80 hover:text-foreground bg-gray-700 hover:bg-gray-600 rounded-xl transition-colors"
             >
               Hủy bỏ
             </button>
@@ -180,7 +180,7 @@ export default function BulkSalutationModal({
             >
               {submitting ? (
                 <>
-                  <svg className="animate-spin h-3.5 w-3.5 text-white" viewBox="0 0 24 24" fill="none">
+                  <svg className="animate-spin h-3.5 w-3.5 text-foreground" viewBox="0 0 24 24" fill="none">
                     <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                     <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
                   </svg>
