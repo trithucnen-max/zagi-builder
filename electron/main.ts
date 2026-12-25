@@ -196,7 +196,7 @@ app.commandLine.appendSwitch('lang', 'vi-VN');
 app.commandLine.appendSwitch('accept-lang', 'vi-VN,vi;q=0.9');
 
 // Set the app name (shown on the taskbar, tray, macOS dock)
-app.setName('Deplao');
+app.setName(process.env.ZAGI_APP_NAME || 'Zagi');
 
 // Windows: set the AppUserModelId so the taskbar / notifications show the right icon & name
 // Dev: a unique AUMID every run → Windows creates a new icon cache → the right icon shows
