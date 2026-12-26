@@ -5,10 +5,10 @@
 // ──────────────────────────────────────────────────────────────
 
 /** Phiên bản hiện tại - đồng bộ với package.json root */
-export const APP_VERSION = '4.0.0';
+export const APP_VERSION = '4.0.1';
 
 const GH_RELEASES = 'https://github.com/trithucnen-max/zagi-builder/releases';
-const GH_LATEST   = `${GH_RELEASES}/download/v4.0.0`;
+const GH_LATEST   = `${GH_RELEASES}/download/v4.0.1`;
 
 /** Trang releases GitHub */
 export const RELEASES_URL = GH_RELEASES;
@@ -17,11 +17,11 @@ export const RELEASES_URL = GH_RELEASES;
 export const GITHUB_URL = 'https://github.com/trithucnen-max/zagi-builder';
 
 /** Windows - NSIS installer (x64) */
-export const DOWNLOAD_FILENAME      = 'Zagi-Setup-4.0.0-x64.exe';
+export const DOWNLOAD_FILENAME      = 'Zagi-Setup-4.0.1-x64.exe';
 export const DOWNLOAD_URL           = `${GH_LATEST}/${DOWNLOAD_FILENAME}`;
 
 /** Windows ARM64 - Surface / Snapdragon */
-export const DOWNLOAD_FILENAME_WIN_ARM64 = 'Zagi-Setup-4.0.0-arm64.exe';
+export const DOWNLOAD_FILENAME_WIN_ARM64 = 'Zagi-Setup-4.0.1-arm64.exe';
 export const DOWNLOAD_URL_WIN_ARM64      = `${GH_LATEST}/${DOWNLOAD_FILENAME_WIN_ARM64}`;
 
 /** macOS - Apple Silicon (M1/M2/M3/M4) */
@@ -33,9 +33,9 @@ export const DOWNLOAD_FILENAME_MAC_X64 = 'Zagi-4.0.0.dmg';
 export const DOWNLOAD_URL_MAC_X64      = `${GH_LATEST}/${DOWNLOAD_FILENAME_MAC_X64}`;
 
 /** Linux - AppImage (x64, works on any distro) */
-export const DOWNLOAD_FILENAME_LINUX   = 'Zagi-4.0.0.AppImage';
+export const DOWNLOAD_FILENAME_LINUX   = 'Zagi-4.0.1.AppImage';
 export const DOWNLOAD_URL_LINUX         = `${GH_LATEST}/${DOWNLOAD_FILENAME_LINUX}`;
 
 /** Linux - .deb (Ubuntu/Debian) */
-export const DOWNLOAD_FILENAME_LINUX_DEB = 'zagi_4.0.0_amd64.deb';
+export const DOWNLOAD_FILENAME_LINUX_DEB = 'zagi_4.0.1_amd64.deb';
 export const DOWNLOAD_URL_LINUX_DEB      = `${GH_LATEST}/${DOWNLOAD_FILENAME_LINUX_DEB}`;
