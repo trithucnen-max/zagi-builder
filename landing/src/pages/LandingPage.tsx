@@ -4,6 +4,7 @@ import Hero from '../components/Hero';
 import Features from '../components/Features';
 import WorkflowShowcase from '../components/WorkflowShowcase';
 import IntegrationShowcase from '../components/IntegrationShowcase';
+import AppStoreShowcase from '../components/AppStoreShowcase';
 import HowItWorks from '../components/HowItWorks';
 // FREE_MODE_TEMP: giữ import cũ để sau này mở lại section pricing nhanh
 // import Pricing from '../components/Pricing';
@@ -53,6 +54,7 @@ export default function LandingPage() {
         <Features />
         <WorkflowShowcase />
         <IntegrationShowcase />
+        <AppStoreShowcase />
         <HowItWorks />
         {/* FREE_MODE_TEMP: tạm ẩn bảng giá, không xóa để sau này chỉ cần mở comment */}
         {/* <Pricing /> */}
