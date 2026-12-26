@@ -12,10 +12,15 @@
     "build:electron": "tsc -p tsconfig.electron.json",
     "build:renderer": "vite build",
     "rebuild:native": "node scripts/rebuild-native.js",
+    "build:mac": "node scripts/build-mac.js",
     "production": "npm run build:bridge-e2ee && tsc -p tsconfig.electron.prod.json && node scripts/strip-console.js && npm run build:renderer && npm run rebuild:native && electron-builder --publish never"
   },
-  "author": "babyvibe <babyvibe@users.noreply.github.com>",
-  "homepage": "https://deplaoapp.com",
+  "author": "trithucnen-max <trithucnen-max@users.noreply.github.com>",
+  "homepage": "https://github.com/trithucnen-max/zagi-builder",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trithucnen-max/zagi-builder.git"
+  },
   "license": "SEE LICENSE IN LICENSE",
   "dependencies": {
     "@modelcontextprotocol/server": "2.6.0",
@@ -107,7 +112,11 @@
     "productName": "Zagi",
     "forceCodeSigning": false,
     "npmRebuild": false,
-    "publish": [],
+    "publish": {
+      "provider": "github",
+      "owner": "trithucnen-max",
+      "repo": "zagi-builder"
+    },
     "extraResources": [
       {
         "from": "src/bridge-e2ee/build/",
@@ -210,13 +219,15 @@
         {
           "target": "nsis",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         },
         {
           "target": "dir",
           "arch": [
-            "x64"
+            "x64",
+            "arm64"
           ]
         }
       ],
@@ -233,27 +244,54 @@
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "allowElevation": true,
-      "artifactName": "${productName}-Setup-${version}.${ext}",
+      "artifactName": "${productName}-Setup-${version}-${arch}.${ext}",
       "perMachine": false,
       "deleteAppDataOnUninstall": false
     },
     "mac": {
       "target": [
-        "dmg",
-        "zip"
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
       ],
       "icon": "resources/icons/icon.icns",
       "category": "public.app-category.social-networking",
-      "identity": "-",
-      "hardenedRuntime": false,
-      "gatekeeperAssess": false,
+      "hardenedRuntime": true,
+      "gatekeeperAssess": true,
+      "entitlements": "resources/entitlements.mac.plist",
+      "entitlementsInherit": "resources/entitlements.mac.inherit.plist",
+      "notarize": true,
       "extendInfo": {
         "NSMicrophoneUsageDescription": "Zagi uses the microphone for Zalo voice and video calls.",
         "NSCameraUsageDescription": "Zagi uses the camera for Zalo video calls."
       }
     },
     "dmg": {
-      "title": "Zagi"
+      "title": "Zagi",
+      "contents": [
+        {
+          "x": 130,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     },
     "linux": {
       "target": [
@@ -264,7 +302,7 @@
       "category": "Network"
     },
     "deb": {
-      "maintainer": "babyvibe <babyvibe@users.noreply.github.com>"
+      "maintainer": "trithucnen-max <trithucnen-max@users.noreply.github.com>"
     }
   }
 }

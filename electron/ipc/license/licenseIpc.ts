@@ -356,13 +356,17 @@ export function registerLicenseIpc(startAppCallback?: () => Promise<void>): void
       };
 
       try {
-        // Xóa các file cấu hình và database chính
+        // Xóa các file cấu hình và database chính (cả v3 zagi-tool.db và v4 deplao-tool.db)
         const filesToDelete = [
           'workspaces.json',
           'zagi-config.json',
+          'deplao-config.json',
           'zagi-tool.db',
           'zagi-tool.db-wal',
-          'zagi-tool.db-shm'
+          'zagi-tool.db-shm',
+          'deplao-tool.db',
+          'deplao-tool.db-wal',
+          'deplao-tool.db-shm'
         ];
 
         filesToDelete.forEach((fileName) => {

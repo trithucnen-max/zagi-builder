@@ -141,24 +141,18 @@ class WorkspaceManager {
 
     /**
      * First-time migration: create default workspace from existing DB.
-     * Existing deplao-tool.db stays in place - the default workspace simply points to it.
+     * Supports upgrading from Zagi v3 (zagi-tool.db / zagi-config.json) as well as Deplao (deplao-tool.db / deplao-config.json).
      */
     private migrateFromLegacy(): void {
         Logger.log('[WorkspaceManager] No workspaces.json found - creating default workspace from legacy DB');
 
-        // Check for custom dbFolder config
-        let dbFolder = this.userDataPath;
-        const deplaoConfigPath = path.join(this.userDataPath, 'deplao-config.json');
-        if (fs.existsSync(deplaoConfigPath)) {
-            try {
-                const cfg = JSON.parse(fs.readFileSync(deplaoConfigPath, 'utf-8'));
-                if (cfg.dbFolder && fs.existsSync(cfg.dbFolder)) {
-                    dbFolder = cfg.dbFolder;
-                }
-            } catch { /* ignore */ }
-        }
+        // Check for custom dbFolder config (Zagi v3 zagi-config.json first, then deplao-config.json)
+        const dbFolder = this.getConfiguredDbFolder();
 
-        const legacyDbPath = path.join(dbFolder, DEFAULT_DB_NAME);
+        // Prefer existing Zagi v3 DB if present so upgrades never open an empty DB
+        const zagiLegacyDbPath = path.join(dbFolder, 'zagi-tool.db');
+        const chosenDbName = fs.existsSync(zagiLegacyDbPath) ? 'zagi-tool.db' : DEFAULT_DB_NAME;
+        const legacyDbPath = path.join(dbFolder, chosenDbName);
         const hasLegacyDb = fs.existsSync(legacyDbPath);
 
         const defaultWorkspace: Workspace = {
@@ -167,7 +161,7 @@ class WorkspaceManager {
             type: 'local',
             icon: '🏠',
             createdAt: Date.now(),
-            dbPath: DEFAULT_DB_NAME,       // relative - DatabaseService resolves it
+            dbPath: chosenDbName,          // relative - DatabaseService resolves it
             relayEnabled: false,
             relayPort: 9900,
         };
@@ -178,7 +172,7 @@ class WorkspaceManager {
         };
 
         this.saveConfig();
-        Logger.log(`[WorkspaceManager] Default workspace created. Legacy DB ${hasLegacyDb ? 'found' : 'not found'} at ${legacyDbPath}`);
+        Logger.log(`[WorkspaceManager] Default workspace created (${chosenDbName}). Legacy DB ${hasLegacyDb ? 'found' : 'not found'} at ${legacyDbPath}`);
     }
 
     // ─── Config persistence ──────────────────────────────────────────
@@ -323,11 +317,12 @@ class WorkspaceManager {
         const wsFolder = path.dirname(fullDbPath);
         const rootDbFolder = path.dirname(this.resolveDbPath(DEFAULT_DB_NAME));
         const rootDbPath = this.resolveDbPath(DEFAULT_DB_NAME);
+        const rootZagiDbPath = this.resolveDbPath('zagi-tool.db');
 
         Logger.log(`[WorkspaceManager] Delete: fullDbPath=${fullDbPath}, wsFolder=${wsFolder}, rootDbFolder=${rootDbFolder}`);
 
-        // SAFETY: Never delete the root deplao-tool.db (belongs to default workspace)
-        if (fullDbPath === rootDbPath) {
+        // SAFETY: Never delete the root DB (belongs to default workspace — either deplao-tool.db or Zagi v3 zagi-tool.db)
+        if (fullDbPath === rootDbPath || fullDbPath === rootZagiDbPath) {
             Logger.warn(`[WorkspaceManager] SAFETY: Refusing to delete root DB file: ${fullDbPath}`);
         } else {
             try {
@@ -459,21 +454,29 @@ class WorkspaceManager {
     // ─── Helpers ─────────────────────────────────────────────────────
 
     /**
+     * Resolve custom dbFolder from zagi-config.json (v3) or deplao-config.json (v4).
+     */
+    private getConfiguredDbFolder(): string {
+        for (const cfgName of ['zagi-config.json', 'deplao-config.json']) {
+            const cfgPath = path.join(this.userDataPath, cfgName);
+            if (fs.existsSync(cfgPath)) {
+                try {
+                    const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf-8'));
+                    if (cfg.dbFolder && fs.existsSync(cfg.dbFolder)) {
+                        return cfg.dbFolder;
+                    }
+                } catch { /* ignore */ }
+            }
+        }
+        return this.userDataPath;
+    }
+
+    /**
      * Resolve a workspace's dbPath to an absolute filesystem path.
-     * Respects custom dbFolder from deplao-config.json.
+     * Respects custom dbFolder from zagi-config.json / deplao-config.json.
      */
     public resolveDbPath(relativeDbPath: string): string {
-        let dbFolder = this.userDataPath;
-        const deplaoConfigPath = path.join(this.userDataPath, 'deplao-config.json');
-        if (fs.existsSync(deplaoConfigPath)) {
-            try {
-                const cfg = JSON.parse(fs.readFileSync(deplaoConfigPath, 'utf-8'));
-                if (cfg.dbFolder && fs.existsSync(cfg.dbFolder)) {
-                    dbFolder = cfg.dbFolder;
-                }
-            } catch { /* ignore */ }
-        }
-        return path.join(dbFolder, relativeDbPath);
+        return path.join(this.getConfiguredDbFolder(), relativeDbPath);
     }
 
     /** Resolve the active workspace's DB path */

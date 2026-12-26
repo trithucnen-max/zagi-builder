@@ -2705,6 +2705,31 @@ class DatabaseService {
                     needSave = true;
                 }
             }
+            // Zagi v3 → v4 compatibility: backfill legacy salutation & full_name_raw into v4 columns (idempotent)
+            if (names.includes('salutation')) {
+                const res = conn().prepare(`
+                    UPDATE contacts
+                    SET custom_salutation = TRIM(salutation)
+                    WHERE (custom_salutation IS NULL OR custom_salutation = '')
+                      AND salutation IS NOT NULL AND TRIM(salutation) != ''
+                `).run();
+                if (res.changes > 0) {
+                    Logger.log(`[DatabaseService] Migration: backfilled ${res.changes} Zagi v3 salutation(s) into custom_salutation`);
+                    needSave = true;
+                }
+            }
+            if (names.includes('full_name_raw')) {
+                const res = conn().prepare(`
+                    UPDATE contacts
+                    SET original_name = TRIM(full_name_raw)
+                    WHERE (original_name IS NULL OR original_name = '')
+                      AND full_name_raw IS NOT NULL AND TRIM(full_name_raw) != ''
+                `).run();
+                if (res.changes > 0) {
+                    Logger.log(`[DatabaseService] Migration: backfilled ${res.changes} Zagi v3 full_name_raw into original_name`);
+                    needSave = true;
+                }
+            }
             const telegramColumns: Array<[string, string]> = [
                 ['telegram_folder_id', 'INTEGER DEFAULT 0'],
                 ['telegram_archived', 'INTEGER DEFAULT 0'],

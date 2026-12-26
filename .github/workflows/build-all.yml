@@ -1,8 +1,10 @@
-# ─── Build Deplao - Windows + macOS cùng lúc ─────────────────────────────────
-# Workflow tổng hợp: trigger cả 2 job song song, publish lên cùng 1 Release tag
+# ─── Build Zagi v4 — Windows (x64 + ARM64) + Linux (x64) ──────────────────────
+# Trigger tự động khi push tag v* (vd: git push origin v4.0.0) hoặc chạy tay qua Actions UI.
+# macOS được build và ký số cục bộ qua ./build-mac.sh (Apple Developer ID Basancorp JFT5TLZ3HK)
+# rồi upload các file .dmg, .zip và latest-mac.yml vào cùng GitHub Release.
 # ─────────────────────────────────────────────────────────────────────────────
 
-name: Build All Platforms
+name: Build Zagi (Windows + Linux)
 
 permissions:
   contents: write
@@ -11,43 +13,38 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
 on:
-  workflow_dispatch:
-    inputs:
-      publish:
-        description: 'Publish to GitHub Releases?'
-        required: false
-        default: 'false'
-        type: choice
-        options:
-          - 'false'
-          - 'true'
-      tag_name:
-        description: 'Tag cho release (vd: v26.4.0). Bỏ trống = tự lấy từ package.json'
-        required: false
-        default: ''
-        type: string
-
   push:
     tags:
       - 'v*'
-
-# ─── SECRETS ─────────────────────────────────────────────────────────────────
-#   Không cần: publish dùng GITHUB_TOKEN có sẵn (permissions: contents: write ở trên).
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag cho release (vd: v4.0.0). Bỏ trống = tự lấy từ package.json'
+        required: false
+        default: ''
+        type: string
+      publish:
+        description: 'Publish lên GitHub Releases?'
+        required: false
+        default: 'true'
+        type: choice
+        options:
+          - 'true'
+          - 'false'
 
 jobs:
-  # ═══════════════════════════════════════════════════════════════════════════
-  # Resolve tag một lần - chia sẻ cho cả 2 job build
-  # ═══════════════════════════════════════════════════════════════════════════
   resolve-tag:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     outputs:
       tag: ${{ steps.get_tag.outputs.tag }}
+      version: ${{ steps.get_tag.outputs.version }}
       should_publish: ${{ steps.get_tag.outputs.should_publish }}
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
-      - name: 🏷️ Resolve tag
+          fetch-depth: 1
+      - name: Resolve tag & version
         id: get_tag
         shell: bash
         run: |
@@ -62,252 +59,148 @@ jobs:
             VERSION=$(node -p "require('./package.json').version")
             TAG="v${VERSION}"
             SHOULD_PUBLISH="${{ github.event.inputs.publish }}"
+            [ -z "$SHOULD_PUBLISH" ] && SHOULD_PUBLISH="true"
           fi
-          echo "tag=${TAG}" >> $GITHUB_OUTPUT
-          echo "should_publish=${SHOULD_PUBLISH}" >> $GITHUB_OUTPUT
-          echo "✅ Tag: ${TAG} | Publish: ${SHOULD_PUBLISH}"
+          VERSION="${TAG#v}"
+          echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "should_publish=${SHOULD_PUBLISH}" >> "$GITHUB_OUTPUT"
+          echo "Tag: ${TAG} | Version: ${VERSION} | Publish: ${SHOULD_PUBLISH}"
 
-  # ═══════════════════════════════════════════════════════════════════════════
-  # Windows (x64)
-  # ═══════════════════════════════════════════════════════════════════════════
-  build-windows:
+  build-windows-x64:
     needs: resolve-tag
     runs-on: windows-latest
     timeout-minutes: 45
-
     steps:
-      - name: 📥 Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           submodules: recursive
-
-      - name: 🟢 Setup Node.js 22.x
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
-      # Go bridges (Messenger + protocol v3 WhatsApp / Instagram) are built from source on every OS. The Go version
-      # comes from go.mod; the module cache is keyed on every bridge go.sum. meta/ is the pinned submodule checked
-      # out above (submodules: recursive) and the build script refuses any other revision.
-      - name: 🟢 Setup Go (go.mod)
-        uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5
         with:
           go-version-file: src/bridge-e2ee/go.mod
           cache-dependency-path: |
             src/bridge-e2ee/go.sum
             src/bridge-e2ee/login/go.sum
             src/bridge-*/go.sum
-      - name: 📦 Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: 🏗️ Build Go bridges (go test + vet + build)
-        run: npm run build:bridge-e2ee
-
-      - name: 🏗️ Compile TypeScript (electron)
-        run: npx tsc -p tsconfig.electron.prod.json
-
-      - name: 🏗️ Build renderer (Vite)
-        run: npx vite build
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build:bridge-e2ee
+      - run: npx tsc -p tsconfig.electron.prod.json
+      - run: node scripts/strip-console.js
+      - run: npx vite build
         env:
           NODE_ENV: production
           BUILD_TARGET: production
-
-      - name: 🔧 Rebuild native modules for Electron
-        run: npm run rebuild:native
-
-      - name: 📦 Build Windows app (x64)
-        run: npx electron-builder --win --x64 --publish never
-
-      - name: 🚀 Publish Windows → GitHub Releases
+      - run: npm run rebuild:native
+      - run: npx electron-builder --win --x64 --publish never
+      - name: Upload Windows x64 to GitHub Release
         if: needs.resolve-tag.outputs.should_publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          repository: babyvibe/deplao-builder
+          repository: ${{ github.repository }}
           tag_name: ${{ needs.resolve-tag.outputs.tag }}
-          name: "Deplao ${{ needs.resolve-tag.outputs.tag }}"
+          target_commitish: ${{ github.sha }}
+          name: "Zagi ${{ needs.resolve-tag.outputs.tag }}"
           files: |
-            dist-electron-build/*.exe
-            dist-electron-build/*.blockmap
+            dist-electron-build/Zagi-Setup-${{ needs.resolve-tag.outputs.version }}-x64.exe
             dist-electron-build/latest.yml
-          token: ${{ secrets.GITHUB_TOKEN }}
-          draft: false
-          prerelease: false
-          make_latest: false
-          fail_on_unmatched_files: false
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # macOS (chip M + Intel, both on a chip M runner)
-  # ═══════════════════════════════════════════════════════════════════════════
-  build-mac-arm64:
-    needs: resolve-tag
-    # GitHub gỡ image macOS 14 ngày 02/11/2026 (job lỗi ngay: "The configuration 'macos-14-arm64-us-default' is not
-    # supported"). macos-15 cũng là Apple Silicon. Ghim số, không dùng macos-latest (đã là macOS 26) để bản build
-    # không tự đổi môi trường.
-    runs-on: macos-15
-    timeout-minutes: 45
-    # The macOS runner has about 7 GB of RAM, so Node caps its heap near 2 GB, while the 16 GB Windows / Ubuntu
-    # runners get 4 GB. tsc for the electron build needs a bit over 2 GB (run 49149396217 died with "JavaScript heap
-    # out of memory"), so give every Node process in this job the same 4 GB.
-    env:
-      NODE_OPTIONS: --max-old-space-size=4096
-
-    steps:
-      - name: 📥 Checkout code
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: 🟢 Setup Node.js 22.x
-        uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: 'npm'
-
-      # Go bridges (Messenger + protocol v3 WhatsApp / Instagram) are built from source on every OS. The Go version
-      # comes from go.mod; the module cache is keyed on every bridge go.sum. meta/ is the pinned submodule checked
-      # out above (submodules: recursive) and the build script refuses any other revision.
-      - name: 🟢 Setup Go (go.mod)
-        uses: actions/setup-go@v5
-        with:
-          go-version-file: src/bridge-e2ee/go.mod
-          cache-dependency-path: |
-            src/bridge-e2ee/go.sum
-            src/bridge-e2ee/login/go.sum
-            src/bridge-*/go.sum
-      - name: 📦 Install dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: 🏗️ Build Go bridges (go test + vet + build)
-        run: npm run build:bridge-e2ee
-        env:
-          # One universal (arm64 + x64) binary per bridge: the app is packaged for both mac architectures
-          DEPLAO_BRIDGE_DARWIN_ARCHS: arm64,amd64
-
-      - name: 🏗️ Compile TypeScript (electron)
-        run: npx tsc -p tsconfig.electron.prod.json
-
-      - name: 🏗️ Build renderer (Vite)
-        run: npx vite build
-        env:
-          NODE_ENV: production
-          BUILD_TARGET: production
-
-      - name: 🔧 Rebuild native modules for Electron
-        run: npm run rebuild:native
-
-      # One app per chip, each with the libraries of its chip (.github/actions/pack-mac)
-      - name: 📦 Đóng gói và kiểm tra bản Mac (chip M + Intel)
-        uses: ./.github/actions/pack-mac
-
-      - name: 🚀 Publish macOS → GitHub Releases
-        if: needs.resolve-tag.outputs.should_publish == 'true'
-        uses: softprops/action-gh-release@v2
-        with:
-          repository: babyvibe/deplao-builder
-          tag_name: ${{ needs.resolve-tag.outputs.tag }}
-          name: "Deplao ${{ needs.resolve-tag.outputs.tag }}"
-          files: |
-            dist-electron-build/*.dmg
-            dist-electron-build/*.zip
-            dist-electron-build/*.blockmap
-            dist-electron-build/latest-mac.yml
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: false
           prerelease: false
           make_latest: true
           fail_on_unmatched_files: false
 
-  # ═══════════════════════════════════════════════════════════════════════════
-  # Ubuntu/Linux (x64 - AppImage + deb)
-  # ═══════════════════════════════════════════════════════════════════════════
-  build-ubuntu:
+  build-windows-arm64:
     needs: resolve-tag
-    # ubuntu-latest chuyển dần sang Ubuntu 26 từ 19/10/2026: module native (better-sqlite3) build trên glibc mới có thể
-    # không chạy được trên Ubuntu / Debian cũ hơn. Ghim 24.04 như các bản trước (26.10.4 build trên 24.04).
-    runs-on: ubuntu-24.04
+    runs-on: windows-latest
     timeout-minutes: 45
-
     steps:
-      - name: 📥 Checkout code
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
         with:
           submodules: recursive
-
-      - name: 🟢 Setup Node.js 22.x
-        uses: actions/setup-node@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-
-      # Go bridges (Messenger + protocol v3 WhatsApp / Instagram) are built from source on every OS. The Go version
-      # comes from go.mod; the module cache is keyed on every bridge go.sum. meta/ is the pinned submodule checked
-      # out above (submodules: recursive) and the build script refuses any other revision.
-      - name: 🟢 Setup Go (go.mod)
-        uses: actions/setup-go@v5
+      - uses: actions/setup-go@v5
         with:
           go-version-file: src/bridge-e2ee/go.mod
           cache-dependency-path: |
             src/bridge-e2ee/go.sum
             src/bridge-e2ee/login/go.sum
             src/bridge-*/go.sum
-
-      - name: 📦 Install system dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq \
-            libfuse2 \
-            dpkg-dev \
-          || echo 'WARN: some system deps may be missing'
-
-      - name: 📦 Install npm dependencies
-        run: npm ci --legacy-peer-deps
-
-      - name: 🏗️ Build Go bridges (go test + vet + build)
-        run: npm run build:bridge-e2ee
-
-      - name: 🏗️ Compile TypeScript (electron)
-        run: npx tsc -p tsconfig.electron.prod.json
-
-      - name: 🏗️ Build renderer (Vite)
-        run: npx vite build
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build:bridge-e2ee
+      - run: npx tsc -p tsconfig.electron.prod.json
+      - run: node scripts/strip-console.js
+      - run: npx vite build
         env:
           NODE_ENV: production
           BUILD_TARGET: production
-
-      - name: 🔧 Rebuild native modules for Electron
-        run: npm run rebuild:native
-
-      - name: 📦 Build Linux app (x64 - AppImage + deb)
-        run: npx electron-builder --linux --x64 --publish never
-
-      - name: 🚀 Publish Linux → GitHub Releases
+      - run: npm run rebuild:native
+      - run: npx electron-builder --win --arm64 --publish never
+      - name: Upload Windows ARM64 to GitHub Release
         if: needs.resolve-tag.outputs.should_publish == 'true'
         uses: softprops/action-gh-release@v2
         with:
-          repository: babyvibe/deplao-builder
+          repository: ${{ github.repository }}
           tag_name: ${{ needs.resolve-tag.outputs.tag }}
-          name: "Deplao ${{ needs.resolve-tag.outputs.tag }}"
+          target_commitish: ${{ github.sha }}
+          name: "Zagi ${{ needs.resolve-tag.outputs.tag }}"
+          files: |
+            dist-electron-build/Zagi-Setup-${{ needs.resolve-tag.outputs.version }}-arm64.exe
+          token: ${{ secrets.GITHUB_TOKEN }}
+          draft: false
+          prerelease: false
+          make_latest: true
+          fail_on_unmatched_files: false
+
+  build-linux:
+    needs: resolve-tag
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: src/bridge-e2ee/go.mod
+          cache-dependency-path: |
+            src/bridge-e2ee/go.sum
+            src/bridge-e2ee/login/go.sum
+            src/bridge-*/go.sum
+      - run: npm ci --legacy-peer-deps
+      - run: npm run build:bridge-e2ee
+      - run: npx tsc -p tsconfig.electron.prod.json
+      - run: node scripts/strip-console.js
+      - run: npx vite build
+        env:
+          NODE_ENV: production
+          BUILD_TARGET: production
+      - run: npm run rebuild:native
+      - run: npx electron-builder --linux --x64 --publish never
+      - name: Upload Linux to GitHub Release
+        if: needs.resolve-tag.outputs.should_publish == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          repository: ${{ github.repository }}
+          tag_name: ${{ needs.resolve-tag.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: "Zagi ${{ needs.resolve-tag.outputs.tag }}"
           files: |
             dist-electron-build/*.AppImage
             dist-electron-build/*.deb
-            dist-electron-build/*.blockmap
             dist-electron-build/latest-linux.yml
           token: ${{ secrets.GITHUB_TOKEN }}
           draft: false
           prerelease: false
-          make_latest: false
+          make_latest: true
           fail_on_unmatched_files: false
-
-  # ═══════════════════════════════════════════════════════════════════════════
-  # Gắn link commit đã build / so sánh với bản trước vào ghi chú Release
-  # (release-links.yml) — chạy cả khi một nền tảng lỗi, miễn Release đã có
-  # ═══════════════════════════════════════════════════════════════════════════
-  release-links:
-    needs: [resolve-tag, build-windows, build-mac-arm64, build-ubuntu]
-    if: always() && needs.resolve-tag.outputs.should_publish == 'true'
-    uses: ./.github/workflows/release-links.yml
-    with:
-      tag: ${{ needs.resolve-tag.outputs.tag }}
-    permissions:
-      contents: write
