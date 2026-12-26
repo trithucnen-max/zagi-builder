@@ -1,33 +1,47 @@
 # Architecture
 
-> Three-layer Electron architecture (Bootstrap/App Shell → Domain IPC + Services → React Renderer) with multi-channel bridges, Boss/Employee workspace proxying, and Plugin SDK.
+> Three-layer Electron monolith (Bootstrap/Main → Domain IPC & Services → React Renderer) with Boss/Employee workspace proxying, Zagi Plugin Sandbox (`zagi-plugin://`), local OpenAPI + MCP servers, and automated cross-platform release pipeline.
 
 ## Directory Map
 ```text
 electron/
-├── bootstrap.ts           # Startup bootstrap, crash/boot guards
-├── main.ts                # Main window, lifecycle, IPC registration
-├── preload.ts             # ContextBridge API exposed to renderer
-├── app/                   # Window/runtime helpers (calls, wakeRepaint, appUpdate, csp, miniAppFrame)
-└── ipc/                   # Domain-grouped IPC handlers + handlerRegistry.ts
+├── bootstrap.ts                # Entrypoint: sets app name (ZAGI_APP_NAME || 'Zagi'), i18n, GramJS crypto
+├── main.ts                     # Lifecycle, zagi-plugin:// protocol, IPC registration, PhoneScan & CRM schedulers
+├── preload.ts                  # ContextBridge API exposed as window.electronAPI
+├── app/                        # Window/runtime helpers (rendererCsp.ts, calls, wakeRepaint, appUpdate)
+└── ipc/                        # Domain-grouped IPC handlers (crm/phoneScanIpc.ts, crm/crmIpc.ts, mcp/, plugins/...)
 
 src/
-├── services/              # 32 domain services (database, crm, zalo, facebook, instagram, whatsapp, telegram, ai, mcp, plugins, workflow, erp...)
-├── shared/                # Pure shared types/helpers (i18n `tr()`, crm helpers) usable in both main & renderer
-├── ui/                    # React UI (App.tsx, callWindow.tsx, components/, store/, lib/)
-├── bridge-core/           # Core channel bridge abstractions
-├── bridge-e2ee/           # Meta/E2EE login & protocol bridges
-├── bridge-instagram/      # Instagram bridge
-├── bridge-whatsapp/       # WhatsApp bridge
-└── utils/                 # Shared utilities (Logger, WorkspaceManager, etc.)
+├── services/                   # Core business logic
+│   ├── database/               # DatabaseService.ts (better-sqlite3 WAL)
+│   ├── crm/                    # CRMQueueService, ZaloErrorDictionary, import/, phoneScan/
+│   ├── plugins/                # PluginManager, PluginStore (trithucnen-max/zagi-apps), PluginProtocol, webSdk, plugin-worker
+│   ├── api/                    # Local REST API v1 (127.0.0.1:9900), OpenAPI /docs, WebhookOutboundService (X-Zagi-*)
+│   ├── mcp/                    # Native MCP server (127.0.0.1:9920, server name 'zagi', 34+ tools incl. phoneScan.ts)
+│   ├── workflow/               # WorkflowEngineService (76+ nodes incl. AI & triggerPhoneScanEvent)
+│   ├── zalo/                   # ZaloService (findUser + getMultiUsersByPhones), ZaloCallService
+│   └── {facebook,instagram,whatsapp,telegram,ai,erp,http,license,telemetry}/
+├── shared/                     # Pure shared types/utils (crm/phoneScanTypes.ts, plugins/pluginCatalog.ts, salutationUtils.ts, i18n)
+├── ui/                         # React 18 UI (App.tsx, components/crm/scan/, store/, lib/ipc.ts)
+└── __tests__/                  # Jest unit tests (phoneScan.test.ts, salutationUtils.test.ts)
 
 packages/
-├── plugin-sdk/            # Official plugin SDK definitions & web runtime
-└── plugin-cli/            # CLI scaffolding/building for Deplao plugins
+├── plugin-sdk/                 # @zagi/plugin-sdk (web.js, index.d.ts, README.md)
+└── plugin-cli/                 # @zagi/plugin-cli (bin/zagi-plugin.js, lib/templates.js)
+
+community/
+├── zagi-apps-catalog/          # Source template for github.com/trithucnen-max/zagi-apps
+├── zagi-plugin-starter/        # Source template for github.com/trithucnen-max/zagi-plugin-starter
+└── zagi-app-builder-skill/     # Reusable AI Skill (SKILL.md) for vibe-coding Zagi plugins
+
+scripts/
+├── release-all.mjs             # End-to-end release orchestrator (push -> CI -> local Mac sign -> landing + README)
+└── build-mac.js                # Local macOS arm64 + x64 build, Basan Developer ID signing & Apple notarization
 ```
 
 ## Key Architectural Decisions
-1. **Strict Main/Renderer Separation:** All SQLite access (`better-sqlite3`), network calls, channel bridges, and file I/O run in the Electron main process behind typed IPC channels.
-2. **Boss / Employee Workspace Mode:** `WorkspaceManager.getInstance().getActiveWorkspace()` determines whether the instance is `local` (Boss) or `remote` (Employee). In remote mode, mutations proxy to Boss via `proxyToBossWithResult(...)` in `electron/ipc/network/proxyHelper.ts`.
-3. **Channel Capability Abstraction:** `CRMChannelCapabilityService` decides which CRM actions (campaigns, invites, notes, tags) are supported per channel (Zalo, Facebook, Instagram, WhatsApp, Telegram).
-4. **Separate Call Window:** VoIP/video calls run in a dedicated `call.html` window (`electron/app/calls/callWindow.ts`) isolated from the main chat renderer.
+1. **Strict Main/Renderer Separation:** All SQLite (`better-sqlite3`), channel connections, PhoneScan scheduling, plugin workers, and file I/O run in the Electron main process behind typed IPC channels.
+2. **100% Native `zagi` Internal Protocol (v4.0.1+):** Manifests use `zagi-plugin.json` (`minZagiVersion`), UI frames load under `zagi-plugin://<id>/` with `/__zagi/sdk.js` exposing `window.zagi`, workers receive `ctx.zagi`, API keys use `zgk_*`, and outbound webhooks sign with `X-Zagi-*` headers.
+3. **Boss / Employee Workspace Mode:** `WorkspaceManager` determines `local` (Boss) vs `remote` (Employee). Remote mutations proxy to Boss via `proxyToBossWithResult(...)` in `electron/ipc/network/proxyHelper.ts`.
+4. **Zero-Cost GitHub App Store:** `PluginStore.ts` fetches `https://raw.githubusercontent.com/trithucnen-max/zagi-apps/main/catalog.json` and downloads `.zip` bundles directly from GitHub Releases with transparent permission review.
+5. **Hybrid Release Pipeline:** GitHub Actions (`build-all.yml`) builds Windows x64, Surface/Windows ARM64, and Linux x64, while macOS Universal (`arm64` + `x64`) is built, signed with `BASAN CORPORATION (JFT5TLZ3HK)`, and notarized locally via `./release-all.sh`.

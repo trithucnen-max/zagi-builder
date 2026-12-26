@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://deplaoapp.com/assets/icon-CuJ0M91u.png" alt="Deplao" width="120" />
+<img src="https://deplaoapp.com/assets/icon-CuJ0M91u.png" alt="Zagi" width="120" />
 
-# Deplao
+# Zagi
 
 **Desktop app for managing multiple Zalo, Facebook Messenger, WhatsApp, Instagram & Telegram accounts**
 CRM · Marketing · ERP · POS · Workflow · AI Assistant — all in one unified workspace
@@ -16,8 +16,8 @@ CRM · Marketing · ERP · POS · Workflow · AI Assistant — all in one unifie
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-22+-339933?logo=node.js&logoColor=white)
 ![License](https://img.shields.io/badge/license-PolyForm%20Shield%201.0.0-f59e0b)
-![Stars](https://img.shields.io/github/stars/babyvibe/deplao-builder?style=social)
-![Forks](https://img.shields.io/github/forks/babyvibe/deplao-builder?style=social)
+![Stars](https://img.shields.io/github/stars/trithucnen-max/zagi-builder?style=social)
+![Forks](https://img.shields.io/github/forks/trithucnen-max/zagi-builder?style=social)
 
 </div>
 
@@ -42,54 +42,54 @@ CRM · Marketing · ERP · POS · Workflow · AI Assistant — all in one unifie
 <tr>
 <td align="center" width="50%">
 
-<a href="https://github.com/babyvibe/deplao-builder/releases/latest/download/Deplao-Setup-26.12.6.exe">
+<a href="https://github.com/trithucnen-max/zagi-builder/releases/latest/download/Zagi-Setup-26.12.6.exe">
 <img src="https://img.shields.io/badge/Windows_10/11-v26.12.6-0078d4?style=for-the-badge&logo=windows&logoColor=white" alt="Download Windows" />
 </a>
 
-<big><strong>Deplao-Setup-26.12.6.exe</strong></big>
+<big><strong>Zagi-Setup-26.12.6.exe</strong></big>
 
 </td>
 <td align="center" width="50%">
 
-<a href="https://github.com/babyvibe/deplao-builder/releases/latest/download/Deplao-26.12.6-arm64.dmg">
+<a href="https://github.com/trithucnen-max/zagi-builder/releases/latest/download/Zagi-26.12.6-arm64.dmg">
 <img src="https://img.shields.io/badge/macOS_M1+-v26.12.6-000000?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Apple Silicon" />
 </a>
 
-<big><strong>Deplao-26.12.6-arm64.dmg</strong></big>
+<big><strong>Zagi-26.12.6-arm64.dmg</strong></big>
 
 </td>
 </tr>
 <tr>
 <td align="center" width="50%">
 
-<a href="https://github.com/babyvibe/deplao-builder/releases/latest/download/Deplao-26.12.6.AppImage">
+<a href="https://github.com/trithucnen-max/zagi-builder/releases/latest/download/Zagi-26.12.6.AppImage">
 <img src="https://img.shields.io/badge/Ubuntu_Linux-v26.12.6-e95420?style=for-the-badge&logo=ubuntu&logoColor=white" alt="Download Ubuntu" />
 </a>
 
-<big><strong>Deplao-26.12.6.AppImage</strong></big><br>
+<big><strong>Zagi-26.12.6.AppImage</strong></big><br>
 <big>works on any distro - <code>chmod +x</code> & run</big>
 
 </td>
 <td align="center" width="50%">
 
-<a href="https://github.com/babyvibe/deplao-builder/releases/latest/download/Deplao-26.12.6.dmg">
+<a href="https://github.com/trithucnen-max/zagi-builder/releases/latest/download/Zagi-26.12.6.dmg">
 <img src="https://img.shields.io/badge/macOS_Intel-v26.12.6-555555?style=for-the-badge&logo=apple&logoColor=white" alt="Download macOS Intel" />
 </a>
 
-<big><strong>Deplao-26.12.6.dmg</strong></big>
+<big><strong>Zagi-26.12.6.dmg</strong></big>
 
 </td>
 </tr>
 </table>
 
 <p align="center">
-<strong><a href="https://github.com/babyvibe/deplao-builder/releases">View all releases</a></strong>
+<strong><a href="https://github.com/trithucnen-max/zagi-builder/releases">View all releases</a></strong>
 </p>
 
 <details>
 <summary>Security warning on first launch (blocked by Windows / macOS / Linux)</summary>
 
-Deplao is not code-signed (we're bootstrapped), so your OS may show a warning when opening the installer.
+Zagi is not code-signed (we're bootstrapped), so your OS may show a warning when opening the installer.
 
 ---
 
@@ -125,8 +125,8 @@ How to proceed:
 After downloading the `.AppImage` file:
 
 ```bash
-chmod +x Deplao-*.AppImage
-./Deplao-*.AppImage
+chmod +x Zagi-*.AppImage
+./Zagi-*.AppImage
 ```
 
 > If you get "FUSE: fuse2 not available", install `libfuse2`:
@@ -141,9 +141,9 @@ sudo dpkg -i Deplao_*_amd64.deb
 
 </details>
 
-## 🚀 What is Deplao?
+## 🚀 What is Zagi?
 
-At a glance, Deplao is:
+At a glance, Zagi is:
 
 - **An operations hub**: multiple Zalo, Facebook Messenger, WhatsApp, Instagram, Telegram accounts, a unified inbox, quick replies, chat history sync
 - **A customer management layer**: CRM, labels, interaction history, campaigns for friends and customers who have messaged you
@@ -160,8 +160,8 @@ At a glance, Deplao is:
 - **Workflow automation** - drag-and-drop Trigger → Node → Action or chat with the AI copilot to build flows, test them in Simulation mode, run 24/7 with no code
 - **AI Assistant** - reply suggestions, in-chat AI Q&A, message classification and 24/7 auto-replies
 - **External integrations** - POS, shipping, payments, Google Sheets, Telegram, Email, HTTP Request... usable in chat or workflows
-- **Apps & Public API** - 300+ APIs, webhooks, realtime events and your own apps running inside Deplao
-- **AI Agent Connections (MCP)** - connect AI agents (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, n8n...) to read chats, draft or send replies, look up customers, prices and orders, build workflows, draft campaigns and make reports in Deplao; off by default, each agent with its own permissions
+- **Apps & Public API** - 300+ APIs, webhooks, realtime events and your own apps running inside Zagi
+- **AI Agent Connections (MCP)** - connect AI agents (Claude, ChatGPT, Cursor, VS Code, Gemini CLI, n8n...) to read chats, draft or send replies, look up customers, prices and orders, build workflows, draft campaigns and make reports in Zagi; off by default, each agent with its own permissions
 - **Internet & Cloud** - a fixed Internet address through your own Cloudflare; media plus encrypted DB backup + sync on Cloudflare R2 or Google Drive (Google One), with usage and estimated cost; restore to a new machine
 - **Reports & analytics** - track messages, contacts, labels, employees, campaigns, workflows, AI
 - **Internal ERP** - tasks, calendars, notes and team coordination within the same system
@@ -173,7 +173,7 @@ At a glance, Deplao is:
 
 ## 🎯 Who is it for?
 
-Deplao is a great fit for:
+Zagi is a great fit for:
 
 - Workflow automation and customer care, with campaigns for friends and customers who have messaged you
 - SMEs needing multiple staff handling inboxes simultaneously
@@ -253,13 +253,13 @@ Deplao is a great fit for:
 ### 8) Apps, Public API & Webhook
 - Public API v1 with more than 300 operations, API keys scoped by permission / account / IP / expiry, request log
 - Realtime events and signed outgoing webhooks, a docs page + OpenAPI
-- Install or write your own apps that run inside Deplao, with an SDK and CLI (see [Public API](#public-api))
+- Install or write your own apps that run inside Zagi, with an SDK and CLI (see [Public API](#public-api))
 
 <a id="mcp"></a>
 
 ### 9) AI Agent Connections (MCP)
 - Open **Tools → AI Agent Connections (MCP)** with four tabs: **Connect**, **Logs**, **Settings** and **Introduction** (Introduction shows real use cases)
-- Supported agents: Claude Desktop, Claude Code, ChatGPT (app and Codex CLI), Cursor, VS Code (GitHub Copilot), Gemini CLI, Antigravity, Windsurf, Cline, Zed, LM Studio, n8n and JetBrains; Deplao fills in the agent's own config file for you where it can, otherwise shows the config to copy
+- Supported agents: Claude Desktop, Claude Code, ChatGPT (app and Codex CLI), Cursor, VS Code (GitHub Copilot), Gemini CLI, Antigravity, Windsurf, Cline, Zed, LM Studio, n8n and JetBrains; Zagi fills in the agent's own config file for you where it can, otherwise shows the config to copy
 - What an agent can do: read, search and summarize chats and group chats on every channel and account; draft replies into the reply box or send them; reactions, mark as read and labels; look up customers and add notes; create tasks and calendar appointments
 - Sales lookups, view only: prices, stock and a customer's orders in Nhanh.vn, KiotViet, Haravan, Sapo and Pancake POS, payments received in Casso and SePay; agents also open the PDF, Word and Excel files customers send
 - Automation, campaigns and reports: build workflows and run the ones you made; draft campaigns where each customer can get their own message (for example from your spreadsheet); make reports such as message counts, how fast each employee replies, Ship Nhanh delivery orders and cash on delivery
@@ -268,7 +268,7 @@ Deplao is a great fit for:
 
 ### 10) Internet & Cloud (Cloudflare · Google Drive)
 - One place to configure your Internet address (temporary address, automatic Cloudflare, ngrok, manual Cloudflare) for remote employees, webhooks and payments
-- Choose where to store: Cloudflare R2 or Google Drive (Google One) — sign in to Google in your browser; Deplao only sees the files it created
+- Choose where to store: Cloudflare R2 or Google Drive (Google One) — sign in to Google in your browser; Zagi only sees the files it created
 - Store media on the chosen storage, fetch it back when local files are missing, optionally free up disk space
 - Back up & sync the DB to the chosen storage, encrypted on your machine; restore to a new or standby machine
 - Usage & cost: % of the free tier and billing thresholds, this month's estimated cost (R2), what counts as a write / read / download
@@ -277,17 +277,17 @@ Deplao is a great fit for:
 
 ## 🔒 Security & data
 
-Deplao is designed to run locally on the user's machine:
+Zagi is designed to run locally on the user's machine:
 
 - All messages, contacts, CRM data, settings and media are stored locally
 - Zalo logs in with a QR code and no password is stored; login sessions (cookies, tokens) stay on the machine and are encrypted with the OS key (Zalo, WhatsApp, Instagram and Telegram sessions, bot tokens, Facebook Messenger cookies)
 - Storage directory can be moved to another drive at any time
-- The cloud is optional and uses your own Cloudflare / Google account (on Google Drive, Deplao only gets access to the files it created); DB backups are encrypted on the machine before upload
+- The cloud is optional and uses your own Cloudflare / Google account (on Google Drive, Zagi only gets access to the files it created); DB backups are encrypted on the machine before upload
 - The Public API is off by default, API keys are limited by permission, account and IP; apps run only within the permissions you approved
 - AI Agent Connections (MCP) are off by default and local only (other machines on your network are opt-in); each AI agent has its own token and permissions, revocable in one tap; the activity log never stores message text; chat content an agent reads goes to that agent's own AI provider
 - Employees can only access their assigned accounts; locking an employee or changing their password revokes their session immediately
 - Ideal for teams wanting tighter internal data control
-- Deplao is a tool for managing your own accounts: follow the terms of Zalo, Facebook Messenger, WhatsApp, Instagram, Telegram and the personal data protection rules that apply to you; do not use it to send spam or collect data unlawfully
+- Zagi is a tool for managing your own accounts: follow the terms of Zalo, Facebook Messenger, WhatsApp, Instagram, Telegram and the personal data protection rules that apply to you; do not use it to send spam or collect data unlawfully
 
 ## 💻 Runtime requirements
 
@@ -300,7 +300,7 @@ Deplao is designed to run locally on the user's machine:
 
 ## 🛠️ Tech Stack
 
-Deplao is built on the following core technologies:
+Zagi is built on the following core technologies:
 
 - **Messaging libraries:** zca-js (Zalo), fbchat-v2 (Facebook Messenger, a Go bridge based on mautrix-meta), whatsmeow (WhatsApp, a Go bridge), instameow from mautrix-meta (Instagram, a Go bridge), GramJS (Telegram User), Telegram Bot API
 - **AI Gateway:** 9router, OpenRouter or direct OpenAI, Claude, Gemini...
@@ -399,7 +399,7 @@ flowchart LR
 
 ```mermaid
 mindmap
-  root((Deplao))
+  root((Zagi))
     Main Process
       IPC Handlers
         login · zalo · facebook · telegram
@@ -466,7 +466,7 @@ flowchart TB
     end
 
     subgraph EMP["Employee - Remote Workspace"]
-        EA("Deplao App\nEmployee Mode")
+        EA("Zagi App\nEmployee Mode")
         DA("DataAccessor\nauto routing")
         RQ("RestQueryService\nHTTP REST client")
         EP("Permission Filter\nerp · crm · workflow · ...")
@@ -544,7 +544,7 @@ flowchart LR
 
 ## 🌐 Public API & Extension Apps
 
-Deplao ships a **Public API v1** with more than 300 operations (accounts, Zalo / Facebook Messenger / WhatsApp / Instagram / Telegram chat, groups, labels, contacts, CRM, workflows, integrations, ERP, AI, reports, media, employees) to connect your website, n8n, sales software or your own systems. The API runs **on the machine where Deplao is installed** (default port `9900`) and is **off by default** until you enable it. Every call goes through the app's normal flow: a message sent via the API shows up in the chat window, is saved to the DB and triggers workflows just like one you send yourself.
+Zagi ships a **Public API v1** with more than 300 operations (accounts, Zalo / Facebook Messenger / WhatsApp / Instagram / Telegram chat, groups, labels, contacts, CRM, workflows, integrations, ERP, AI, reports, media, employees) to connect your website, n8n, sales software or your own systems. The API runs **on the machine where Zagi is installed** (default port `9900`) and is **off by default** until you enable it. Every call goes through the app's normal flow: a message sent via the API shows up in the chat window, is saved to the DB and triggers workflows just like one you send yourself.
 
 ### Quick start
 
@@ -563,12 +563,12 @@ curl -H "Authorization: Bearer dpk_xxx" http://127.0.0.1:9900/api/v1/accounts
 
 ### Build your own apps
 
-Apps (plugins) run inside Deplao: their own page, chat side panels, composer buttons, settings, workflow nodes and schedules. Install from a zip file or a folder and review permissions before they run; an app can only call the API within the permissions you approved and on the accounts you granted. The toolkit lives in [`packages/`](./packages): the `@deplao/plugin-sdk` SDK and the `deplao-plugin` CLI.
+Apps (plugins) run inside Zagi: their own page, chat side panels, composer buttons, settings, workflow nodes and schedules. Install from a zip file or a folder and review permissions before they run; an app can only call the API within the permissions you approved and on the accounts you granted. The toolkit lives in [`packages/`](./packages): the `@zagi/plugin-sdk` SDK and the `zagi-plugin` CLI.
 
 ```bash
-node packages/plugin-cli/bin/deplao-plugin.js create my-app --runtime web
-node packages/plugin-cli/bin/deplao-plugin.js validate my-app
-node packages/plugin-cli/bin/deplao-plugin.js pack my-app --out my-app.zip
+node packages/plugin-cli/bin/zagi-plugin.js create my-app --runtime web
+node packages/plugin-cli/bin/zagi-plugin.js validate my-app
+node packages/plugin-cli/bin/zagi-plugin.js pack my-app --out my-app.zip
 ```
 
 
@@ -578,7 +578,7 @@ node packages/plugin-cli/bin/deplao-plugin.js pack my-app --out my-app.zip
 
 ## 📣 Contact & support
 
-- Bug reports, feedback or support: [Open an issue](https://github.com/babyvibe/deplao-builder/issues)
+- Bug reports, feedback or support: [Open an issue](https://github.com/trithucnen-max/zagi-builder/issues)
 
 ---
 
@@ -586,12 +586,20 @@ node packages/plugin-cli/bin/deplao-plugin.js pack my-app --out my-app.zip
 
 ## 📝 License
 
-Deplao is source-available under the [PolyForm Shield License 1.0.0](LICENSE): you can use it, change it and share it for
-any purpose, including running it for your own business, but not to build or offer a product that competes with Deplao.
+Zagi is source-available under the [PolyForm Shield License 1.0.0](LICENSE): you can use it, change it and share it for
+any purpose, including running it for your own business, but not to build or offer a product that competes with Zagi.
 
 - The Messenger and Instagram bridges (`src/bridge-e2ee`, `src/bridge-instagram`) are AGPL-3.0. Other third-party parts
   are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- The license does not cover the Deplao name and logo: see [TRADEMARKS.md](TRADEMARKS.md).
+- The license does not cover the Zagi name and logo: see [TRADEMARKS.md](TRADEMARKS.md).
 
 ---
 
+
+
+---
+
+## 📚 Tài liệu kỹ thuật (OpenWiki)
+
+- [OpenWiki Index](./openwiki/README.md) — Kiến trúc, Services, Data Flow, IPC, UI, Database & Patterns
+- [Kho ứng dụng cộng đồng Zagi](https://github.com/trithucnen-max/zagi-apps) — Zagi Connect AI, FinTrack, Starter Mini-App & AI Skill `zagi-app-builder`

@@ -1,24 +1,35 @@
 # Services
 
-> 32 domain service folders under `src/services/` handling multi-channel messaging, SQLite persistence, CRM campaigns, workflows, ERP, AI, MCP, and plugins.
+> Core business logic services under `src/services/` covering SQLite persistence, multi-account Phone Scan, CRM campaigns, Zagi Plugin Platform, MCP server, Workflow engine, and multi-channel messaging.
 
-## Core Service Index
-| Domain | Path | Purpose |
+## Service Index
+| Service | File | Purpose |
 |---|---|---|
-| Database | `src/services/database/DatabaseService.ts` | Singleton SQLite (`better-sqlite3`) schema, migrations, queries, FTS |
-| CRM Queue | `src/services/crm/CRMQueueService.ts` | Campaign send queue, template rendering, rate limiting, send logs |
-| CRM Helpers | `src/services/crm/campaignBlockSender.ts`, `CRMChannelCapabilityService.ts` | Multi-block message sending & per-channel capability checks |
-| Channels | `src/services/{zalo,facebook,instagram,whatsapp,telegram}/` | Account sessions, message sync, sending, calls, group management |
-| Workflow | `src/services/workflow/` | Visual automation engine, triggers, node execution |
-| AI Assistant | `src/services/ai/` | AI assistants, knowledge files, conversation memory |
-| MCP | `src/services/mcp/` | Native MCP server (`@modelcontextprotocol/server 2.6.0`) |
-| Plugins | `src/services/plugins/` | Dynamic plugin loader & AI provider registry |
-| ERP | `src/services/erp/` | Projects, tasks, HRM, notes, calendar, notifications |
-| HTTP / Relay | `src/services/http/`, `src/services/tunnel/` | Local REST routes, Boss/Employee relay, Cloudflare/ngrok tunnels |
-| Events | `src/services/event/EventBroadcaster.ts` | Main → Renderer push event bus |
-| Security | `src/services/secure/` | Credential encryption, lock screen |
+| `DatabaseService` | `src/services/database/DatabaseService.ts` | Singleton SQLite (`better-sqlite3` WAL) schema, migrations, queries, transactions |
+| `PhoneScanService` | `src/services/crm/phoneScan/PhoneScanService.ts` | Multi-account Anti-Ban phone scanner, single-active-batch queue, weighted failover, CRM/label/alias/workflow post-processing |
+| `PhoneScanRepository` | `src/services/crm/phoneScan/PhoneScanRepository.ts` | SQLite repository for `phone_scan_batches`, `phone_scan_items`, `phone_scan_account_state` |
+| `CRMQueueService` | `src/services/crm/CRMQueueService.ts` | Bulk campaign send queue, delay jitter, daily limits, auto-stop |
+| `ZaloService` | `src/services/zalo/ZaloService.ts` | `zca-js ^2.4.0` wrapper (`findUser`, `getMultiUsersByPhones`, messaging, groups) |
+| `WorkflowEngineService` | `src/services/workflow/WorkflowEngineService.ts` | Visual automation engine (76+ nodes incl. `ai.generateText`, `ai.classify`, `triggerPhoneScanEvent`) |
+| `PluginManager` / `PluginStore` | `src/services/plugins/{PluginManager,PluginStore}.ts` | `zagi-plugin.json` validation, sandboxed worker lifecycle, GitHub catalog (`trithucnen-max/zagi-apps`) |
+| `PluginProtocol` / `webSdk` | `src/services/plugins/{PluginProtocol,webSdk}.ts` | `zagi-plugin://` custom protocol, CSP enforcement, `/__zagi/sdk.js` (`window.zagi`) |
+| `McpPlatform` / `tools/` | `src/services/mcp/tools/{index,phoneScan,campaigns,chat,...}.ts` | Native MCP server (`127.0.0.1:9920`, server name `zagi`, 34+ tools) |
+| `ApiRouter` / `WebhookOutboundService` | `src/services/api/` | Local REST API (`127.0.0.1:9900/docs`), `zgk_*` keys, `X-Zagi-*` signed webhooks |
+| `EventBroadcaster` | `src/services/event/EventBroadcaster.ts` | Main → Renderer & Boss → Employee realtime event bus |
 
-## Extension Points for Zagi Porting
-- **Salutation & Self-Reference (`{salutation}`, `{tu_xung}`):** Add pure utility `src/shared/salutationUtils.ts` (accessible from both main & renderer), persist rules in `app_settings` / dedicated table in `DatabaseService.ts`, and hook variable resolution into `CRMQueueService.ts`, `campaignBlockSender.ts`, `WorkflowEngineService`, and quick-message/chat send flows.
-- **License & Telemetry:** Add `src/services/license/LicenseManager.ts` and `src/services/telemetry/TelemetryService.ts` (isolated modules, zero coupling to channel bridges).
-- **Extended CRM Contact Fields:** Add non-breaking `ALTER TABLE contacts ADD COLUMN ...` migrations in `DatabaseService.ts` (`crm_nickname`, `real_name`, `original_name`, `custom_salutation`, `gender`, `birthday`) so existing Deplao tables remain 100% compatible.
+## PhoneScanService (`src/services/crm/phoneScan/PhoneScanService.ts`)
+- **Singleton:** Yes (`PhoneScanService.getInstance()`); supports constructor DI (`PhoneScanDependencies`) for isolated Jest tests.
+- **Anti-Ban Rules (v4.0.1):**
+  - Single active batch queue + crash recovery (`scanning` → `pending` on startup).
+  - Weighted multi-account load balancing (`"id1:50,id2:30,id3:20"`) with automatic failover.
+  - Steady pacing: **90–120s** per account (2.5–5s manual trigger).
+  - Bulk (`getMultiUsersByPhones`, max 5 phones) → persistent Single mode (`findUser`, 1.5–3s jitter) for **60 min** on `-216`.
+  - Code `50004` warning: **3 min** cooldown + rollback to `pending`; 3 consecutive → escalate to quota pause.
+  - Auto-resume hourly (60m) and daily (`00:00`) paused batches.
+- **Unified Post-Processing (`onContactFound`):** Upserts CRM contact (with `splitRealName`), assigns local labels, optionally updates CRM & Zalo alias, and fires `WorkflowEngineService.triggerPhoneScanEvent` for BOTH bulk and single paths.
+- **Campaign Integration:** `createDraftCampaignFromBatch()` pushes `found` contacts into a new `draft` CRM campaign.
+
+## MCP Phone Scan Tools (`src/services/mcp/tools/phoneScan.ts`)
+- `list_phone_scan_batches` (`contacts` / `read`) — batches, overall stats, and per-account scan quotas.
+- `get_phone_scan_batch` (`contacts` / `read`) — batch detail + paginated/filtered phone items.
+- `create_phone_scan_batch` (`contacts` / `create`) — always creates batch with `status: 'paused'` for user review.
