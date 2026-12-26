@@ -261,8 +261,22 @@ function checkOutputs(c: Collector, where: string, outputs: any): void {
 }
 
 /**
+ * Underlying Deplao engine compatibility version for Zagi v4.
+ * Plugins declare `minDeplaoVersion` (e.g. "26.11.3"), while Zagi's own app version is "4.0.0".
+ * Comparing against the higher of appVersion and DEPLAO_COMPAT_VERSION ensures all Deplao 26.12.6 plugins install cleanly.
+ */
+export const DEPLAO_COMPAT_VERSION = '26.12.6';
+
+export function effectiveDeplaoVersion(appVersion?: string): string {
+    if (appVersion && isValidSemver(appVersion) && compareSemver(appVersion, DEPLAO_COMPAT_VERSION) > 0) {
+        return appVersion;
+    }
+    return DEPLAO_COMPAT_VERSION;
+}
+
+/**
  * Checks the manifest. `dir` (if given) is used to check that the entry file exists;
- * `appVersion` is compared with minDeplaoVersion.
+ * `appVersion` is compared with minDeplaoVersion (via effectiveDeplaoVersion).
  */
 export function validateManifest(raw: any, opts: { dir?: string; appVersion?: string } = {}): ManifestResult {
     const c = new Collector();
@@ -274,9 +288,10 @@ export function validateManifest(raw: any, opts: { dir?: string; appVersion?: st
     if (!str(raw.version, 50) || !isValidSemver(raw.version)) c.add('version', tr('phải là semver, vd "1.0.0"'));
     if (raw.apiVersion !== PLUGIN_API_VERSION) c.add('apiVersion', tr('phải là {{PLUGIN_API_VERSION}}', { PLUGIN_API_VERSION }));
     if (raw.minDeplaoVersion !== undefined) {
+        const compatVer = effectiveDeplaoVersion(opts.appVersion);
         if (!isValidSemver(raw.minDeplaoVersion)) c.add('minDeplaoVersion', tr('phải là semver'));
-        else if (opts.appVersion && isValidSemver(opts.appVersion) && compareSemver(opts.appVersion, raw.minDeplaoVersion) < 0) {
-            c.add('minDeplaoVersion', tr('cần Deplao {{minDeplaoVersion}} trở lên (máy đang chạy {{appVersion}})', { minDeplaoVersion: raw.minDeplaoVersion, appVersion: opts.appVersion }));
+        else if (compareSemver(compatVer, raw.minDeplaoVersion) < 0) {
+            c.add('minDeplaoVersion', tr('cần Zagi/Deplao nền {{minDeplaoVersion}} trở lên (máy đang chạy nền {{appVersion}})', { minDeplaoVersion: raw.minDeplaoVersion, appVersion: compatVer }));
         }
     }
     if (raw.description !== undefined && (typeof raw.description !== 'string' || raw.description.length > 500)) c.add('description', tr('tối đa 500 ký tự'));

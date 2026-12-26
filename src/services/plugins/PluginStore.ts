@@ -12,6 +12,7 @@ import {
     BUNDLED_CATALOG, DEFAULT_CATALOG_URL, PluginCatalogEntry, mergeCatalog, parseGithubRepo, validateCatalog,
 } from '../../shared/plugins/pluginCatalog';
 import { electronNetFetch } from './netRequestFetch';
+import { effectiveDeplaoVersion } from './manifest';
 import { compareSemver, isValidSemver } from './semver';
 import { DEFAULT_ZIP_LIMITS } from './zip';
 import type { InstallPreview, PluginManager } from './PluginManager';
@@ -336,11 +337,12 @@ export class PluginStore {
                 assetName: latest.assetName, assetSize: latest.assetSize, ...(latest.digest ? { digest: latest.digest } : {}),
             } : null;
             let state: StoreState;
+            const compatVer = effectiveDeplaoVersion(this.deps.appVersion());
             if (installed?.source === 'dev') state = 'dev';
             else if (!pub) state = 'unavailable';
-            else if (entry.minDeplaoVersion && isValidSemver(entry.minDeplaoVersion) && isValidSemver(this.deps.appVersion()) && compareSemver(this.deps.appVersion(), entry.minDeplaoVersion) < 0) {
+            else if (entry.minDeplaoVersion && isValidSemver(entry.minDeplaoVersion) && compareSemver(compatVer, entry.minDeplaoVersion) < 0) {
                 state = 'unavailable';
-                reason = tr('Cần Deplao {{version}} trở lên', { version: entry.minDeplaoVersion });
+                reason = tr('Cần Zagi/Deplao nền {{version}} trở lên', { version: entry.minDeplaoVersion });
             } else if (!installed) state = 'install';
             else if (isValidSemver(pub.version) && isValidSemver(installed.version) ? compareSemver(pub.version, installed.version) > 0 : pub.version !== installed.version) state = 'update';
             else state = 'installed';
