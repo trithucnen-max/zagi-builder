@@ -47,7 +47,7 @@ export function createLicenseWindow(startAppCallback: () => Promise<void>): void
     trafficLightPosition: isMac ? { x: 12, y: 12 } : undefined,
     backgroundColor: '#1e293b',
     webPreferences: {
-      preload: path.join(__dirname, '../preload.js'),
+      preload: path.join(__dirname, '../../preload.js'),
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: false,

@@ -13,7 +13,8 @@ import { registerZaloIpc } from './ipc/zalo/zaloIpc';
 import { registerDatabaseIpc } from './ipc/database/databaseIpc';
 import { registerFileIpc } from './ipc/file/fileIpc';
 import { registerCRMIpc } from './ipc/crm/crmIpc';
-import { registerLicenseIpc } from './ipc/license/licenseIpc';
+import { registerLicenseIpc, loadLicenseConfig, createLicenseWindow } from './ipc/license/licenseIpc';
+import licenseManager from '../src/services/license/LicenseManager';
 import TelemetryService from '../src/services/telemetry/TelemetryService';
 import { registerWorkflowIpc } from './ipc/workflow/workflowIpc';
 import { registerIntegrationIpc } from './ipc/integrations/integrationIpc';
@@ -530,7 +531,7 @@ function createWindow() {
     height: 800,
     minWidth: 900,
     minHeight: 600,
-    title: 'Deplao',
+    title: 'Zagi',
     // Windows: frameless → custom title bar
     // macOS: hiddenInset → hides the title bar, keeps the traffic light buttons
     frame: isMac,
@@ -1722,9 +1723,29 @@ app.whenReady().then(async () => {
 
   // The OS launches the app at sign-in: runs in the background if the user chose that
   try { startHiddenAtLogin = getAutoLaunch().startHidden(process.argv); } catch { startHiddenAtLogin = false; }
-  createWindow();
-  createTray();
-  registerWindowControls();
+
+  // Zagi License Gate: only open the main window if licensed (or running as Remote Employee workspace)
+  loadLicenseConfig();
+  TelemetryService.init(app.getPath('userData'));
+  let mainAppBooted = false;
+  const bootMainWindow = async () => {
+    if (mainAppBooted) return;
+    mainAppBooted = true;
+    createWindow();
+    createTray();
+    registerWindowControls();
+    registerLoginIpc(mainWindow);
+    registerWorkspaceIpc(mainWindow);
+  };
+  registerLicenseIpc(bootMainWindow);
+
+  const activeWsForBoot = WorkspaceManager.getInstance().getActiveWorkspace();
+  const isEmployeeModeBoot = !!(activeWsForBoot && activeWsForBoot.type === 'remote');
+  if (licenseManager.needsActivation() && !isEmployeeModeBoot) {
+    createLicenseWindow(bootMainWindow);
+  } else {
+    void bootMainWindow();
+  }
   // Launch at login: on by default (machines updated from an old build too), keeps the current run path
   try {
     const autoLaunch = getAutoLaunch().syncAtStartup();
@@ -1776,14 +1797,11 @@ app.whenReady().then(async () => {
 
   // Register all IPC handlers
   registerDefaultChannelRuntimes();
-  registerLoginIpc(mainWindow);
   registerZaloIpc();
   registerDatabaseIpc();
   registerChatIpc();
   registerFileIpc();
   registerCRMIpc();
-  registerLicenseIpc();
-  TelemetryService.init(app.getPath('userData'));
   registerWorkflowIpc();
   registerIntegrationIpc();
   registerMapsIpc();
@@ -1791,7 +1809,6 @@ app.whenReady().then(async () => {
   registerUtilIpc();
   registerEmployeeIpc();
   registerRelayIpc();
-  registerWorkspaceIpc(mainWindow);
   registerChannelIpcs();
   registerProxyIpc();
   registerErpTaskIpc();
@@ -1901,7 +1918,7 @@ registerCallSettingsIpc();
   // time to recover first. Starting all listeners at 8 seconds kept a blank
   // window busy with recovery work and obscured the actual renderer failure.
   setTimeout(() => {
-    if (!connectorStartupStarted) {
+    if (!connectorStartupStarted && mainWindow) {
       console.warn('[main] Connector startup fallback: renderer did not report ready');
       startConnectorServices();
       runStartupPathMigration();
@@ -2011,6 +2028,26 @@ app.on('window-all-closed', () => {
 });
 
 app.on('activate', () => {
+  const activeWsForBoot = WorkspaceManager.getInstance().getActiveWorkspace();
+  const isEmployeeModeBoot = !!(activeWsForBoot && activeWsForBoot.type === 'remote');
+  if (licenseManager.needsActivation() && !isEmployeeModeBoot) {
+    const licenseWins = BrowserWindow.getAllWindows().filter(w => w.getTitle() && w.getTitle().includes('Kích hoạt bản quyền'));
+    if (licenseWins.length === 0) {
+      createLicenseWindow(async () => {
+        if (!mainWindow) {
+          createWindow();
+          createTray();
+          registerWindowControls();
+          registerLoginIpc(mainWindow);
+          registerWorkspaceIpc(mainWindow);
+        }
+      });
+    } else {
+      licenseWins[0].show();
+      licenseWins[0].focus();
+    }
+    return;
+  }
   if (mainWindow === null) createWindow();
   else { mainWindow.show(); mainWindow.focus(); }
 });
