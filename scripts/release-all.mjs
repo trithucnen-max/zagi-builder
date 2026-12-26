@@ -356,7 +356,7 @@ export const DOWNLOAD_URL_LINUX_DEB      = \`\${GH_LATEST}/\${DOWNLOAD_FILENAME_
     console.warn(`⚠️ Không thể kích hoạt tự động deploy-landing.yml (${err.message}). Hãy chạy tay trong GitHub Actions.`);
   }
 
-  // Update README.md & README.en.md on default branch (main) so GitHub homepage shows the new version & links
+  // Update README.md, README.en.md, and landing/index.html on default branch (main)
   updateGitHubReadmes(version, tag, { winX64, winArm64, macArm64, macX64, linuxAppImage, linuxDeb });
 
   const base = `https://github.com/${REPO}/releases/download/${tag}`;
@@ -370,7 +370,7 @@ export const DOWNLOAD_URL_LINUX_DEB      = \`\${GH_LATEST}/\${DOWNLOAD_FILENAME_
 }
 
 function updateGitHubReadmes(version, tag, names) {
-  for (const filePath of ['README.md', 'README.en.md']) {
+  for (const filePath of ['README.md', 'README.en.md', 'landing/index.html']) {
     try {
       const metaRaw = runArgs('gh', ['api', `repos/${REPO}/contents/${filePath}?ref=main`], { capture: true });
       const meta = JSON.parse(metaRaw);
@@ -380,6 +380,10 @@ function updateGitHubReadmes(version, tag, names) {
         .replace(/releases\/download\/v[0-9.]+/g, `releases/download/${tag}`)
         .replace(/Phiên bản mới nhất: v[0-9.]+/g, `Phiên bản mới nhất: ${tag}`)
         .replace(/Latest version: v[0-9.]+/gi, `Latest version: ${tag}`)
+        .replace(/Bản v[0-9.]+/g, `Bản ${tag}`)
+        .replace(/Zagi v[0-9.]+/g, `Zagi ${tag}`)
+        .replace(/Bộ cài Zagi Desktop v[0-9.]+/g, `Bộ cài Zagi Desktop ${tag}`)
+        .replace(/const APP_VERSION(\s*=\s*)'v[0-9.]+'/g, `const APP_VERSION$1'${tag}'`)
         .replace(/-v[0-9.]+-/g, `-${tag}-`)
         .replace(/Zagi-Setup-[0-9.]+-x64\.exe/g, names.winX64)
         .replace(/Zagi-Setup-[0-9.]+-arm64\.exe/g, names.winArm64)
