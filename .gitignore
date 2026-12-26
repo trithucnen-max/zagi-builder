@@ -16,6 +16,12 @@ tmp/
 docs/*
 !docs/fbchat-v*-vendor-manifest.json
 scripts/*
+!scripts/after-pack.js
+!scripts/build-bridge-e2ee.js
+!scripts/build-mac.js
+!scripts/patch-electron-icon.js
+!scripts/rebuild-native.js
+!scripts/strip-console.js
 .vscode/
 src/__tests__/*
 src/.tmp-go-build-cache/*
