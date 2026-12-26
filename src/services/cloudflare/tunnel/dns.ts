@@ -23,7 +23,8 @@ export interface DnsRecord {
     comment?: string | null;
 }
 
-export const DNS_COMMENT_PREFIX = 'deplao:';
+export const DNS_COMMENT_PREFIX = 'zagi:';
+const LEGACY_DNS_COMMENT_PREFIX = 'deplao:';
 
 export function dnsComment(tunnelId: string): string {
     return `${DNS_COMMENT_PREFIX}${tunnelId}`;
@@ -79,7 +80,11 @@ export function planRecord(hostname: string, records: DnsRecord[] | null | undef
     }
     if (list.length === 1) {
         const only = list[0];
-        if (isCname(only) && contentOf(only).endsWith('.cfargotunnel.com') && String(only.comment || '').startsWith(DNS_COMMENT_PREFIX)) {
+        if (
+            isCname(only) &&
+            contentOf(only).endsWith('.cfargotunnel.com') &&
+            (String(only.comment || '').startsWith(DNS_COMMENT_PREFIX) || String(only.comment || '').startsWith(LEGACY_DNS_COMMENT_PREFIX))
+        ) {
             return { action: 'patch', hostname: name, recordId: only.id, from: contentOf(only) };
         }
     }

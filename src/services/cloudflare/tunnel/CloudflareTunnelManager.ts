@@ -159,7 +159,7 @@ function isNotFound(err: unknown): boolean {
     return (err as any)?.status === 404;
 }
 
-/** `deplao-<machine name as a slug>-<first 4 characters of machineId>`, e.g. deplao-may-ban-hang-ab12. */
+/** `zagi-<machine name as a slug>-<first 4 characters of machineId>`, e.g. zagi-may-ban-hang-ab12. */
 export function tunnelNameFor(machineName: string | null | undefined, machineId: string | null | undefined): string {
     const slug = String(machineName ?? '')
         .normalize('NFD')
@@ -171,7 +171,7 @@ export function tunnelNameFor(machineName: string | null | undefined, machineId:
         .slice(0, 32)
         .replace(/-+$/, '') || 'may';
     const suffix = String(machineId ?? '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 4) || '0000';
-    return `deplao-${slug}-${suffix}`;
+    return `zagi-${slug}-${suffix}`;
 }
 
 /** The tunnel part of cloud-settings.json, with defaults filled in for missing fields. */

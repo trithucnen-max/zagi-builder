@@ -38,7 +38,7 @@ import { StateStore } from './state';
 import { EngineContext, Mutex, RECHECK_DELAY_MS, SyncEngine, describeScope, pool, userMessage } from './SyncEngine';
 import { rowToEntry } from './syncLog';
 
-const DEFAULT_DB = 'deplao-tool.db';
+const DEFAULT_DB = 'zagi-tool.db';
 const FOLLOWERS_REFRESH_MS = 10 * 60_000;
 const FOLLOWER_MAX_AGE_MS = 7 * 24 * 3600_000;
 const PAUSE_WAIT_MS = 30_000;
@@ -532,9 +532,9 @@ interface ResolvedCopy {
 async function discoverBuckets(): Promise<string[]> {
     const names = new Set<string>();
     try {
-        // R2: the account's bucket; Google Drive: a subfolder of the Deplao folder
-        for (const n of await cloudflare.listBuckets('deplao-backup-')) {
-            if (/^deplao-backup-[a-z0-9-]+$/.test(n)) names.add(n);
+        // R2: the account's bucket; Google Drive: a subfolder of the Zagi folder
+        for (const n of await cloudflare.listBuckets('zagi-backup-')) {
+            if (/^zagi-backup-[a-z0-9-]+$/.test(n)) names.add(n);
         }
     } catch (err: any) {
         logLine('warn', `[CloudDb] không liệt kê được bản sao trên ${storeName()} (chỉ xem bản của máy này): ${err?.message || err}`);

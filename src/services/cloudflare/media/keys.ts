@@ -58,10 +58,10 @@ export function absPathFor(root: string, rel: string): string {
     return path.join(root, ...rel.split('/'));
 }
 
-/** R2 bucket name of the machine: deplao-media-<first 8 characters of machineId> (a-z, 0-9). */
+/** R2 bucket name of the machine: zagi-media-<first 8 characters of machineId> (a-z, 0-9). */
 export function mediaBucketName(machineId: string): string {
     const id = String(machineId || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 8);
-    return `deplao-media-${id || 'local'}`;
+    return `zagi-media-${id || 'local'}`;
 }
 
 // ─── Skipped ──────────────────────────────────────────────────────────────────
