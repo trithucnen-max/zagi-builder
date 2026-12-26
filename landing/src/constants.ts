@@ -25,11 +25,11 @@ export const DOWNLOAD_FILENAME_WIN_ARM64 = 'Zagi-Setup-4.0.1-arm64.exe';
 export const DOWNLOAD_URL_WIN_ARM64      = `${GH_LATEST}/${DOWNLOAD_FILENAME_WIN_ARM64}`;
 
 /** macOS - Apple Silicon (M1/M2/M3/M4) */
-export const DOWNLOAD_FILENAME_MAC_ARM64 = 'Zagi-4.0.0-arm64.dmg';
+export const DOWNLOAD_FILENAME_MAC_ARM64 = 'Zagi-4.0.1-arm64.dmg';
 export const DOWNLOAD_URL_MAC_ARM64      = `${GH_LATEST}/${DOWNLOAD_FILENAME_MAC_ARM64}`;
 
 /** macOS - Intel (x64) */
-export const DOWNLOAD_FILENAME_MAC_X64 = 'Zagi-4.0.0.dmg';
+export const DOWNLOAD_FILENAME_MAC_X64 = 'Zagi-4.0.1.dmg';
 export const DOWNLOAD_URL_MAC_X64      = `${GH_LATEST}/${DOWNLOAD_FILENAME_MAC_X64}`;
 
 /** Linux - AppImage (x64, works on any distro) */

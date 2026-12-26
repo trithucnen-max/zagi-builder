@@ -168,7 +168,7 @@ function buildSignAndUploadMac(version, tag) {
   const distDir = path.join(ROOT_DIR, 'dist-electron-build');
   const files = fs
     .readdirSync(distDir)
-    .filter((f) => /\.(dmg|zip|blockmap)$/i.test(f) || f === 'latest-mac.yml')
+    .filter((f) => f === 'latest-mac.yml' || (f.includes(version) && /\.(dmg|zip|blockmap)$/i.test(f)))
     .map((f) => path.join(distDir, f));
 
   if (files.length === 0) {
@@ -276,12 +276,13 @@ function updateLandingAndDeploy(version, tag, assets) {
     return;
   }
 
-  const winX64 = pickAssetName(assets, /Setup.*x64\.exe$/i, `Zagi-Setup-${version}-x64.exe`);
-  const winArm64 = pickAssetName(assets, /Setup.*arm64\.exe$/i, `Zagi-Setup-${version}-arm64.exe`);
-  const macArm64 = pickAssetName(assets, /arm64\.dmg$/i, `Zagi-${version}-arm64.dmg`);
-  const macX64 = pickAssetName(assets, /^(?!.*arm64).*\.dmg$/i, `Zagi-${version}.dmg`);
-  const linuxAppImage = pickAssetName(assets, /\.AppImage$/i, `Zagi-${version}.AppImage`);
-  const linuxDeb = pickAssetName(assets, /\.deb$/i, `Zagi_${version}_amd64.deb`);
+  const escVer = version.replace(/\./g, '\\.');
+  const winX64 = pickAssetName(assets, new RegExp(`Setup.*${escVer}.*x64\\.exe$`, 'i'), `Zagi-Setup-${version}-x64.exe`);
+  const winArm64 = pickAssetName(assets, new RegExp(`Setup.*${escVer}.*arm64\\.exe$`, 'i'), `Zagi-Setup-${version}-arm64.exe`);
+  const macArm64 = pickAssetName(assets, new RegExp(`${escVer}.*arm64\\.dmg$`, 'i'), `Zagi-${version}-arm64.dmg`);
+  const macX64 = pickAssetName(assets, new RegExp(`${escVer}\\.dmg$`, 'i'), `Zagi-${version}.dmg`);
+  const linuxAppImage = pickAssetName(assets, new RegExp(`${escVer}.*\\.AppImage$`, 'i'), `Zagi-${version}.AppImage`);
+  const linuxDeb = pickAssetName(assets, new RegExp(`${escVer}.*\\.deb$`, 'i'), `zagi_${version}_amd64.deb`);
 
   const constantsPath = path.join(ROOT_DIR, 'landing', 'src', 'constants.ts');
   const content = `// ──────────────────────────────────────────────────────────────
