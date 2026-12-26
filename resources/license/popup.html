@@ -332,15 +332,24 @@
         </button>
       </div>
 
-      <div style="background:rgba(0,163,137,0.12);border:1px solid rgba(0,163,137,0.3);border-radius:10px;padding:14px;margin-bottom:16px">
-        <div style="font-size:13.5px;font-weight:700;color:#26C6DA;margin-bottom:4px">💻 Chế độ Máy Nhân Viên</div>
-        <p style="font-size:12px;color:#cbd5e1;line-height:1.5">
-          Máy Nhân viên kết nối trực tiếp với Máy Sếp để nhận phân quyền &amp; tài khoản làm việc. <strong>Không cần nhập Mã License Key.</strong>
+      <div style="background:rgba(0,163,137,0.12);border:1px solid rgba(0,163,137,0.3);border-radius:10px;padding:12px 14px;margin-bottom:14px">
+        <div style="font-size:13px;font-weight:700;color:#26C6DA;margin-bottom:3px">💻 Kết nối Máy Nhân Viên</div>
+        <p style="font-size:11.5px;color:#cbd5e1;line-height:1.45">
+          Bắt buộc đăng nhập vào <strong>Máy Sếp (BOSS)</strong> đã kích hoạt bản quyền để nhận phân quyền &amp; tài khoản làm việc.
         </p>
       </div>
 
+      <label>Địa chỉ Máy Sếp (Boss URL) <span style="color:#f87171">*</span></label>
+      <input type="text" id="empBossUrl" placeholder="VD: http://192.168.1.10:3456 hoặc https://xxx.trycloudflare.com">
+
+      <label>Tên đăng nhập <span style="color:#f87171">*</span></label>
+      <input type="text" id="empUsername" placeholder="Nhập tài khoản nhân viên">
+
+      <label>Mật khẩu <span style="color:#f87171">*</span></label>
+      <input type="password" id="empPassword" placeholder="Nhập mật khẩu">
+
       <button class="btn" id="startEmployeeBtn" style="background:linear-gradient(135deg,#00A389 0%,#0068FF 100%);box-shadow:0 4px 12px rgba(0,163,137,0.3)">
-        🚀 Mở màn hình Đăng nhập Nhân viên
+        🔐 Kết nối &amp; Đăng nhập Máy Sếp
       </button>
       <div id="empMessage" class="message"></div>
     </div>
@@ -379,26 +388,37 @@
     document.getElementById('btnBackToRolesFromBoss').addEventListener('click', showRoleSelector);
     document.getElementById('btnBackToRolesFromEmp').addEventListener('click', showRoleSelector);
 
-    // === START EMPLOYEE MODE ===
+    // === START EMPLOYEE MODE (Bắt buộc xác thực với Máy Sếp) ===
     document.getElementById('startEmployeeBtn').addEventListener('click', async () => {
+      const bossUrl = (document.getElementById('empBossUrl')?.value || '').trim();
+      const username = (document.getElementById('empUsername')?.value || '').trim();
+      const password = (document.getElementById('empPassword')?.value || '').trim();
+
+      if (!bossUrl || !username || !password) {
+        showMsg('empMessage', '⚠️ Vui lòng nhập đầy đủ Địa chỉ Máy Sếp, Tên đăng nhập và Mật khẩu!', 'error');
+        return;
+      }
+
       const btn = document.getElementById('startEmployeeBtn');
       btn.disabled = true;
-      btn.textContent = 'Đang mở giao diện Nhân viên...';
-      showMsg('empMessage', '🟢 Đang khởi động Chế độ Nhân viên...', 'info');
+      btn.textContent = 'Đang kết nối tới Máy Sếp...';
+      showMsg('empMessage', '🔄 Đang xác thực tài khoản trên Máy Sếp...', 'info');
 
       try {
         if (window.licenseAPI && window.licenseAPI.startAsEmployee) {
-          const res = await window.licenseAPI.startAsEmployee();
-          if (!res || !res.success) {
-            showMsg('empMessage', res?.error || 'Khởi động thất bại', 'error');
+          const res = await window.licenseAPI.startAsEmployee({ bossUrl, username, password });
+          if (res && res.success) {
+            showMsg('empMessage', '✅ Kết nối Máy Sếp thành công! Đang mở Zagi...', 'success');
+          } else {
+            showMsg('empMessage', '❌ ' + (res?.error || 'Không thể kết nối tới Máy Sếp'), 'error');
             btn.disabled = false;
-            btn.textContent = '🚀 Mở màn hình Đăng nhập Nhân viên';
+            btn.textContent = '🔐 Kết nối & Đăng nhập Máy Sếp';
           }
         }
       } catch (err) {
-        showMsg('empMessage', 'Lỗi: ' + err.message, 'error');
+        showMsg('empMessage', '❌ Lỗi: ' + err.message, 'error');
         btn.disabled = false;
-        btn.textContent = '🚀 Mở màn hình Đăng nhập Nhân viên';
+        btn.textContent = '🔐 Kết nối & Đăng nhập Máy Sếp';
       }
     });
 

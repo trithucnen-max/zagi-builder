@@ -187,32 +187,103 @@ export function registerLicenseIpc(startAppCallback?: () => Promise<void>): void
     return await licenseManager.getPlans();
   });
 
-  // Khởi chạy ứng dụng trực tiếp dưới dạng Máy Nhân Viên (bỏ qua kích hoạt License Key trên máy Sếp)
-  ipcMain.handle('license:startAsEmployee', async () => {
-    if (startAppCallback) {
-      setTimeout(async () => {
-        try {
-          await startAppCallback();
-          if (licenseWindow && !licenseWindow.isDestroyed()) {
-            licenseWindow.close();
-            licenseWindow = null;
-          }
-        } catch (err: any) {
-          console.error('[LicenseIpc] startApp error for employee mode:', err.message);
-        }
-      }, 500);
-      return { success: true };
+  // Khởi chạy ứng dụng dưới dạng Máy Nhân Viên — BẮT BUỘC xác thực thành công với Máy BOSS trước khi mở cửa sổ chính
+  ipcMain.handle('license:startAsEmployee', async (_event, params?: { bossUrl?: string; username?: string; password?: string }) => {
+    const rawUrl = (params?.bossUrl || '').trim();
+    const username = (params?.username || '').trim();
+    const password = (params?.password || '').trim();
+
+    if (!rawUrl || !username || !password) {
+      return { success: false, error: 'Vui lòng nhập đầy đủ Địa chỉ Máy Sếp, Tên đăng nhập và Mật khẩu.' };
     }
-    return { success: false, error: 'Không thể khởi động ứng dụng' };
+
+    const bossUrl = (/^https?:\/\//i.test(rawUrl) ? rawUrl : `http://${rawUrl}`).replace(/\/+$/, '');
+    const loginUrl = `${bossUrl}/api/auth/login`;
+
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 10_000);
+      const res = await fetch(loginUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password }),
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+
+      let data: any = null;
+      try { data = await res.json(); } catch {}
+
+      if (!res.ok || !data?.success || !data?.token) {
+        return {
+          success: false,
+          error: data?.error || `Máy Sếp từ chối đăng nhập (HTTP ${res.status}). Kiểm tra lại tài khoản hoặc mật khẩu.`,
+        };
+      }
+
+      const WorkspaceManager = require('../../../src/utils/app/WorkspaceManager').default;
+      const wm = WorkspaceManager.getInstance();
+      const existing = wm.listWorkspaces().find((w: any) => w.type === 'remote' && w.bossUrl === bossUrl && w.employeeUsername === username);
+      let wsId: string;
+
+      if (existing) {
+        wm.updateWorkspace(existing.id, {
+          token: data.token,
+          employeeId: data.employee?.id || existing.employeeId,
+          employeeName: data.employee?.name || data.employee?.display_name || username,
+          autoConnect: true,
+        });
+        wsId = existing.id;
+      } else {
+        const wsName = `NV: ${data.employee?.name || username}`;
+        const created = wm.createWorkspace({
+          name: wm.listWorkspaces().some((w: any) => w.name === wsName) ? `${wsName} (${Date.now().toString().slice(-4)})` : wsName,
+          type: 'remote',
+          bossUrl,
+          token: data.token,
+          employeeId: data.employee?.id || '',
+          employeeName: data.employee?.name || data.employee?.display_name || username,
+          employeeUsername: username,
+          autoConnect: true,
+        });
+        if (!created.success || !created.workspace) {
+          return { success: false, error: created.error || 'Không thể tạo workspace nhân viên.' };
+        }
+        wsId = created.workspace.id;
+      }
+
+      wm.switchWorkspace(wsId);
+
+      if (startAppCallback) {
+        setTimeout(async () => {
+          try {
+            await startAppCallback();
+            if (licenseWindow && !licenseWindow.isDestroyed()) {
+              licenseWindow.close();
+              licenseWindow = null;
+            }
+          } catch (err: any) {
+            console.error('[LicenseIpc] startApp error for employee mode:', err.message);
+          }
+        }, 400);
+        return { success: true };
+      }
+      return { success: false, error: 'Không thể khởi động ứng dụng' };
+    } catch (err: any) {
+      const msg = err?.name === 'AbortError'
+        ? `Không kết nối được tới Máy Sếp (${bossUrl}) — hết thời gian chờ (10 giây).`
+        : `Không kết nối được tới Máy Sếp (${bossUrl}): ${err?.message || 'Lỗi mạng'}`;
+      return { success: false, error: msg };
+    }
   });
 
   // Chuyển từ Chế độ Nhân viên sang Chế độ BOSS:
   // Luôn bắt buộc kiểm tra Key hoặc hiển thị popup Nhập Key / Nhận Key trước khi vào Chế độ BOSS.
   ipcMain.handle('license:switchToBoss', async () => {
     try {
-      const WorkspaceManager = require('../../src/utils/WorkspaceManager').default;
+      const WorkspaceManager = require('../../../src/utils/app/WorkspaceManager').default;
       const wm = WorkspaceManager.getInstance();
-      wm.setActiveWorkspace('default');
+      wm.switchWorkspace('default');
 
       if (licenseManager.needsActivation()) {
         const wins = BrowserWindow.getAllWindows();

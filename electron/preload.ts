@@ -1475,8 +1475,8 @@ contextBridge.exposeInMainWorld('licenseAPI', {
     ipcRenderer.invoke('license:get'),
   getPlans: () =>
     ipcRenderer.invoke('license:getPlans'),
-  startAsEmployee: () =>
-    ipcRenderer.invoke('license:startAsEmployee'),
+  startAsEmployee: (params?: { bossUrl: string; username: string; password: string }) =>
+    ipcRenderer.invoke('license:startAsEmployee', params),
   switchToBoss: () =>
     ipcRenderer.invoke('license:switchToBoss'),
   isInGracePeriod: () =>
