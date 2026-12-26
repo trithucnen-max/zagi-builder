@@ -355,6 +355,9 @@ export const DOWNLOAD_URL_LINUX_DEB      = \`\${GH_LATEST}/\${DOWNLOAD_FILENAME_
     console.warn(`⚠️ Không thể kích hoạt tự động deploy-landing.yml (${err.message}). Hãy chạy tay trong GitHub Actions.`);
   }
 
+  // Update README.md & README.en.md on default branch (main) so GitHub homepage shows the new version & links
+  updateGitHubReadmes(version, tag, { winX64, winArm64, macArm64, macX64, linuxAppImage, linuxDeb });
+
   const base = `https://github.com/${REPO}/releases/download/${tag}`;
   console.log('\n🎉 HOÀN TẤT PHÁT HÀNH ZAGI ' + tag);
   console.log(`   • Windows x64     : ${base}/${winX64}`);
@@ -363,6 +366,44 @@ export const DOWNLOAD_URL_LINUX_DEB      = \`\${GH_LATEST}/\${DOWNLOAD_FILENAME_
   console.log(`   • macOS Intel     : ${base}/${macX64}`);
   console.log(`   • Linux AppImage  : ${base}/${linuxAppImage}`);
   console.log(`   • Linux .deb      : ${base}/${linuxDeb}`);
+}
+
+function updateGitHubReadmes(version, tag, names) {
+  for (const filePath of ['README.md', 'README.en.md']) {
+    try {
+      const metaRaw = runArgs('gh', ['api', `repos/${REPO}/contents/${filePath}?ref=main`], { capture: true });
+      const meta = JSON.parse(metaRaw);
+      let text = Buffer.from(meta.content, 'base64').toString('utf8');
+
+      text = text
+        .replace(/releases\/download\/v[0-9.]+/g, `releases/download/${tag}`)
+        .replace(/Phiên bản mới nhất: v[0-9.]+/g, `Phiên bản mới nhất: ${tag}`)
+        .replace(/Latest version: v[0-9.]+/gi, `Latest version: ${tag}`)
+        .replace(/-v[0-9.]+-/g, `-${tag}-`)
+        .replace(/Zagi-Setup-[0-9.]+-x64\.exe/g, names.winX64)
+        .replace(/Zagi-Setup-[0-9.]+-arm64\.exe/g, names.winArm64)
+        .replace(/Zagi-[0-9.]+-arm64\.dmg/g, names.macArm64)
+        .replace(/Zagi-[0-9.]+\.dmg/g, names.macX64)
+        .replace(/Zagi-[0-9.]+\.AppImage/g, names.linuxAppImage)
+        .replace(/[Zz]agi_[0-9.]+_amd64\.deb/g, names.linuxDeb);
+
+      const payload = JSON.stringify({
+        message: `docs(readme): update ${filePath} download links to ${tag}`,
+        content: Buffer.from(text, 'utf8').toString('base64'),
+        sha: meta.sha,
+        branch: 'main',
+      });
+
+      execFileSync('gh', ['api', '-X', 'PUT', `repos/${REPO}/contents/${filePath}`, '--input', '-'], {
+        cwd: ROOT_DIR,
+        input: payload,
+        encoding: 'utf8',
+      });
+      console.log(`✅ Đã tự động cập nhật ${filePath} trên ${REPO}@main -> ${tag}`);
+    } catch (err) {
+      console.warn(`⚠️ Không thể cập nhật ${filePath} trên main: ${err.message}`);
+    }
+  }
 }
 
 async function main() {
