@@ -198,7 +198,6 @@ export class TelemetryService {
       device_id: this.machineId,
       user_id: licenseKey || null,
       license_key: licenseKey || null,
-      license_plan: licensePlan,
       mode: appMode,
       app_version: pkg.version || '4.0.0',
       platform: os.platform(),
