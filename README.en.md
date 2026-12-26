@@ -58,9 +58,9 @@ NSIS Installer · ~173 MB
 
 ### 🍎 macOS M1+
 
-[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.1-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0-arm64.dmg)
+[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.1-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.1-arm64.dmg)
 
-**[Zagi-4.0.0-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0-arm64.dmg)**
+**[Zagi-4.0.1-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.1-arm64.dmg)**
 
 Apple Silicon DMG · Signed & Notarized · ~224 MB
 
@@ -69,9 +69,9 @@ Apple Silicon DMG · Signed & Notarized · ~224 MB
 
 ### 🍎 macOS Intel
 
-[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.1-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0.dmg)
+[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.1-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.1.dmg)
 
-**[Zagi-4.0.0.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0.dmg)**
+**[Zagi-4.0.1.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.1.dmg)**
 
 Intel x64 DMG · Signed & Notarized · ~232 MB
 
