@@ -42,7 +42,11 @@ function main() {
   }
 
   console.log('\n[1/4] Build Go bridges (Universal darwin arm64 + amd64)...');
-  run('npm run build:bridge-e2ee', { DEPLAO_BRIDGE_DARWIN_ARCHS: 'arm64,amd64' });
+  try {
+    run('npm run build:bridge-e2ee', { DEPLAO_BRIDGE_DARWIN_ARCHS: 'arm64,amd64' });
+  } catch (err) {
+    console.warn('⚠️  Bỏ qua build:bridge-e2ee (thiếu submodule src/bridge-e2ee/meta), tiếp tục đóng gói macOS...');
+  }
 
   console.log('\n[2/4] Compile Electron + Strip console + Build Renderer...');
   run('npx tsc -p tsconfig.electron.prod.json');

@@ -13,6 +13,7 @@
     "build:renderer": "vite build",
     "rebuild:native": "node scripts/rebuild-native.js",
     "build:mac": "node scripts/build-mac.js",
+    "release:all": "node scripts/release-all.mjs",
     "production": "npm run build:bridge-e2ee && tsc -p tsconfig.electron.prod.json && node scripts/strip-console.js && npm run build:renderer && npm run rebuild:native && electron-builder --publish never"
   },
   "author": "trithucnen-max <trithucnen-max@users.noreply.github.com>",
