@@ -2,6 +2,50 @@
   "version": 1,
   "apps": [
     {
+      "id": "io.github.trithucnen-max.aitrenmay",
+      "name": "Zagi Connect AI",
+      "repo": "trithucnen-max/local-ai-zagi-app",
+      "summary": "Dùng ChatGPT, Claude Code hoặc Google Antigravity bạn đã có làm trợ lý AI cho Zagi, không cần API key.",
+      "author": "Zagi Community",
+      "category": "ai",
+      "icon": "https://raw.githubusercontent.com/trithucnen-max/local-ai-zagi-app/main/icon.svg",
+      "homepage": "https://github.com/trithucnen-max/local-ai-zagi-app",
+      "featured": true,
+      "minDeplaoVersion": "26.11.3",
+      "i18n": {
+        "en": {
+          "name": "Zagi Connect AI",
+          "summary": "Use the ChatGPT, Claude Code or Google Antigravity you already have as Zagi's AI assistant, no API key needed."
+        },
+        "zh-CN": {
+          "name": "Zagi Connect AI",
+          "summary": "把你已有的 ChatGPT、Claude Code 或 Google Antigravity 用作 Zagi 的 AI 助手，无需 API 密钥。"
+        }
+      }
+    },
+    {
+      "id": "io.github.trithucnen-max.fintrack",
+      "name": "FinTrack",
+      "repo": "trithucnen-max/fintrack-zagi-app",
+      "summary": "Theo dõi thu chi, ngân sách và đối soát giao dịch ngay trong Zagi.",
+      "author": "Zagi Community",
+      "category": "finance",
+      "icon": "https://raw.githubusercontent.com/trithucnen-max/fintrack-zagi-app/main/icon.svg",
+      "homepage": "https://github.com/trithucnen-max/fintrack-zagi-app",
+      "featured": true,
+      "minDeplaoVersion": "26.11.0",
+      "i18n": {
+        "en": {
+          "name": "FinTrack",
+          "summary": "Track income, expenses, budgets and reconcile transactions right inside Zagi."
+        },
+        "zh-CN": {
+          "name": "FinTrack",
+          "summary": "在 Zagi 中直接记录收支并核对交易。"
+        }
+      }
+    },
+    {
       "id": "io.github.trithucnen-max.starter",
       "name": "Zagi Starter Mini-App",
       "repo": "trithucnen-max/zagi-plugin-starter",
@@ -9,7 +53,7 @@
       "author": "Zagi Community",
       "category": "productivity",
       "homepage": "https://github.com/trithucnen-max/zagi-plugin-starter",
-      "featured": true,
+      "featured": false,
       "minDeplaoVersion": "4.0.0",
       "i18n": {
         "en": {

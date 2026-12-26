@@ -26,7 +26,7 @@ export interface PluginCatalog {
 }
 
 export const DEFAULT_CATALOG_URL = 'https://raw.githubusercontent.com/trithucnen-max/zagi-apps/main/catalog.json';
-export const LOCAL_AI_PLUGIN_ID = 'io.github.babyvibe.aitrenmay';
+export const LOCAL_AI_PLUGIN_ID = 'io.github.trithucnen-max.aitrenmay';
 
 /** Used when the remote list cannot be read, and merged under it (remote wins by id). Display strings are wrapped in tr() where drawn. */
 export const BUNDLED_CATALOG: PluginCatalogEntry[] = [
