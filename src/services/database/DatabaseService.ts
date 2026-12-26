@@ -12853,6 +12853,234 @@ class DatabaseService {
         return updated;
     }
 
+    /** Zagi Call & Recording Analytics report (supports single account or 'all') */
+    public getCallReport(
+        ownerZaloId: string,
+        fromTs: number,
+        toTs: number,
+        localLabelIds?: number[],
+        zaloLabelThreadIds?: string[]
+    ): {
+        byContact: any[];
+        byDay: any[];
+        totals: { total: number; answered: number; missed: number; inbound: number; outbound: number; totalDuration: number };
+        recordings: any[];
+        recordingStats: { count: number; totalDurationSec: number; totalBytes: number; callerCount: number; calleeCount: number; videoCount: number };
+    } {
+        const empty = {
+            byContact: [],
+            byDay: [],
+            totals: { total: 0, answered: 0, missed: 0, inbound: 0, outbound: 0, totalDuration: 0 },
+            recordings: [],
+            recordingStats: { count: 0, totalDurationSec: 0, totalBytes: 0, callerCount: 0, calleeCount: 0, videoCount: 0 },
+        };
+        if (!this.initialized) return empty;
+
+        const isAll = !ownerZaloId || ownerZaloId === 'all';
+        const hasLocalFilter = !!(localLabelIds && localLabelIds.length > 0);
+        const hasZaloFilter = zaloLabelThreadIds !== undefined;
+        const hasZaloThreads = !!(zaloLabelThreadIds && zaloLabelThreadIds.length > 0);
+        if (hasZaloFilter && !hasZaloThreads && !hasLocalFilter) return empty;
+
+        const buildLabelFilter = (params: any[], alias = 'm'): string => {
+            if (!hasLocalFilter && !hasZaloThreads) return '';
+            const conds: string[] = [];
+            if (hasLocalFilter && localLabelIds) {
+                const ph = localLabelIds.map(() => '?').join(',');
+                if (isAll) {
+                    conds.push(`${alias}.thread_id IN (SELECT thread_id FROM local_label_threads WHERE label_id IN (${ph}))`);
+                    params.push(...localLabelIds);
+                } else {
+                    conds.push(`${alias}.thread_id IN (SELECT thread_id FROM local_label_threads WHERE owner_zalo_id = ? AND label_id IN (${ph}))`);
+                    params.push(ownerZaloId, ...localLabelIds);
+                }
+            }
+            if (hasZaloThreads && zaloLabelThreadIds) {
+                const ph = zaloLabelThreadIds.map(() => '?').join(',');
+                conds.push(`${alias}.thread_id IN (${ph})`);
+                params.push(...zaloLabelThreadIds);
+            }
+            return ` AND (${conds.join(' OR ')})`;
+        };
+
+        // 1. Query Zalo call history messages
+        const callParams: any[] = [];
+        let callSql = `
+            SELECT m.msg_id, m.owner_zalo_id, m.thread_id, m.timestamp,
+                   (m.sender_id = m.owner_zalo_id) AS is_self, m.content,
+                   COALESCE(NULLIF(c.crm_nickname,''), NULLIF(c.alias,''), NULLIF(c.display_name,''), m.thread_id) AS contact_name,
+                   COALESCE(c.avatar_url, '') AS avatar
+            FROM messages m
+            LEFT JOIN contacts c ON c.owner_zalo_id = m.owner_zalo_id AND c.contact_id = m.thread_id
+            WHERE m.timestamp BETWEEN ? AND ? AND COALESCE(m.is_recalled, 0) = 0
+              AND (m.content LIKE '%recommened.calltime%' OR m.content LIKE '%recommened.misscall%')
+        `;
+        callParams.push(fromTs, toTs);
+        if (!isAll) { callSql += ` AND m.owner_zalo_id = ?`; callParams.push(ownerZaloId); }
+        callSql += buildLabelFilter(callParams, 'm');
+        callSql += ` ORDER BY m.timestamp ASC`;
+
+        const callRows = this.query<any>(callSql, callParams);
+
+        // 2. Query real call recording messages (msg_type = 'call.recording')
+        const recParams: any[] = [];
+        let recSql = `
+            SELECT m.msg_id, m.owner_zalo_id, m.thread_id, m.timestamp, m.content, m.local_paths,
+                   COALESCE(m.transcript, '') AS transcript,
+                   COALESCE(NULLIF(c.crm_nickname,''), NULLIF(c.alias,''), NULLIF(c.display_name,''), m.thread_id) AS contact_name,
+                   COALESCE(c.avatar_url, '') AS avatar
+            FROM messages m
+            LEFT JOIN contacts c ON c.owner_zalo_id = m.owner_zalo_id AND c.contact_id = m.thread_id
+            WHERE m.msg_type = 'call.recording' AND m.timestamp BETWEEN ? AND ? AND COALESCE(m.is_recalled, 0) = 0
+        `;
+        recParams.push(fromTs, toTs);
+        if (!isAll) { recSql += ` AND m.owner_zalo_id = ?`; recParams.push(ownerZaloId); }
+        recSql += buildLabelFilter(recParams, 'm');
+        recSql += ` ORDER BY m.timestamp DESC`;
+
+        const recRows = this.query<any>(recSql, recParams);
+
+        const recordings: any[] = [];
+        const recordingStats = { count: 0, totalDurationSec: 0, totalBytes: 0, callerCount: 0, calleeCount: 0, videoCount: 0 };
+        const recByContact = new Map<string, number>();
+        const recByDay = new Map<string, number>();
+
+        for (const r of recRows) {
+            let meta: any = {};
+            try { meta = JSON.parse(r.content || '{}'); } catch {}
+            let filePath = '';
+            try {
+                const lp = JSON.parse(r.local_paths || '{}');
+                filePath = lp?.main || '';
+            } catch {}
+            let fileExists = false;
+            let fileSizeBytes = 0;
+            if (filePath) {
+                try {
+                    if (fs.existsSync(filePath)) {
+                        fileExists = true;
+                        fileSizeBytes = fs.statSync(filePath).size;
+                    }
+                } catch {}
+            }
+            const durationSec = Math.max(0, Number(meta.durationSec || 0));
+            const role: 'caller' | 'callee' = meta.role === 'callee' ? 'callee' : 'caller';
+            const video = !!meta.video;
+            const startedAt = Number(meta.startedAt || r.timestamp || 0);
+            const endedAt = Number(meta.endedAt || r.timestamp || 0);
+
+            let transcriptText = '';
+            if (r.transcript) {
+                try {
+                    const trObj = JSON.parse(r.transcript);
+                    transcriptText = trObj?.text || (typeof trObj === 'string' ? trObj : '');
+                } catch {
+                    transcriptText = String(r.transcript);
+                }
+            }
+
+            recordings.push({
+                msgId: r.msg_id,
+                ownerZaloId: r.owner_zalo_id,
+                threadId: r.thread_id,
+                contactName: r.contact_name || r.thread_id,
+                avatar: r.avatar || '',
+                callId: meta.callId || 0,
+                role,
+                video,
+                durationSec,
+                startedAt,
+                endedAt,
+                filePath,
+                fileExists,
+                fileSizeBytes,
+                transcript: transcriptText,
+            });
+
+            recordingStats.count++;
+            recordingStats.totalDurationSec += durationSec;
+            recordingStats.totalBytes += fileSizeBytes;
+            if (role === 'caller') recordingStats.callerCount++;
+            else recordingStats.calleeCount++;
+            if (video) recordingStats.videoCount++;
+
+            recByContact.set(r.thread_id, (recByContact.get(r.thread_id) || 0) + 1);
+            const d = new Date(endedAt || r.timestamp);
+            const dk = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            recByDay.set(dk, (recByDay.get(dk) || 0) + 1);
+        }
+
+        // 3. Aggregate calls by contact & by day
+        const contactMap = new Map<string, any>();
+        const dayMap = new Map<string, any>();
+        const totals = { total: 0, answered: 0, missed: 0, inbound: 0, outbound: 0, totalDuration: 0 };
+
+        for (const r of callRows) {
+            let action = '', duration = 0;
+            try {
+                const p = JSON.parse(r.content);
+                action = String(p?.action || '');
+                const paramsJson = typeof p?.params === 'string' ? JSON.parse(p.params) : (p?.params || {});
+                duration = Number(paramsJson?.duration || 0);
+            } catch {}
+            const missed = action === 'recommened.misscall' || (action === 'recommened.calltime' && duration === 0);
+            const isSelf = !!r.is_self;
+
+            let c = contactMap.get(r.thread_id);
+            if (!c) {
+                c = {
+                    threadId: r.thread_id,
+                    contactName: r.contact_name || r.thread_id,
+                    avatar: r.avatar || '',
+                    total: 0, answered: 0, missed: 0, inbound: 0, outbound: 0, totalDuration: 0,
+                    recordingCount: recByContact.get(r.thread_id) || 0,
+                };
+                contactMap.set(r.thread_id, c);
+            }
+            c.total++;
+            if (missed) c.missed++; else { c.answered++; c.totalDuration += duration; }
+            if (isSelf) c.outbound++; else c.inbound++;
+
+            const d = new Date(r.timestamp);
+            const dayKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            let dayEntry = dayMap.get(dayKey);
+            if (!dayEntry) {
+                dayEntry = { day: dayKey, total: 0, answered: 0, missed: 0, inbound: 0, outbound: 0, totalDuration: 0, recordingCount: recByDay.get(dayKey) || 0 };
+                dayMap.set(dayKey, dayEntry);
+            }
+            dayEntry.total++;
+            if (missed) dayEntry.missed++; else { dayEntry.answered++; dayEntry.totalDuration += duration; }
+            if (isSelf) dayEntry.outbound++; else dayEntry.inbound++;
+
+            totals.total++;
+            if (missed) totals.missed++; else { totals.answered++; totals.totalDuration += duration; }
+            if (isSelf) totals.outbound++; else totals.inbound++;
+        }
+
+        // Also ensure contacts/days that ONLY have call.recording rows appear in summary
+        for (const rec of recordings) {
+            if (!contactMap.has(rec.threadId)) {
+                contactMap.set(rec.threadId, {
+                    threadId: rec.threadId,
+                    contactName: rec.contactName,
+                    avatar: rec.avatar,
+                    total: 0, answered: 0, missed: 0, inbound: 0, outbound: 0, totalDuration: 0,
+                    recordingCount: recByContact.get(rec.threadId) || 1,
+                });
+            }
+            const d = new Date(rec.endedAt || rec.startedAt);
+            const dayKey = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+            if (!dayMap.has(dayKey)) {
+                dayMap.set(dayKey, { day: dayKey, total: 0, answered: 0, missed: 0, inbound: 0, outbound: 0, totalDuration: 0, recordingCount: recByDay.get(dayKey) || 1 });
+            }
+        }
+
+        const byContact = Array.from(contactMap.values()).sort((a, b) => (b.total + b.recordingCount) - (a.total + a.recordingCount));
+        const byDay = Array.from(dayMap.values()).sort((a, b) => a.day.localeCompare(b.day));
+
+        return { byContact, byDay, totals, recordings, recordingStats };
+    }
+
     /** Delete all conversations of 1 thread */
     public deleteAIConversationsForThread(zaloId: string, threadId: string): void {
         if (!this.initialized) return;

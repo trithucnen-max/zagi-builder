@@ -794,6 +794,7 @@ declare global {
         setMessageStarred: (params: { zaloId: string; threadId: string; msgId: string; starred: boolean; snapshot?: any }) => Promise<{ success: boolean; error?: string }>;
         // Local Labels
         getLocalLabels: (params: { zaloId?: string }) => Promise<{ success: boolean; labels: any[] }>;
+        getCallReport: (params: { zaloId: string; fromTs: number; toTs: number; localLabelIds?: number[]; zaloLabelThreadIds?: string[] }) => Promise<any>;
         upsertLocalLabel: (params: { label: { id?: number; name: string; color: string; textColor?: string; emoji: string; pageIds: string; isActive?: number; sortOrder?: number; shortcut?: string } }) => Promise<{ success: boolean; id?: number; error?: string }>;
         deleteLocalLabel: (params: { id: number }) => Promise<{ success: boolean; error?: string }>;
         cloneLocalLabels: (params: { sourceZaloId: string; targetZaloId: string }) => Promise<{ success: boolean; count?: number; error?: string }>;

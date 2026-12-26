@@ -467,6 +467,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
     // Local Labels
     getLocalLabels: (params: any) => ipcRenderer.invoke('db:getLocalLabels', params),
+    getCallReport: (params: any) => ipcRenderer.invoke('db:getCallReport', params),
     upsertLocalLabel: (params: any) => ipcRenderer.invoke('db:upsertLocalLabel', params),
     deleteLocalLabel: (params: any) => ipcRenderer.invoke('db:deleteLocalLabel', params),
     cloneLocalLabels: (params: any) => ipcRenderer.invoke('db:cloneLocalLabels', params),

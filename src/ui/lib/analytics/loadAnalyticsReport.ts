@@ -39,7 +39,7 @@ import {
 import type { OutreachStats } from '../../../shared/analytics/messageEngagement';
 import { tr } from '../../../shared/i18n';
 
-export type AnalyticsTabId = 'overview' | 'messages' | 'contacts' | 'labels' | 'campaigns' | 'workflow' | 'ai' | 'employees';
+export type AnalyticsTabId = 'overview' | 'messages' | 'calls' | 'contacts' | 'labels' | 'campaigns' | 'workflow' | 'ai' | 'employees';
 
 /** Max analytics calls in flight (IPC / REST to the Boss); the DB answers them one by one anyway. */
 export const ANALYTICS_CONCURRENCY = 4;
@@ -50,6 +50,7 @@ export type SharedMetric = 'workflow' | 'responseTime' | 'ai';
 const TAB_PLANS: Record<AnalyticsTabId, { perAccount: AccountMetric[]; shared: SharedMetric[] }> = {
   overview: { perAccount: ['overview', 'volume', 'friendRequests', 'contactGrowth', 'labelUsage'], shared: ['workflow', 'ai'] },
   messages: { perAccount: ['overview', 'volume', 'heatmap', 'outreach'], shared: ['responseTime'] },
+  calls: { perAccount: [], shared: [] }, // CallAnalyticsTab loads its own call + recording data
   contacts: { perAccount: ['overview', 'segmentation', 'friendRequests', 'contactGrowth'], shared: [] },
   labels: { perAccount: ['labelUsage'], shared: [] },
   campaigns: { perAccount: ['overview', 'campaigns'], shared: [] },

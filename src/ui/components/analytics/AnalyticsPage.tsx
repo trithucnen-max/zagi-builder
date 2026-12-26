@@ -17,8 +17,9 @@ import {
   SegmentedControl,
 } from '@/components/ui';
 import EmployeeAnalyticsTab from './EmployeeAnalyticsTab';
+import CallAnalyticsTab from './CallAnalyticsTab';
 import PageLoading from '@/components/common/PageLoading';
-import { ActivityIcon, AlertIcon, AwardIcon, BarChartIcon, BotIcon, BrainIcon, CalendarIcon, CampaignIcon, ChartIcon, ChatIcon, CheckIcon, ClipboardIcon, ClipboardListIcon, ClockIcon, CloseIcon, HashIcon, HistoryIcon, InboxIcon, InfoIcon, LightningIcon, MailIcon, MessageIcon, PauseIcon, PieChartIcon, PlayIcon, RocketIcon, SearchIcon, SendIcon, StarIcon, SunIcon, TagIcon, TrendingUpIcon, UserCheckIcon, UserIcon, UsersIcon } from '@/components/common/icons';
+import { ActivityIcon, AlertIcon, AwardIcon, BarChartIcon, BotIcon, BrainIcon, CalendarIcon, CampaignIcon, ChartIcon, ChatIcon, CheckIcon, ClipboardIcon, ClipboardListIcon, ClockIcon, CloseIcon, HashIcon, HistoryIcon, InboxIcon, InfoIcon, LightningIcon, MailIcon, MessageIcon, PauseIcon, PhoneIcon, PieChartIcon, PlayIcon, RocketIcon, SearchIcon, SendIcon, StarIcon, SunIcon, TagIcon, TrendingUpIcon, UserCheckIcon, UserIcon, UsersIcon } from '@/components/common/icons';
 import { resolveAnalyticsRange, toLocalDateInput } from '@/lib/analytics/analyticsRange';
 import {
   ANALYTICS_ACCOUNTS_STORAGE_KEY, isAllAccounts, parseStoredAccountSelection, resolveSelectedAccounts,
@@ -262,6 +263,7 @@ type TabId = AnalyticsTabId;
 const TABS: { id: TabId; icon: React.ReactNode; label: string }[] = [
   { id: 'overview', icon: <ChartIcon className="w-4 h-4" />, label: tr('Tổng quan') },
   { id: 'messages', icon: <ChatIcon className="w-4 h-4" />, label: trc('tên mục', 'Tin nhắn') },
+  { id: 'calls', icon: <PhoneIcon className="w-4 h-4" />, label: tr('Cuộc gọi & Ghi âm') },
   { id: 'contacts', icon: <UsersIcon className="w-4 h-4" />, label: tr('Liên hệ') },
   { id: 'labels', icon: <TagIcon className="w-4 h-4" />, label: trc('tên mục', 'Nhãn') },
   { id: 'employees', icon: <UserIcon className="w-4 h-4" />, label: trc('tên mục', 'Nhân viên') },
@@ -277,6 +279,13 @@ type ContactType = 'all' | 'user' | 'group';
 
 // ── Guide Modal ────────────────────────────────────────────────────────────────
 const GUIDE_CONTENT: Record<TabId, { title: string; sections: Array<{ heading: string; content: string }> }> = {
+  calls: {
+    title: tr('Báo cáo Cuộc gọi & Ghi âm'),
+    sections: [
+      { heading: tr('Tổng quan cuộc gọi'), content: tr('Thống kê tổng số cuộc gọi đi/đến, tỷ lệ nghe máy, cuộc gọi nhỡ và tổng thời lượng theo khoảng thời gian & tài khoản đã chọn.') },
+      { heading: tr('Quản lý file ghi âm'), content: tr('Tổng hợp toàn bộ file ghi âm cuộc gọi Zalo lưu trên máy, hỗ trợ lọc theo chiều gọi, tìm kiếm theo tên/bản chép lời, nghe lại trực tiếp và mở thư mục chứa file.') },
+    ],
+  },
   overview: {
     title: tr('Hướng dẫn - Tổng quan'),
     sections: [
@@ -705,6 +714,10 @@ export default function AnalyticsPage() {
       )}
       {activeTab === 'employees' && (
         <EmployeeAnalyticsTab sinceTs={from} untilTs={to} periodDays={periodDays}
+          zaloIds={allSelected ? undefined : selectedIds} refreshKey={rangeNonce} />
+      )}
+      {activeTab === 'calls' && (
+        <CallAnalyticsTab sinceTs={from} untilTs={to}
           zaloIds={allSelected ? undefined : selectedIds} refreshKey={rangeNonce} />
       )}
     </div>

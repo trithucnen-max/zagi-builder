@@ -1159,6 +1159,19 @@ export function registerDatabaseIpc() {
         } catch (error: any) { return { success: false, error: error.message }; }
     });
 
+    ipcMain.handle('db:getCallReport', async (_event, params: { zaloId: string; fromTs: number; toTs: number; localLabelIds?: number[]; zaloLabelThreadIds?: string[] }) => {
+        try {
+            const report = DatabaseService.getInstance().getCallReport(
+                params.zaloId,
+                params.fromTs,
+                params.toTs,
+                params.localLabelIds,
+                params.zaloLabelThreadIds,
+            );
+            return { success: true, ...report };
+        } catch (error: any) { return { success: false, error: error.message }; }
+    });
+
     ipcMain.handle('db:upsertLocalLabel', async (_event, { label }) => {
         try {
             const id = DatabaseService.getInstance().upsertLocalLabel(label);
