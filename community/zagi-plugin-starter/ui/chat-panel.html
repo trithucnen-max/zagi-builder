@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ghi chú nhanh</title>
-  <script src="/__deplao/sdk.js"></script>
+  <script src="/__zagi/sdk.js"></script>
   <style>
     html { font-size: var(--dp-font-size, 14px); }
     body {
@@ -65,7 +65,7 @@
       }
       ctxInfo.textContent = `Khách: ${ctx.threadName || currentThreadId}`;
       saveBtn.disabled = false;
-      const res = await window.deplao.backend.call('getNote', { threadId: currentThreadId });
+      const res = await window.zagi.backend.call('getNote', { threadId: currentThreadId });
       noteBox.value = res.note || '';
     }
 
@@ -73,19 +73,19 @@
       if (!currentThreadId) return;
       saveBtn.disabled = true;
       try {
-        await window.deplao.backend.call('saveNote', { threadId: currentThreadId, note: noteBox.value });
+        await window.zagi.backend.call('saveNote', { threadId: currentThreadId, note: noteBox.value });
         statusText.textContent = 'Đã lưu thành công!';
       } finally {
         saveBtn.disabled = false;
       }
     });
 
-    window.deplao.ready().then(async () => {
-      if (window.deplao.ui && typeof window.deplao.ui.context === 'function') {
-        await syncContext(await window.deplao.ui.context());
+    window.zagi.ready().then(async () => {
+      if (window.zagi.ui && typeof window.zagi.ui.context === 'function') {
+        await syncContext(await window.zagi.ui.context());
       }
-      if (window.deplao.ui && typeof window.deplao.ui.onContext === 'function') {
-        window.deplao.ui.onContext(syncContext);
+      if (window.zagi.ui && typeof window.zagi.ui.onContext === 'function') {
+        window.zagi.ui.onContext(syncContext);
       }
     });
   </script>

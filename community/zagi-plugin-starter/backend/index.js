@@ -1,19 +1,19 @@
 /**
  * Zagi 4 Plugin Starter — Local Backend
- * Runs inside Zagi's isolated plugin worker with access to `ctx.deplao`.
+ * Runs inside Zagi's isolated plugin worker with access to `ctx.zagi`.
  */
 module.exports = {
-  async activate({ deplao, settings }) {
+  async activate({ zagi, settings }) {
     const shop = settings?.shopName || 'Zagi Shop';
     console.log(`[starter] Activated for ${shop}`);
-    await deplao.storage.set('lastActivatedAt', Date.now());
+    await zagi.storage.set('lastActivatedAt', Date.now());
   },
 
-  /** Commands callable from UI via `deplao.backend.call('<name>', payload)` */
+  /** Commands callable from UI via `zagi.backend.call('<name>', payload)` */
   commands: {
-    async getSummary(_params, { deplao, settings }) {
-      const notes = (await deplao.storage.get('quickNotes')) || {};
-      const lastActivatedAt = (await deplao.storage.get('lastActivatedAt')) || null;
+    async getSummary(_params, { zagi, settings }) {
+      const notes = (await zagi.storage.get('quickNotes')) || {};
+      const lastActivatedAt = (await zagi.storage.get('lastActivatedAt')) || null;
       return {
         shopName: settings?.shopName || 'Zagi Shop',
         totalNotes: Object.keys(notes).length,
@@ -21,18 +21,18 @@ module.exports = {
       };
     },
 
-    async getNote({ threadId }, { deplao }) {
+    async getNote({ threadId }, { zagi }) {
       if (!threadId) return { note: '' };
-      const notes = (await deplao.storage.get('quickNotes')) || {};
+      const notes = (await zagi.storage.get('quickNotes')) || {};
       return { note: notes[threadId] || '' };
     },
 
-    async saveNote({ threadId, note }, { deplao }) {
+    async saveNote({ threadId, note }, { zagi }) {
       if (!threadId) throw new Error('Thiếu threadId');
-      const notes = (await deplao.storage.get('quickNotes')) || {};
+      const notes = (await zagi.storage.get('quickNotes')) || {};
       notes[threadId] = String(note || '').trim();
-      await deplao.storage.set('quickNotes', notes);
-      await deplao.ui.notify({
+      await zagi.storage.set('quickNotes', notes);
+      await zagi.ui.notify({
         title: 'Đã lưu ghi chú',
         body: `Đã cập nhật ghi chú cho hội thoại ${threadId}`,
         level: 'info',

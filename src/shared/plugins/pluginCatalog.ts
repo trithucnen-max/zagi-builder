@@ -16,7 +16,7 @@ export interface PluginCatalogEntry {
     icon?: string;
     homepage?: string;
     featured?: boolean;
-    minDeplaoVersion?: string;
+    minZagiVersion?: string;
     i18n?: Record<string, { name?: string; summary?: string }>;
 }
 
@@ -103,8 +103,8 @@ export function validateEntry(raw: any): PluginCatalogEntry | null {
     const homepage = httpsUrl(raw.homepage);
     if (homepage) entry.homepage = homepage;
     if (raw.featured === true) entry.featured = true;
-    const min = str(raw.minDeplaoVersion, 40);
-    if (min && /^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$/.test(min)) entry.minDeplaoVersion = min;
+    const min = str(raw.minZagiVersion, 40);
+    if (min && /^\d+\.\d+\.\d+([-+][0-9A-Za-z.-]+)?$/.test(min)) entry.minZagiVersion = min;
     if (raw.i18n && typeof raw.i18n === 'object') {
         const out: Record<string, { name?: string; summary?: string }> = {};
         for (const [lang, v] of Object.entries(raw.i18n as Record<string, any>).slice(0, 20)) {

@@ -3,7 +3,7 @@
   "name": "Zagi Starter Mini-App",
   "version": "1.0.0",
   "apiVersion": 1,
-  "minDeplaoVersion": "4.0.0",
+  "minZagiVersion": "4.0.0",
   "description": "Bộ khung mẫu chuẩn giúp cộng đồng tạo nhanh ứng dụng (Plugin) chạy ngay trong Zagi 4.",
   "author": "Zagi Community",
   "homepage": "https://github.com/trithucnen-max/zagi-plugin-starter",

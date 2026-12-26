@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const manifestPath = path.join(root, 'deplao-plugin.json');
+const manifestPath = path.join(root, 'zagi-plugin.json');
 const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
 
 const outDir = path.join(root, 'dist');
@@ -21,7 +21,7 @@ const outZip = path.join(outDir, `${safeId}-v${version}.zip`);
 
 if (fs.existsSync(outZip)) fs.unlinkSync(outZip);
 
-const filesToInclude = ['deplao-plugin.json', 'ui', 'backend'].filter((f) =>
+const filesToInclude = ['zagi-plugin.json', 'ui', 'backend'].filter((f) =>
   fs.existsSync(path.join(root, f))
 );
 

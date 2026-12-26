@@ -1,7 +1,7 @@
 /**
  * ApiAuth: maps every request to one Principal and checks permissions BEFORE reaching IPC.
  *
- *  - API key: `Authorization: Bearer dpk_...` or `X-Api-Key: dpk_...`
+ *  - API key: `Authorization: Bearer zgk_...` or `X-Api-Key: zgk_...`
  *  - Employee: the existing JWT of employee mode (Bearer <jwt>), module permission → scope.
  *  - Plugin: a principal created inside the process (PluginApiBridge), not through HTTP.
  */

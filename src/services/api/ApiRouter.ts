@@ -275,7 +275,7 @@ export class ApiRouter {
                         throw new ApiError(429, 'AUTH_BLOCKED', tr('IP tạm bị chặn vì gửi quá nhiều key sai'), undefined, { 'Retry-After': '600' });
                     }
                     if (guardOn && token) this.deps.guard.recordFailure(ip);
-                    throw new ApiError(401, 'UNAUTHORIZED', token ? 'API key không hợp lệ, đã thu hồi hoặc hết hạn' : tr('Thiếu API key (Authorization: Bearer dpk_... hoặc X-Api-Key)'));
+                    throw new ApiError(401, 'UNAUTHORIZED', token ? 'API key không hợp lệ, đã thu hồi hoặc hết hạn' : tr('Thiếu API key (Authorization: Bearer zgk_... hoặc X-Api-Key)'));
                 }
                 if (!ipAllowed(ip, principal.allowedIps)) {
                     throw new ApiError(403, 'FORBIDDEN_IP', tr('IP {{ip}} không nằm trong danh sách cho phép của key', { ip }));

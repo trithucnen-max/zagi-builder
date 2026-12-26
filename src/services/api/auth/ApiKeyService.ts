@@ -1,7 +1,7 @@
 /**
  * ApiKeyService: issues, verifies, and revokes API keys.
  *
- * Key = "dpk_" + 43 random base62 characters (~256 bits). The DB only stores the SHA-256 of the key and the
+ * Key = "zgk_" + 43 random base62 characters (~256 bits). The DB only stores the SHA-256 of the key and the
  * first 12 characters (key_prefix) for lookup. The full key is returned only once, at creation.
  */
 import * as crypto from 'crypto';
@@ -13,7 +13,7 @@ import {
 import { getApiSettingNumber } from '../settings';
 import { tr } from '../../../shared/i18n';
 
-export const KEY_PREFIX = 'dpk_';
+export const KEY_PREFIX = 'zgk_';
 const KEY_BODY_LENGTH = 43;
 const LOOKUP_PREFIX_LENGTH = 12;
 const VERIFY_CACHE_MS = 60_000;

@@ -340,9 +340,9 @@ export class PluginStore {
             const compatVer = effectiveDeplaoVersion(this.deps.appVersion());
             if (installed?.source === 'dev') state = 'dev';
             else if (!pub) state = 'unavailable';
-            else if (entry.minDeplaoVersion && isValidSemver(entry.minDeplaoVersion) && compareSemver(compatVer, entry.minDeplaoVersion) < 0) {
+            else if (entry.minZagiVersion && isValidSemver(entry.minZagiVersion) && compareSemver(compatVer, entry.minZagiVersion) < 0) {
                 state = 'unavailable';
-                reason = tr('Cần Zagi/Deplao nền {{version}} trở lên', { version: entry.minDeplaoVersion });
+                reason = tr('Cần Zagi/Deplao nền {{version}} trở lên', { version: entry.minZagiVersion });
             } else if (!installed) state = 'install';
             else if (isValidSemver(pub.version) && isValidSemver(installed.version) ? compareSemver(pub.version, installed.version) > 0 : pub.version !== installed.version) state = 'update';
             else state = 'installed';

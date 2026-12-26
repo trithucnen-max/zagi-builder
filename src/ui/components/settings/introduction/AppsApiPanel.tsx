@@ -72,12 +72,12 @@ function InfoTile({ title, meta, desc }: { title: string; meta?: string; desc: s
 
 // ─── Content ────────────────────────────────────────────────────────────────────────────────
 
-const CURL_EXAMPLE = 'curl -H "Authorization: Bearer dpk_xxx" http://127.0.0.1:9900/api/v1/accounts';
+const CURL_EXAMPLE = 'curl -H "Authorization: Bearer zgk_xxx" http://127.0.0.1:9900/api/v1/accounts';
 
 const CLI_EXAMPLE = [
-  'node packages/plugin-cli/bin/deplao-plugin.js create my-app --runtime web',
-  'node packages/plugin-cli/bin/deplao-plugin.js validate my-app',
-  'node packages/plugin-cli/bin/deplao-plugin.js pack my-app --out my-app.zip',
+  'node packages/plugin-cli/bin/zagi-plugin.js create my-app --runtime web',
+  'node packages/plugin-cli/bin/zagi-plugin.js validate my-app',
+  'node packages/plugin-cli/bin/zagi-plugin.js pack my-app --out my-app.zip',
 ].join('\n');
 
 const PLUGIN_PLACES: Array<{ title: string; desc: string }> = [
@@ -113,7 +113,7 @@ export function AppsApiPanel() {
           tr('{{v1}} tài khoản, chat Zalo / Facebook / WhatsApp / Instagram / Telegram, nhóm (kể cả quản lý nhóm Telegram), nhãn, danh bạ, CRM, workflow, tích hợp, tra giá, tồn kho, đơn và tiền về của shop, ERP, AI, báo cáo, media, nhân viên.', { v1: bold(tr('Hơn 300 thao tác:')) }),
           tr('{{v1}}, cổng mặc định {{v2}} (chung server với kết nối nhân viên). {{v3}} cho tới khi bạn bật; mọi lời gọi đều cần API key do bạn tạo.', { v1: bold(tr('Chạy ngay trên máy cài Zagi')), v2: mono('9900'), v3: bold(tr('Mặc định tắt')) }),
           tr('{{v1}} tin gửi bằng API vẫn hiện trong khung chat, được lưu và kích hoạt workflow như khi bạn tự gửi.', { v1: bold(tr('Đi đúng luồng của app:')) }),
-          tr('Gửi key trong header {{v1}} (hoặc {{v2}}).', { v1: mono('Authorization: Bearer dpk_…'), v2: mono('X-Api-Key') }),
+          tr('Gửi key trong header {{v1}} (hoặc {{v2}}).', { v1: mono('Authorization: Bearer zgk_…'), v2: mono('X-Api-Key') }),
           tr('{{v1}} (Claude, ChatGPT, Gemini CLI, Cursor, VS Code…) không dùng API key: kết nối ở {{v2}}, mỗi agent một token riêng.', { v1: bold(tr('AI agent')), v2: bold(tr('Công cụ → Kết nối AI Agent (MCP)')) }),
         ]} />
       </Card>
@@ -131,11 +131,11 @@ export function AppsApiPanel() {
           },
           {
             title: tr('Sao chép key ngay'),
-            desc: tr('Key dạng {{v1}} {{v2}} — sao chép và cất ở nơi an toàn. Lỡ mất key thì thu hồi và tạo key mới.', { v1: mono('dpk_…'), v2: bold(tr('chỉ hiện một lần')) }),
+            desc: tr('Key dạng {{v1}} {{v2}} — sao chép và cất ở nơi an toàn. Lỡ mất key thì thu hồi và tạo key mới.', { v1: mono('zgk_…'), v2: bold(tr('chỉ hiện một lần')) }),
           },
           {
             title: tr('Gọi thử'),
-            desc: tr('Chạy lệnh bên dưới (thay dpk_xxx bằng key của bạn); nhận về danh sách tài khoản là key đã dùng được.'),
+            desc: tr('Chạy lệnh bên dưới (thay zgk_xxx bằng key của bạn); nhận về danh sách tài khoản là key đã dùng được.'),
           },
           {
             title: tr('Xem tài liệu'),
@@ -184,7 +184,7 @@ export function AppsApiPanel() {
           />
         </div>
         <BulletList items={[
-          tr('Mỗi lần gửi kèm chữ ký {{v1}} (HMAC SHA-256 tạo bằng secret) để server của bạn chắc chắn dữ liệu do Zagi gửi; cách kiểm tra xem ở nút Tài liệu webhook.', { v1: mono('X-Deplao-Signature') }),
+          tr('Mỗi lần gửi kèm chữ ký {{v1}} (HMAC SHA-256 tạo bằng secret) để server của bạn chắc chắn dữ liệu do Zagi gửi; cách kiểm tra xem ở nút Tài liệu webhook.', { v1: mono('X-Zagi-Signature') }),
           tr('Gửi lỗi thì tự thử lại sau 30 giây, 2 phút, 10 phút, 1 giờ, 6 giờ; lỗi 100 lần liên tiếp thì webhook tự tắt — sửa server nhận rồi bật lại.'),
           tr('{{v1}}, {{v2}} (thành công / thất bại / đang chờ thử lại) và {{v3}} từng lần.', { v1: bold(tr('Gửi thử')), v2: bold(tr('Lịch sử gửi')), v3: bold(tr('Gửi lại')) }),
           tr('Webhook gửi ra vẫn chạy khi API server tắt; chỉ dừng khi tắt công tắc "Cho phép gọi API". Webhook do API key hoặc ứng dụng tự đăng ký cũng hiện ở đây để bạn quản lý.'),
@@ -243,7 +243,7 @@ export function AppsApiPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Tự làm ứng dụng (cho lập trình viên)', { 0: <TerminalIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Ứng dụng là một web app (HTML/CSS/JS thuần, React, Vue, Svelte…) gọi Zagi qua')} <Code>deplao.*</Code>{trx('; cần xử lý nền thì thêm backend Node chạy trên máy hoặc để server riêng của bạn xử lý. Nút <0>Phát triển ứng dụng</0> mở ngăn hướng dẫn, tài liệu và bảng tra nhanh SDK.', { 0: <strong className="text-foreground" /> })}
+          {tr('Ứng dụng là một web app (HTML/CSS/JS thuần, React, Vue, Svelte…) gọi Zagi qua')} <Code>zagi.*</Code>{trx('; cần xử lý nền thì thêm backend Node chạy trên máy hoặc để server riêng của bạn xử lý. Nút <0>Phát triển ứng dụng</0> mở ngăn hướng dẫn, tài liệu và bảng tra nhanh SDK.', { 0: <strong className="text-foreground" /> })}
         </Paragraph>
         <StepList steps={[
           {
@@ -252,7 +252,7 @@ export function AppsApiPanel() {
           },
           {
             title: tr('Chạy thử trong Zagi'),
-            desc: tr('{{v1}}, chọn thư mục có {{v2}}; sửa code xong bấm Tải lại trong chi tiết ứng dụng.', { v1: bold(tr('Thêm thư mục đang phát triển')), v2: mono('deplao-plugin.json') }),
+            desc: tr('{{v1}}, chọn thư mục có {{v2}}; sửa code xong bấm Tải lại trong chi tiết ứng dụng.', { v1: bold(tr('Thêm thư mục đang phát triển')), v2: mono('zagi-plugin.json') }),
           },
           {
             title: tr('Kiểm tra'),
@@ -265,7 +265,7 @@ export function AppsApiPanel() {
         ]} />
         <CodeBlock>{CLI_EXAMPLE}</CodeBlock>
         <BulletList items={[
-          tr('Bộ công cụ nằm trong thư mục {{v1}} của mã nguồn Zagi: SDK {{v2}} và CLI {{v3}} (chạy bằng Node.js). Ứng dụng mẫu ở {{v4}}.', { v1: mono('packages/'), v2: mono('@deplao/plugin-sdk'), v3: mono('deplao-plugin'), v4: mono('examples/plugins') }),
+          tr('Bộ công cụ nằm trong thư mục {{v1}} của mã nguồn Zagi: SDK {{v2}} và CLI {{v3}} (chạy bằng Node.js). Ứng dụng mẫu ở {{v4}}.', { v1: mono('packages/'), v2: mono('@zagi/plugin-sdk'), v3: mono('zagi-plugin'), v4: mono('examples/plugins') }),
           tr('Ứng dụng gọi Zagi bằng chính API v1: tên hàm trong SDK trùng tên thao tác (operationId) trong tài liệu API.'),
           tr('Script, CSS, font từ CDN bị chặn để bảo mật — build ra file tĩnh và đóng gói kèm ứng dụng.'),
         ]} />

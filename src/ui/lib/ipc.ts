@@ -383,7 +383,7 @@ export interface StoreApp {
   icon?: string;
   homepage?: string;
   featured?: boolean;
-  minDeplaoVersion?: string;
+  minZagiVersion?: string;
   i18n?: Record<string, { name?: string; summary?: string }>;
   latest: { version: string; tag: string; publishedAt: string; notes: string; assetName: string; assetSize: number; digest?: string } | null;
   installed: { version: string; source: string } | null;

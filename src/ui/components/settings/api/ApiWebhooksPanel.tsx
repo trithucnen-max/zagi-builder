@@ -88,7 +88,7 @@ export default function ApiWebhooksPanel() {
   return (
     <div className="space-y-4">
       <p className="text-xs text-muted-foreground leading-relaxed">
-        {trx('Zagi gửi sự kiện (tin nhắn mới, kết bạn, thanh toán…) tới URL của bạn ngay khi có, kèm chữ ký<0>X-Deplao-Signature</0> để kiểm tra. Lỗi thì tự thử lại sau 30 giây, 2 phút, 10 phút, 1 giờ, 6 giờ.', { 0: <code className="mx-1 text-success" /> })}
+        {trx('Zagi gửi sự kiện (tin nhắn mới, kết bạn, thanh toán…) tới URL của bạn ngay khi có, kèm chữ ký<0>X-Zagi-Signature</0> để kiểm tra. Lỗi thì tự thử lại sau 30 giây, 2 phút, 10 phút, 1 giờ, 6 giờ.', { 0: <code className="mx-1 text-success" /> })}
       </p>
 
       {created && (

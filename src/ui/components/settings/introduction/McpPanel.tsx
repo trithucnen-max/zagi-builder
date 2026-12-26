@@ -163,7 +163,7 @@ export function McpPanel() {
         <SectionTitle>{trx('<0/> An toàn và nhật ký', { 0: <ShieldIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <BulletList items={[
           tr('{{v1}} Chỉ nghe trên máy này (127.0.0.1, cổng 9920), không phụ thuộc công tắc Public API và cổng 9900.', { v1: bold(tr('Mặc định tắt.')) }),
-          tr('{{v1}} Mỗi AI agent một kết nối, một token riêng dạng {{v2}}. Token này khác API key ({{v3}}): token MCP không dùng được cho API, API key không dùng được cho MCP.', { v1: bold(tr('Mỗi agent một token.')), v2: mono('dpm_…'), v3: mono('dpk_…') }),
+          tr('{{v1}} Mỗi AI agent một kết nối, một token riêng dạng {{v2}}. Token này khác API key ({{v3}}): token MCP không dùng được cho API, API key không dùng được cho MCP.', { v1: bold(tr('Mỗi agent một token.')), v2: mono('dpm_…'), v3: mono('zgk_…') }),
           tr('{{v1}} Bấm ⋯ ở thẻ kết nối → {{v2}} (agent bị từ chối ngay, muốn dùng lại phải tạo kết nối mới) hoặc {{v3}} (token cũ ngừng dùng được, dán token mới vào agent). Nghi lộ token: tab {{v4}} → {{v5}}.', { v1: bold(tr('Cắt quyền một chạm.')), v2: bold(tr('Ngắt kết nối')), v3: bold(tr('Tạo lại token')), v4: bold(tr('Cài đặt')), v5: bold(tr('Ngắt tất cả')) }),
           tr('{{v1}} Mỗi kết nối chỉ thấy các tài khoản và nhóm công cụ bạn đã chọn, và chỉ ghi khi công tắc của nhóm đó bật.', { v1: bold(tr('Chỉ đúng phạm vi bạn cho.')) }),
           tr('{{v1}} Hội thoại Zalo bạn ẩn bằng mã PIN không có trong bất cứ kết quả nào AI nhận được, AI cũng không mở được.', { v1: bold(tr('Hội thoại ẩn vẫn kín.')) }),

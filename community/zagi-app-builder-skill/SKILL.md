@@ -1,6 +1,6 @@
 ---
 name: zagi-app-builder
-description: Tạo, kiểm tra, đóng gói và đăng ứng dụng (Plugin / Mini-App) cho Kho ứng dụng Zagi 4 (deplao-plugin.json, UI iframe SDK, local backend, Workflow nodes, AI provider, Cloudflare Workers). Dùng khi người dùng muốn tạo plugin Zagi 4, viết mini-app chạy trong Zagi, thêm panel cạnh khung chat, tạo node workflow mới, hoặc đăng app lên Kho ứng dụng cộng đồng Zagi.
+description: Tạo, kiểm tra, đóng gói và đăng ứng dụng (Plugin / Mini-App) cho Kho ứng dụng Zagi 4 (zagi-plugin.json, UI iframe SDK, local backend, Workflow nodes, AI provider, Cloudflare Workers). Dùng khi người dùng muốn tạo plugin Zagi 4, viết mini-app chạy trong Zagi, thêm panel cạnh khung chat, tạo node workflow mới, hoặc đăng app lên Kho ứng dụng cộng đồng Zagi.
 version: 1.0.0
 ---
 
@@ -14,7 +14,7 @@ Kỹ năng chuẩn giúp AI Agent (Antigravity, Claude Code, Cursor) thiết k�
 
 ```text
 my-zagi-app/
-├── deplao-plugin.json   # BẮT BUỘC ở thư mục gốc (tên tệp phải là deplao-plugin.json)
+├── zagi-plugin.json   # BẮT BUỘC ở thư mục gốc (tên tệp phải là zagi-plugin.json)
 ├── ui/
 │   ├── page.html        # Trang riêng (nếu khai báo ui:pages)
 │   └── chat-panel.html  # Panel cạnh khung chat (nếu khai báo ui:chat-panel)
@@ -28,7 +28,7 @@ my-zagi-app/
 
 ---
 
-## 2. Quy chuẩn tệp `deplao-plugin.json` (BẮT BUỘC tuân thủ)
+## 2. Quy chuẩn tệp `zagi-plugin.json` (BẮT BUỘC tuân thủ)
 
 1. **`id`**: Reverse-DNS chữ thường, tối thiểu 2 đoạn (`^[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)+$`), ví dụ: `io.github.<username>.<shortName>` hoặc `vn.<company>.<shortName>`.
    - **Cấm trùng tên hệ thống ở đoạn cuối (`shortName`):** `trigger`, `action`, `logic`, `output`, `data`, `ai`, `notify`, `sheets`, `payment`, `integration`, `crm`, `erp`, `zalo`, `fb`, `facebook`, `tg`, `tgbot`, `telegram`, `workflow`, `api`, `plugin`, `plugins`, `system`, `deplao`, `sapo`, `pancake`, `nhanh`, `kiotviet`, `haravan`, `casso`, `sepay`, `viettelpost`, `jt`.
@@ -54,7 +54,7 @@ my-zagi-app/
 
 ## 3. Lập trình Giao diện (UI iframe SDK)
 
-- **Không cần cài npm package** cho UI thuần: chỉ cần thêm `<script src="/__deplao/sdk.js"></script>` vào `<head>`.
+- **Không cần cài npm package** cho UI thuần: chỉ cần thêm `<script src="/__zagi/sdk.js"></script>` vào `<head>`.
 - **Đồng bộ theme Sáng/Tối & cỡ chữ:**
   ```css
   html { font-size: var(--dp-font-size, 15px); }
@@ -62,10 +62,10 @@ my-zagi-app/
   ```
 - **Gọi lệnh backend & nhận ngữ cảnh chat đang mở:**
   ```js
-  window.deplao.ready().then(async () => {
-    const res = await window.deplao.backend.call('myCommand', { foo: 'bar' });
+  window.zagi.ready().then(async () => {
+    const res = await window.zagi.backend.call('myCommand', { foo: 'bar' });
     // Trong chatPanel: lắng nghe khi người dùng đổi hội thoại
-    window.deplao.ui.onContext((ctx) => {
+    window.zagi.ui.onContext((ctx) => {
       console.log(ctx.accountId, ctx.threadId, ctx.threadName);
     });
   });
@@ -77,25 +77,25 @@ my-zagi-app/
 
 ```js
 module.exports = {
-  async activate({ deplao, settings }) {
+  async activate({ zagi, settings }) {
     // Khởi tạo khi plugin bật
   },
   commands: {
-    async myCommand(params, { deplao, settings }) {
-      const saved = await deplao.storage.get('key');
-      await deplao.ui.notify({ title: 'Thành công', body: 'Đã xử lý xong', level: 'info' });
+    async myCommand(params, { zagi, settings }) {
+      const saved = await zagi.storage.get('key');
+      await zagi.ui.notify({ title: 'Thành công', body: 'Đã xử lý xong', level: 'info' });
       return { ok: true, saved };
     },
   },
   nodes: {
-    'myshort.doWork': async (cfg, run, { deplao }) => {
+    'myshort.doWork': async (cfg, run, { zagi }) => {
       return { result: 'done' };
     },
   },
 };
 ```
 
-Các tiện ích sẵn có trên `ctx.deplao`:
+Các tiện ích sẵn có trên `ctx.zagi`:
 - `storage.get/set/delete/list` (quyền `storage`)
 - `secrets.get/set/delete` (mã hoá cục bộ, quyền `storage`)
 - `ui.notify({ title, body, level })` (tối đa 1 lần / 5 giây)
@@ -111,10 +111,10 @@ Các tiện ích sẵn có trên `ctx.deplao`:
    - Ứng dụng xuất hiện ở đâu? (*Trang riêng / Panel cạnh chat / Node Workflow / Nguồn AI*)
    - Có cần gọi API ngoài hay lưu dữ liệu cục bộ?
    - Tên & tiền tố `id` mong muốn (VD `io.github.<user>.<tenapp>`).
-2. **Sinh đủ cấu trúc file** theo mục 1 & 2, đảm bảo `deplao-plugin.json` không vi phạm bất kỳ quy tắc tên/quyền nào.
+2. **Sinh đủ cấu trúc file** theo mục 1 & 2, đảm bảo `zagi-plugin.json` không vi phạm bất kỳ quy tắc tên/quyền nào.
 3. **Hướng dẫn người dùng test ngay** trong Zagi 4:
    - Mở **Ứng dụng, API & Webhook → Phát triển ứng dụng** → chọn thư mục plugin.
 4. **Đóng gói phát hành lên Kho ứng dụng Zagi:**
-   - Chạy `node scripts/pack.mjs` để tạo `.zip` (có `deplao-plugin.json` ngay ở root của file zip).
+   - Chạy `node scripts/pack.mjs` để tạo `.zip` (có `zagi-plugin.json` ngay ở root của file zip).
    - Tạo GitHub Release (tag Semver như `v1.0.0`) và đính kèm `.zip`.
    - Mở Pull Request thêm entry vào `catalog.json` tại `https://github.com/trithucnen-max/zagi-apps`.

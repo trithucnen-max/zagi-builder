@@ -2,7 +2,7 @@
  * SocketGateway: Socket.IO namespace `/v1` for external apps & plugins (separate from the root namespace
  * used by employees, does not touch employee logic).
  *
- *   const s = io('http://127.0.0.1:9900/v1', { auth: { apiKey: 'dpk_...' } });
+ *   const s = io('http://127.0.0.1:9900/v1', { auth: { apiKey: 'zgk_...' } });
  *   s.on('hello', ({ seq_now }) => s.emit('subscribe', { types: ['message.*'], since: lastSeq ?? seq_now }));
  *   s.on('event', e => { lastSeq = e.seq || lastSeq; ... });
  */

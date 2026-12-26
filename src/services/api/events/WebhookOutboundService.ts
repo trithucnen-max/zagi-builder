@@ -3,8 +3,8 @@
  *
  * Protocol:
  *   POST <url>   Content-Type: application/json   body = event envelope
- *   X-Deplao-Event: <type>   X-Deplao-Delivery: <id>   X-Deplao-Timestamp: <seconds>
- *   X-Deplao-Signature: v1=<hex HMAC-SHA256(secret, timestamp + "." + body)>
+ *   X-Zagi-Event: <type>   X-Zagi-Delivery: <id>   X-Zagi-Timestamp: <seconds>
+ *   X-Zagi-Signature: v1=<hex HMAC-SHA256(secret, timestamp + "." + body)>
  * Success = 2xx within 10 seconds (redirects are not followed).
  * Retried after 30 s, 2 min, 10 min, 1 h, 6 h (6 attempts in total) → failed (dead-letter).
  * 100 consecutive failures → the subscription turns itself off.
@@ -440,11 +440,11 @@ export class WebhookOutboundService {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'User-Agent': 'Deplao-Webhook/1',
-                    'X-Deplao-Event': eventType,
-                    'X-Deplao-Delivery': deliveryId,
-                    'X-Deplao-Timestamp': String(ts),
-                    'X-Deplao-Signature': signPayload(secret, ts, body),
+                    'User-Agent': 'Zagi-Webhook/1',
+                    'X-Zagi-Event': eventType,
+                    'X-Zagi-Delivery': deliveryId,
+                    'X-Zagi-Timestamp': String(ts),
+                    'X-Zagi-Signature': signPayload(secret, ts, body),
                 },
                 body,
                 timeoutMs: TIMEOUT_MS,

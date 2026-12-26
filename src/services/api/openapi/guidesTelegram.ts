@@ -15,7 +15,7 @@ function call(method: string, path: string, body?: string): string {
     return [
         '```bash',
         `curl${method === 'GET' ? '' : ` -X ${method}`} "${GROUP_URL}${path}" \\`,
-        `  -H "Authorization: Bearer dpk_..."${body ? ' \\' : ''}`,
+        `  -H "Authorization: Bearer zgk_..."${body ? ' \\' : ''}`,
         ...(body ? [`  -H "Content-Type: application/json" \\`, `  -d '${body}'`] : []),
         '```',
     ].join('\n');

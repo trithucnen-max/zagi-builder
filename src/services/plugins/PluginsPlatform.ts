@@ -1,6 +1,6 @@
 /**
  * PluginsPlatform: connects the plugin module to the app:
- *   PluginManager (lifecycle) ↔ PluginApiBridge (deplao.*) ↔ ApiPlatform (v1 router, events)
+ *   PluginManager (lifecycle) ↔ PluginApiBridge (zagi.*) ↔ ApiPlatform (v1 router, events)
  *   ↔ PluginNodeRegistry (workflow) ↔ PluginScheduler (cron) ↔ renderer (contributions, UI events)
  *   ↔ PluginAiProviderRegistry (AI providers, reached by the AI core through pluginAiBridge).
  *
@@ -34,7 +34,7 @@ export interface UiContribution {
     origin: string;
     width?: number;
     target?: 'ui' | 'backend';
-    /** Approved permissions (the renderer checks deplao.ui.*). */
+    /** Approved permissions (the renderer checks zagi.ui.*). */
     permissions: string[];
 }
 
@@ -102,7 +102,7 @@ class PluginsPlatform {
                 platform().getInvoker().invoke(channel, [payload], principal, { requestId: 'plugin', timeoutMs, pluginGrant: grant }),
             uploads: () => platform().uploads,
             appVersion: () => appVersion(),
-            // deplao.ui.notify: the renderer shows it (event plugins:notify); the bridge already validated and rate-limited it.
+            // zagi.ui.notify: the renderer shows it (event plugins:notify); the bridge already validated and rate-limited it.
             notifyUi: payload => this.notify?.('plugins:notify', payload),
         });
     }

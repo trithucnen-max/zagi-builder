@@ -1,20 +1,20 @@
-# @deplao/plugin-sdk
+# @zagi/plugin-sdk
 
 SDK cho plugin Deplao.
 
-- **UI plugin (iframe):** không cần cài gì. Thêm `<script src="/__deplao/sdk.js"></script>` vào trang của plugin; Deplao phục vụ đúng phiên bản khớp với app. File `web.js` ở đây là bản sao cho bundler hoặc UI chạy trên server ngoài (plugin remote).
-- **Giao diện:** tự do — HTML/CSS/JS thuần, Tailwind, React, Vue, Svelte… (build ra file tĩnh trong thư mục UI của plugin), CSS hoàn toàn của bạn. Muốn hợp theme sáng/tối của Deplao thì đọc `deplao.ui.theme()` / `onTheme()` hoặc dùng các biến CSS `--dp-*` mà SDK gắn sẵn lên trang (tuỳ chọn). `--dp-font-size` là cỡ chữ gốc của Deplao: đặt `html { font-size: var(--dp-font-size, 16px) }` và ghi kích thước bằng rem để trang theo Cài đặt → Cỡ chữ.
-- **Backend (runtime `local`):** nhận `ctx.deplao` trong `activate`, `nodes`, `routes`, `handlers`, `commands`, `aiProviders`. Kiểu xem `index.d.ts` (`PluginBackend`, `BackendContext`).
+- **UI plugin (iframe):** không cần cài gì. Thêm `<script src="/__zagi/sdk.js"></script>` vào trang của plugin; Deplao phục vụ đúng phiên bản khớp với app. File `web.js` ở đây là bản sao cho bundler hoặc UI chạy trên server ngoài (plugin remote).
+- **Giao diện:** tự do — HTML/CSS/JS thuần, Tailwind, React, Vue, Svelte… (build ra file tĩnh trong thư mục UI của plugin), CSS hoàn toàn của bạn. Muốn hợp theme sáng/tối của Deplao thì đọc `zagi.ui.theme()` / `onTheme()` hoặc dùng các biến CSS `--dp-*` mà SDK gắn sẵn lên trang (tuỳ chọn). `--dp-font-size` là cỡ chữ gốc của Deplao: đặt `html { font-size: var(--dp-font-size, 16px) }` và ghi kích thước bằng rem để trang theo Cài đặt → Cỡ chữ.
+- **Backend (runtime `local`):** nhận `ctx.zagi` trong `activate`, `nodes`, `routes`, `handlers`, `commands`, `aiProviders`. Kiểu xem `index.d.ts` (`PluginBackend`, `BackendContext`).
 
 ```js
-/** @type {import('@deplao/plugin-sdk').PluginBackend} */
+/** @type {import('@zagi/plugin-sdk').PluginBackend} */
 module.exports = {
   async activate({ deplao, settings }) {
-    deplao.events.on('message.received', (ev) => console.log(ev.data.message.text));
+    zagi.events.on('message.received', (ev) => console.log(ev.data.message.text));
   },
   nodes: {
     'shop.hello': async (cfg, run, { deplao }) => {
-      await deplao.chat.sendMessage({ accountId: run.pageId, threadId: cfg.threadId, text: 'Xin chào!' });
+      await zagi.chat.sendMessage({ accountId: run.pageId, threadId: cfg.threadId, text: 'Xin chào!' });
       return { ok: true };
     },
   },
@@ -38,7 +38,7 @@ module.exports = {
 - Chạy chương trình đã cài trên máy (vd Claude Code) thì khai báo thêm quyền `system:programs` để người dùng thấy khi duyệt.
 
 ```js
-/** @type {import('@deplao/plugin-sdk').PluginBackend} */
+/** @type {import('@zagi/plugin-sdk').PluginBackend} */
 module.exports = {
   aiProviders: {
     echo: {
@@ -60,26 +60,26 @@ Ví dụ đầy đủ: `examples/plugins/ai-provider-echo`.
 
 ## Bí mật, thông báo, khung hình video và chọn thư mục
 
-- `deplao.secrets.get(key)`, `set(key, value)`, `delete(key)` (backend, cần quyền `storage`): chỗ cất token đăng nhập. Giá trị được mã hoá trên máy (cùng cơ chế với API key của Deplao), không đọc được bằng `storage.get` / `storage.list` và không hiện trên giao diện. `key` gồm `A-Z a-z 0-9 _ . : -` (tối đa 64 ký tự), giá trị là chuỗi từ 1 byte đến 16 KB; `get` trả `null` nếu chưa có.
-- `deplao.ui.notify({ title, body, level })` (backend): thông báo trong Deplao kèm tên ứng dụng, `level` là `info`, `warning` hoặc `error`. `title` tối đa 80 ký tự, `body` tối đa 300. Mỗi ứng dụng tối đa 1 thông báo mỗi 5 giây, gọi dày hơn thì bị bỏ và trả `{ sent: false }`.
-- `deplao.media.extractFrames({ path, everySec, max })` (backend): tách khung hình JPEG bằng ffmpeg có sẵn trong Deplao. `path` là đường dẫn tuyệt đối của file trong thư mục dữ liệu của ứng dụng (`ctx.dataDir`) hoặc thư mục media của Deplao (cần scope `media:read` và tài khoản được cấp), nơi khác bị từ chối. `everySec` từ 1 (mặc định 5), `max` từ 1 đến 24 (mặc định 12); video dài thì lấy đều, không bao giờ vượt `max`. Trả `{ frames: [{ path, atSec }], durationSec }`, ảnh nằm ở `<dataDir>/frames/<id>/` và Deplao tự xoá sau 24 giờ.
-- `deplao.ui.pickFolder({ title })` (chỉ trang giao diện của ứng dụng runtime `local`): mở hộp thoại chọn thư mục của hệ điều hành, trả `{ path }` hoặc `null` khi người dùng bấm Huỷ.
+- `zagi.secrets.get(key)`, `set(key, value)`, `delete(key)` (backend, cần quyền `storage`): chỗ cất token đăng nhập. Giá trị được mã hoá trên máy (cùng cơ chế với API key của Deplao), không đọc được bằng `storage.get` / `storage.list` và không hiện trên giao diện. `key` gồm `A-Z a-z 0-9 _ . : -` (tối đa 64 ký tự), giá trị là chuỗi từ 1 byte đến 16 KB; `get` trả `null` nếu chưa có.
+- `zagi.ui.notify({ title, body, level })` (backend): thông báo trong Deplao kèm tên ứng dụng, `level` là `info`, `warning` hoặc `error`. `title` tối đa 80 ký tự, `body` tối đa 300. Mỗi ứng dụng tối đa 1 thông báo mỗi 5 giây, gọi dày hơn thì bị bỏ và trả `{ sent: false }`.
+- `zagi.media.extractFrames({ path, everySec, max })` (backend): tách khung hình JPEG bằng ffmpeg có sẵn trong Deplao. `path` là đường dẫn tuyệt đối của file trong thư mục dữ liệu của ứng dụng (`ctx.dataDir`) hoặc thư mục media của Deplao (cần scope `media:read` và tài khoản được cấp), nơi khác bị từ chối. `everySec` từ 1 (mặc định 5), `max` từ 1 đến 24 (mặc định 12); video dài thì lấy đều, không bao giờ vượt `max`. Trả `{ frames: [{ path, atSec }], durationSec }`, ảnh nằm ở `<dataDir>/frames/<id>/` và Deplao tự xoá sau 24 giờ.
+- `zagi.ui.pickFolder({ title })` (chỉ trang giao diện của ứng dụng runtime `local`): mở hộp thoại chọn thư mục của hệ điều hành, trả `{ path }` hoặc `null` khi người dùng bấm Huỷ.
 
 ```js
-/** @type {import('@deplao/plugin-sdk').PluginBackend} */
+/** @type {import('@zagi/plugin-sdk').PluginBackend} */
 module.exports = {
   commands: {
     async analyse({ videoPath }, { deplao }) {
-      const token = await deplao.secrets.get('accessToken');       // cần quyền storage
-      const { frames, durationSec } = await deplao.media.extractFrames({ path: videoPath, everySec: 5, max: 8 });
-      await deplao.ui.notify({ title: 'Đã tách khung hình', body: `${frames.length} ảnh từ video ${durationSec} giây` });
+      const token = await zagi.secrets.get('accessToken');       // cần quyền storage
+      const { frames, durationSec } = await zagi.media.extractFrames({ path: videoPath, everySec: 5, max: 8 });
+      await zagi.ui.notify({ title: 'Đã tách khung hình', body: `${frames.length} ảnh từ video ${durationSec} giây` });
       return { frames, signedIn: !!token };
     },
   },
 };
 ```
 
-## Triển khai lên Cloudflare (`deplao.cloudflare`)
+## Triển khai lên Cloudflare (`zagi.cloudflare`)
 
 Ứng dụng có quyền `cloudflare:workers` (runtime `local`) tạo được Worker và cơ sở dữ liệu D1 trên tài khoản Cloudflare mà người dùng đã kết nối trong Deplao (Cài đặt → Internet & Cloud). Token Cloudflare không bao giờ đưa cho ứng dụng: Deplao kiểm quyền và gọi Cloudflare thay.
 
@@ -87,31 +87,31 @@ module.exports = {
 - `bundleDir` / thư mục migration là đường dẫn tương đối trong thư mục ứng dụng đã cài; gói theo dạng `bundle.json` + `worker/` + `assets/` (tuỳ chọn). Tổng ≤ 50 MB, ≤ 5000 file asset, mỗi file ≤ 25 MiB.
 - Token thiếu quyền → `CF_PERMISSION` (message nêu quyền cần thêm: Workers Scripts · Edit, D1 · Edit); chưa kết nối → `CF_NOT_CONNECTED`; Cloudflare báo lỗi → `CF_API`.
 - Mỗi lời gọi tốn request trong ngân sách 100 request / 5 phút dùng chung của Deplao. Triển khai có thể mất vài phút: chạy ở nền và ghi tiến độ bằng `storage`, đừng để UI chờ `backend.call`.
-- Tên miền riêng cho Worker: `deplao.cloudflare.zones()` liệt kê tên miền của tài khoản; `workers.domains.attach(name, 'app.tenmien.vn')` gắn tên con (Cloudflare tự tạo bản ghi DNS + chứng chỉ, vài phút sau tên mới trả lời được qua HTTPS); `workers.domains.list(name)`, `workers.domains.detach(name, hostname)`. Chỉ gắn tên con mới: không gắn tên miền gốc, không đè bản ghi DNS đang có hay tên đang gắn cho Worker khác (`CONFLICT`). Trước khi ghi, Deplao hỏi người dùng bằng hộp thoại của Deplao; bấm "Không" → `CF_DECLINED`.
+- Tên miền riêng cho Worker: `zagi.cloudflare.zones()` liệt kê tên miền của tài khoản; `workers.domains.attach(name, 'app.tenmien.vn')` gắn tên con (Cloudflare tự tạo bản ghi DNS + chứng chỉ, vài phút sau tên mới trả lời được qua HTTPS); `workers.domains.list(name)`, `workers.domains.detach(name, hostname)`. Chỉ gắn tên con mới: không gắn tên miền gốc, không đè bản ghi DNS đang có hay tên đang gắn cho Worker khác (`CONFLICT`). Trước khi ghi, Deplao hỏi người dùng bằng hộp thoại của Deplao; bấm "Không" → `CF_DECLINED`.
 
 ```js
 const crypto = require('crypto');
 
 async function getOrCreateSecret(deplao) {        // cần thêm quyền storage
-  let secret = await deplao.storage.get('integrationSecret');
+  let secret = await zagi.storage.get('integrationSecret');
   if (!secret) {
     secret = crypto.randomBytes(32).toString('base64url');
-    await deplao.storage.set('integrationSecret', secret);
+    await zagi.storage.set('integrationSecret', secret);
   }
   return secret;
 }
 
-/** @type {import('@deplao/plugin-sdk').PluginBackend} */
+/** @type {import('@zagi/plugin-sdk').PluginBackend} */
 module.exports = {
   commands: {
     async deploy(_params, { deplao }) {
-      const st = await deplao.cloudflare.status();
+      const st = await zagi.cloudflare.status();
       if (!st.connected) return { error: 'Hãy kết nối Cloudflare trong Deplao trước' };
       if (st.missing.length) return { error: `Token thiếu quyền: ${st.missing.join(', ')}` };
 
-      await deplao.cloudflare.d1.ensure(st.prefix);                                   // vd "fintrack"
-      await deplao.cloudflare.d1.migrate(st.prefix, 'vendor/fintrack/migrations');
-      const res = await deplao.cloudflare.workers.deployBundle({
+      await zagi.cloudflare.d1.ensure(st.prefix);                                   // vd "fintrack"
+      await zagi.cloudflare.d1.migrate(st.prefix, 'vendor/fintrack/migrations');
+      const res = await zagi.cloudflare.workers.deployBundle({
         name: st.prefix,
         bundleDir: 'vendor/fintrack',
         bindings: { d1: { DB: st.prefix }, ai: 'AI', vars: { APP_ENV: 'production' } },

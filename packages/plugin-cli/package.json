@@ -1,8 +1,8 @@
 {
-  "name": "@deplao/plugin-cli",
+  "name": "@zagi/plugin-cli",
   "version": "1.0.0",
   "description": "Tạo, kiểm tra, đóng gói plugin Deplao",
-  "bin": { "deplao-plugin": "bin/deplao-plugin.js" },
+  "bin": { "zagi-plugin": "bin/zagi-plugin.js" },
   "files": ["bin", "lib"],
   "license": "MIT",
   "private": true

@@ -1,5 +1,5 @@
 /**
- * manifest.ts: reads and checks deplao-plugin.json.
+ * manifest.ts: reads and checks zagi-plugin.json.
  *
  * Hand-written checks (not zod) so it can return easy-to-understand Vietnamese error messages, collect several errors in one pass,
  * and apply the cross-rules: permissions ↔ extension points, runtime ↔ backend, node type prefixes...
@@ -11,7 +11,7 @@ import { compareSemver, isValidSemver } from './semver';
 import { tr } from '../../shared/i18n';
 
 export const PLUGIN_API_VERSION = 1;
-export const MANIFEST_FILE = 'deplao-plugin.json';
+export const MANIFEST_FILE = 'zagi-plugin.json';
 const MAX_MANIFEST_BYTES = 256 * 1024;
 
 export type PluginRuntime = 'web' | 'local' | 'remote';
@@ -32,7 +32,7 @@ export const PLUGIN_PERMISSIONS: ReadonlyArray<{ id: PluginPermission; label: st
     { id: 'events:emit', label: tr('Phát sự kiện cho Workflow, webhook và hệ thống khác') },
     { id: 'network', label: tr('Kết nối Internet') },
     { id: 'schedules', label: tr('Chạy định kỳ khi Zagi đang mở') },
-    // deplao.cloudflare (backend only): the Cloudflare token is not given to the app; resource names = the pluginShortName prefix.
+    // zagi.cloudflare (backend only): the Cloudflare token is not given to the app; resource names = the pluginShortName prefix.
     { id: 'cloudflare:workers', label: tr('Triển khai Worker và cơ sở dữ liệu D1 lên tài khoản Cloudflare đã kết nối trong Zagi (chỉ tài nguyên mang tên của ứng dụng này), gắn tên miền con cho Worker đó khi bạn đồng ý') },
     // contributes.aiProviders: the backend answers completions for every Deplao AI feature, so it sees prompts and chat text.
     { id: 'ai:provide', label: tr('Cung cấp trợ lý AI cho Zagi (dùng trong gợi ý trả lời, workflow, ứng dụng khác)') },
@@ -146,7 +146,7 @@ export interface PluginManifest {
     name: string;
     version: string;
     apiVersion: number;
-    minDeplaoVersion?: string;
+    minZagiVersion?: string;
     description?: string;
     author?: string;
     homepage?: string;
@@ -262,7 +262,7 @@ function checkOutputs(c: Collector, where: string, outputs: any): void {
 
 /**
  * Underlying Deplao engine compatibility version for Zagi v4.
- * Plugins declare `minDeplaoVersion` (e.g. "26.11.3"), while Zagi's own app version is "4.0.0".
+ * Plugins declare `minZagiVersion` (e.g. "26.11.3"), while Zagi's own app version is "4.0.0".
  * Comparing against the higher of appVersion and DEPLAO_COMPAT_VERSION ensures all Deplao 26.12.6 plugins install cleanly.
  */
 export const DEPLAO_COMPAT_VERSION = '26.12.6';
@@ -276,22 +276,22 @@ export function effectiveDeplaoVersion(appVersion?: string): string {
 
 /**
  * Checks the manifest. `dir` (if given) is used to check that the entry file exists;
- * `appVersion` is compared with minDeplaoVersion (via effectiveDeplaoVersion).
+ * `appVersion` is compared with minZagiVersion (via effectiveDeplaoVersion).
  */
 export function validateManifest(raw: any, opts: { dir?: string; appVersion?: string } = {}): ManifestResult {
     const c = new Collector();
-    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, errors: [tr('deplao-plugin.json phải là một object JSON')] };
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, errors: [tr('zagi-plugin.json phải là một object JSON')] };
 
     if (!str(raw.id, 100) || !PLUGIN_ID_RE.test(raw.id)) c.add('id', tr('dạng reverse-DNS chữ thường, vd "vn.acme.spa-booking"'));
     else if (RESERVED_SHORT_NAMES.includes(pluginShortName(raw.id))) c.add('id', tr('phần cuối "{{v1}}" trùng tiền tố node có sẵn của Zagi, hãy đổi tên', { v1: pluginShortName(raw.id) }));
     if (!str(raw.name, 80)) c.add('name', tr('bắt buộc, tối đa 80 ký tự'));
     if (!str(raw.version, 50) || !isValidSemver(raw.version)) c.add('version', tr('phải là semver, vd "1.0.0"'));
     if (raw.apiVersion !== PLUGIN_API_VERSION) c.add('apiVersion', tr('phải là {{PLUGIN_API_VERSION}}', { PLUGIN_API_VERSION }));
-    if (raw.minDeplaoVersion !== undefined) {
+    if (raw.minZagiVersion !== undefined) {
         const compatVer = effectiveDeplaoVersion(opts.appVersion);
-        if (!isValidSemver(raw.minDeplaoVersion)) c.add('minDeplaoVersion', tr('phải là semver'));
-        else if (compareSemver(compatVer, raw.minDeplaoVersion) < 0) {
-            c.add('minDeplaoVersion', tr('cần Zagi/Deplao nền {{minDeplaoVersion}} trở lên (máy đang chạy nền {{appVersion}})', { minDeplaoVersion: raw.minDeplaoVersion, appVersion: compatVer }));
+        if (!isValidSemver(raw.minZagiVersion)) c.add('minZagiVersion', tr('phải là semver'));
+        else if (compareSemver(compatVer, raw.minZagiVersion) < 0) {
+            c.add('minZagiVersion', tr('cần Zagi/Deplao nền {{minZagiVersion}} trở lên (máy đang chạy nền {{appVersion}})', { minZagiVersion: raw.minZagiVersion, appVersion: compatVer }));
         }
     }
     if (raw.description !== undefined && (typeof raw.description !== 'string' || raw.description.length > 500)) c.add('description', tr('tối đa 500 ký tự'));
@@ -316,8 +316,8 @@ export function validateManifest(raw: any, opts: { dir?: string; appVersion?: st
         }
     }
     const has = (p: string) => perms.includes(p);
-    // deplao.cloudflare exists only in the backend running on the machine (PluginApiBridge rejects calls from the UI).
-    if (has('cloudflare:workers') && runtime !== 'local') c.add('permissions', tr('quyền "cloudflare:workers" chỉ dùng với runtime local (deplao.cloudflare ở backend)'));
+    // zagi.cloudflare exists only in the backend running on the machine (PluginApiBridge rejects calls from the UI).
+    if (has('cloudflare:workers') && runtime !== 'local') c.add('permissions', tr('quyền "cloudflare:workers" chỉ dùng với runtime local (zagi.cloudflare ở backend)'));
     // Both describe code running on this machine: a web plugin has no backend and a remote one runs elsewhere.
     for (const p of ['ai:provide', 'system:programs']) {
         if (has(p) && runtime !== 'local') c.add('permissions', tr('quyền "{{p}}" chỉ dùng với runtime local (backend chạy trên máy này)', { p }));

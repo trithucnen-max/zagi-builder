@@ -238,8 +238,8 @@ protocol.registerSchemesAsPrivileged([
     },
   },
   {
-    // Plugin UI: each plugin gets its own origin deplao-plugin://<id> (does not bypass CSP).
-    scheme: 'deplao-plugin',
+    // Plugin UI: each plugin gets its own origin zagi-plugin://<id> (does not bypass CSP).
+    scheme: 'zagi-plugin',
     privileges: {
       standard: true,
       secure: true,
@@ -1861,7 +1861,7 @@ registerCallSettingsIpc();
         try { if (mainWindow && !mainWindow.isDestroyed()) mainWindow.webContents.send(channel, payload); } catch {}
       },
     });
-    protocol.handle('deplao-plugin', (request) => handlePluginRequest(request as any, {
+    protocol.handle('zagi-plugin', (request) => handlePluginRequest(request as any, {
       activeRecord: (id: string) => PluginsPlatform.getInstance().activeRecord(id),
       devOrigin: 'http://localhost:27799',
     }));

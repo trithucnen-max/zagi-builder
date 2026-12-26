@@ -2,7 +2,7 @@
  * RemotePluginClient: the "remote" runtime: plugin logic that runs on a third party's server.
  *
  * Deplao → plugin: POST {remote.baseUrl}/rpc   body { id, method, params }
- *   X-Deplao-Plugin: <id>   X-Deplao-Timestamp: <seconds>   X-Deplao-Signature: v1=<HMAC-SHA256(secret, ts + "." + body)>
+ *   X-Deplao-Plugin: <id>   X-Zagi-Timestamp: <seconds>   X-Zagi-Signature: v1=<HMAC-SHA256(secret, ts + "." + body)>
  *   Returns HTTP 200 { result } or { error: { code, message } }.
  * Plugin → Deplao: calls API v1 with an API key created automatically at install (tied to plugin_id, revoked on uninstall).
  *
@@ -54,8 +54,8 @@ export class RemotePluginClient implements PluginRuntimeHandle {
                 'Content-Type': 'application/json',
                 'User-Agent': 'Deplao-Plugin/1',
                 'X-Deplao-Plugin': this.ctx.record.id,
-                'X-Deplao-Timestamp': String(ts),
-                'X-Deplao-Signature': signPayload(secret, ts, body),
+                'X-Zagi-Timestamp': String(ts),
+                'X-Zagi-Signature': signPayload(secret, ts, body),
             },
             body,
             timeoutMs,

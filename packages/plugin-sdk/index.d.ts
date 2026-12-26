@@ -1,7 +1,7 @@
 /**
  * Kiểu cho SDK plugin Deplao.
- *  - UI (iframe): biến toàn cục `deplao` do /__deplao/sdk.js tạo.
- *  - Backend (runtime local): `ctx.deplao` trong activate/nodes/routes/handlers/commands/aiProviders.
+ *  - UI (iframe): biến toàn cục `deplao` do /__zagi/sdk.js tạo.
+ *  - Backend (runtime local): `ctx.zagi` trong activate/nodes/routes/handlers/commands/aiProviders.
  * Hàm API: deplao.<nhóm>.<operationId>(params) — operationId xem ở /docs (vd chat.sendMessage).
  * Tham số phẳng: path params + query (GET/DELETE) hoặc body (POST/PUT/PATCH); có thể truyền
  * { query, body } tường minh.

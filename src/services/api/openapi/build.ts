@@ -155,7 +155,7 @@ export function buildOpenApi(routes: ListedRoute[], opts: BuildOptions): any {
         paths,
         components: {
             securitySchemes: {
-                BearerApiKey: { type: 'http', scheme: 'bearer', bearerFormat: 'dpk_…', description: 'Authorization: Bearer dpk_...' },
+                BearerApiKey: { type: 'http', scheme: 'bearer', bearerFormat: 'zgk_…', description: 'Authorization: Bearer zgk_...' },
                 HeaderApiKey: { type: 'apiKey', in: 'header', name: 'X-Api-Key' },
             },
             schemas: {

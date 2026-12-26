@@ -1,5 +1,5 @@
 {
-  "name": "@deplao/plugin-sdk",
+  "name": "@zagi/plugin-sdk",
   "version": "1.0.0",
   "description": "SDK cho plugin Deplao (UI iframe và backend)",
   "main": "web.js",

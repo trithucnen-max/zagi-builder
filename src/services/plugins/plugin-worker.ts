@@ -9,7 +9,7 @@
  *                                                   | schedule.run | composer.command | ping
  *                                                   | ai.complete | ai.transcribe | ai.status | ai.models
  *   worker → host  { t:'res', id, result } | { t:'res', id, error:{ code, message, status, retryAfterMs } }
- *   worker → host  { t:'call', id, method, params }  deplao.* (API, storage, log, events...)
+ *   worker → host  { t:'call', id, method, params }  zagi.* (API, storage, log, events...)
  *   host → worker  { t:'ret', id, result } | { t:'ret', id, error }
  *   host → worker  { t:'note', method, params }     event | settings.changed
  *   worker → host  { t:'log', level, message }      console.* and deplao.log.*
@@ -79,7 +79,7 @@ function toError(e: any): Error {
     return err;
 }
 
-// ── SDK deplao.* cho backend ────────────────────────────────────────────────
+// ── SDK zagi.* cho backend ────────────────────────────────────────────────
 const eventHandlers = new Map<string, Set<(ev: any) => void>>();
 const settingsHandlers = new Set<(s: any) => void>();
 let currentSettings: Record<string, any> = {};
@@ -106,7 +106,7 @@ async function api(method: string, params?: any): Promise<any> {
     return data;
 }
 
-/** A group with its own functions (media.upload) can still call an operationId: deplao.media.downloadLibraryItem({ uuid }). */
+/** A group with its own functions (media.upload) can still call an operationId: zagi.media.downloadLibraryItem({ uuid }). */
 function apiGroup<T extends Record<string, any>>(own: T): T {
     return new Proxy(own, {
         get(target, fn) {
@@ -174,7 +174,7 @@ const SPECIAL: Record<string, any> = {
         // JPEG stills of a video in the plugin data folder or Deplao's media folder; the host validates the path and the numbers.
         extractFrames: (input: { path: string; everySec?: number; max?: number }) => hostCall('media.extractFrames', input ?? {}),
     }),
-    // Like media, the group keeps working as an operationId namespace: deplao.ui.<operationId>(params).
+    // Like media, the group keeps working as an operationId namespace: zagi.ui.<operationId>(params).
     ui: apiGroup({
         notify: (input: { title: string; body?: string; level?: 'info' | 'warning' | 'error' }) => hostCall('ui.notify', input ?? {}),
     }),
@@ -204,8 +204,8 @@ const SPECIAL: Record<string, any> = {
     },
 };
 
-/** deplao.<group>.<operationId>(params): the group is only for readability, the function name is the API v1 operationId. */
-const deplao: any = new Proxy(SPECIAL, {
+/** zagi.<group>.<operationId>(params): the group is only for readability, the function name is the API v1 operationId. */
+const zagi: any = new Proxy(SPECIAL, {
     get(target, ns: string) {
         if (typeof ns !== 'string') return undefined;
         if (ns in target) return target[ns];
@@ -233,7 +233,7 @@ async function loadBackend(): Promise<any> {
 }
 
 function ctxFor(extra: Record<string, any> = {}) {
-    return { deplao, pluginId: PLUGIN_ID, dataDir: DATA_DIR, dev: IS_DEV, settings: { ...currentSettings }, ...extra };
+    return { zagi, pluginId: PLUGIN_ID, dataDir: DATA_DIR, dev: IS_DEV, settings: { ...currentSettings }, ...extra };
 }
 
 // ── AI providers (contributes.aiProviders) ─────────────────────────────────

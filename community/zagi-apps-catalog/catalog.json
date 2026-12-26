@@ -11,7 +11,7 @@
       "icon": "https://raw.githubusercontent.com/trithucnen-max/local-ai-zagi-app/main/icon.svg",
       "homepage": "https://github.com/trithucnen-max/local-ai-zagi-app",
       "featured": true,
-      "minDeplaoVersion": "26.11.3",
+      "minZagiVersion": "26.11.3",
       "i18n": {
         "en": {
           "name": "Zagi Connect AI",
@@ -33,7 +33,7 @@
       "icon": "https://raw.githubusercontent.com/trithucnen-max/fintrack-zagi-app/main/icon.svg",
       "homepage": "https://github.com/trithucnen-max/fintrack-zagi-app",
       "featured": true,
-      "minDeplaoVersion": "26.11.0",
+      "minZagiVersion": "26.11.0",
       "i18n": {
         "en": {
           "name": "FinTrack",
@@ -54,7 +54,7 @@
       "category": "productivity",
       "homepage": "https://github.com/trithucnen-max/zagi-plugin-starter",
       "featured": false,
-      "minDeplaoVersion": "4.0.0",
+      "minZagiVersion": "4.0.0",
       "i18n": {
         "en": {
           "name": "Zagi Starter Mini-App",

@@ -131,7 +131,7 @@ export class PluginSandbox implements PluginRuntimeHandle {
         const rec = this.ctx.record;
         const fork = this.opts.fork || forkElectron;
         const child = fork(this.opts.workerPath || defaultWorkerPath(), {
-            serviceName: `deplao-plugin:${rec.id}`,
+            serviceName: `zagi-plugin:${rec.id}`,
             execArgv: this.opts.execArgv || ['--max-old-space-size=256'],
             env: pluginEnv({
                 DEPLAO_PLUGIN_ID: rec.id,

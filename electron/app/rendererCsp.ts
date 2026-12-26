@@ -18,7 +18,7 @@ export const RENDERER_CSP = [
   "media-src 'self' local-media: blob: https: http:",
   "connect-src 'self' https: http: wss:",
   "font-src 'self' data: https:",
-  "frame-src 'self' https: deplao-plugin:",
+  "frame-src 'self' https: zagi-plugin:",
 ].join('; ') + ';';
 
 /** The fields of details needed by session.webRequest.onHeadersReceived. */
@@ -42,7 +42,7 @@ export function rendererCspHeaders(
   mainWebContentsId: number | null,
 ): Record<string, string | string[]> | null {
   const url = String(details.url || '');
-  if (/^deplao-plugin:/i.test(url)) return null;
+  if (/^zagi-plugin:/i.test(url)) return null;
   const mainPage = details.resourceType === 'mainFrame'
     && mainWebContentsId != null
     && details.webContentsId === mainWebContentsId;

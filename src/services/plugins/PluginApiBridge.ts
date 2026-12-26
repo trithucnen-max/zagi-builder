@@ -1,11 +1,11 @@
 /**
- * PluginApiBridge: every deplao.* call from a plugin (UI through postMessage → IPC, backend through RPC).
+ * PluginApiBridge: every zagi.* call from a plugin (UI through postMessage → IPC, backend through RPC).
  *
  *  - API function (operationId or "METHOD /path") → ApiRouter.invoke with the principal plugin:<id>:
  *    the same scope / account checks, the same validation, the same IPC handler as external apps and the UI.
  *  - The plugin's own functions (storage, secrets, settings, log, events, http, workflow.trigger, media.upload,
  *    media.extractFrames, ui.notify, dialog.pickFolder, system) check the plugin permission here before touching any data.
- *  - deplao.cloudflare.* (backend only, permission "cloudflare:workers"): checks the manifest permission, the Worker / D1 names by prefix
+ *  - zagi.cloudflare.* (backend only, permission "cloudflare:workers"): checks the manifest permission, the Worker / D1 names by prefix
  *    (pluginShortName) and that the folder is inside the app HERE, and only then calls the cloudflare:workers:* channel through IpcInvoker
  *    with a delegation grant (PluginGrant): the only admin channel a plugin can reach, the Cloudflare token never leaves main.
  */
@@ -34,7 +34,7 @@ export interface OperationInfo {
     keys: string[];
 }
 
-/** Payload of the renderer event `plugins:notify` (deplao.ui.notify). */
+/** Payload of the renderer event `plugins:notify` (zagi.ui.notify). */
 export interface PluginNotifyPayload {
     pluginId: string;
     pluginName: string;
@@ -60,7 +60,7 @@ export interface BridgeDeps {
     /**
      * Admin channels delegated to plugins (cloudflare:workers:*, see PLUGIN_DELEGATED_CHANNEL_PREFIXES): the bridge has already checked
      * the permission + prefix, and `grant` is passed along to the handler. Returns the handler result UNCHANGED ({ success, result } | { success:false,
-     * error, code }) to keep the CF_* error codes. Missing (old test builds) → deplao.cloudflare reports NOT_IMPLEMENTED.
+     * error, code }) to keep the CF_* error codes. Missing (old test builds) → zagi.cloudflare reports NOT_IMPLEMENTED.
      */
     invokeDelegated?: (channel: string, payload: any, principal: Principal, grant: PluginGrant, timeoutMs: number) => Promise<any>;
     uploads: () => UploadStore;
@@ -68,11 +68,11 @@ export interface BridgeDeps {
     requestImpl?: typeof guardedRequest;
     /** Shows a plugin notification in the app (PluginsPlatform sends it to the renderer as `plugins:notify`). */
     notifyUi?: (payload: PluginNotifyPayload) => void;
-    /** Folder dialog behind deplao.ui.pickFolder (default: the Electron dialog on the main window). */
+    /** Folder dialog behind zagi.ui.pickFolder (default: the Electron dialog on the main window). */
     pickFolder?: (title: string) => Promise<string | null>;
     /** Deplao's media folder (default: FileStorageService.getBaseDir()). */
     mediaRoot?: () => string;
-    /** ffmpeg runner and binary for deplao.media.extractFrames (default: the copy bundled with the app). */
+    /** ffmpeg runner and binary for zagi.media.extractFrames (default: the copy bundled with the app). */
     frames?: FrameDeps;
     now?: () => number;
 }
@@ -95,7 +95,7 @@ function looksLikeText(body: Buffer): boolean {
     }
 }
 
-/** Maximum wait time for each deplao.cloudflare function (deploys that upload assets + scripts can take a few minutes). */
+/** Maximum wait time for each zagi.cloudflare function (deploys that upload assets + scripts can take a few minutes). */
 const CLOUDFLARE_TIMEOUTS_MS = {
     status: 60_000,
     get: 60_000,
@@ -110,7 +110,7 @@ const CLOUDFLARE_TIMEOUTS_MS = {
     domainDetach: 60_000,
 };
 
-/** deplao.ui.notify limits: one notification per plugin per `minGapMs`, anything sooner is dropped. */
+/** zagi.ui.notify limits: one notification per plugin per `minGapMs`, anything sooner is dropped. */
 const NOTIFY = { titleMax: 80, bodyMax: 300, minGapMs: 5_000, levels: ['info', 'warning', 'error'] };
 const PICK_TITLE_MAX = 100;
 
@@ -394,11 +394,11 @@ export class PluginApiBridge {
     }
 
     /**
-     * deplao.ui.notify (backend): a notification in the app that the renderer shows with the app name in front. One per plugin per 5 seconds;
+     * zagi.ui.notify (backend): a notification in the app that the renderer shows with the app name in front. One per plugin per 5 seconds;
      * a sooner call is dropped ({ sent: false }) so a looping plugin cannot flood the screen.
      */
     private notify(rec: PluginRecord, p: any, origin: 'ui' | 'backend'): { sent: boolean } {
-        if (origin !== 'backend') throw new ApiError(400, 'VALIDATION_ERROR', tr('deplao.ui.notify chỉ dùng ở backend'));
+        if (origin !== 'backend') throw new ApiError(400, 'VALIDATION_ERROR', tr('zagi.ui.notify chỉ dùng ở backend'));
         const title = typeof p.title === 'string' ? p.title.trim() : '';
         if (!title || title.length > NOTIFY.titleMax) throw new ApiError(400, 'VALIDATION_ERROR', tr('title phải có từ 1 đến {{max}} ký tự', { max: NOTIFY.titleMax }));
         const body = p.body === undefined || p.body === null ? '' : p.body;
@@ -413,11 +413,11 @@ export class PluginApiBridge {
     }
 
     /**
-     * deplao.ui.pickFolder (plugin UI page only, runtime local): the OS folder dialog on the main window. The folder the user picks is the
+     * zagi.ui.pickFolder (plugin UI page only, runtime local): the OS folder dialog on the main window. The folder the user picks is the
      * only input to the plugin; one dialog at a time per plugin.
      */
     private async pickFolder(rec: PluginRecord, p: any, origin: 'ui' | 'backend'): Promise<{ path: string } | null> {
-        if (origin !== 'ui') throw new ApiError(400, 'VALIDATION_ERROR', tr('deplao.ui.pickFolder chỉ dùng trong trang giao diện của ứng dụng'));
+        if (origin !== 'ui') throw new ApiError(400, 'VALIDATION_ERROR', tr('zagi.ui.pickFolder chỉ dùng trong trang giao diện của ứng dụng'));
         if (rec.runtime !== 'local') throw new ApiError(403, 'FORBIDDEN_SCOPE', tr('Chỉ ứng dụng chạy trên máy (runtime local) mới chọn được thư mục'));
         const title = typeof p.title === 'string' ? p.title.trim() : '';
         if (title.length > PICK_TITLE_MAX) throw new ApiError(400, 'VALIDATION_ERROR', tr('title tối đa {{max}} ký tự', { max: PICK_TITLE_MAX }));
@@ -432,12 +432,12 @@ export class PluginApiBridge {
     }
 
     /**
-     * deplao.media.extractFrames (backend): JPEG stills from a video through the bundled ffmpeg. The video must be in the plugin's own data
+     * zagi.media.extractFrames (backend): JPEG stills from a video through the bundled ffmpeg. The video must be in the plugin's own data
      * folder or in Deplao's media folder (checked on the real path); the media folder also needs the media:read scope and an account the
      * plugin was granted. Frames are written under <data folder>/frames/<id>/.
      */
     private async extractFrames(rec: PluginRecord, principal: Principal, p: any, origin: 'ui' | 'backend'): Promise<ExtractedFrames> {
-        if (origin !== 'backend') throw new ApiError(400, 'VALIDATION_ERROR', tr('deplao.media.extractFrames chỉ dùng ở backend'));
+        if (origin !== 'backend') throw new ApiError(400, 'VALIDATION_ERROR', tr('zagi.media.extractFrames chỉ dùng ở backend'));
         const opts = normalizeFrameOptions(p);
         const dataDir = this.deps.manager.storage.dataDir(rec.id);
         const roots: FrameRoot[] = [{ kind: 'plugin', dir: dataDir }];
@@ -463,12 +463,12 @@ export class PluginApiBridge {
     }
 
     /**
-     * deplao.cloudflare.*: checked BEFORE calling IPC: backend only, manifest permission "cloudflare:workers" (PLUGIN_PERMISSION),
+     * zagi.cloudflare.*: checked BEFORE calling IPC: backend only, manifest permission "cloudflare:workers" (PLUGIN_PERMISSION),
      * Worker / D1 name = the prefix or "<prefix>-…" (CF_NAME_FORBIDDEN), bundleDir / dir must be a relative folder inside the
      * app (CF_BUNDLE_INVALID). Then calls the cloudflare:workers:* channel with the delegation grant; the handler in main checks again.
      */
     private async cloudflare(rec: PluginRecord, principal: Principal, method: string, p: any, origin: 'ui' | 'backend'): Promise<any> {
-        if (origin !== 'backend') throw new ApiError(400, 'VALIDATION_ERROR', tr('deplao.cloudflare chỉ dùng ở backend của ứng dụng (UI gọi qua deplao.backend.call)'));
+        if (origin !== 'backend') throw new ApiError(400, 'VALIDATION_ERROR', tr('zagi.cloudflare chỉ dùng ở backend của ứng dụng (UI gọi qua zagi.backend.call)'));
         if (!rec.granted_permissions.includes(WORKERS_PERMISSION)) {
             throw new ApiError(403, 'PLUGIN_PERMISSION', tr('Ứng dụng cần quyền "{{WORKERS_PERMISSION}}" trong manifest', { WORKERS_PERMISSION }), { required: WORKERS_PERMISSION });
         }
@@ -547,7 +547,7 @@ export class PluginApiBridge {
         } catch (err) {
             throw toCloudflareApiError(err);
         }
-        if (!this.deps.invokeDelegated) throw new ApiError(501, 'NOT_IMPLEMENTED', tr('Bản app này chưa hỗ trợ deplao.cloudflare'));
+        if (!this.deps.invokeDelegated) throw new ApiError(501, 'NOT_IMPLEMENTED', tr('Bản app này chưa hỗ trợ zagi.cloudflare'));
         const grant: PluginGrant = Object.freeze({
             pluginId: rec.id,
             pluginName: String(rec.name || rec.id).slice(0, 80),

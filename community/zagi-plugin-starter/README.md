@@ -6,7 +6,7 @@ Bộ khung mẫu chính thức giúp lập trình viên và thành viên cộng 
 
 ```text
 zagi-plugin-starter/
-├── deplao-plugin.json   # Tệp khai báo ứng dụng, quyền và điểm mở rộng
+├── zagi-plugin.json   # Tệp khai báo ứng dụng, quyền và điểm mở rộng
 ├── backend/
 │   └── index.js         # Backend cục bộ (commands, workflow nodes, storage)
 ├── ui/
