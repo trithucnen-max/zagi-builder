@@ -4,6 +4,13 @@
  */
 import type { ZaloCallView } from '../../../shared/zalo/zaloCall';
 
+export interface ScreenCaptureSource {
+    id: string;
+    name: string;
+    kind: 'screen' | 'window';
+    thumbnail: string;
+}
+
 export interface DeplaoCallBridge {
     ready(info: { rootPx: number }): void;
     onView(callback: (view: ZaloCallView) => void): () => void;
@@ -23,6 +30,8 @@ export interface DeplaoCallBridge {
     recordingChunk(data: Uint8Array): void;
     /** No more chunks: main remuxes, saves the file and inserts the local message. */
     recordingStop(info: { durationMs: number }): void;
+    /** List screens & windows available for screen sharing during a video call. */
+    getScreenSources(): Promise<{ success: boolean; sources: ScreenCaptureSource[]; error?: string }>;
     close(): void;
 }
 

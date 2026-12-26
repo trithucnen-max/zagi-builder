@@ -44,5 +44,6 @@ contextBridge.exposeInMainWorld('deplaoCall', {
     recordingStart: (info: { startedAt: number }) => ipcRenderer.send('zaloCall:win:recording', { op: 'start', startedAt: Number(info?.startedAt) || 0 }),
     recordingChunk: (data: Uint8Array) => ipcRenderer.send('zaloCall:win:recording', { op: 'chunk', data }),
     recordingStop: (info: { durationMs: number }) => ipcRenderer.send('zaloCall:win:recording', { op: 'stop', durationMs: Math.max(0, Number(info?.durationMs) || 0) }),
+    getScreenSources: () => ipcRenderer.invoke('zaloCall:win:getScreenSources'),
     close: () => ipcRenderer.send('zaloCall:win:close'),
 });

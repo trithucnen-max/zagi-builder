@@ -22,6 +22,8 @@ const MAX_ENCODE_QUEUE = 2;
 const H264_CODECS = ['avc1.42e01f', 'avc1.42001f', 'avc1.4d401f', 'avc1.640028'];
 /** Long side of the picture we send; the camera is asked for 640×480, a larger picture is scaled down. */
 const MAX_SIDE = 640;
+/** Higher resolution cap while sharing screen so text/slides stay crisp. */
+const MAX_SCREEN_SIDE = 1280;
 const CAMERA: MediaTrackConstraints = { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: VIDEO_FPS } };
 /** A camera that was just released can still be busy for a moment. */
 const CAMERA_RETRY_ERRORS = new Set(['NotReadableError', 'AbortError', 'TrackStartError']);
@@ -56,8 +58,8 @@ export function avcCodecString(data: Uint8Array): string | null {
 }
 
 /** The size we encode a camera picture at: even sides, the long side at most MAX_SIDE, same shape. */
-export function sendSize(width: number, height: number): { width: number; height: number } {
-    const k = Math.min(1, MAX_SIDE / Math.max(width, height, 1));
+export function sendSize(width: number, height: number, maxSide = MAX_SIDE): { width: number; height: number } {
+    const k = Math.min(1, maxSide / Math.max(width, height, 1));
     return { width: Math.max(2, Math.round(width * k) & ~1), height: Math.max(2, Math.round(height * k) & ~1) };
 }
 
@@ -100,6 +102,11 @@ export class CallVideo {
     private receivedFrames = 0;
     private decodeErrors = 0;
     private cameraDeviceId: string = (() => { try { return localStorage.getItem('zagi_call_cam_id') || ''; } catch { return ''; } })();
+    private sharingScreen = false;
+
+    get isSharingScreen(): boolean {
+        return this.sharingScreen;
+    }
 
     constructor(private readonly hooks: CallVideoHooks, private readonly link: CallPortLink) {
         link.on('v', (m) => this.onRemote(m));
@@ -118,8 +125,10 @@ export class CallVideo {
      * it opens wins: the stream is released as soon as it comes.
      */
     setCamera(on: boolean): Promise<void> {
+        if (this.sharingScreen && on) return Promise.resolve();
         this.wantCamera = on && !this.closed;
         if (!this.wantCamera) {
+            this.sharingScreen = false;
             this.stopCamera();
             return Promise.resolve();
         }
@@ -130,6 +139,56 @@ export class CallVideo {
             });
         }
         return this.opening;
+    }
+
+    /** Start sharing a screen/window sourceId, or pass null to stop sharing and restore camera if enabled. */
+    async setScreenSource(sourceId: string | null, onEnded?: () => void): Promise<void> {
+        if (!sourceId || this.closed) {
+            const wasSharing = this.sharingScreen;
+            this.sharingScreen = false;
+            if (wasSharing) {
+                this.stopCamera();
+                if (this.wantCamera && !this.closed) {
+                    await this.setCamera(true);
+                }
+            }
+            return;
+        }
+        this.stopCamera();
+        const stream = await navigator.mediaDevices.getUserMedia({
+            audio: false,
+            video: {
+                mandatory: {
+                    chromeMediaSource: 'desktop',
+                    chromeMediaSourceId: sourceId,
+                    maxWidth: 1280,
+                    maxHeight: 720,
+                    maxFrameRate: 15,
+                },
+            } as any,
+        });
+        if (this.closed) {
+            stream.getTracks().forEach((t) => t.stop());
+            return;
+        }
+        this.sharingScreen = true;
+        this.cameraStream = stream;
+        const gen = ++this.cameraGen;
+        const track = stream.getVideoTracks()[0];
+        if (track) {
+            track.onended = () => {
+                if (gen === this.cameraGen && this.sharingScreen) {
+                    this.sharingScreen = false;
+                    this.stopCamera();
+                    onEnded?.();
+                }
+            };
+        }
+        const s = track?.getSettings?.() ?? {};
+        this.hooks.log(`video: bắt đầu chia sẻ màn hình ${s.width ?? '?'}x${s.height ?? '?'}`);
+        this.forceKey = true;
+        this.hooks.onLocalStream(stream);
+        if (track) this.capture(stream, track, gen);
     }
 
     /** Switch camera device live mid-call. */
@@ -261,7 +320,7 @@ export class CallVideo {
             if (!this.sending || this.encoderFailures >= MAX_ENCODER_FAILURES) return;
             const now = performance.now();
             if (now - this.lastEncAt < 1000 / VIDEO_FPS - 2) return;
-            const { width, height } = sendSize(frame.displayWidth, frame.displayHeight);
+            const { width, height } = sendSize(frame.displayWidth, frame.displayHeight, this.sharingScreen ? MAX_SCREEN_SIDE : MAX_SIDE);
             const encoder = this.encoder;
             if (!encoder || encoder.state !== 'configured' || this.encSize !== `${width}x${height}`) {
                 if (!this.configuring) {

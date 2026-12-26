@@ -1,4 +1,4 @@
-import { app, ipcMain } from 'electron';
+import { app, desktopCapturer, ipcMain } from 'electron';
 import * as fs from 'fs';
 import * as path from 'path';
 import Logger from '../../../src/utils/Logger';
@@ -101,6 +101,29 @@ export function registerZaloCallIpc() {
         if (!isCallWindowSender(event.sender)) return;
         const body = payload && typeof payload === 'object' ? payload : {};
         void service.recordingAction(body).catch((err: any) => Logger.warn(`[zaloCallIpc] recording: ${err?.message}`));
+    });
+    // Screen & window sources for screen sharing during video calls
+    ipcMain.handle('zaloCall:win:getScreenSources', async (event) => {
+        if (!isCallWindowSender(event.sender)) return { success: false, sources: [], error: 'unauthorized' };
+        try {
+            const list = await desktopCapturer.getSources({
+                types: ['screen', 'window'],
+                thumbnailSize: { width: 320, height: 180 },
+                fetchWindowIcons: false,
+            });
+            const sources = list
+                .filter((s) => s.name && !s.name.includes('Cuộc gọi Zalo'))
+                .map((s) => ({
+                    id: s.id,
+                    name: s.name,
+                    kind: s.id.startsWith('screen:') ? 'screen' : 'window',
+                    thumbnail: s.thumbnail.toDataURL(),
+                }));
+            return { success: true, sources };
+        } catch (err: any) {
+            Logger.warn(`[zaloCallIpc] getScreenSources: ${err?.message || err}`);
+            return { success: false, sources: [], error: err?.message || 'Không lấy được danh sách màn hình' };
+        }
     });
     app.on('before-quit', () => service.shutdown());
 

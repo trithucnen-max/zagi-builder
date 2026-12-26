@@ -14,7 +14,7 @@ import { cn } from '@/lib/cn';
 import { applyRootFontPx } from '@/lib/app/uiScale';
 import { Button } from '@/components/ui/button';
 import { MicIcon, MicOffIcon, PhoneIcon, PhoneOffIcon, VideoIcon, VideoOffIcon } from '@/components/common/icons';
-import { callBridge, onCallPort } from '@/lib/calls/callBridge';
+import { callBridge, onCallPort, type ScreenCaptureSource } from '@/lib/calls/callBridge';
 import { AUDIO_SETUP_ERROR, CallAudio, micErrorDetail, micErrorName } from '@/lib/calls/callAudio';
 import { CallPortLink } from '@/lib/calls/callPortLink';
 import { CallTones } from '@/lib/calls/callTones';
@@ -267,6 +267,59 @@ export function CallScreen() {
     const handleSelectCam = async (id: string) => {
         setSelectedCamId(id);
         try { await videoRef.current?.setCameraDevice(id); } catch {}
+    };
+
+    // ── Screen / Window Sharing state ────────────────────────────────────────
+    const [screenSharing, setScreenSharing] = useState(false);
+    const [showScreenPicker, setShowScreenPicker] = useState(false);
+    const [screenSources, setScreenSources] = useState<ScreenCaptureSource[]>([]);
+    const [loadingSources, setLoadingSources] = useState(false);
+    const [screenError, setScreenError] = useState('');
+    const [sourceTab, setSourceTab] = useState<'screen' | 'window'>('screen');
+
+    const openScreenPicker = async () => {
+        if (!bridge) return;
+        setShowDevices(false);
+        setScreenError('');
+        setShowScreenPicker(true);
+        setLoadingSources(true);
+        try {
+            const res = await bridge.getScreenSources();
+            if (res?.success) {
+                setScreenSources(res.sources || []);
+                if (!res.sources?.some(s => s.kind === 'screen') && res.sources?.some(s => s.kind === 'window')) {
+                    setSourceTab('window');
+                }
+            } else {
+                setScreenError(res?.error || tr('Chưa được cấp quyền ghi màn hình (Screen Recording)'));
+            }
+        } catch (err: any) {
+            setScreenError(err?.message || tr('Không thể lấy danh sách màn hình'));
+        } finally {
+            setLoadingSources(false);
+        }
+    };
+
+    const startScreenShare = async (src: ScreenCaptureSource) => {
+        if (!videoRef.current || !bridge) return;
+        setScreenError('');
+        try {
+            await videoRef.current.setScreenSource(src.id, () => {
+                setScreenSharing(false);
+            });
+            setScreenSharing(true);
+            setShowScreenPicker(false);
+            if (!view?.cameraOn) bridge.setCamera(true);
+        } catch (err: any) {
+            setScreenError(err?.message || tr('Không thể chia sẻ màn hình này'));
+        }
+    };
+
+    const stopScreenShare = async () => {
+        setScreenSharing(false);
+        try {
+            await videoRef.current?.setScreenSource(null);
+        } catch {}
     };
 
     // Audio and video engines on one port to the call media process, and the view; then tell main the page is ready
@@ -577,6 +630,12 @@ export function CallScreen() {
                     {cameraErrorText(cameraError)}
                 </Chip>
             )}
+            {screenSharing && live && (
+                <Chip overVideo={overVideo}>
+                    <span>🖥️</span>
+                    <span>{tr('Đang chia sẻ màn hình')}</span>
+                </Chip>
+            )}
             {phase === 'connected' && recording && (
                 <Chip overVideo={overVideo}>
                     <span aria-hidden className="size-2 rounded-full bg-red-500 motion-safe:animate-pulse" />
@@ -607,7 +666,7 @@ export function CallScreen() {
                         showRemote ? 'absolute right-3 top-3 z-10 aspect-[3/4] w-28 rounded-xl shadow-lg ring-1 ring-white/20' : 'absolute inset-0',
                     )}
                 >
-                    <video ref={selfVideoRef} muted playsInline autoPlay aria-label={tr('Camera của bạn')} className="size-full -scale-x-100 object-cover" />
+                    <video ref={selfVideoRef} muted playsInline autoPlay aria-label={screenSharing ? tr('Màn hình đang chia sẻ') : tr('Camera của bạn')} className={cn('size-full', screenSharing ? 'object-contain' : '-scale-x-100 object-cover')} />
                     {!showRemote && <div aria-hidden className="absolute inset-0 bg-black/45" />}
                 </div>
             )}
@@ -724,7 +783,60 @@ export function CallScreen() {
                 </div>
             )}
 
-            <div className={cn('relative flex min-h-24 items-start justify-center', buttonCount > 3 ? 'gap-3' : buttonCount > 2 ? 'gap-5' : 'gap-10')}>
+            {showScreenPicker && live && (
+                <div className="absolute inset-x-3 top-14 bottom-28 z-30 flex flex-col rounded-2xl border border-border bg-card/98 backdrop-blur-md shadow-2xl overflow-hidden text-left text-foreground">
+                    <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-muted/40">
+                        <span className="text-xs font-semibold">🖥️ {tr('Chọn màn hình hoặc cửa sổ để chia sẻ')}</span>
+                        <button type="button" onClick={() => setShowScreenPicker(false)} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">✕</button>
+                    </div>
+                    <div className="flex items-center gap-1.5 px-3 py-2 border-b border-border/60 bg-muted/20">
+                        <button
+                            type="button"
+                            onClick={() => setSourceTab('screen')}
+                            className={cn('px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer',
+                                sourceTab === 'screen' ? 'bg-blue-600 text-white' : 'text-muted-foreground hover:text-foreground hover:bg-muted')}
+                        >
+                            {tr('Màn hình')} ({screenSources.filter(s => s.kind === 'screen').length})
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => setSourceTab('window')}
+                            className={cn('px-3 py-1 rounded-lg text-xs font-semibold transition-colors cursor-pointer',
+                                sourceTab === 'window' ? 'bg-blue-600 text-white' : 'text-muted-foreground hover:text-foreground hover:bg-muted')}
+                        >
+                            {tr('Cửa sổ ứng dụng')} ({screenSources.filter(s => s.kind === 'window').length})
+                        </button>
+                    </div>
+                    <div className="flex-1 overflow-y-auto p-3">
+                        {screenError && (
+                            <div className="mb-2.5 px-3 py-2 rounded-lg bg-red-500/10 border border-red-500/30 text-xs text-red-500">
+                                {screenError}
+                            </div>
+                        )}
+                        {loadingSources ? (
+                            <div className="py-10 text-center text-xs text-muted-foreground">{tr('Đang tải danh sách màn hình...')}</div>
+                        ) : (
+                            <div className="grid grid-cols-2 gap-2.5">
+                                {screenSources.filter(s => s.kind === sourceTab).map(src => (
+                                    <button
+                                        key={src.id}
+                                        type="button"
+                                        onClick={() => { void startScreenShare(src); }}
+                                        className="flex flex-col rounded-xl border border-border bg-muted/20 hover:border-blue-500 hover:bg-blue-500/5 overflow-hidden text-left transition-all cursor-pointer group"
+                                    >
+                                        <img src={src.thumbnail} alt={src.name} className="w-full aspect-video object-cover bg-black" />
+                                        <span className="px-2 py-1.5 text-[11px] font-medium text-foreground truncate w-full group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                                            {src.name}
+                                        </span>
+                                    </button>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
+
+            <div className={cn('relative flex min-h-24 items-start justify-center', buttonCount > 3 ? 'gap-2.5' : buttonCount > 2 ? 'gap-4' : 'gap-8')}>
                 {phase === 'incoming' && view && (
                     <>
                         <RoundButton compact={compactButtons} label={tr('Từ chối')} tone="danger" disabled={Boolean(busyAction)} onClick={act('decline', () => bridge.decline())}>
@@ -759,16 +871,35 @@ export function CallScreen() {
                             {view.muted ? <MicOffIcon className="size-6" /> : <MicIcon className="size-6" />}
                         </RoundButton>
                         {isVideo && (
-                            <RoundButton
-                                compact={compactButtons}
-                                label={view.cameraOn ? tr('Tắt camera') : tr('Bật camera')}
-                                tone={view.cameraOn ? 'neutral' : 'on'}
-                                pressed={!view.cameraOn}
-                                overVideo={overVideo}
-                                onClick={toggleCamera}
-                            >
-                                {view.cameraOn ? <VideoIcon className="size-6" /> : <VideoOffIcon className="size-6" />}
-                            </RoundButton>
+                            <>
+                                <RoundButton
+                                    compact
+                                    label={view.cameraOn ? tr('Tắt camera') : tr('Bật camera')}
+                                    tone={view.cameraOn ? 'neutral' : 'on'}
+                                    pressed={!view.cameraOn}
+                                    overVideo={overVideo}
+                                    onClick={() => {
+                                        if (screenSharing) { void stopScreenShare(); }
+                                        toggleCamera();
+                                    }}
+                                >
+                                    {view.cameraOn ? <VideoIcon className="size-6" /> : <VideoOffIcon className="size-6" />}
+                                </RoundButton>
+                                <RoundButton
+                                    compact
+                                    label={screenSharing ? tr('Dừng chia sẻ') : tr('Chia sẻ MH')}
+                                    tone={screenSharing ? 'on' : 'neutral'}
+                                    pressed={screenSharing}
+                                    overVideo={overVideo}
+                                    onClick={() => { void (screenSharing ? stopScreenShare() : openScreenPicker()); }}
+                                >
+                                    <svg className="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <rect x="2" y="3" width="20" height="14" rx="2" />
+                                        <line x1="8" y1="21" x2="16" y2="21" />
+                                        <line x1="12" y1="17" x2="12" y2="21" />
+                                    </svg>
+                                </RoundButton>
+                            </>
                         )}
                         {showRecordButton && (
                             <RoundButton
