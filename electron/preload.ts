@@ -533,6 +533,19 @@ contextBridge.exposeInMainWorld('electronAPI', {
     resetSalutationMap: () => ipcRenderer.invoke('crm:resetSalutationMap'),
     updateContactCrmFields: (params: any) => ipcRenderer.invoke('crm:updateContactCrmFields', params),
     bulkSetContactSalutation: (params: any) => ipcRenderer.invoke('crm:bulkSetContactSalutation', params),
+    // ─── Phone Scan ───────────────────────────────────────────────────
+    getPhoneScanBatches: (params?: any) => ipcRenderer.invoke('crm:getPhoneScanBatches', params),
+    getPhoneScanOverallStats: (params?: any) => ipcRenderer.invoke('crm:getPhoneScanOverallStats', params),
+    getPhoneScanItems: (params: any) => ipcRenderer.invoke('crm:getPhoneScanItems', params),
+    createPhoneScanBatch: (params: any) => ipcRenderer.invoke('crm:createPhoneScanBatch', params),
+    deletePhoneScanBatch: (params: any) => ipcRenderer.invoke('crm:deletePhoneScanBatch', params),
+    updatePhoneScanBatchStatus: (params: any) => ipcRenderer.invoke('crm:updatePhoneScanBatchStatus', params),
+    startPhoneScanImmediate: () => ipcRenderer.invoke('crm:startPhoneScanImmediate'),
+    getPhoneScanLimitStatus: () => ipcRenderer.invoke('crm:getPhoneScanLimitStatus'),
+    clearPhoneScanAccountCooldown: (params: any) => ipcRenderer.invoke('crm:clearPhoneScanAccountCooldown', params),
+    updatePhoneScanBatchPriority: (params: any) => ipcRenderer.invoke('crm:updatePhoneScanBatchPriority', params),
+    reorderPhoneScanBatches: (params: any) => ipcRenderer.invoke('crm:reorderPhoneScanBatches', params),
+    createDraftCampaignFromPhoneScan: (params: any) => ipcRenderer.invoke('crm:createDraftCampaignFromPhoneScan', params),
   },
 
   // ─── Analytics / Reporting ──────────────────────────────────────────
@@ -1404,6 +1417,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
       'db:localQuickMessageChanged',
       'crm:campaignChanged',
       'crm:noteChanged',
+      'crm:phoneScanUpdate',
       'db:pinnedConversationChanged',
       'db:starredMessageChanged',
       'db:contactFlagsChanged',

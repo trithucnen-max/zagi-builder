@@ -13,6 +13,7 @@ import { deleteNoteImageFiles, prepareNoteAttachments, saveNoteImage } from '../
 import { tr } from '../../../src/shared/i18n';
 import { employeeReplyReport, type ReportDb } from '../../../src/services/employee/employeeReplyReport';
 import { shipOrdersReport } from '../../../src/services/integrations/nhanhship/shipOrdersReport';
+import { registerPhoneScanIpc } from './phoneScanIpc';
 
 function isEmployeeMode(): boolean {
     try {
@@ -423,5 +424,7 @@ export function registerCRMIpc(): void {
         try { return { success: true, ...shipOrdersReport(reportDb, { accountIds: reportAccounts(zaloId, zaloIds), sinceTs, untilTs }) }; }
         catch (e: any) { return { success: false, error: e.message }; }
     });
+
+    registerPhoneScanIpc();
 }
 

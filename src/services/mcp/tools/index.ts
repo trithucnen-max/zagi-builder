@@ -19,12 +19,13 @@ import type { McpTool } from './defineTool';
 import { erpTools } from './erp';
 import { McpToolRegistry, type McpToolRegistryOptions } from './registry';
 import { reportTools } from './reports';
+import { phoneScanTools } from './phoneScan';
 import { shopTools } from './shop';
 import { workflowTools } from './workflow';
 import { workflowCreateTools } from './workflowCreate';
 
 export const MCP_TOOLS: McpTool[] = [
-    listAccountsTool, ...chatTools, ...chatWriteTools, ...contactTools, ...campaignTools, ...shopTools, ...erpTools, ...workflowTools,
+    listAccountsTool, ...chatTools, ...chatWriteTools, ...contactTools, ...campaignTools, ...phoneScanTools, ...shopTools, ...erpTools, ...workflowTools,
     ...workflowCreateTools, ...reportTools,
 ];
 
@@ -49,5 +50,6 @@ export { makeWorkflowTools, workflowTools } from './workflow';
 export type { WorkflowToolOptions } from './workflow';
 export { workflowCreateTools } from './workflowCreate';
 export { campaignTools } from './campaigns';
+export { makePhoneScanTools, phoneScanTools } from './phoneScan';
 export { APPROVAL_WAIT_CAP_MS } from './support';
 export { McpToolError, McpApiError, explainError, textResult, errorResult } from './errors';

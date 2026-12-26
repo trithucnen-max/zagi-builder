@@ -1926,6 +1926,13 @@ registerCallSettingsIpc();
   }, 30_000).unref();
   // Resume any active CRM campaigns after restart
   setTimeout(() => CRMQueueService.getInstance().resumeActiveCampaigns(), 3000);
+  // Start background Phone Scan scheduler
+  setTimeout(() => {
+    try {
+      const PhoneScanService = require('../src/services/crm/phoneScan/PhoneScanService').default;
+      PhoneScanService.getInstance().start();
+    } catch (err: any) { console.error('[main] PhoneScan scheduler init error:', err.message); }
+  }, 3200);
   // Initialize ERP Calendar reminders scheduler
   setTimeout(() => {
     try {
@@ -2078,6 +2085,10 @@ app.on('before-quit', (event) => {
       }
       crmTimers.timers.clear();
     }
+    try {
+      const PhoneScanService = require('../src/services/crm/phoneScan/PhoneScanService').default;
+      PhoneScanService.getInstance().stop();
+    } catch {}
   } catch {}
 
   try {

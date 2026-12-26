@@ -835,6 +835,18 @@ declare global {
         resetSalutationMap: () => Promise<{ success: boolean; map?: Record<string, string>; error?: string }>;
         updateContactCrmFields: (params: { zaloId: string; contactId: string; fields: any }) => Promise<{ success: boolean; error?: string }>;
         bulkSetContactSalutation: (params: { zaloId: string; contactIds: string[]; salutation: string; customSelfRef?: string }) => Promise<{ success: boolean; updated?: number; error?: string }>;
+        getPhoneScanBatches: (params?: { accountIds?: string[] }) => Promise<{ success: boolean; batches: any[]; error?: string }>;
+        getPhoneScanOverallStats: (params?: { startDate?: number; endDate?: number; accountIds?: string[] }) => Promise<{ success: boolean; stats?: any; error?: string }>;
+        getPhoneScanItems: (params: { batchId: number; limit?: number; offset?: number; status?: string; scannedByAccountId?: string; search?: string }) => Promise<{ success: boolean; items: any[]; total: number; error?: string }>;
+        createPhoneScanBatch: (params: any) => Promise<{ success: boolean; batchId?: number; totalInserted?: number; duplicateCount?: number; skippedCrmCount?: number; status?: string; queuePosition?: number; error?: string }>;
+        deletePhoneScanBatch: (params: { batchId: number }) => Promise<{ success: boolean; error?: string }>;
+        updatePhoneScanBatchStatus: (params: { batchId: number; status: 'active' | 'queued' | 'paused'; pauseReason?: string }) => Promise<{ success: boolean; error?: string }>;
+        startPhoneScanImmediate: () => Promise<{ success: boolean; error?: string }>;
+        getPhoneScanLimitStatus: () => Promise<{ success: boolean; accounts: any[]; error?: string }>;
+        clearPhoneScanAccountCooldown: (params: { accountId: string }) => Promise<{ success: boolean; error?: string }>;
+        updatePhoneScanBatchPriority: (params: { batchId: number; priority: number }) => Promise<{ success: boolean; error?: string }>;
+        reorderPhoneScanBatches: (params: { orderedBatchIds: number[] }) => Promise<{ success: boolean; error?: string }>;
+        createDraftCampaignFromPhoneScan: (params: { batchId: number; ownerAccountId: string; campaignName?: string; templateMessage?: string; delaySeconds?: number }) => Promise<{ success: boolean; campaignId?: number; contactsAdded?: number; name?: string; error?: string }>;
       };
       analytics: {
         dashboardOverview: (params: { zaloId: string; sinceTs?: number; untilTs?: number; threadType?: number }) => Promise<{

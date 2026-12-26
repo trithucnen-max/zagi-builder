@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zagi Starter Mini-App</title>
+  <script src="/__deplao/sdk.js"></script>
+  <style>
+    html { font-size: var(--dp-font-size, 15px); }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--dp-bg, #ffffff);
+      color: var(--dp-fg, #111827);
+    }
+    .card {
+      max-width: 680px;
+      background: var(--dp-card, #f9fafb);
+      border: 1px solid var(--dp-border, #e5e7eb);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    h1 { margin: 0 0 8px; font-size: 1.25rem; }
+    p { margin: 0 0 16px; opacity: 0.8; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid var(--dp-border, #e5e7eb);
+      background: var(--dp-bg, #ffffff);
+    }
+    .stat-label { font-size: 0.78rem; opacity: 0.7; }
+    .stat-value { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    button {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="shopTitle">Zagi Starter Mini-App</h1>
+    <p>Trang độc lập chạy ngay trong Zagi 4, tự đồng bộ giao diện Sáng/Tối và kết nối backend cục bộ.</p>
+    <div class="grid">
+      <div class="stat">
+        <div class="stat-label">Tổng ghi chú nhanh</div>
+        <div class="stat-value" id="totalNotes">0</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Kích hoạt gần nhất</div>
+        <div class="stat-value" id="lastActive">—</div>
+      </div>
+    </div>
+    <button id="refreshBtn">Làm mới dữ liệu</button>
+  </div>
+
+  <script>
+    async function loadSummary() {
+      const data = await window.deplao.backend.call('getSummary', {});
+      document.getElementById('shopTitle').textContent = data.shopName || 'Zagi Starter Mini-App';
+      document.getElementById('totalNotes').textContent = String(data.totalNotes ?? 0);
+      document.getElementById('lastActive').textContent = data.lastActivatedAt
+        ? new Date(data.lastActivatedAt).toLocaleTimeString('vi-VN')
+        : '—';
+    }
+
+    document.getElementById('refreshBtn').addEventListener('click', loadSummary);
+    window.deplao.ready().then(loadSummary);
+  </script>
+</body>
+</html>

@@ -770,6 +770,48 @@ class WorkflowEngineService {
     this.triggerWorkflows('trigger.labelAssigned', data);
   }
 
+  /**
+   * Trigger a configured workflow when PhoneScanService resolves a contact.
+   * Supports workflows with trigger.manual or trigger.api nodes.
+   */
+  public triggerPhoneScanEvent(data: {
+    workflowId: string;
+    accountId: string;
+    channel: string;
+    batchId: number;
+    batchName: string;
+    phone: string;
+    contactUid: string;
+    contactName: string;
+  }): void {
+    const wf = this.workflows.get(String(data.workflowId));
+    if (!wf || !wf.enabled) return;
+    const payload = {
+      zaloId: data.accountId,
+      accountId: data.accountId,
+      channel: data.channel,
+      threadId: data.contactUid,
+      threadType: 0,
+      senderId: data.contactUid,
+      senderName: data.contactName,
+      phone: data.phone,
+      batchId: data.batchId,
+      batchName: data.batchName,
+      content: data.phone,
+      payload: {
+        phone: data.phone,
+        contactUid: data.contactUid,
+        contactName: data.contactName,
+        batchId: data.batchId,
+        batchName: data.batchName,
+      },
+    };
+    const triggerNode = wf.nodes.find((n) => n.type === 'trigger.manual' || n.type === 'trigger.api');
+    if (triggerNode) {
+      this.triggerWorkflows(triggerNode.type, payload, wf.id);
+    }
+  }
+
   // ─── Cron ─────────────────────────────────────────────────────────────────
 
   private registerCronJobs(): void {

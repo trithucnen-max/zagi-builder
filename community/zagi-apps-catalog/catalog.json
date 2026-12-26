@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "apps": [
+    {
+      "id": "io.github.trithucnen-max.starter",
+      "name": "Zagi Starter Mini-App",
+      "repo": "trithucnen-max/zagi-plugin-starter",
+      "summary": "Ứng dụng mẫu chuẩn Zagi 4 gồm trang riêng, panel cạnh khung chat và node Workflow.",
+      "author": "Zagi Community",
+      "category": "productivity",
+      "homepage": "https://github.com/trithucnen-max/zagi-plugin-starter",
+      "featured": true,
+      "minDeplaoVersion": "4.0.0",
+      "i18n": {
+        "en": {
+          "name": "Zagi Starter Mini-App",
+          "summary": "Official Zagi 4 plugin starter with standalone page, chat side-panel, and workflow node."
+        }
+      }
+    }
+  ]
+}

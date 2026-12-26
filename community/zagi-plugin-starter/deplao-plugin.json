@@ -1,0 +1,88 @@
+{
+  "id": "io.github.trithucnen-max.starter",
+  "name": "Zagi Starter Mini-App",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "minDeplaoVersion": "4.0.0",
+  "description": "Bộ khung mẫu chuẩn giúp cộng đồng tạo nhanh ứng dụng (Plugin) chạy ngay trong Zagi 4.",
+  "author": "Zagi Community",
+  "homepage": "https://github.com/trithucnen-max/zagi-plugin-starter",
+  "runtime": "local",
+  "permissions": [
+    "storage",
+    "ui:pages",
+    "ui:chat-panel",
+    "workflow:nodes",
+    "chat:read"
+  ],
+  "accounts": "all",
+  "ui": {
+    "entry": "ui/page.html"
+  },
+  "backend": {
+    "entry": "backend/index.js"
+  },
+  "contributes": {
+    "pages": [
+      {
+        "id": "dashboard",
+        "title": "Starter App",
+        "path": "ui/page.html"
+      }
+    ],
+    "chatPanels": [
+      {
+        "id": "customer-card",
+        "title": "Ghi chú nhanh",
+        "path": "ui/chat-panel.html",
+        "width": 320
+      }
+    ],
+    "workflowNodes": [
+      {
+        "type": "starter.formatGreeting",
+        "label": "Starter: Tạo lời chào",
+        "group": "Starter App",
+        "description": "Tạo lời chào cá nhân hoá theo tên khách hàng",
+        "configSchema": {
+          "type": "object",
+          "properties": {
+            "customerName": {
+              "type": "string",
+              "title": "Tên khách hàng",
+              "default": "{{ $trigger.senderName }}",
+              "x-template": true
+            },
+            "prefix": {
+              "type": "string",
+              "title": "Lời mở đầu",
+              "default": "Xin chào"
+            }
+          },
+          "required": ["customerName"]
+        },
+        "outputs": [
+          { "name": "greeting", "label": "Câu chào đã tạo" }
+        ]
+      }
+    ],
+    "settings": {
+      "schema": {
+        "type": "object",
+        "properties": {
+          "shopName": {
+            "type": "string",
+            "title": "Tên cửa hàng / thương hiệu",
+            "default": "Zagi Shop"
+          },
+          "licenseKey": {
+            "type": "string",
+            "title": "Mã bản quyền (nếu bán thương mại)",
+            "description": "Lưu mã hoá an toàn, không hiển thị lại trên giao diện",
+            "x-secret": true
+          }
+        }
+      }
+    }
+  }
+}

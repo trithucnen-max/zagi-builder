@@ -25,7 +25,7 @@ export interface PluginCatalog {
     apps: PluginCatalogEntry[];
 }
 
-export const DEFAULT_CATALOG_URL = 'https://raw.githubusercontent.com/babyvibe/deplao-apps/main/catalog.json';
+export const DEFAULT_CATALOG_URL = 'https://raw.githubusercontent.com/trithucnen-max/zagi-apps/main/catalog.json';
 export const LOCAL_AI_PLUGIN_ID = 'io.github.babyvibe.aitrenmay';
 
 /** Used when the remote list cannot be read, and merged under it (remote wins by id). Display strings are wrapped in tr() where drawn. */
@@ -33,26 +33,26 @@ export const BUNDLED_CATALOG: PluginCatalogEntry[] = [
     {
         id: LOCAL_AI_PLUGIN_ID,
         name: 'Trợ lý AI trên máy',
-        repo: 'babyvibe/local-ai-deplao-app',
-        summary: 'Dùng ChatGPT, Claude Code hoặc Google Antigravity bạn đã có làm trợ lý AI cho Deplao, không cần API key.',
-        author: 'babyvibe',
+        repo: 'trithucnen-max/local-ai-zagi-app',
+        summary: 'Dùng ChatGPT, Claude Code hoặc Google Antigravity bạn đã có làm trợ lý AI cho Zagi, không cần API key.',
+        author: 'Zagi Community',
         category: 'ai',
         featured: true,
         i18n: {
-            en: { name: 'On-device AI assistant', summary: "Use the ChatGPT, Claude Code or Google Antigravity you already have as Deplao's AI assistant, no API key needed." },
-            'zh-CN': { name: '本机 AI 助手', summary: '把你已有的 ChatGPT、Claude Code 或 Google Antigravity 用作 Deplao 的 AI 助手，无需 API 密钥。' },
+            en: { name: 'On-device AI assistant', summary: "Use the ChatGPT, Claude Code or Google Antigravity you already have as Zagi's AI assistant, no API key needed." },
+            'zh-CN': { name: '本机 AI 助手', summary: '把你已有的 ChatGPT、Claude Code 或 Google Antigravity 用作 Zagi 的 AI 助手，无需 API 密钥。' },
         },
     },
     {
-        id: 'io.github.babyvibe.fintrack',
+        id: 'io.github.trithucnen-max.fintrack',
         name: 'FinTrack',
-        repo: 'babyvibe/fintrack-deplao-app',
-        summary: 'Theo dõi thu chi và đối soát giao dịch ngay trong Deplao.',
-        author: 'babyvibe',
+        repo: 'trithucnen-max/fintrack-zagi-app',
+        summary: 'Theo dõi thu chi và đối soát giao dịch ngay trong Zagi.',
+        author: 'Zagi Community',
         category: 'finance',
         i18n: {
-            en: { name: 'FinTrack', summary: 'Track income and expenses and reconcile transactions right inside Deplao.' },
-            'zh-CN': { name: 'FinTrack', summary: '在 Deplao 中直接记录收支并核对交易。' },
+            en: { name: 'FinTrack', summary: 'Track income and expenses and reconcile transactions right inside Zagi.' },
+            'zh-CN': { name: 'FinTrack', summary: '在 Zagi 中直接记录收支并核对交易。' },
         },
     },
 ];

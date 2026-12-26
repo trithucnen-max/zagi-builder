@@ -24,6 +24,7 @@ import SendHistoryLog from './queue/SendHistoryLog';
 import GroupMembersTab from './groups/GroupMembersTab';
 import CRMSearchTab from './search/CRMSearchTab';
 import CRMRequestsTab from './search/CRMRequestsTab';
+import PhoneScanPanel from './scan/PhoneScanPanel';
 import AddToContactsModal from './contacts/AddToContactsModal';
 import AccountSelectorDropdown from '@/components/common/accounts/AccountSelectorDropdown';
 import { getCapability, resolveAccountChannel, type Channel } from '../../../configs/channels/channelConfig';
@@ -887,9 +888,10 @@ export default function CRMPage() {
       {/* Top bar */}
       <div className="flex items-center gap-3 px-5 py-3 border-b border-border flex-shrink-0 bg-card">
         <div className="flex bg-muted rounded-lg p-0.5">
-          {(['search', 'contacts', 'groups', 'requests', 'campaigns', 'history'] as const).filter(t => {
+          {(['search', 'contacts', 'groups', 'requests', 'phone_scan', 'campaigns', 'history'] as const).filter(t => {
             if (t === 'search') return channelCap.supportsCRMSearch;
             if (t === 'requests') return channelCap.supportsFriendRequest;
+            if (t === 'phone_scan') return (activeAccount?.channel || CHANNEL.ZALO) === CHANNEL.ZALO;
             if (t === 'campaigns') return channelCap.supportsCampaigns;
             if (t === 'history') return channelCap.supportsCRMHistory;
             if (t === 'groups') return channelCap.supportsCRMGroups;
@@ -921,6 +923,7 @@ export default function CRMPage() {
                     )}
                   </span>
                 )
+                : t === 'phone_scan' ? <>{trx('<0/> Quét SĐT', { 0: <SearchIcon className="w-4 h-4 mr-2" /> })}</>
                 : t === 'campaigns' ? <>{trx('<0/> Chiến dịch{{v1}}', { 0: <CampaignIcon className="w-4 h-4 mr-2" />, v1: store.campaigns.length ? ` (${store.campaigns.length})` : '' })}</>
                 : t === 'history' ? <>{trx('<0/> Lịch sử', { 0: <ClipboardListIcon className="w-4 h-4 mr-2" /> })}</>
                 : t}
@@ -1073,6 +1076,13 @@ export default function CRMPage() {
           {store.tab === 'requests' && (
             <div className="flex-1 overflow-hidden">
               <CRMRequestsTab />
+            </div>
+          )}
+
+          {/* ── Phone Scan tab ── */}
+          {store.tab === 'phone_scan' && (
+            <div className="flex-1 overflow-hidden">
+              <PhoneScanPanel localLabels={localLabels} onCampaignCreated={() => { if (activeAccountId) store.setTab('campaigns'); }} />
             </div>
           )}
 

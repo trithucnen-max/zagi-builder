@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ghi chú nhanh</title>
+  <script src="/__deplao/sdk.js"></script>
+  <style>
+    html { font-size: var(--dp-font-size, 14px); }
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--dp-bg, #ffffff);
+      color: var(--dp-fg, #111827);
+    }
+    .meta { font-size: 0.8rem; opacity: 0.75; margin-bottom: 10px; }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 110px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid var(--dp-border, #d1d5db);
+      background: var(--dp-card, #f9fafb);
+      color: inherit;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    button {
+      margin-top: 10px;
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .status { margin-top: 8px; font-size: 0.8rem; color: #10b981; min-height: 18px; }
+  </style>
+</head>
+<body>
+  <div class="meta" id="ctxInfo">Chưa mở hội thoại nào</div>
+  <textarea id="noteBox" placeholder="Nhập ghi chú nhanh cho khách hàng này..."></textarea>
+  <button id="saveBtn" disabled>Lưu ghi chú</button>
+  <div class="status" id="statusText"></div>
+
+  <script>
+    let currentThreadId = null;
+    const ctxInfo = document.getElementById('ctxInfo');
+    const noteBox = document.getElementById('noteBox');
+    const saveBtn = document.getElementById('saveBtn');
+    const statusText = document.getElementById('statusText');
+
+    async function syncContext(ctx) {
+      currentThreadId = ctx && ctx.threadId ? String(ctx.threadId) : null;
+      statusText.textContent = '';
+      if (!currentThreadId) {
+        ctxInfo.textContent = 'Chưa mở hội thoại nào';
+        noteBox.value = '';
+        saveBtn.disabled = true;
+        return;
+      }
+      ctxInfo.textContent = `Khách: ${ctx.threadName || currentThreadId}`;
+      saveBtn.disabled = false;
+      const res = await window.deplao.backend.call('getNote', { threadId: currentThreadId });
+      noteBox.value = res.note || '';
+    }
+
+    saveBtn.addEventListener('click', async () => {
+      if (!currentThreadId) return;
+      saveBtn.disabled = true;
+      try {
+        await window.deplao.backend.call('saveNote', { threadId: currentThreadId, note: noteBox.value });
+        statusText.textContent = 'Đã lưu thành công!';
+      } finally {
+        saveBtn.disabled = false;
+      }
+    });
+
+    window.deplao.ready().then(async () => {
+      if (window.deplao.ui && typeof window.deplao.ui.context === 'function') {
+        await syncContext(await window.deplao.ui.context());
+      }
+      if (window.deplao.ui && typeof window.deplao.ui.onContext === 'function') {
+        window.deplao.ui.onContext(syncContext);
+      }
+    });
+  </script>
+</body>
+</html>

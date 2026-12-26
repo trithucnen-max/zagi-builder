@@ -136,11 +136,11 @@ export class PluginStore {
         };
     }
 
-    private userAgent(): string { return `Deplao/${this.deps.appVersion()}`; }
+    private userAgent(): string { return `Zagi/${this.deps.appVersion()}`; }
 
     // ─── Catalog ─────────────────────────────────────────────────────────
 
-    private catalogUrl(): string { return process.env.DEPLAO_PLUGIN_CATALOG_URL || DEFAULT_CATALOG_URL; }
+    private catalogUrl(): string { return process.env.ZAGI_PLUGIN_CATALOG_URL || process.env.DEPLAO_PLUGIN_CATALOG_URL || DEFAULT_CATALOG_URL; }
 
     private async catalog(refresh: boolean): Promise<{ entries: PluginCatalogEntry[]; error?: string }> {
         const c = this.catalogCache;

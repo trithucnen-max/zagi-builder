@@ -740,6 +740,28 @@ export default class ZaloService {
         }
     }
 
+    /**
+     * Bulk lookup Zalo users by phone numbers (up to 5-10 numbers per call).
+     * Falls back to sequential findUser calls if the underlying zca-js build lacks getMultiUsersByPhones.
+     */
+    public async getMultiUsersByPhones(phoneNumbers: string[]): Promise<Record<string, any>> {
+        if (!this.api) {
+            throw new Error("API not initialized. Please ensure you've called initialize() first.");
+        }
+
+        if (typeof (this.api as any).getMultiUsersByPhones === 'function') {
+            return await (this.api as any).getMultiUsersByPhones(phoneNumbers);
+        }
+
+        // Graceful fallback when zca-js does not expose getMultiUsersByPhones
+        const results: Record<string, any> = {};
+        for (const phone of phoneNumbers) {
+            const res = await this.api.findUser(phone);
+            results[phone] = res;
+        }
+        return results;
+    }
+
 
     /**
      * Get the list of all friends of the current user
