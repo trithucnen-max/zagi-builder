@@ -107,7 +107,68 @@ export class PhoneScanRepository {
       );
     `);
 
+    this.migrateLegacySchema();
     this.schemaReady = true;
+  }
+
+  /**
+   * Auto-upgrade legacy Zagi v3 phone_scan tables (which lacked `channel` and used `zalo_uid/name/avatar`).
+   */
+  private migrateLegacySchema(): void {
+    const batchCols = new Set(
+      this.db.query<{ name: string }>('PRAGMA table_info(phone_scan_batches)').map((r) => r.name),
+    );
+    const batchAdditions: Array<[string, string]> = [
+      ['channel', "TEXT NOT NULL DEFAULT 'zalo'"],
+      ['pause_reason', 'TEXT'],
+      ['paused_until', 'INTEGER'],
+      ['queued_at', 'INTEGER'],
+      ['scheduled_time', "TEXT NOT NULL DEFAULT ''"],
+      ['skip_crm_existing', 'INTEGER NOT NULL DEFAULT 0'],
+      ['auto_workflow_id', 'TEXT'],
+      ['update_zalo_alias', 'INTEGER NOT NULL DEFAULT 0'],
+      ['completed_at', 'INTEGER'],
+    ];
+    let migrated = false;
+    for (const [col, def] of batchAdditions) {
+      if (!batchCols.has(col)) {
+        this.db.exec(`ALTER TABLE phone_scan_batches ADD COLUMN ${col} ${def}`);
+        migrated = true;
+      }
+    }
+
+    const itemCols = new Set(
+      this.db.query<{ name: string }>('PRAGMA table_info(phone_scan_items)').map((r) => r.name),
+    );
+    const itemAdditions: Array<[string, string]> = [
+      ['channel', "TEXT NOT NULL DEFAULT 'zalo'"],
+      ['contact_uid', 'TEXT'],
+      ['contact_name', 'TEXT'],
+      ['contact_avatar', 'TEXT'],
+      ['real_name', 'TEXT'],
+      ['full_name_raw', 'TEXT'],
+    ];
+    for (const [col, def] of itemAdditions) {
+      if (!itemCols.has(col)) {
+        this.db.exec(`ALTER TABLE phone_scan_items ADD COLUMN ${col} ${def}`);
+        migrated = true;
+      }
+    }
+
+    // Backfill legacy zalo_* columns into contact_* once if present
+    if (migrated && itemCols.has('zalo_uid')) {
+      this.db.exec(`
+        UPDATE phone_scan_items
+        SET contact_uid = COALESCE(contact_uid, zalo_uid),
+            contact_name = COALESCE(contact_name, zalo_name),
+            contact_avatar = COALESCE(contact_avatar, zalo_avatar)
+        WHERE contact_uid IS NULL AND zalo_uid IS NOT NULL;
+      `);
+    }
+
+    if (migrated) {
+      this.db.save?.();
+    }
   }
 
   public resetInterruptedScanningItems(): void {
