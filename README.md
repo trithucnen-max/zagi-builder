@@ -39,7 +39,7 @@ tích hợp CRM · ERP · POS · Workflow · AI Assistant
 
 ## 📥 Tải xuống
 
-> **Phiên bản mới nhất: v4.0.0** — [Xem tất cả phiên bản](#changelog)
+> **Phiên bản mới nhất: v4.0.1** — [Xem tất cả phiên bản](#changelog)
 
 <table>
 <tr>
@@ -47,9 +47,9 @@ tích hợp CRM · ERP · POS · Workflow · AI Assistant
 
 ### 🪟 Windows
 
-[![Windows](https://img.shields.io/badge/Windows_10%2F11-v4.0.0-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-Setup-4.0.0-x64.exe)
+[![Windows](https://img.shields.io/badge/Windows_10%2F11-v4.0.1-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-Setup-4.0.1-x64.exe)
 
-**[Zagi-Setup-4.0.0-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-Setup-4.0.0-x64.exe)**
+**[Zagi-Setup-4.0.1-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-Setup-4.0.1-x64.exe)**
 
 NSIS Installer · ~173 MB
 
@@ -58,9 +58,9 @@ NSIS Installer · ~173 MB
 
 ### 🍎 macOS M1+
 
-[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.0-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-4.0.0-arm64.dmg)
+[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.1-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0-arm64.dmg)
 
-**[Zagi-4.0.0-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-4.0.0-arm64.dmg)**
+**[Zagi-4.0.0-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0-arm64.dmg)**
 
 Apple Silicon DMG · Signed & Notarized · ~224 MB
 
@@ -69,9 +69,9 @@ Apple Silicon DMG · Signed & Notarized · ~224 MB
 
 ### 🍎 macOS Intel
 
-[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.0-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-4.0.0.dmg)
+[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.1-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0.dmg)
 
-**[Zagi-4.0.0.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-4.0.0.dmg)**
+**[Zagi-4.0.0.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.0.dmg)**
 
 Intel x64 DMG · Signed & Notarized · ~232 MB
 
@@ -80,10 +80,10 @@ Intel x64 DMG · Signed & Notarized · ~232 MB
 
 ### 🐧 Linux
 
-[![Linux](https://img.shields.io/badge/Ubuntu%2FDebian-v4.0.0-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-4.0.0.AppImage)
+[![Linux](https://img.shields.io/badge/Ubuntu%2FDebian-v4.0.1-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.1.AppImage)
 
-**[Zagi-4.0.0.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-4.0.0.AppImage)**  
-**[zagi_4.0.0_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/zagi_4.0.0_amd64.deb)**
+**[Zagi-4.0.1.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-4.0.1.AppImage)**  
+**[zagi_4.0.1_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/zagi_4.0.1_amd64.deb)**
 
 AppImage + Debian .deb
 
@@ -98,9 +98,9 @@ AppImage + Debian .deb
 > 
 > Surface Pro 7 trở xuống (Intel) → dùng bản Windows x64 phía trên.
 
-[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.0-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-Setup-4.0.0-arm64.exe)
+[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.1-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-Setup-4.0.1-arm64.exe)
 
-**[Zagi-Setup-4.0.0-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-Setup-4.0.0-arm64.exe)**
+**[Zagi-Setup-4.0.1-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.1/Zagi-Setup-4.0.1-arm64.exe)**
 
 NSIS Installer ARM64 · ~175 MB · Tối ưu native cho Surface ARM
 
