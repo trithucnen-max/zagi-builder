@@ -6,7 +6,7 @@
 tích hợp CRM · ERP · POS · Workflow · AI Assistant
 
 <p>
-  <a href="https://itngon.com/zagi/">🌐 itngon.com/zagi</a> &nbsp;|&nbsp;
+  <a href="https://zagi.vn">🌐 zagi.vn</a> &nbsp;|&nbsp;
   <strong>🇻🇳 Tiếng Việt</strong> &nbsp;|&nbsp;
   <a href="./README.en.md">🇬🇧 English</a>
 </p>
@@ -256,6 +256,23 @@ sudo dpkg -i "Zagi v4.0.0 Linux Debian.deb"
     <td><img src="./assets/erp.png" alt="ERP nội bộ" width="320"/><br/><sub><strong>ERP nội bộ</strong></sub></td>
   </tr>
 </table>
+
+---
+
+---
+
+## 🧩 Kho ứng dụng cộng đồng Zagi (`zagi-apps`)
+
+Zagi 4 tích hợp sẵn **Kho ứng dụng** cho phép cài 1 chạm các mini-app chạy trực tiếp trong ứng dụng (trang riêng, panel cạnh khung chat, node Workflow, nguồn AI).
+
+| Ứng dụng | Phiên bản | Nhóm | Mô tả | Kho mã nguồn |
+|---|---|---|---|---|
+| **Zagi Connect AI** | `v0.3.0` | AI | Dùng ChatGPT, Claude Code hoặc Google Antigravity bạn đã có làm trợ lý AI cho Zagi, không cần API key | [local-ai-zagi-app](https://github.com/trithucnen-max/local-ai-zagi-app) |
+| **FinTrack** | `v0.2.0` | Tài chính | Theo dõi thu chi, ngân sách, đầu tư và ghi chi tiêu tự động từ nhóm Zalo ngay trong Zagi | [fintrack-zagi-app](https://github.com/trithucnen-max/fintrack-zagi-app) |
+| **Zagi Starter Mini-App** | `v2.0.0` | Mẫu phát triển | Bộ khung mẫu chuẩn `zagi-plugin.json` + `zagi.*` SDK (trang riêng, panel chat, node Workflow) | [zagi-plugin-starter](https://github.com/trithucnen-max/zagi-plugin-starter) |
+
+- **Danh mục Kho ứng dụng:** [github.com/trithucnen-max/zagi-apps](https://github.com/trithucnen-max/zagi-apps) *(cộng đồng gửi Pull Request vào `catalog.json` để đăng app mới)*
+- **AI Skill tạo plugin nhanh (`zagi-app-builder`):** [SKILL.md](https://github.com/trithucnen-max/zagi-plugin-starter/blob/main/.agents/skills/zagi-app-builder/SKILL.md) *(dùng với Antigravity, Claude Code hoặc Cursor để tạo plugin chuẩn Zagi 4 trong vài phút)*
 
 ---
 
@@ -685,7 +702,7 @@ npm run production
 ## 📣 Liên hệ & Hỗ trợ
 
 - 🐛 **Báo lỗi & góp ý**: [GitHub Issues](https://github.com/trithucnen-max/zagi-builder/issues)
-- 🌐 **Website**: [itngon.com/zagi](https://itngon.com/zagi/)
+- 🌐 **Website**: [itngon.com/zagi](https://zagi.vn)
 
 ---
 
@@ -706,5 +723,5 @@ Xem file [LICENSE](LICENSE) để biết chi tiết.
 ---
 
 <div align="center">
-  <sub>Made with ❤️ by the Zagi team · <a href="https://itngon.com/zagi/">itngon.com/zagi</a></sub>
+  <sub>Made with ❤️ by the Zagi team · <a href="https://zagi.vn">itngon.com/zagi</a></sub>
 </div>
