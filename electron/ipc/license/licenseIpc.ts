@@ -156,7 +156,7 @@ export function registerLicenseIpc(startAppCallback?: () => Promise<void>): void
   // Lấy thông tin license hiện tại (dùng trong Settings → tab Bản quyền)
   ipcMain.handle('license:get', async () => {
     try {
-      const AppModeManager = require('../../src/utils/AppModeManager').default;
+      const AppModeManager = require('../../../src/utils/app/AppModeManager').default;
       const isEmployeeMode = AppModeManager.getInstance().getMode() === 'employee';
       const license = licenseManager.getCurrentLicense();
       if (isEmployeeMode) {
@@ -293,11 +293,12 @@ export function registerLicenseIpc(startAppCallback?: () => Promise<void>): void
           }
         });
         createLicenseWindow(async () => {
-          const { createWindow, createTray, registerWindowControls, startupAfterLicenseCheck } = require('../main');
-          createWindow();
-          createTray();
-          registerWindowControls();
-          startupAfterLicenseCheck();
+          if (startAppCallback) {
+            await startAppCallback();
+          } else {
+            app.relaunch();
+            app.exit(0);
+          }
         });
         return { success: true, requiresActivation: true };
       } else {
@@ -325,7 +326,7 @@ export function registerLicenseIpc(startAppCallback?: () => Promise<void>): void
     if (clearData) {
       try {
         // 1. Đóng kết nối database trước khi xóa file
-        const DatabaseService = require('../../src/services/database/DatabaseService').default;
+        const DatabaseService = require('../../../src/services/database/DatabaseService').default;
         DatabaseService.getInstance().close();
       } catch (dbErr: any) {
         console.error('[LicenseIpc] Failed to close database on logout:', dbErr.message);

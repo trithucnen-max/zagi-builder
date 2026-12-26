@@ -174,7 +174,7 @@ export class TelemetryService {
     let licensePlan = '';
 
     try {
-      const AppModeManager = require('../../utils/AppModeManager').default;
+      const AppModeManager = require('../../utils/app/AppModeManager').default;
       appMode = AppModeManager.getInstance().getMode();
     } catch {}
 
