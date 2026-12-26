@@ -40,10 +40,10 @@ const https = require('https');
 const os = require('os');
 const path = require('path');
 
-const BRIDGE_NAME = 'deplao-mcp';
+const BRIDGE_NAME = 'zagi-mcp';
 const BRIDGE_VERSION = '1.0.0';
-/** Electron user data folder name: app.setName('Deplao') in electron/bootstrap.ts, so app.getPath('userData') ends with it. */
-const APP_FOLDER = 'Deplao';
+/** Electron user data folder name: app.setName('Zagi') in electron/bootstrap.ts, so app.getPath('userData') ends with it. */
+const APP_FOLDER = 'Zagi';
 /** JSON-RPC server error range, the code Deplao's own HTTP guards use: "could not do it", not a protocol violation. */
 const ERROR_CODE = -32000;
 

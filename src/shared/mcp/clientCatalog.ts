@@ -8,7 +8,7 @@
  */
 import { tr } from '../i18n';
 
-export const MCP_SERVER_NAME = 'deplao';
+export const MCP_SERVER_NAME = 'zagi';
 /** Shown instead of the token when the token is not known (re-install of an existing connection). */
 export const MCP_TOKEN_PLACEHOLDER = '<token>';
 /** Environment variable the stdio bridge reads the token from. */
@@ -396,7 +396,7 @@ const claudeDesktop: McpAgent = {
                     : undefined,
             },
             {
-                text: tr('Thêm đoạn này vào tệp. Nếu đã có mục "mcpServers" thì chỉ thêm mục "deplao" vào trong:'),
+                text: tr('Thêm đoạn này vào tệp. Nếu đã có mục "mcpServers" thì chỉ thêm mục "zagi" vào trong:'),
                 code: jsonCode(configDocument('claude-desktop', ctx), tr('Cấu hình')),
             },
             { text: tr('Thoát hẳn Claude Desktop rồi mở lại.') },
@@ -446,7 +446,7 @@ const cursor: McpAgent = {
                 text: tr('Mở tệp {{path}} (chưa có thì tạo mới) và dán đoạn này:', { path: homePath(ctx.os, '.cursor/mcp.json') }),
                 code: jsonCode(configDocument('cursor', ctx), tr('Cấu hình')),
             },
-            { text: tr('Mở lại Cursor, vào phần MCP (Customize hoặc Settings) và bật "deplao".') },
+            { text: tr('Mở lại Cursor, vào phần MCP (Customize hoặc Settings) và bật "zagi".') },
         ], [
             tr('Cursor nay mang tên Grok Build. Cách nối vẫn như trên.'),
         ]);
@@ -502,7 +502,7 @@ const geminiCli: McpAgent = {
             {
                 text: tr('Hoặc thêm vào tệp {{path}}:', { path: homePath(ctx.os, '.gemini/settings.json') }),
                 code: jsonCode(configDocument('gemini-cli', ctx), tr('Cấu hình')),
-                hint: tr('Tệp này thường đã có nội dung khác. Giữ nguyên và chỉ thêm mục "mcpServers" (hoặc mục "deplao" trong đó).'),
+                hint: tr('Tệp này thường đã có nội dung khác. Giữ nguyên và chỉ thêm mục "mcpServers" (hoặc mục "zagi" trong đó).'),
             },
             {
                 text: tr('Mở Gemini CLI rồi gõ /mcp để xem deplao đã nối chưa.'),
@@ -525,7 +525,7 @@ const antigravity: McpAgent = {
             {
                 text: tr('Mở tệp {{path}} (chưa có thì tạo mới) và dán đoạn này:', { path: homePath(ctx.os, '.gemini/config/mcp_config.json') }),
                 code: jsonCode(configDocument('antigravity', ctx), tr('Cấu hình')),
-                hint: tr('Tệp đã có server khác thì chỉ thêm mục "deplao" vào trong "mcpServers". Trong Antigravity, mở MCP Servers rồi chọn View raw config để mở đúng tệp.'),
+                hint: tr('Tệp đã có server khác thì chỉ thêm mục "zagi" vào trong "mcpServers". Trong Antigravity, mở MCP Servers rồi chọn View raw config để mở đúng tệp.'),
             },
             {
                 text: tr('Hoặc chạy lệnh này nếu máy có Antigravity CLI (agy):'),
@@ -608,7 +608,7 @@ const cline: McpAgent = {
                 hint: tr('Với Cline bản mới, tệp này nằm ở {{path}}.', { path: homePath(ctx.os, '.cline/data/settings/cline_mcp_settings.json') }),
             },
             {
-                text: tr('Dán đoạn này vào tệp (nếu đã có "mcpServers" thì chỉ thêm mục "deplao"):'),
+                text: tr('Dán đoạn này vào tệp (nếu đã có "mcpServers" thì chỉ thêm mục "zagi"):'),
                 code: jsonCode(configDocument('cline', ctx), tr('Cấu hình')),
             },
         ]);
@@ -626,7 +626,7 @@ const zed: McpAgent = {
         return guide('Zed', [
             { text: tr('Trong Zed bấm {{keys}}, gõ "zed: open settings file" rồi Enter.', { keys: paletteKeys(ctx.os) }) },
             {
-                text: tr('Thêm đoạn này vào tệp settings.json (nếu đã có "context_servers" thì chỉ thêm mục "deplao"):'),
+                text: tr('Thêm đoạn này vào tệp settings.json (nếu đã có "context_servers" thì chỉ thêm mục "zagi"):'),
                 code: jsonCode(configDocument('zed', ctx), tr('Cấu hình')),
                 hint: tr('Tệp này thường đã có nội dung khác. Giữ nguyên và chỉ chép phần bên trong dấu ngoặc nhọn ngoài cùng.'),
             },
@@ -646,7 +646,7 @@ const lmStudio: McpAgent = {
         return guide('LM Studio', [
             { text: tr('Trong LM Studio mở thanh bên phải, vào tab Program, bấm Install rồi chọn Edit mcp.json.') },
             {
-                text: tr('Dán đoạn này vào tệp (nếu đã có "mcpServers" thì chỉ thêm mục "deplao"):'),
+                text: tr('Dán đoạn này vào tệp (nếu đã có "mcpServers" thì chỉ thêm mục "zagi"):'),
                 code: jsonCode(configDocument('lm-studio', ctx), tr('Cấu hình')),
                 hint: tr('Tệp này nằm ở {{path}}.', { path: homePath(ctx.os, '.lmstudio/mcp.json') }),
             },

@@ -83,12 +83,12 @@ export function mcpbVersion(appVersion: string): string {
 export function buildMcpbManifest(appVersion: string, options: { icon: boolean }): McpbManifest {
     const manifest: McpbManifest = {
         manifest_version: MCPB_MANIFEST_VERSION,
-        name: 'deplao',
-        display_name: 'Deplao',
+        name: 'zagi',
+        display_name: 'Zagi',
         version: mcpbVersion(appVersion),
-        description: 'Connects Claude to Deplao, the desktop app for Zalo, Messenger, Telegram, WhatsApp and Instagram chats. '
-            + 'Deplao must be open on this computer; what Claude may do is set in Deplao.',
-        author: { name: 'Deplao', url: HOMEPAGE },
+        description: 'Connects Claude to Zagi, the desktop app for Zalo, Messenger, Telegram, WhatsApp and Instagram chats. '
+            + 'Zagi must be open on this computer; what Claude may do is set in Zagi.',
+        author: { name: 'Zagi (Basancorp)', url: HOMEPAGE },
         homepage: HOMEPAGE,
         license: 'PolyForm-Shield-1.0.0',
         ...(options.icon ? { icon: ICON_ENTRY } : {}),
@@ -110,9 +110,9 @@ export function buildMcpbManifest(appVersion: string, options: { icon: boolean }
         user_config: {
             token: {
                 type: 'string',
-                title: 'Deplao MCP token',
-                description: 'Token of the connection you created for Claude Desktop in Deplao (Tools > AI Agent Connections (MCP)). '
-                    + 'Deplao shows it only once, when you create the connection.',
+                title: 'Zagi MCP token',
+                description: 'Token of the connection you created for Claude Desktop in Zagi (Tools > AI Agent Connections (MCP)). '
+                    + 'Zagi shows it only once, when you create the connection.',
                 required: true,
                 sensitive: true,
             },

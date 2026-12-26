@@ -25,7 +25,7 @@ import Logger from '../../../utils/Logger';
 import { buildInstructions } from './instructions';
 import { loadSdk, passthroughSchema, PASSTHROUGH_VALIDATOR, type McpSdk } from './sdk';
 
-export const MCP_SERVER_NAME = 'deplao';
+export const MCP_SERVER_NAME = 'zagi';
 export const MCP_SERVER_TITLE = 'Deplao';
 export const MCP_WEBSITE_URL = 'https://basancorp.com';
 const SERVER_DESCRIPTION = 'Deplao desktop app: customer chats from Zalo, Telegram, Facebook, WhatsApp and Instagram, with CRM and tasks.';
