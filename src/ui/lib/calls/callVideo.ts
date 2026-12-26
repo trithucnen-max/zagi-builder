@@ -99,6 +99,7 @@ export class CallVideo {
     private keyFramesSent = 0;
     private receivedFrames = 0;
     private decodeErrors = 0;
+    private cameraDeviceId: string = (() => { try { return localStorage.getItem('zagi_call_cam_id') || ''; } catch { return ''; } })();
 
     constructor(private readonly hooks: CallVideoHooks, private readonly link: CallPortLink) {
         link.on('v', (m) => this.onRemote(m));
@@ -131,14 +132,31 @@ export class CallVideo {
         return this.opening;
     }
 
+    /** Switch camera device live mid-call. */
+    async setCameraDevice(deviceId: string): Promise<void> {
+        this.cameraDeviceId = deviceId || '';
+        try { localStorage.setItem('zagi_call_cam_id', this.cameraDeviceId); } catch {}
+        if (!this.wantCamera || this.closed) return;
+        this.stopCamera();
+        await this.setCamera(true);
+    }
+
     private async openCamera(): Promise<void> {
         let stream: MediaStream | null = null;
+        const videoConstraints: MediaTrackConstraints = this.cameraDeviceId
+            ? { ...CAMERA, deviceId: { exact: this.cameraDeviceId } }
+            : CAMERA;
         for (let i = 0; !stream; i++) {
             try {
-                stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA, audio: false });
+                stream = await navigator.mediaDevices.getUserMedia({ video: videoConstraints, audio: false });
             } catch (err) {
                 if (!this.wantCamera) return;
                 const name = cameraErrorName(err);
+                if (this.cameraDeviceId && (name === 'OverconstrainedError' || name === 'NotFoundError')) {
+                    this.hooks.log(`video: camera đã lưu không còn kết nối (${name}), chuyển về mặc định`);
+                    stream = await navigator.mediaDevices.getUserMedia({ video: CAMERA, audio: false });
+                    break;
+                }
                 if (i >= CAMERA_RETRIES || !CAMERA_RETRY_ERRORS.has(name)) throw err;
                 this.hooks.log(`video: camera bận (${name}), thử lại`);
                 await sleep(400 * (i + 1));

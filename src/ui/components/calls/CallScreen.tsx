@@ -231,6 +231,44 @@ export function CallScreen() {
     const remoteCanvasEl = useRef<HTMLCanvasElement | null>(null);
     const isVideoRef = useRef(false);
 
+    // ── Audio / Video Device Switcher (Loa / Tai nghe, Micro, Camera) ────────
+    const [showDevices, setShowDevices] = useState(false);
+    const [mics, setMics] = useState<MediaDeviceInfo[]>([]);
+    const [speakers, setSpeakers] = useState<MediaDeviceInfo[]>([]);
+    const [cameras, setCameras] = useState<MediaDeviceInfo[]>([]);
+    const [selectedMicId, setSelectedMicId] = useState(() => { try { return localStorage.getItem('zagi_call_mic_id') || ''; } catch { return ''; } });
+    const [selectedSpeakerId, setSelectedSpeakerId] = useState(() => { try { return localStorage.getItem('zagi_call_speaker_id') || ''; } catch { return ''; } });
+    const [selectedCamId, setSelectedCamId] = useState(() => { try { return localStorage.getItem('zagi_call_cam_id') || ''; } catch { return ''; } });
+
+    const refreshDevices = useCallback(async () => {
+        try {
+            const list = await navigator.mediaDevices.enumerateDevices();
+            setMics(list.filter(d => d.kind === 'audioinput'));
+            setSpeakers(list.filter(d => d.kind === 'audiooutput'));
+            setCameras(list.filter(d => d.kind === 'videoinput'));
+        } catch {}
+    }, []);
+
+    useEffect(() => {
+        void refreshDevices();
+        const handler = () => { void refreshDevices(); };
+        navigator.mediaDevices?.addEventListener?.('devicechange', handler);
+        return () => navigator.mediaDevices?.removeEventListener?.('devicechange', handler);
+    }, [refreshDevices]);
+
+    const handleSelectMic = async (id: string) => {
+        setSelectedMicId(id);
+        try { await audioRef.current?.setInputDevice(id); } catch {}
+    };
+    const handleSelectSpeaker = async (id: string) => {
+        setSelectedSpeakerId(id);
+        try { await audioRef.current?.setOutputDevice(id); } catch {}
+    };
+    const handleSelectCam = async (id: string) => {
+        setSelectedCamId(id);
+        try { await videoRef.current?.setCameraDevice(id); } catch {}
+    };
+
     // Audio and video engines on one port to the call media process, and the view; then tell main the page is ready
     useEffect(() => {
         if (!bridge) return undefined;
@@ -580,9 +618,79 @@ export function CallScreen() {
                 </>
             )}
 
-            <div className={cn('relative min-h-5 max-w-full truncate text-13', overVideo ? 'text-white/80' : 'text-muted-foreground', showRemote && 'self-start pr-28')}>
-                {view?.accountName ? tr('Qua tài khoản {{name}}', { name: view.accountName }) : ''}
+            <div className={cn('relative flex w-full items-center justify-between gap-2', showRemote && 'pr-28')}>
+                <div className={cn('min-h-5 truncate text-13', overVideo ? 'text-white/80' : 'text-muted-foreground')}>
+                    {view?.accountName ? tr('Qua tài khoản {{name}}', { name: view.accountName }) : ''}
+                </div>
+                {live && (
+                    <button
+                        type="button"
+                        onClick={() => { void refreshDevices(); setShowDevices(v => !v); }}
+                        title={tr('Chọn loa / tai nghe, micro, camera')}
+                        className={cn(
+                            'flex items-center gap-1 rounded-full px-2.5 py-1 text-11 font-medium transition-colors cursor-pointer shrink-0',
+                            overVideo
+                                ? 'bg-black/45 text-white hover:bg-black/65 backdrop-blur-sm border border-white/20'
+                                : 'bg-muted text-foreground hover:bg-accent border border-border',
+                        )}
+                    >
+                        <span>🎧</span>
+                        <span>{tr('Thiết bị')}</span>
+                    </button>
+                )}
             </div>
+
+            {showDevices && live && (
+                <div className="absolute inset-x-4 top-16 z-30 rounded-2xl border border-border bg-card/95 backdrop-blur-md p-3.5 shadow-2xl space-y-2.5 text-left text-foreground">
+                    <div className="flex items-center justify-between border-b border-border pb-2">
+                        <span className="text-xs font-semibold">🎧 {tr('Thiết bị âm thanh & hình ảnh')}</span>
+                        <button type="button" onClick={() => setShowDevices(false)} className="text-xs text-muted-foreground hover:text-foreground cursor-pointer">✕</button>
+                    </div>
+                    <div className="space-y-2 text-xs">
+                        <div>
+                            <label className="block text-[11px] font-medium text-muted-foreground mb-1">🔊 {tr('Loa / Tai nghe (Đầu ra)')}</label>
+                            <select
+                                value={selectedSpeakerId}
+                                onChange={e => { void handleSelectSpeaker(e.target.value); }}
+                                className="w-full rounded-lg border border-input bg-card px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-blue-500"
+                            >
+                                <option value="">{tr('Mặc định hệ thống')}</option>
+                                {speakers.filter(d => d.deviceId && d.deviceId !== 'default').map((d, idx) => (
+                                    <option key={d.deviceId} value={d.deviceId}>{d.label || `${tr('Loa')} ${idx + 1}`}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div>
+                            <label className="block text-[11px] font-medium text-muted-foreground mb-1">🎙️ {tr('Micro (Đầu vào)')}</label>
+                            <select
+                                value={selectedMicId}
+                                onChange={e => { void handleSelectMic(e.target.value); }}
+                                className="w-full rounded-lg border border-input bg-card px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-blue-500"
+                            >
+                                <option value="">{tr('Mặc định hệ thống')}</option>
+                                {mics.filter(d => d.deviceId && d.deviceId !== 'default').map((d, idx) => (
+                                    <option key={d.deviceId} value={d.deviceId}>{d.label || `Micro ${idx + 1}`}</option>
+                                ))}
+                            </select>
+                        </div>
+                        {isVideo && (
+                            <div>
+                                <label className="block text-[11px] font-medium text-muted-foreground mb-1">📷 {tr('Camera')}</label>
+                                <select
+                                    value={selectedCamId}
+                                    onChange={e => { void handleSelectCam(e.target.value); }}
+                                    className="w-full rounded-lg border border-input bg-card px-2.5 py-1.5 text-xs text-foreground focus:outline-none focus:border-blue-500"
+                                >
+                                    <option value="">{tr('Mặc định hệ thống')}</option>
+                                    {cameras.filter(d => d.deviceId && d.deviceId !== 'default').map((d, idx) => (
+                                        <option key={d.deviceId} value={d.deviceId}>{d.label || `Camera ${idx + 1}`}</option>
+                                    ))}
+                                </select>
+                            </div>
+                        )}
+                    </div>
+                </div>
+            )}
 
             {showRemote ? (
                 <div className="relative mt-1 flex w-full min-w-0 flex-1 flex-col items-start gap-2 pr-28">

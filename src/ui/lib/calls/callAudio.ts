@@ -80,6 +80,8 @@ export class CallAudio {
     private sentFrames = 0;
     private playedFrames = 0;
     private decodeErrors = 0;
+    private micDeviceId: string = (() => { try { return localStorage.getItem('zagi_call_mic_id') || ''; } catch { return ''; } })();
+    private speakerDeviceId: string = (() => { try { return localStorage.getItem('zagi_call_speaker_id') || ''; } catch { return ''; } })();
 
     constructor(private readonly hooks: CallAudioHooks, private readonly link: CallPortLink) {
         link.on('a', (m) => this.onRemote(m));
@@ -115,16 +117,64 @@ export class CallAudio {
     }
 
     /** The microphone, tried again while it is busy for a moment; null when the call window closed meanwhile. */
-    private async getMic(): Promise<MediaStream | null> {
+    private async getMic(overrideDeviceId?: string): Promise<MediaStream | null> {
+        const wantedId = overrideDeviceId !== undefined ? overrideDeviceId : this.micDeviceId;
+        const constraints: MediaStreamConstraints = wantedId
+            ? { audio: { ...(MIC.audio as MediaTrackConstraints), deviceId: { exact: wantedId } }, video: false }
+            : MIC;
         for (let i = 0; ; i++) {
             try {
-                return await navigator.mediaDevices.getUserMedia(MIC);
+                return await navigator.mediaDevices.getUserMedia(constraints);
             } catch (err) {
                 const name = micErrorName(err);
+                // Saved headset/mic unplugged → fall back seamlessly to system default mic
+                if (wantedId && (name === 'OverconstrainedError' || name === 'NotFoundError')) {
+                    this.hooks.log(`audio: micro đã lưu không còn kết nối (${name}), chuyển về mặc định`);
+                    return navigator.mediaDevices.getUserMedia(MIC);
+                }
                 if (this.closed || i >= MIC_RETRIES || !MIC_RETRY_ERRORS.has(name)) throw err;
                 this.hooks.log(`audio: micro bận (${name}), thử lại`);
                 await sleep(500 * (i + 1));
                 if (this.closed) return null;
+            }
+        }
+    }
+
+    /** Switch microphone live mid-call without dropping the connection. */
+    async setInputDevice(deviceId: string): Promise<void> {
+        this.micDeviceId = deviceId || '';
+        try { localStorage.setItem('zagi_call_mic_id', this.micDeviceId); } catch {}
+        if (!this.stream || !this.ctx || !this.capture || this.closed) return;
+        const nextStream = await this.getMic(this.micDeviceId);
+        if (!nextStream || this.closed) {
+            nextStream?.getTracks().forEach((t) => t.stop());
+            return;
+        }
+        const oldStream = this.stream;
+        const oldSource = this.source;
+        this.stream = nextStream;
+        this.applyMute();
+        try { oldSource?.disconnect(); } catch {}
+        oldStream.getTracks().forEach((t) => t.stop());
+        const nextSource = this.ctx.createMediaStreamSource(nextStream);
+        nextSource.connect(this.capture);
+        this.source = nextSource;
+        const label = nextStream.getAudioTracks()[0]?.label || this.micDeviceId || 'mặc định';
+        this.hooks.log(`audio: đã đổi micro → ${label}`);
+    }
+
+    /** Switch speaker / headset output live mid-call via AudioContext.setSinkId. */
+    async setOutputDevice(deviceId: string): Promise<void> {
+        this.speakerDeviceId = deviceId || '';
+        try { localStorage.setItem('zagi_call_speaker_id', this.speakerDeviceId); } catch {}
+        if (!this.ctx || this.closed) return;
+        const ctxAny = this.ctx as any;
+        if (typeof ctxAny.setSinkId === 'function') {
+            try {
+                await ctxAny.setSinkId(this.speakerDeviceId);
+                this.hooks.log(`audio: đã đổi loa → ${this.speakerDeviceId || 'mặc định'}`);
+            } catch (err) {
+                this.hooks.log(`audio: đổi loa lỗi ${micErrorDetail(err)}`);
             }
         }
     }
@@ -159,7 +209,13 @@ export class CallAudio {
     }
 
     private ensureContext(): AudioContext {
-        if (!this.ctx) this.ctx = new AudioContext({ sampleRate: SAMPLE_RATE, latencyHint: 'interactive' });
+        if (!this.ctx) {
+            this.ctx = new AudioContext({ sampleRate: SAMPLE_RATE, latencyHint: 'interactive' });
+            const ctxAny = this.ctx as any;
+            if (this.speakerDeviceId && typeof ctxAny.setSinkId === 'function') {
+                void ctxAny.setSinkId(this.speakerDeviceId).catch(() => undefined);
+            }
+        }
         return this.ctx;
     }
 
