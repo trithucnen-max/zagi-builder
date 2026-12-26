@@ -175,6 +175,8 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
   const [recSearch, setRecSearch] = useState('');
   const [recRoleFilter, setRecRoleFilter] = useState<'all' | 'caller' | 'callee'>('all');
   const [playingMsgId, setPlayingMsgId] = useState<string | null>(null);
+  const [autoPlayNext, setAutoPlayNext] = useState(true);
+  const recordingsSectionRef = React.useRef<HTMLDivElement>(null);
 
   // Label filters
   const [localLabels, setLocalLabels] = useState<any[]>([]);
@@ -378,6 +380,25 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
         </div>
 
         <div className="flex items-center gap-2">
+          {filteredRecordings.some(r => r.fileExists && r.filePath) && (
+            <button
+              type="button"
+              onClick={() => {
+                const firstPlayable = filteredRecordings.find(r => r.fileExists && r.filePath);
+                if (!firstPlayable) return;
+                setSubTab('recordings');
+                setPlayingMsgId(prev => (prev ? null : firstPlayable.msgId));
+                setTimeout(() => recordingsSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
+              }}
+              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                playingMsgId
+                  ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                  : 'bg-violet-600 hover:bg-violet-700 text-white'
+              }`}
+            >
+              {playingMsgId ? '⏹️ Dừng nghe' : `▶️ Nghe nhanh (${recStats.count})`}
+            </button>
+          )}
           <button
             type="button"
             onClick={handleExportCSV}
@@ -462,7 +483,7 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
       )}
 
       {/* ── Sub-tabs: Danh sách File ghi âm | Thống kê theo khách hàng ── */}
-      <div className="bg-card border border-border rounded-xl overflow-hidden shadow-2xs">
+      <div ref={recordingsSectionRef} className="bg-card border border-border rounded-xl overflow-hidden shadow-2xs">
         <div className="flex items-center justify-between px-4 py-2.5 border-b border-border bg-muted/30 flex-wrap gap-2">
           <div className="flex items-center gap-1.5">
             <button
@@ -515,6 +536,15 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                   </button>
                 ))}
               </div>
+              <label className="flex items-center gap-1.5 text-[11px] text-muted-foreground cursor-pointer select-none px-1.5">
+                <input
+                  type="checkbox"
+                  checked={autoPlayNext}
+                  onChange={e => setAutoPlayNext(e.target.checked)}
+                  className="rounded border-input accent-violet-600"
+                />
+                <span>Tự phát tiếp</span>
+              </label>
               <input
                 type="text"
                 value={recSearch}
@@ -614,7 +644,21 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
 
                     {isPlaying && audioSrc && (
                       <div className="pl-12">
-                        <audio controls autoPlay src={audioSrc} className="w-full max-w-xl h-9" />
+                        <audio
+                          controls
+                          autoPlay
+                          src={audioSrc}
+                          className="w-full max-w-xl h-9"
+                          onEnded={() => {
+                            if (!autoPlayNext) {
+                              setPlayingMsgId(null);
+                              return;
+                            }
+                            const idx = filteredRecordings.findIndex(r => r.msgId === rec.msgId);
+                            const next = filteredRecordings.slice(idx + 1).find(r => r.fileExists && r.filePath);
+                            setPlayingMsgId(next ? next.msgId : null);
+                          }}
+                        />
                       </div>
                     )}
 
@@ -678,10 +722,15 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                           {c.recordingCount > 0 ? (
                             <button
                               type="button"
-                              onClick={() => { setRecSearch(c.contactName); setSubTab('recordings'); }}
+                              onClick={() => {
+                                setRecSearch(c.contactName);
+                                setSubTab('recordings');
+                                const first = (data?.recordings || []).find(r => r.threadId === c.threadId && r.fileExists && r.filePath);
+                                if (first) setPlayingMsgId(first.msgId);
+                              }}
                               className="px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-600 dark:text-violet-400 font-semibold hover:bg-violet-500/25 cursor-pointer"
                             >
-                              🎙️ {c.recordingCount}
+                              ▶️ {c.recordingCount}
                             </button>
                           ) : (
                             <span className="text-muted-foreground">—</span>

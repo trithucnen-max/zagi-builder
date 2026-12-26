@@ -12951,11 +12951,12 @@ class DatabaseService {
         const recParams: any[] = [];
         let recSql = `
             SELECT m.msg_id, m.owner_zalo_id, m.thread_id, m.timestamp, m.content, m.local_paths,
-                   COALESCE(m.transcript, '') AS transcript,
+                   COALESCE(mt.text, '') AS transcript,
                    COALESCE(NULLIF(c.crm_nickname,''), NULLIF(c.alias,''), NULLIF(c.display_name,''), m.thread_id) AS contact_name,
                    COALESCE(c.avatar_url, '') AS avatar
             FROM messages m
             LEFT JOIN contacts c ON c.owner_zalo_id = m.owner_zalo_id AND c.contact_id = m.thread_id
+            LEFT JOIN message_transcripts mt ON mt.owner_zalo_id = m.owner_zalo_id AND mt.msg_id = m.msg_id
             WHERE m.msg_type = 'call.recording' AND m.timestamp BETWEEN ? AND ? AND COALESCE(m.is_recalled, 0) = 0
         `;
         recParams.push(fromTs, toTs);
