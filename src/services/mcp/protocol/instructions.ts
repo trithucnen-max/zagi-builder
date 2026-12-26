@@ -7,7 +7,7 @@
  */
 import type { McpRequestAuth } from '../contracts';
 
-const INTRO = 'Deplao is a desktop app that gathers customer chats (Zalo, Telegram, Facebook, WhatsApp, Instagram) in one place. Each Deplao account is one chat channel.';
+const INTRO = 'Zagi is a desktop app that gathers customer chats (Zalo, Telegram, Facebook, WhatsApp, Instagram) in one place. Each Zagi account is one chat channel.';
 
 export function buildInstructions(auth: McpRequestAuth, toolNames: readonly string[]): string {
     const has = (name: string): boolean => toolNames.includes(name);
@@ -38,9 +38,9 @@ export function buildInstructions(auth: McpRequestAuth, toolNames: readonly stri
     if (has('send_message')) {
         lines.push(connection.sendMode === 'direct'
             ? 'send_message delivers immediately and cannot be undone. Prefer draft_reply; use send_message only when the user asks you to send.'
-            : 'send_message waits for the person to approve it in Deplao before anything is sent. Prefer draft_reply; use send_message only when the user asks you to send.');
+            : 'send_message waits for the person to approve it in Zagi before anything is sent. Prefer draft_reply; use send_message only when the user asks you to send.');
     } else if (has('draft_reply')) {
-        lines.push('This connection can only draft replies (draft_reply): the person reviews and sends them in Deplao.');
+        lines.push('This connection can only draft replies (draft_reply): the person reviews and sends them in Zagi.');
     } else if (touchesChats) {
         lines.push('This connection is read only: it cannot draft or send messages.');
     }
@@ -48,14 +48,14 @@ export function buildInstructions(auth: McpRequestAuth, toolNames: readonly stri
     if (has('run_workflow')) {
         lines.push(connection.sendMode === 'direct'
             ? 'run_workflow starts a workflow at once: its steps can send messages and change data. Run one only when the user asks.'
-            : 'run_workflow waits for the person to approve the run in Deplao before it starts. Run a workflow only when the user asks.');
+            : 'run_workflow waits for the person to approve the run in Zagi before it starts. Run a workflow only when the user asks.');
     }
 
     if (has('create_workflow')) {
-        lines.push('create_workflow saves a new workflow switched OFF: read the steps with list_workflow_node_types first. The person checks it and switches it on in Deplao.');
+        lines.push('create_workflow saves a new workflow switched OFF: read the steps with list_workflow_node_types first. The person checks it and switches it on in Zagi.');
     }
     if (has('create_campaign')) {
-        lines.push('create_campaign saves a draft campaign that sends nothing: the person checks it and starts it in Deplao.');
+        lines.push('create_campaign saves a draft campaign that sends nothing: the person checks it and starts it in Zagi.');
         lines.push('For a list such as a spreadsheet, pass recipients (a chat or a phone number per row, each with an optional own message) and add rows past 200 with add_campaign_recipients.');
     }
 

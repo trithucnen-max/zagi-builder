@@ -308,7 +308,7 @@ export default function LockScreenSettings() {
           <ShieldIcon className="mt-0.5 h-5 w-5 flex-shrink-0 text-success" />
           <div className="min-w-0 flex-1">
             <p className="text-sm font-medium text-foreground">{tr('Khoá màn hình')}</p>
-            <p className="text-xs text-muted-foreground">{tr('Cần mật khẩu mỗi khi mở Deplao.')}</p>
+            <p className="text-xs text-muted-foreground">{tr('Cần mật khẩu mỗi khi mở Zagi.')}</p>
           </div>
           <StatusPill on />
         </div>

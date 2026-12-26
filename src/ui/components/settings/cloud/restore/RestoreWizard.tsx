@@ -787,7 +787,7 @@ export function RestoreWizard({
     body = (
       <div className="space-y-4">
         <StepTitle title={tr('Bật lại tự động hoá')}>
-          {tr('Chiến dịch, workflow và lịch của ứng dụng đang tạm dừng để không gửi trùng với máy cũ. Chỉ bật khi máy cũ đã tắt hoặc đã ngắt Deplao.')}
+          {tr('Chiến dịch, workflow và lịch của ứng dụng đang tạm dừng để không gửi trùng với máy cũ. Chỉ bật khi máy cũ đã tắt hoặc đã ngắt Zagi.')}
         </StepTitle>
         <Checkbox checked={oldMachineOff} onCheckedChange={setOldMachineOff} label={tr('Máy cũ đã tắt hoặc đã ngắt Zagi')} />
         {tunnelAuto && (

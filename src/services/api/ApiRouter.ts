@@ -532,7 +532,7 @@ export function systemPrincipal(): Principal {
     return {
         kind: 'system',
         id: 'system',
-        name: 'Deplao',
+        name: 'Zagi',
         scopes: new Set(['admin']),
         accountIds: null,
         rateLimitPerMin: 0,

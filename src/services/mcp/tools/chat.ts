@@ -92,7 +92,7 @@ const listConversationsInput = z.object({
 });
 
 const listConversationsOutput = z.object({
-    now: z.string().describe('Current local time of the machine running Deplao'),
+    now: z.string().describe('Current local time of the machine running Zagi'),
     conversations: z.array(conversationItem),
     has_more: z.boolean(),
     next_cursor: z.string().optional().describe('Pass as cursor (with the same other arguments) to get the next page'),
@@ -699,7 +699,7 @@ export const searchMessagesTool = defineTool({
 // ─── list_labels ─────────────────────────────────────────────────────────────
 
 const labelItem = z.object({
-    id: z.string().describe('"12" for a Deplao label, "zalo:5" for a Zalo label'),
+    id: z.string().describe('"12" for a Zagi label, "zalo:5" for a Zalo label'),
     name: z.string(),
     source: z.enum(['deplao', 'zalo']),
     color: z.string().optional(),
@@ -722,7 +722,7 @@ export const listLabelsTool = defineTool({
     name: 'list_labels',
     title: () => tr('Xem nhãn'),
     description:
-        'List labels of an account (Deplao labels and Zalo labels) with ids and colors, for filters and update_conversation_labels.',
+        'List labels of an account (Zagi labels and Zalo labels) with ids and colors, for filters and update_conversation_labels.',
     toolset: 'chat',
     access: 'read',
     scopes: ['chat:read'],
@@ -761,7 +761,7 @@ export const listLabelsTool = defineTool({
         const zalo = items.filter(item => item.source === 'zalo');
         const text = renderSections([
             items.length === 0 ? `Account ${account.name} has no labels.` : `Labels of ${account.name} (account_id=${args.account_id}). Pass a name or id as label to list_conversations.`,
-            deplao.length > 0 ? 'Deplao labels:' : undefined,
+            deplao.length > 0 ? 'Zagi labels:' : undefined,
             ...deplao.map(line),
             zalo.length > 0 ? 'Zalo labels:' : undefined,
             ...zalo.map(line),
@@ -896,7 +896,7 @@ export const listQuickRepliesTool = defineTool({
         const replies = inUse.map(row => quickReplyOf(row, 'deplao', accountId));
         if (inUse.length < local.length) {
             const off = local.length - inUse.length;
-            notes.push(`${off} quick repl${off === 1 ? 'y is' : 'ies are'} switched off in Deplao and not listed.`);
+            notes.push(`${off} quick repl${off === 1 ? 'y is' : 'ies are'} switched off in Zagi and not listed.`);
         }
 
         // Zalo also keeps quick replies on its server (shared with the phone); only a Zalo account has them.

@@ -214,7 +214,7 @@ export default function InstallPanel({ agentId, token, status, connectionId, sin
         <div className="flex flex-col gap-2 rounded-xl border border-border/60 bg-card p-4">
           <p className="text-sm font-medium text-foreground">{tr('Token chỉ hiện một lần')}</p>
           <p className="text-13 text-muted-foreground">
-            {tr('Token là mã bí mật để agent vào được Deplao. Hãy sao chép ngay, đóng hộp thoại này rồi sẽ không xem lại được.')}
+            {tr('Token là mã bí mật để agent vào được Zagi. Hãy sao chép ngay, đóng hộp thoại này rồi sẽ không xem lại được.')}
           </p>
           <FieldRow label={tr('Token')} value={token} onCopied={onCopied} />
         </div>

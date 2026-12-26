@@ -176,7 +176,7 @@ export default function McpSettingsPanel({ status, onStatus, onRevokedAll }: {
       <SettingsSection title={tr('Truy cập từ xa')}>
         <SettingsRow
           title={tr('ChatGPT, Claude trên web và điện thoại')}
-          description={tr('Cần một địa chỉ Internet cố định để các AI chạy trên mạng nối được vào Deplao. Sẽ có ở bản cập nhật sau.')}
+          description={tr('Cần một địa chỉ Internet cố định để các AI chạy trên mạng nối được vào Zagi. Sẽ có ở bản cập nhật sau.')}
           control={<Badge size="sm" variant="info">{tr('Sắp có')}</Badge>}
         />
       </SettingsSection>

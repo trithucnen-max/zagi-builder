@@ -166,7 +166,7 @@ export default function EmployeeEditorDialog({ employee, profile, departments, p
             )}
           </div>
           {!hasAccount && hasProfile && (
-            <p className="text-13 text-warning">{tr('Hồ sơ ERP này chưa có tài khoản đăng nhập nên chưa thể gán quyền module Deplao.')}</p>
+            <p className="text-13 text-warning">{tr('Hồ sơ ERP này chưa có tài khoản đăng nhập nên chưa thể gán quyền module Zagi.')}</p>
           )}
         </section>
 

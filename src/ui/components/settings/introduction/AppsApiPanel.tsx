@@ -194,7 +194,7 @@ export function AppsApiPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Ứng dụng: thêm tính năng ngay trong Zagi', { 0: <PackageIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Ứng dụng là phần mở rộng do nhà cung cấp hoặc chính bạn làm, cài vào là dùng ngay trong Deplao. (Trong tài liệu kỹ thuật, ứng dụng được gọi là plugin.)')}
+          {tr('Ứng dụng là phần mở rộng do nhà cung cấp hoặc chính bạn làm, cài vào là dùng ngay trong Zagi. (Trong tài liệu kỹ thuật, ứng dụng được gọi là plugin.)')}
         </Paragraph>
         <SubTitle>{tr('Ứng dụng có thể thêm')}</SubTitle>
         <div className="grid gap-2 md:grid-cols-2">
@@ -206,7 +206,7 @@ export function AppsApiPanel() {
         <SubTitle>{tr('Ba loại ứng dụng')}</SubTitle>
         <BulletList items={[
           tr('{{v1}} chỉ có giao diện chạy trong Zagi, không chạy code nền.', { v1: bold(tr('Chỉ giao diện:')) }),
-          tr('{{v1}} có phần chạy nền trên máy này, trong tiến trình riêng tách khỏi Deplao.', { v1: bold(tr('Chạy trên máy:')) }),
+          tr('{{v1}} có phần chạy nền trên máy này, trong tiến trình riêng tách khỏi Zagi.', { v1: bold(tr('Chạy trên máy:')) }),
           tr('{{v1}} phần xử lý chạy trên server của nhà cung cấp; Zagi gọi tới qua HTTPS có chữ ký.', { v1: bold(tr('Dịch vụ ngoài:')) }),
         ]} />
       </Card>
@@ -265,7 +265,7 @@ export function AppsApiPanel() {
         ]} />
         <CodeBlock>{CLI_EXAMPLE}</CodeBlock>
         <BulletList items={[
-          tr('Bộ công cụ nằm trong thư mục {{v1}} của mã nguồn Deplao: SDK {{v2}} và CLI {{v3}} (chạy bằng Node.js). Ứng dụng mẫu ở {{v4}}.', { v1: mono('packages/'), v2: mono('@deplao/plugin-sdk'), v3: mono('deplao-plugin'), v4: mono('examples/plugins') }),
+          tr('Bộ công cụ nằm trong thư mục {{v1}} của mã nguồn Zagi: SDK {{v2}} và CLI {{v3}} (chạy bằng Node.js). Ứng dụng mẫu ở {{v4}}.', { v1: mono('packages/'), v2: mono('@deplao/plugin-sdk'), v3: mono('deplao-plugin'), v4: mono('examples/plugins') }),
           tr('Ứng dụng gọi Zagi bằng chính API v1: tên hàm trong SDK trùng tên thao tác (operationId) trong tài liệu API.'),
           tr('Script, CSS, font từ CDN bị chặn để bảo mật — build ra file tĩnh và đóng gói kèm ứng dụng.'),
         ]} />

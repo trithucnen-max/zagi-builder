@@ -271,7 +271,7 @@ export class WebhookOutboundService {
     async test(id: string, keyId?: string | null): Promise<PostResult & { took_ms: number }> {
         this.get(id, keyId);
         const row = apiDb().queryOne<SubRow>('SELECT * FROM webhook_subscriptions WHERE id = ?', [id])!;
-        const event = { id: `evt_ping_${Date.now()}`, seq: 0, type: 'ping', ts: Date.now(), account_id: '', channel: '', data: { message: 'Deplao webhook test' } };
+        const event = { id: `evt_ping_${Date.now()}`, seq: 0, type: 'ping', ts: Date.now(), account_id: '', channel: '', data: { message: 'Zagi webhook test' } };
         const started = Date.now();
         const r = await this.post(row.url, decryptSecret(row.secret), `dlv_test_${Date.now()}`, 'ping', JSON.stringify(event), this.allowPrivate(row.allow_private));
         return { ...r, took_ms: Date.now() - started };

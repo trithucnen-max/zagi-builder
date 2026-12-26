@@ -51,7 +51,7 @@ export default function IgRequestBar({ accountId, threadId, isGroup, onDone }: {
   const remove = async () => {
     const ok = await showConfirm({
       title: tr('Xóa tin nhắn chờ này?'),
-      message: tr('Cuộc trò chuyện sẽ bị xóa khỏi Instagram và Deplao. Người gửi không nhận được thông báo.'),
+      message: tr('Cuộc trò chuyện sẽ bị xóa khỏi Instagram và Zagi. Người gửi không nhận được thông báo.'),
       confirmText: tr('Xóa'),
       variant: 'danger',
     });
@@ -74,7 +74,7 @@ export default function IgRequestBar({ accountId, threadId, isGroup, onDone }: {
   const block = async () => {
     const ok = await showConfirm({
       title: tr('Chặn người này?'),
-      message: tr('Họ không nhắn tin được cho tài khoản này nữa. Cuộc trò chuyện sẽ bị xóa khỏi Instagram và Deplao.'),
+      message: tr('Họ không nhắn tin được cho tài khoản này nữa. Cuộc trò chuyện sẽ bị xóa khỏi Instagram và Zagi.'),
       confirmText: tr('Chặn'),
       variant: 'danger',
     });

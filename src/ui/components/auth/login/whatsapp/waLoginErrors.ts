@@ -29,7 +29,7 @@ export function classifyWaLoginError(input: any): WaLoginError {
   const text = `${reason} ${code} ${raw}`.toLowerCase();
 
   if (reason === 'client-outdated' || /outdated|clientoutdated/.test(text)) {
-    return { kind: 'clientOutdated', message: tr('Phiên bản WhatsApp trong Deplao đã cũ. Hãy cập nhật Deplao rồi thử lại.') };
+    return { kind: 'clientOutdated', message: tr('Phiên bản WhatsApp trong Zagi đã cũ. Hãy cập nhật Zagi rồi thử lại.') };
   }
   if (/temporary.?ban|temp.?ban/.test(text)) {
     const ms = Number(input?.expireMs || 0);

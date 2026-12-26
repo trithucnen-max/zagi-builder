@@ -820,7 +820,7 @@ export function useZaloEvents() {
       ipc.login?.getAccounts().then((res: any) => {
         if (!Array.isArray(res?.accounts)) return;
         useAccountStore.getState().setAccounts(res.accounts);
-        if (!modalOpen) showNotification(tr('Đã thêm tài khoản Zalo vào Deplao'), 'success');
+        if (!modalOpen) showNotification(tr('Đã thêm tài khoản Zalo vào Zagi'), 'success');
       }).catch(() => {});
     });
     return unsub;

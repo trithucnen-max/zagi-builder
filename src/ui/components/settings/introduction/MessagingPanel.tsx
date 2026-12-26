@@ -83,7 +83,7 @@ export function MessagingPanel() {
           tr('{{v1}} nhập @tên_người_dùng.', { v1: b(tr('Tìm người dùng Telegram:')) }),
           tr('{{v1}} mở một tài khoản rồi gõ vào ô tìm kiếm. Messenger có mục "Trên Messenger" (bạn bè, người khác, Trang, nhóm), Instagram có mục "Trên Instagram" (tên hoặc tên người dùng), WhatsApp thì gõ số điện thoại rồi bấm "Nhắn tin tới …".', { v1: b(tr('Nhắn người mới trên Messenger, Instagram, WhatsApp:')) }),
           tr('{{v1}} ({{v2}}): cửa sổ nhỏ để chọn tài khoản gửi, tìm người nhận, xem tin cũ và gửi chữ, ảnh, tệp mà không rời trang đang mở.', { v1: b(tr('Nhắn tin nhanh')), v2: kbd('Ctrl+Shift+N') }),
-          tr('{{v1}} bấm link Zalo (zalo.me/g/…), WhatsApp (chat.whatsapp.com, wa.me) hay Telegram (t.me) trong tin nhắn là mở ngay trong Deplao: đã vào thì tới hội thoại đó, chưa vào thì xem trước rồi bấm Tham gia.', { v1: b(tr('Link nhóm, link chat:')) }),
+          tr('{{v1}} bấm link Zalo (zalo.me/g/…), WhatsApp (chat.whatsapp.com, wa.me) hay Telegram (t.me) trong tin nhắn là mở ngay trong Zagi: đã vào thì tới hội thoại đó, chưa vào thì xem trước rồi bấm Tham gia.', { v1: b(tr('Link nhóm, link chat:')) }),
           tr('{{v1}} biểu tượng kính lúp ở đầu khung chat ({{v2}}); {{v3}} / {{v4}} để tới kết quả tiếp theo / trước đó.', { v1: b(tr('Tìm trong hội thoại:')), v2: kbd('Ctrl+F'), v3: kbd('Enter'), v4: kbd('Shift+Enter') }),
         ]} />
       </Card>
@@ -153,7 +153,7 @@ export function MessagingPanel() {
         <SectionTitle>{trx('<0/> Zalo: trạng thái truy cập, tự xoá tin, hội thoại ẩn, sản phẩm', { 0: <ShieldIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <BulletList items={[
           tr('{{v1}} (Zalo 1:1): bấm avatar trên đầu khung chat hoặc mở chi tiết hội thoại → "Trực tuyến", "Truy cập 14:05" hoặc "Đã ẩn trạng thái truy cập" (theo Zalo, hỏi lại tối đa mỗi phút). Dòng dưới tên trên đầu khung chat nhắc lại trạng thái đã biết.', { v1: b(tr('Trạng thái truy cập')) }),
-          tr('{{v1}} (Zalo): chi tiết hội thoại hoặc Quản lý nhóm → Tắt · 1 ngày · 7 ngày · 14 ngày. Zalo xoá tin trên điện thoại và Zalo PC của mọi người; {{v2}}. Đồng hồ cạnh tên hội thoại và cạnh giờ của tin có hẹn tự xoá. Tin gửi từ Zagi vào hội thoại đang bật (trừ sticker) cũng tự xoá trên Zalo. Tin đã quá hạn: đồng hồ gạch chéo và "(đã tự xoá trên Zalo)" — nội dung vẫn còn trong Deplao.', { v1: b(tr('Tự xoá tin nhắn')), v2: b(tr('Zagi vẫn giữ nguyên tin trên máy này')) }),
+          tr('{{v1}} (Zalo): chi tiết hội thoại hoặc Quản lý nhóm → Tắt · 1 ngày · 7 ngày · 14 ngày. Zalo xoá tin trên điện thoại và Zalo PC của mọi người; {{v2}}. Đồng hồ cạnh tên hội thoại và cạnh giờ của tin có hẹn tự xoá. Tin gửi từ Zagi vào hội thoại đang bật (trừ sticker) cũng tự xoá trên Zalo. Tin đã quá hạn: đồng hồ gạch chéo và "(đã tự xoá trên Zalo)" — nội dung vẫn còn trong Zagi.', { v1: b(tr('Tự xoá tin nhắn')), v2: b(tr('Zagi vẫn giữ nguyên tin trên máy này')) }),
           tr('{{v1}} (Zalo, dùng chung mã PIN với app Zalo): chuột phải → Ẩn hội thoại (mã PIN), lần đầu đặt PIN 4 số. Kính lúp của ô tìm kiếm màu đỏ = tài khoản có hội thoại ẩn; gõ đúng 4 số PIN vào ô tìm kiếm thì danh sách chỉ còn các hội thoại ẩn — bấm kính lúp đỏ hoặc ✕ ở dòng "Hội thoại ẩn" để ẩn lại. Tự ẩn lại khi khoá app, đổi tài khoản hoặc 5 phút không thao tác. Hội thoại ẩn không phát âm thanh, không thông báo, không tính chưa đọc. Quên mã PIN: Cài đặt → Tài khoản → chọn tài khoản Zalo → Hội thoại ẩn → "Quên mã PIN? Đặt lại" (hỏi 2 lần, khoá màn hình đang bật thì nhập lại mật khẩu; Zalo có thể xoá tin của các hội thoại đang ẩn trên điện thoại, Zagi vẫn giữ). Đổi / xoá mã PIN trên điện thoại: bấm kính lúp đỏ để Zagi đọc lại từ Zalo — xoá PIN thì các hội thoại hiện lại như thường.', { v1: b(tr('Hội thoại ẩn')) }),
           tr('{{v1}} (tài khoản Zalo Business): nút túi hàng trên thanh soạn tin → chọn danh mục, chọn sản phẩm (chọn nhiều thì gửi cách nhau 2 giây) → gửi link sản phẩm kèm tên và giá. Bấm Quản lý để thêm / sửa / xoá danh mục và sản phẩm (tối đa 5 ảnh).', { v1: b(tr('Gửi sản phẩm')) }),
           tr('{{v1}}: Cài đặt → Tài khoản → chọn tài khoản Zalo → mục Quyền riêng tư Zalo (ngày sinh, trạng thái truy cập, "Đã xem", ai được nhắn tin / gọi điện, nguồn kết bạn); mục Hội thoại ẩn để đặt / đổi / đặt lại mã PIN.', { v1: b(tr('Quyền riêng tư Zalo')) }),
@@ -230,7 +230,7 @@ export function MessagingPanel() {
 
       <Card>
         <SectionTitle>{trx('<0/> Cuộc gọi Zalo', { 0: <PhoneIcon className="w-4 h-4 inline" /> })}</SectionTitle>
-        <Paragraph>{tr('Gọi và nghe thoại, video 1-1 bằng tài khoản Zalo ngay trong Deplao: nút điện thoại, máy quay ở đầu hội thoại. Chỉnh ở Cài đặt → Cuộc gọi:')}</Paragraph>
+        <Paragraph>{tr('Gọi và nghe thoại, video 1-1 bằng tài khoản Zalo ngay trong Zagi: nút điện thoại, máy quay ở đầu hội thoại. Chỉnh ở Cài đặt → Cuộc gọi:')}</Paragraph>
         <BulletList items={[
           tr('{{v1}} chọn bản có sẵn hoặc tệp nhạc của bạn, có nút Nghe thử. Thông báo ở góc màn hình và Đổ chuông trên máy Boss tắt được riêng.', { v1: b(tr('Nhạc chuông:')) }),
           tr('{{v1}} bấm Ghi âm trong cửa sổ cuộc gọi, hoặc bật Tự động ghi âm cuộc gọi (mặc định tắt); nghe lại ngay trong hội thoại. Tệp chỉ lưu trên máy giữ kết nối Zalo. Bật Báo cho khách khi ghi âm thì khách nhận một tin báo, câu báo sửa được.', { v1: b(tr('Ghi âm:')) }),
@@ -266,7 +266,7 @@ export function MessagingPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Hạn chế cần lưu ý', { 0: <AlertIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Callout tone="warning" icon={<AlertIcon className="w-4 h-4" />} title={tr('Nghe / gọi thoại, video trong Zagi')}>
-          {tr('Zalo đã hỗ trợ gọi và nghe thoại/video 1-1 ngay trong Deplao: bấm nút điện thoại hoặc máy quay ở đầu hội thoại; cuộc gọi đến hiện cửa sổ riêng hoặc ở góc màn hình. Có thể ghi âm cuộc gọi Zalo để nghe lại trong hội thoại (xem Chính sách ghi âm cuộc gọi). Messenger, WhatsApp và Instagram chưa hỗ trợ gọi trong Deplao. Với Telegram, Zagi chỉ hiện nhật ký cuộc gọi và báo khi có cuộc gọi đến (để từ chối hoặc mở hội thoại) — hãy nghe máy trên điện thoại hoặc Telegram Desktop.')}
+          {tr('Zalo đã hỗ trợ gọi và nghe thoại/video 1-1 ngay trong Zagi: bấm nút điện thoại hoặc máy quay ở đầu hội thoại; cuộc gọi đến hiện cửa sổ riêng hoặc ở góc màn hình. Có thể ghi âm cuộc gọi Zalo để nghe lại trong hội thoại (xem Chính sách ghi âm cuộc gọi). Messenger, WhatsApp và Instagram chưa hỗ trợ gọi trong Zagi. Với Telegram, Zagi chỉ hiện nhật ký cuộc gọi và báo khi có cuộc gọi đến (để từ chối hoặc mở hội thoại) — hãy nghe máy trên điện thoại hoặc Telegram Desktop.')}
         </Callout>
         <BulletList items={[
           tr('Ghim tin Zalo: mỗi hội thoại chỉ đồng bộ tối đa 3 tin ghim lên Zalo.'),

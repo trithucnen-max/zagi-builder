@@ -23,7 +23,7 @@ export type PluginPermission =
 
 export const PLUGIN_PERMISSIONS: ReadonlyArray<{ id: PluginPermission; label: string }> = [
     { id: 'storage', label: tr('Lưu dữ liệu riêng của ứng dụng trên máy này') },
-    { id: 'ui:pages', label: tr('Thêm trang riêng trong Deplao') },
+    { id: 'ui:pages', label: tr('Thêm trang riêng trong Zagi') },
     { id: 'ui:chat-panel', label: tr('Hiện panel trong màn hình chat và biết bạn đang mở hội thoại nào') },
     { id: 'ui:composer', label: tr('Thêm nút vào ô soạn tin nhắn') },
     // The app's UI frame is given allow="microphone" (PluginFrame): without this permission the browser blocks the microphone.
@@ -31,11 +31,11 @@ export const PLUGIN_PERMISSIONS: ReadonlyArray<{ id: PluginPermission; label: st
     { id: 'workflow:nodes', label: tr('Thêm node và trigger vào Workflow') },
     { id: 'events:emit', label: tr('Phát sự kiện cho Workflow, webhook và hệ thống khác') },
     { id: 'network', label: tr('Kết nối Internet') },
-    { id: 'schedules', label: tr('Chạy định kỳ khi Deplao đang mở') },
+    { id: 'schedules', label: tr('Chạy định kỳ khi Zagi đang mở') },
     // deplao.cloudflare (backend only): the Cloudflare token is not given to the app; resource names = the pluginShortName prefix.
-    { id: 'cloudflare:workers', label: tr('Triển khai Worker và cơ sở dữ liệu D1 lên tài khoản Cloudflare đã kết nối trong Deplao (chỉ tài nguyên mang tên của ứng dụng này), gắn tên miền con cho Worker đó khi bạn đồng ý') },
+    { id: 'cloudflare:workers', label: tr('Triển khai Worker và cơ sở dữ liệu D1 lên tài khoản Cloudflare đã kết nối trong Zagi (chỉ tài nguyên mang tên của ứng dụng này), gắn tên miền con cho Worker đó khi bạn đồng ý') },
     // contributes.aiProviders: the backend answers completions for every Deplao AI feature, so it sees prompts and chat text.
-    { id: 'ai:provide', label: tr('Cung cấp trợ lý AI cho Deplao (dùng trong gợi ý trả lời, workflow, ứng dụng khác)') },
+    { id: 'ai:provide', label: tr('Cung cấp trợ lý AI cho Zagi (dùng trong gợi ý trả lời, workflow, ứng dụng khác)') },
     // Disclosure only: a local backend is plain Node and can already spawn processes; this tells the user it will.
     { id: 'system:programs', label: tr('Chạy chương trình đã cài trên máy, ví dụ Claude Code') },
 ];
@@ -283,7 +283,7 @@ export function validateManifest(raw: any, opts: { dir?: string; appVersion?: st
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return { ok: false, errors: [tr('deplao-plugin.json phải là một object JSON')] };
 
     if (!str(raw.id, 100) || !PLUGIN_ID_RE.test(raw.id)) c.add('id', tr('dạng reverse-DNS chữ thường, vd "vn.acme.spa-booking"'));
-    else if (RESERVED_SHORT_NAMES.includes(pluginShortName(raw.id))) c.add('id', tr('phần cuối "{{v1}}" trùng tiền tố node có sẵn của Deplao, hãy đổi tên', { v1: pluginShortName(raw.id) }));
+    else if (RESERVED_SHORT_NAMES.includes(pluginShortName(raw.id))) c.add('id', tr('phần cuối "{{v1}}" trùng tiền tố node có sẵn của Zagi, hãy đổi tên', { v1: pluginShortName(raw.id) }));
     if (!str(raw.name, 80)) c.add('name', tr('bắt buộc, tối đa 80 ký tự'));
     if (!str(raw.version, 50) || !isValidSemver(raw.version)) c.add('version', tr('phải là semver, vd "1.0.0"'));
     if (raw.apiVersion !== PLUGIN_API_VERSION) c.add('apiVersion', tr('phải là {{PLUGIN_API_VERSION}}', { PLUGIN_API_VERSION }));

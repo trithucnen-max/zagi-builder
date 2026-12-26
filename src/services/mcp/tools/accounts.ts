@@ -13,7 +13,7 @@ const listAccountsInput = z.object({
 });
 
 const listAccountsOutput = z.object({
-    now: z.string().describe('Current local time of the machine running Deplao'),
+    now: z.string().describe('Current local time of the machine running Zagi'),
     accounts: z.array(z.object({
         account_id: z.string(),
         name: z.string(),

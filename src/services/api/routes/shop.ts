@@ -182,7 +182,7 @@ export function shopRoutes(): RouteDef[] {
             response: s.object({
                 assistant: s.string().describe(tr('Tên trợ lý')),
                 guidance: s.string().describe(tr('Lời dặn (system prompt)')),
-                files: s.array(s.object({ name: s.string(), text: s.string().describe(tr('Rỗng nếu Deplao không đọc được chữ trong file')) })),
+                files: s.array(s.object({ name: s.string(), text: s.string().describe(tr('Rỗng nếu Zagi không đọc được chữ trong file')) })),
                 products: s.array(s.object({ name: s.string(), code: s.string(), price: s.number().nullable().describe(tr('Giá lúc ghim, có thể đã cũ')), image_url: s.string() })),
             }),
             handler: async ctx => {

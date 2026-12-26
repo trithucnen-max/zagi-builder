@@ -49,7 +49,7 @@ export function HistorySyncPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Zalo - Đồng bộ tin nhắn từ điện thoại', { 0: <SmartphoneIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Lấy tin nhắn trên Zalo điện thoại trong khoảng thời gian bạn chọn và ghép vào đúng các hội thoại trên Deplao. Đây là cách lấy tin nhắn Zalo cũ về app.')}
+          {tr('Lấy tin nhắn trên Zalo điện thoại trong khoảng thời gian bạn chọn và ghép vào đúng các hội thoại trên Zagi. Đây là cách lấy tin nhắn Zalo cũ về app.')}
         </Paragraph>
         <StepList steps={[
           {
@@ -82,7 +82,7 @@ export function HistorySyncPanel() {
         ]} />
         <Callout tone="warning" icon={<AlertIcon className="w-4 h-4" />} title={tr('Điều kiện để đồng bộ được')}>
           <BulletList items={[
-            tr('Tài khoản Zalo đang online trên Deplao.'),
+            tr('Tài khoản Zalo đang online trên Zagi.'),
             tr('Điện thoại có Zalo của chính tài khoản đó, có mạng và mở Zalo trong suốt quá trình. Điện thoại tạm dừng thì app báo, mở lại Zalo để tiếp tục. Chờ quá lâu thì phiên tự dừng: Cách mới sau 1 đến 3 phút, Cách cũ sau khoảng 30 phút.'),
             tr('Mỗi tài khoản chạy một phiên đồng bộ một lúc. Nếu Zalo trên điện thoại đang khôi phục dữ liệu, hãy thử lại sau.'),
           ]} />

@@ -43,7 +43,7 @@ function contactText(card: MessageCard): string {
 }
 
 function bankText(card: MessageCard): string {
-    if (!card.account_number) return 'bank account card (the message does not hold the number: it shows in the chat in Deplao)';
+    if (!card.account_number) return 'bank account card (the message does not hold the number: it shows in the chat in Zagi)';
     return `bank account card: ${[
         `account ${collapse(card.account_number)}`,
         card.account_name ? `name ${shortName(card.account_name)}` : '',

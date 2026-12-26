@@ -13,7 +13,7 @@ import { tr } from '../../../../shared/i18n';
 /** The OS is blocking the auto-start entry: this shows where to turn it back on. */
 export function autoLaunchBlockedHint(platform: string): string {
   if (platform === 'win32') return tr('Windows đang tắt Zagi ở Task Manager → Ứng dụng khởi động. Tắt rồi bật lại công tắc trên để mở lại.');
-  if (platform === 'darwin') return tr('macOS cần cho phép: Cài đặt hệ thống → Chung → Mục đăng nhập → bật Deplao.');
+  if (platform === 'darwin') return tr('macOS cần cho phép: Cài đặt hệ thống → Chung → Mục đăng nhập → bật Zagi.');
   return tr('Hệ điều hành đang tắt Zagi trong Ứng dụng khởi động. Tắt rồi bật lại công tắc trên để mở lại.');
 }
 

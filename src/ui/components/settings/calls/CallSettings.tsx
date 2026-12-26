@@ -287,7 +287,7 @@ export default function CallSettings() {
                     title={tr('Nhạc chuông cuộc gọi đến')}
                     footer={
                         <>
-                            {tr('Các bản nhạc chuông dùng giai điệu của những nhạc phẩm đã hết thời hạn bản quyền (public domain). Zagi tự tổng hợp âm thanh, không dùng bản thu âm của bên thứ ba. Tệp tự chọn được chép vào thư mục dữ liệu của Deplao.')}
+                            {tr('Các bản nhạc chuông dùng giai điệu của những nhạc phẩm đã hết thời hạn bản quyền (public domain). Zagi tự tổng hợp âm thanh, không dùng bản thu âm của bên thứ ba. Tệp tự chọn được chép vào thư mục dữ liệu của Zagi.')}
                             {' '}
                             {tr('Tệp tự chọn chỉ phát trên máy đã chọn tệp; máy nhân viên dùng nhạc chuông có sẵn.')}
                         </>

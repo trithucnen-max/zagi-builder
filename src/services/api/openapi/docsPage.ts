@@ -43,8 +43,8 @@ export function renderDocsPage(): string {
     return [
         '<!doctype html><html lang="vi"><head><meta charset="utf-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1">',
-        '<title>Deplao API</title><style>', CSS, '</style></head><body>',
-        '<header><h1>Deplao API</h1><span class="muted" id="ver"></span>',
+        '<title>Zagi API</title><style>', CSS, '</style></head><body>',
+        '<header><h1>Zagi API</h1><span class="muted" id="ver"></span>',
         tr('<input id="key" placeholder="API key dpk_... (lưu trong phiên trình duyệt)" autocomplete="off">'),
         '<a class="muted" href="/api/v1/openapi.json" target="_blank">openapi.json</a></header>',
         tr('<div class="wrap"><nav id="nav"></nav><main id="main"><p>Đang tải tài liệu...</p></main></div>'),

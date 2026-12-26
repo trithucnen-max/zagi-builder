@@ -683,7 +683,7 @@ function NotificationsPage() {
               checked={settings.desktopEnabled}
               onCheckedChange={(v) => {
                 if (v) requestNotificationPermission().then(granted => {
-                  if (!granted) { showNotification(tr('Máy đang chặn thông báo của Deplao. Hãy cho phép trong cài đặt hệ thống.'), 'warning'); return; }
+                  if (!granted) { showNotification(tr('Máy đang chặn thông báo của Zagi. Hãy cho phép trong cài đặt hệ thống.'), 'warning'); return; }
                   saveSettings({ desktopEnabled: true });
                 });
                 else saveSettings({ desktopEnabled: false });

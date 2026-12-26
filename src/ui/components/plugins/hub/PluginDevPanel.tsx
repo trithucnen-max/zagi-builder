@@ -27,7 +27,7 @@ export const SDK_CHEATSHEET: Array<[string, string]> = [
   ['deplao.api.request(method, path, opts)', tr('Gọi API v1 theo đường dẫn (khi cần tự ghép URL).')],
   ['deplao.events.on(type, cb)', tr('Nhận sự kiện realtime (vd message.received).')],
   ['deplao.ui.context() / onContext(cb)', tr('Hội thoại đang mở — dùng trong panel chat.')],
-  ['deplao.ui.toast / openConversation / insertComposerText / navigate', tr('Điều khiển giao diện Deplao.')],
+  ['deplao.ui.toast / openConversation / insertComposerText / navigate', tr('Điều khiển giao diện Zagi.')],
   ['deplao.storage.get / set / list / delete', tr('Lưu dữ liệu riêng của ứng dụng (không đụng DB của Zagi).')],
   ['deplao.settings.get() / onChange(cb)', tr('Đọc cài đặt người dùng nhập ở trang Ứng dụng, API & Webhook.')],
   ['deplao.backend.call(name, params)', tr('Gọi lệnh trong backend của ứng dụng (commands).')],

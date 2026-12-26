@@ -48,7 +48,7 @@ const recipientRow = z.object({
     phone: z.string().min(1).max(30).refine(nonBlank, { message: 'phone is empty' }).optional()
         .describe('Or a phone number as text (Zalo and WhatsApp accounts): "0901234567", or with the country code "84901234567" for WhatsApp'),
     name: z.string().max(200).optional()
-        .describe('Name used for {name} and shown in the campaign. Default: the name Deplao knows'),
+        .describe('Name used for {name} and shown in the campaign. Default: the name Zagi knows'),
     message: z.string().max(MAX_RECIPIENT_MESSAGE_CHARS).optional()
         .describe('Own message of this person, sent instead of the campaign messages. Placeholders work here too'),
 }).refine(row => (row.contact_id === undefined) !== (row.phone === undefined), { message: 'give either contact_id or phone' });
@@ -59,14 +59,14 @@ const recipientList = () => z.array(recipientRow).min(1).max(MAX_RECIPIENTS);
 
 const createCampaignInput = z.object({
     account_id: z.string().min(1).max(200).describe('Account that sends it (from list_accounts)'),
-    name: z.string().min(1).max(200).refine(nonBlank, { message: 'name is empty' }).describe('Campaign name shown in Deplao'),
+    name: z.string().min(1).max(200).refine(nonBlank, { message: 'name is empty' }).describe('Campaign name shown in Zagi'),
     messages: z.array(z.string().min(1).max(MAX_MESSAGE_CHARS).refine(nonBlank, { message: 'a message is empty' })).min(1).max(MAX_VERSIONS)
         .describe('The message, in the language of the customers. With 2-5 versions each recipient gets one picked at random. '
             + 'Placeholders filled per recipient: {name}, {phone}, {gender}, {userId}. A recipient with an own message gets that instead'),
     label: z.string().min(1).max(200).optional()
-        .describe('Send to every 1-1 chat that has this Deplao label: its name or id from list_labels'),
+        .describe('Send to every 1-1 chat that has this Zagi label: its name or id from list_labels'),
     group_id: z.string().min(1).max(200).optional()
-        .describe('Send to the members of this group chat (its thread_id), as Deplao saved them'),
+        .describe('Send to the members of this group chat (its thread_id), as Zagi saved them'),
     contact_ids: z.array(z.string().min(1).max(200)).min(1).max(MAX_CONTACT_IDS).optional()
         .describe('Send to these chats: contact_id from search_contacts, or thread_id from list_conversations'),
     recipients: recipientList().optional().describe(
@@ -84,7 +84,7 @@ const createCampaignOutput = z.object({
     campaign_id: z.string(),
     account_id: z.string(),
     name: z.string(),
-    status: z.literal('draft').describe('Always draft: it sends nothing until the person starts it in Deplao'),
+    status: z.literal('draft').describe('Always draft: it sends nothing until the person starts it in Zagi'),
     recipients_added: z.number().int(),
     own_messages: z.number().int().optional().describe('Recipients of the list that have their own message'),
     recipients_note: z.string().optional().describe('Why there are fewer recipients than expected, or none, and what happens to phone numbers'),
@@ -127,15 +127,15 @@ async function labelRecipients(ctx: McpToolContext, accountId: string, query: st
     if (/^zalo:/i.test(query.trim())) {
         throw new McpToolError(
             'LABEL_NOT_SUPPORTED',
-            'A Zalo label cannot be used here. Use a Deplao label, or list the chats of that label with list_conversations and pass contact_ids.',
+            'A Zalo label cannot be used here. Use a Zagi label, or list the chats of that label with list_conversations and pass contact_ids.',
         );
     }
     const { deplao } = await loadLabels(ctx, accountId, false);
     const found = matchLabels(query, deplao, []).deplao;
     if (found.length === 0) {
-        throw new McpToolError('LABEL_NOT_FOUND', 'No Deplao label with that name or id on this account (Zalo labels do not count here). Take it from list_labels.');
+        throw new McpToolError('LABEL_NOT_FOUND', 'No Zagi label with that name or id on this account (Zalo labels do not count here). Take it from list_labels.');
     }
-    if (found.length > 1) throw new McpToolError('LABEL_AMBIGUOUS', `${found.length} Deplao labels have that name. Pass the id from list_labels instead.`);
+    if (found.length > 1) throw new McpToolError('LABEL_AMBIGUOUS', `${found.length} Zagi labels have that name. Pass the id from list_labels instead.`);
     return { kind: 'label', label: found[0] };
 }
 
@@ -276,7 +276,7 @@ function listNote(list: RecipientList, counts: { added: number; updated: number;
     const already = list.contacts.length - counts.added - counts.updated;
     if (already > 0) parts.push(`${already} ${already === 1 ? 'was' : 'were'} already in the campaign.`);
     if (list.phones > counts.matched) {
-        parts.push(`Numbers that are not a chat in Deplao yet are looked up when the campaign sends: a number with no ${channelName(channel)} account fails, the rest go on.`);
+        parts.push(`Numbers that are not a chat in Zagi yet are looked up when the campaign sends: a number with no ${channelName(channel)} account fails, the rest go on.`);
     }
     return parts.length > 0 ? parts.join(' ') : undefined;
 }
@@ -310,7 +310,7 @@ async function addRecipients(ctx: McpToolContext, account: AccountRef, campaignI
             const added = Number(res?.added) || 0;
             return added > 0
                 ? { added }
-                : { added, note: 'Deplao has no saved member list for this group yet: the person opens its members in Deplao, then adds them to the campaign.' };
+                : { added, note: 'Zagi has no saved member list for this group yet: the person opens its members in Zagi, then adds them to the campaign.' };
         }
         if (recipients.kind === 'list') {
             const res: any = await api(ctx, 'addCampaignContacts', { params, body: { contacts: recipients.list.contacts } });
@@ -330,8 +330,8 @@ export const createCampaignTool = defineTool({
     name: 'create_campaign',
     title: () => tr('Tạo chiến dịch nháp'),
     description:
-        'Create a draft message campaign in Deplao: one account sends a message to many chats, one by one with a pause. It is saved as a DRAFT '
-        + 'and sends nothing: the person checks it and starts it in Deplao. Pick the recipients with exactly one of: label (a Deplao label from '
+        'Create a draft message campaign in Zagi: one account sends a message to many chats, one by one with a pause. It is saved as a DRAFT '
+        + 'and sends nothing: the person checks it and starts it in Zagi. Pick the recipients with exactly one of: label (a Zagi label from '
         + 'list_labels), group_id (members of a group chat), contact_ids (from search_contacts) or recipients (a list such as spreadsheet rows: '
         + 'chats or phone numbers, each with an optional own message). Give 2-5 message versions to vary the text. Each call makes a new draft; '
         + 'add more rows with add_campaign_recipients.',
@@ -358,7 +358,7 @@ export const createCampaignTool = defineTool({
         });
         const campaignId = Number(created?.id);
         if (!Number.isFinite(campaignId) || campaignId <= 0) {
-            throw new McpToolError('CAMPAIGN_NOT_CREATED', 'Deplao did not return the new campaign. Ask the user to check the campaigns in Deplao before trying again.');
+            throw new McpToolError('CAMPAIGN_NOT_CREATED', 'Zagi did not return the new campaign. Ask the user to check the campaigns in Zagi before trying again.');
         }
         const { added, note, failed } = await addRecipients(ctx, account, campaignId, recipients);
 
@@ -372,7 +372,7 @@ export const createCampaignTool = defineTool({
                 `Draft campaign "${preview(name, 80)}" created on ${channelName(account.channel)} account ${preview(account.name, 60)} (campaign_id=${campaignId}) `
                     + `with ${plural(added, 'recipient')}${from}${own}, ${plural(args.messages.length, 'message version')}, `
                     + `${args.delay_seconds} s between recipients.`,
-                'It sends nothing until the person checks it and starts it in Deplao (CRM, Chiến dịch). Tell the user that.',
+                'It sends nothing until the person checks it and starts it in Zagi (CRM, Chiến dịch). Tell the user that.',
                 note,
             ]),
             data: {
@@ -406,7 +406,7 @@ const addRecipientsOutput = z.object({
     campaign_id: z.string(),
     account_id: z.string(),
     name: z.string(),
-    status: z.literal('draft').describe('Still a draft: it sends nothing until the person starts it in Deplao'),
+    status: z.literal('draft').describe('Still a draft: it sends nothing until the person starts it in Zagi'),
     recipients_added: z.number().int(),
     messages_replaced: z.number().int().describe('Recipients already in the draft, not sent yet, whose own message was replaced'),
     own_messages: z.number().int().describe('Rows of this call that have their own message'),
@@ -429,7 +429,7 @@ async function requireDraft(ctx: McpToolContext, accountId: string, campaignId: 
     if (status !== 'draft') {
         throw new McpToolError(
             'CAMPAIGN_NOT_DRAFT',
-            `Make a new draft with create_campaign, or ask the person to add them in Deplao: this campaign is ${preview(status || 'not a draft', 20)}, and only a draft takes recipients here.`,
+            `Make a new draft with create_campaign, or ask the person to add them in Zagi: this campaign is ${preview(status || 'not a draft', 20)}, and only a draft takes recipients here.`,
         );
     }
     return campaign;
@@ -442,7 +442,7 @@ export const addCampaignRecipientsTool = defineTool({
         'Add recipients to a draft campaign, such as the next rows of a long spreadsheet after create_campaign: up to 200 per call. Each row '
         + 'is a chat (contact_id) or a phone number, with an optional own message sent instead of the campaign messages. A person already in '
         + 'the draft is not added twice; if not sent yet, a new own message replaces theirs. Only a DRAFT takes recipients here, and it still '
-        + 'sends nothing until the person starts it in Deplao.',
+        + 'sends nothing until the person starts it in Zagi.',
     toolset: 'contacts',
     access: 'create',
     scopes: ['crm:read', 'crm:write', 'accounts:read', 'chat:read'],
@@ -469,7 +469,7 @@ export const addCampaignRecipientsTool = defineTool({
         return finish({
             text: renderSections([
                 `Added ${plural(counts.added, 'recipient')}${own} to the draft campaign "${preview(name, 80)}" (campaign_id=${campaignId}), which now has ${total}.`,
-                'It still sends nothing until the person checks it and starts it in Deplao (CRM, Chiến dịch).',
+                'It still sends nothing until the person checks it and starts it in Zagi (CRM, Chiến dịch).',
                 note,
             ]),
             data: {

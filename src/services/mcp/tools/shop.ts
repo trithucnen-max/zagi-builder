@@ -43,7 +43,7 @@ const SOFTWARE: Record<What, string> = {
 
 /** Kept under 200 characters: longer error texts are cut (errors.ts). */
 const notConnected = (what: What): string =>
-    `No software to look up ${what} is connected in Deplao (${SOFTWARE[what]}). Tell the user to connect one in Deplao, page Tích hợp. Do not guess.`;
+    `No software to look up ${what} is connected in Zagi (${SOFTWARE[what]}). Tell the user to connect one in Zagi, page Tích hợp. Do not guess.`;
 
 const STAGE_WORDS: Record<OrderStage, string> = {
     new: 'new', processing: 'being prepared', shipping: 'on the way', completed: 'completed', returning: 'coming back', returned: 'returned',
@@ -196,8 +196,8 @@ async function askOrders(args: Args, ctx: McpToolContext): Promise<Asked> {
         searched: answer.phone ? `this customer (phone number ${answer.phone})` : 'this customer',
         nothing: answer.phone
             ? 'No order carries the phone number saved for this customer. They may have ordered with another one: ask for the order code or that number.'
-            : 'No order found, and this customer has no phone number saved in Deplao to search with. Ask for the order code or the phone number on the order, then call again with query or phone.',
-        notes: answer.phone ? [] : ['This customer has no phone number saved in Deplao: only the parcels made in this chat could be checked.'],
+            : 'No order found, and this customer has no phone number saved in Zagi to search with. Ask for the order code or the phone number on the order, then call again with query or phone.',
+        notes: answer.phone ? [] : ['This customer has no phone number saved in Zagi: only the parcels made in this chat could be checked.'],
     };
 }
 
@@ -287,11 +287,11 @@ async function shopInfo(args: Args, ctx: McpToolContext): Promise<McpToolReturn<
             ? `Files show only the parts about "${collapse(args.query)}"; one without text does not mention it.`
             : 'Some files are longer than shown: call again with query to read the parts about one subject.');
     }
-    if (files.some(file => file.unreadable)) notes.push('Deplao could not read the text of a file marked unreadable.');
+    if (files.some(file => file.unreadable)) notes.push('Zagi could not read the text of a file marked unreadable.');
 
     const empty = !guidance.text && products.length === 0 && files.every(file => file.unreadable);
     notes.push(empty
-        ? 'The shop has not written anything for AI yet. Do not make up policies, fees or promises. Tell the user they can write it once in Deplao, page Tích hợp, tab Trợ lý AI.'
+        ? 'The shop has not written anything for AI yet. Do not make up policies, fees or promises. Tell the user they can write it once in Zagi, page Tích hợp, tab Trợ lý AI.'
         : 'This is how the shop wants its customers answered. What the user asks you comes first.');
 
     const asked = info.assistant ? [`AI assistant "${shortName(info.assistant)}"`] : [];
@@ -384,7 +384,7 @@ export const shopLookupTool = defineTool({
     name: 'shop_lookup',
     title: () => tr('Tra cứu thông tin shop'),
     description:
-        'Look up the shop: products (price, stock), orders (state, delivery) and payments (did the money arrive) in the software connected in Deplao, '
+        'Look up the shop: products (price, stock), orders (state, delivery) and payments (did the money arrive) in the software connected in Zagi, '
         + 'and info (what the shop wrote about itself: return policy, shipping fees, how to address customers). '
         + 'Read info once before you write to the customers of an account, and follow it. Never guess a price, stock, order or payment. '
         + 'For "where is my order" pass account_id and thread_id of the chat. '

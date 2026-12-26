@@ -47,7 +47,7 @@ function PageFrame({ actions, children }: { actions?: React.ReactNode; children:
     <div className="h-full overflow-y-auto">
       <SettingsPage
         title={tr('Kết nối AI Agent (MCP)')}
-        description={tr('Cho Claude, ChatGPT, Gemini CLI, Cursor, VS Code… làm việc với Deplao.')}
+        description={tr('Cho Claude, ChatGPT, Gemini CLI, Cursor, VS Code… làm việc với Zagi.')}
         actions={actions}
       >
         {children}

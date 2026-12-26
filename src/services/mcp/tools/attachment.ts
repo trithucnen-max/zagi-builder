@@ -42,7 +42,7 @@ const getAttachmentInput = z.object({
     index: z.number().int().min(0).max(99).default(0)
         .describe('Which file of the message, counting from 0 (shown as index=N next to the attachment). Most messages have one.'),
     file_id: z.string().min(1).max(400).optional()
-        .describe('A file the shop keeps in Deplao, as list_quick_replies returned it. Give this instead of the message.'),
+        .describe('A file the shop keeps in Zagi, as list_quick_replies returned it. Give this instead of the message.'),
     page: z.number().int().min(1).max(10_000).optional()
         .describe('Start at this page of a PDF or this sheet of an Excel file. Word: also show the pictures of the document, starting with this one.'),
     text_offset: z.number().int().min(0).default(0).describe('To read on in a long text: the next_offset of the previous result'),
@@ -114,14 +114,14 @@ interface Shown {
 function explainFailure(err: unknown, args: Args, saved: SavedFileRef | null): unknown {
     if (!(err instanceof McpApiError)) return err;
     if (err.status === 413 || err.code === 'PAYLOAD_TOO_LARGE') {
-        return new McpToolError('FILE_TOO_LARGE', `The file is larger than 25 MB, the most this tool opens. Tell the user ${saved ? 'to open it' : 'it is in the conversation'} in Deplao.`);
+        return new McpToolError('FILE_TOO_LARGE', `The file is larger than 25 MB, the most this tool opens. Tell the user ${saved ? 'to open it' : 'it is in the conversation'} in Zagi.`);
     }
     if (err.status === 415) return new McpToolError('FILE_UNSUPPORTED', 'The file of this quick reply is not a picture or a video, so it is not opened.');
     if (err.status !== 404) return err;
-    if (saved) return new McpToolError('FILE_NOT_FOUND', 'This file is no longer in Deplao. Call list_quick_replies for the current ones.');
+    if (saved) return new McpToolError('FILE_NOT_FOUND', 'This file is no longer in Zagi. Call list_quick_replies for the current ones.');
     return new McpToolError(
         'NOT_FOUND',
-        `This message has no attachment${args.index > 0 ? ` number ${args.index}` : ''}, or Deplao no longer has the file. `
+        `This message has no attachment${args.index > 0 ? ` number ${args.index}` : ''}, or Zagi no longer has the file. `
             + 'On Zalo a photo or file sent with text is its own message just before the text: '
             + 'use that message_id (see get_conversation).',
     );
@@ -158,7 +158,7 @@ async function drawPicture(resizer: ImageResizer, bytes: Buffer, mime: string): 
 
 async function showPicture(resizer: ImageResizer, bytes: Buffer, mime: string): Promise<Shown> {
     const picture = await drawPicture(resizer, bytes, mime);
-    if (!picture) throw new McpToolError('IMAGE_UNSUPPORTED', 'This picture cannot be shown here (format or size). Tell the user to open it in Deplao.');
+    if (!picture) throw new McpToolError('IMAGE_UNSUPPORTED', 'This picture cannot be shown here (format or size). Tell the user to open it in Zagi.');
     const { mimeType, width, height, resized } = picture;
     return {
         kind: 'image',
@@ -227,7 +227,7 @@ const PROBLEMS: Partial<Record<DocumentErrorCode, string>> = {
     TOO_LARGE: 'This file holds too much to be read here.',
     TIMEOUT: 'Reading this file took too long, so it was stopped.',
 };
-const LOOK_IN_DEPLAO = 'Tell the user to look at the file in Deplao.';
+const LOOK_IN_DEPLAO = 'Tell the user to look at the file in Zagi.';
 
 /** "1 page", "12 pages". */
 const count = (many: number, noun: string): string => `${many} ${noun}${many === 1 ? '' : 's'}`;
@@ -366,7 +366,7 @@ export function makeGetAttachmentTool({ resizer = nativeImageResizer, reader }: 
         name: 'get_attachment',
         title: () => tr('Xem tệp đính kèm'),
         description:
-            'Open a file: one attached to a message (account_id, thread_id, message_id) or one the shop keeps in Deplao (file_id from '
+            'Open a file: one attached to a message (account_id, thread_id, message_id) or one the shop keeps in Zagi (file_id from '
             + 'list_quick_replies). Pictures come back as images (at most 1568 px). PDF, Word, Excel and text files come back as text, '
             + 'pages of a scanned PDF as images. A long file comes in parts: call again with text_offset = next_offset. '
             + 'Other files (video, voice, zip) return only name, type and size.',
@@ -385,7 +385,7 @@ export function makeGetAttachmentTool({ resizer = nativeImageResizer, reader }: 
             const mime = sniffed && !/^(?:image|video|audio)\//.test(file.mime) ? sniffed.mime : file.mime;
 
             const show = async (): Promise<Shown> => {
-                const where = saved ? 'Tell the user to open it in Deplao.' : 'Tell the user it is in the conversation in Deplao.';
+                const where = saved ? 'Tell the user to open it in Zagi.' : 'Tell the user it is in the conversation in Zagi.';
                 const nothing = (why = 'This kind of file cannot be shown here.'): Shown => ({ kind: 'file', notes: [`${why} ${where}`] });
                 if (!bytes) return nothing();
                 if (mime.startsWith('image/')) return showPicture(resizer, bytes, mime);

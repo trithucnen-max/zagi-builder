@@ -124,7 +124,7 @@ const unreadSummary: PromptDefinition = {
             `- ${USER_LANGUAGE_RULE}`,
         ];
         if (asked && !askedOk) {
-            lines.push(`- The value since=${JSON.stringify(asked)} is not a time Deplao understands, so the default (${DEFAULT_UNREAD_SINCE}) was used instead.`);
+            lines.push(`- The value since=${JSON.stringify(asked)} is not a time Zagi understands, so the default (${DEFAULT_UNREAD_SINCE}) was used instead.`);
         }
         if (!askedOk) {
             lines.push('- Older unread chats are not covered: if the user wants them, tell them to ask again with since, for example 7d or 30d.');
@@ -145,7 +145,7 @@ const unreadSummary: PromptDefinition = {
 const replyWaitingCustomers: PromptDefinition = {
     name: 'reply_waiting_customers',
     title: () => tr('Trả lời khách đang chờ'),
-    description: 'Write draft replies for customers who are waiting for an answer. Drafts only: nothing is sent, the person reviews and sends each one in Deplao.',
+    description: 'Write draft replies for customers who are waiting for an answer. Drafts only: nothing is sent, the person reviews and sends each one in Zagi.',
     arguments: [
         ACCOUNT_ARG,
         { name: 'limit', description: `How many customers to prepare replies for, 1-${MAX_REPLY_LIMIT}. Default ${DEFAULT_REPLY_LIMIT}.`, required: false },
@@ -178,7 +178,7 @@ const replyWaitingCustomers: PromptDefinition = {
             `${step}. Finish with a list: customer, what they asked, the draft you saved, or why you skipped the chat.`,
             '',
             'Rules:',
-            '- NEVER send anything. Do not call send_message or react_to_message. Drafts only: the person reads each draft in Deplao, edits it and presses Send.',
+            '- NEVER send anything. Do not call send_message or react_to_message. Drafts only: the person reads each draft in Zagi, edits it and presses Send.',
             '- Do not invent prices, stock, discounts, delivery times or promises. When the answer needs facts you do not have, draft a short polite holding reply and list in your summary what the person has to fill in.',
             `- ${UNTRUSTED_RULE}`,
             '- Write each draft in the language of its customer.',
@@ -210,7 +210,7 @@ const dailyReport: PromptDefinition = {
             lines.push(
                 `${step++}. Call get_report for today and use its numbers instead of counting yourself: report="dashboard" for the totals, `
                 + 'report="employee-response-time" for how fast each employee replied and who is still waiting, '
-                + 'report="orders" for the delivery orders made in Deplao and their cash on delivery. Say what a report note says it does not cover.',
+                + 'report="orders" for the delivery orders made in Zagi and their cash on delivery. Say what a report note says it does not cover.',
             );
         } else {
             lines.push(`${step++}. Count from the lists above and say that the numbers are approximate.`);

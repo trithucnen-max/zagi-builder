@@ -76,7 +76,7 @@ export function cloudApi(): CloudflareIpc | undefined {
 /** Electron IPC error → a sentence for the user (strips the "Error invoking remote method…" prefix). */
 export function cleanIpcError(err: unknown): string {
   const raw = String((err as { message?: string } | null)?.message ?? err ?? '').trim();
-  if (/No handler registered/i.test(raw)) return tr('Bản app này chưa có tính năng này. Hãy cập nhật Deplao.');
+  if (/No handler registered/i.test(raw)) return tr('Bản app này chưa có tính năng này. Hãy cập nhật Zagi.');
   const text = raw.replace(/^Error invoking remote method '[^']*':\s*/i, '').replace(/^(Cloud)?Error:\s*/i, '').trim();
   return text || tr('Thao tác không thành công, thử lại sau.');
 }
@@ -563,7 +563,7 @@ export function useCloudAction() {
     try {
       const pending = fn();
       if (!pending) {
-        notify(tr('Bản app này chưa có tính năng Cloudflare. Hãy cập nhật Deplao.'), 'warning');
+        notify(tr('Bản app này chưa có tính năng Cloudflare. Hãy cập nhật Zagi.'), 'warning');
         return null;
       }
       const res = await pending;

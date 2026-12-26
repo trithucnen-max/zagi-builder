@@ -797,7 +797,7 @@ export interface ConfigureInput {
 export function configureClient(agentId: string, input: ConfigureInput, given?: Partial<AutoConfigureEnv>): McpClientDetect {
     const spec = specFor(agentId);
     if (typeof input?.token !== 'string' || !MCP_TOKEN_RE.test(input.token)) {
-        throw new AutoConfigureError('INVALID_TOKEN', 'Not a Deplao MCP token');
+        throw new AutoConfigureError('INVALID_TOKEN', 'Not a Zagi MCP token');
     }
     if (typeof input.url !== 'string' || !/^https?:\/\/[^\s]+$/i.test(input.url)) throw new Error('Invalid MCP address');
     const env = resolveEnv(given);

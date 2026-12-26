@@ -111,34 +111,34 @@ function allowedAccounts(auth?: McpRequestAuth): string {
 function forbiddenErpText(auth?: McpRequestAuth): string {
     const role = auth?.connection?.erpRole;
     if (role !== 'manager' && role !== 'member' && role !== 'guest') {
-        return 'This connection is not allowed to do that. Ask the user to change the permissions of this connection in Deplao.';
+        return 'This connection is not allowed to do that. Ask the user to change the permissions of this connection in Zagi.';
     }
     return `This connection is not allowed to do that: its work role "${role}" does not cover it. `
-        + 'Do something that role allows, or ask the user to raise the work role of this connection in its advanced settings in Deplao. Do not retry.';
+        + 'Do something that role allows, or ask the user to raise the work role of this connection in its advanced settings in Zagi. Do not retry.';
 }
 
 /** Guidance for the codes the registry knows. Anything else falls to the default branch of explainError. */
 const GUIDANCE: Record<string, string> = {
-    ACCOUNT_OFFLINE: 'The account is offline in Deplao right now. Ask the user to reconnect it in Deplao, then try again. Do not retry in a loop.',
+    ACCOUNT_OFFLINE: 'The account is offline in Zagi right now. Ask the user to reconnect it in Zagi, then try again. Do not retry in a loop.',
     CHANNEL_UNSUPPORTED: 'This channel does not support that action. Look at the channel of the account (list_accounts) and use an action that channel supports.',
     CONVERSATION_HIDDEN: 'This chat is hidden with a PIN on Zalo, so AI agents cannot read it or write to it. Tell the user; only they can unhide it. Do not retry.',
     NOT_FOUND: 'Nothing found for that id. Use ids that came from an earlier tool result (account_id, thread_id, message_id) and do not guess them.',
-    TIMEOUT: 'The operation took too long. It may still finish inside Deplao, so check the current state before you try again.',
+    TIMEOUT: 'The operation took too long. It may still finish inside Zagi, so check the current state before you try again.',
     RATE_LIMITED: 'Rate limit of this connection reached. Wait a little, then try again with fewer calls.',
     AUTH_BLOCKED: 'Too many failed attempts from this address. Wait several minutes before trying again.',
     UPSTREAM_ERROR: 'The chat channel (Zalo, Telegram, Facebook, WhatsApp, Instagram) returned an error. Try again later or tell the user.',
-    MCP_DISABLED: 'The AI connection (MCP) is switched off in Deplao. Ask the user to switch it on in Deplao, then try again.',
-    API_DISABLED: 'The AI connection (MCP) is switched off in Deplao. Ask the user to switch it on in Deplao, then try again.',
-    FORBIDDEN_SCOPE: 'This connection is not allowed to do that. Ask the user to change the permissions of this connection in Deplao.',
-    FORBIDDEN_ERP: 'This connection is not allowed to do that. Ask the user to change the permissions of this connection in Deplao.',
-    FORBIDDEN_IP: 'This connection is not allowed to do that from here. Ask the user to check the connection settings in Deplao.',
-    PATH_FORBIDDEN: 'That file location is not allowed. Use media returned by Deplao tools instead of file paths.',
-    WORKSPACE_UNAVAILABLE: 'Deplao cannot reach its data right now (the app is on another workspace). Ask the user to open the main workspace.',
+    MCP_DISABLED: 'The AI connection (MCP) is switched off in Zagi. Ask the user to switch it on in Zagi, then try again.',
+    API_DISABLED: 'The AI connection (MCP) is switched off in Zagi. Ask the user to switch it on in Zagi, then try again.',
+    FORBIDDEN_SCOPE: 'This connection is not allowed to do that. Ask the user to change the permissions of this connection in Zagi.',
+    FORBIDDEN_ERP: 'This connection is not allowed to do that. Ask the user to change the permissions of this connection in Zagi.',
+    FORBIDDEN_IP: 'This connection is not allowed to do that from here. Ask the user to check the connection settings in Zagi.',
+    PATH_FORBIDDEN: 'That file location is not allowed. Use media returned by Zagi tools instead of file paths.',
+    WORKSPACE_UNAVAILABLE: 'Zagi cannot reach its data right now (the app is on another workspace). Ask the user to open the main workspace.',
     CONFLICT: 'The request conflicts with the current state (already done or changed meanwhile). Read the current state, then decide again.',
-    NOT_IMPLEMENTED: 'This feature is not available in this version of Deplao.',
+    NOT_IMPLEMENTED: 'This feature is not available in this version of Zagi.',
     PAYLOAD_TOO_LARGE: 'The content is too large. Send something smaller.',
-    INTERNAL_ERROR: 'Unexpected error inside Deplao. Do not retry more than once, and tell the user.',
-    OUTPUT_INVALID: 'Deplao produced a result in an unexpected shape. This is a bug in Deplao: do not retry, tell the user.',
+    INTERNAL_ERROR: 'Unexpected error inside Zagi. Do not retry more than once, and tell the user.',
+    OUTPUT_INVALID: 'Zagi produced a result in an unexpected shape. This is a bug in Zagi: do not retry, tell the user.',
     CANCELLED: 'The request was cancelled before the tool finished.',
 };
 

@@ -546,7 +546,7 @@ const employeeResponseTime: ReportSpec = {
     label: 'Reply speed of each employee',
     perAccount: true,
     ranged: true,
-    note: 'A reply counts for an employee only when they sent it from their own Deplao. Replies from the owner, a phone or another device, '
+    note: 'A reply counts for an employee only when they sent it from their own Zagi. Replies from the owner, a phone or another device, '
         + 'or automation are not attributed. Conversations are not assigned to employees, so the customers still waiting are counted per account.',
     build(raw) {
         const rows: any[] = Array.isArray(raw?.employees) ? raw.employees : [];
@@ -635,7 +635,7 @@ const orders: ReportSpec = {
     label: 'Delivery orders and cash on delivery',
     perAccount: true,
     ranged: true,
-    note: 'Only Ship Nhanh delivery orders created in Deplao on this computer are stored (by the owner, employees and automation). '
+    note: 'Only Ship Nhanh delivery orders created in Zagi on this computer are stored (by the owner, employees and automation). '
         + 'Orders made in a POS (Nhanh.vn, KiotViet, Haravan, Sapo, Pancake) or elsewhere are not counted. '
         + 'cod_amount is the cash collected on delivery, not revenue: a prepaid order has 0.',
     build(raw, range) {
@@ -767,7 +767,7 @@ async function loadReport(ctx: McpToolContext, report: ReportName, accountId: st
         if (report === 'ai' && err instanceof McpApiError && err.code === 'FORBIDDEN_ACCOUNT') {
             throw new McpToolError(
                 'REPORT_NOT_ALLOWED',
-                'The ai report covers the whole app, so a connection limited to some accounts cannot read it. Ask the user to open it in Deplao (Reports), or to use a connection that has every account.',
+                'The ai report covers the whole app, so a connection limited to some accounts cannot read it. Ask the user to open it in Zagi (Reports), or to use a connection that has every account.',
             );
         }
         throw err;

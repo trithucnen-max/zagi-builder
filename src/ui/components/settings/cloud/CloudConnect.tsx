@@ -51,7 +51,7 @@ export function ConnectForm({ onConnected, initialAccountId = '', onCancel }: Co
 
   const openTemplate = async () => {
     const api = cloudApi();
-    if (!api) { notify(tr('Bản app này chưa có tính năng Cloudflare. Hãy cập nhật Deplao.'), 'warning'); return; }
+    if (!api) { notify(tr('Bản app này chưa có tính năng Cloudflare. Hãy cập nhật Zagi.'), 'warning'); return; }
     setBusy('template');
     try {
       const res = await api.tokenTemplateUrl();
@@ -70,7 +70,7 @@ export function ConnectForm({ onConnected, initialAccountId = '', onCancel }: Co
     const tok = token.trim();
     if (!tok) { setError(tr('Dán token vừa tạo trên Cloudflare.')); return; }
     if (!ACCOUNT_ID_RE.test(id)) { setError(tr('Account ID gồm 32 ký tự (chữ a–f và số). Xem ở trang Overview của tên miền trên Cloudflare.')); return; }
-    if (!api) { setError(tr('Bản app này chưa có tính năng Cloudflare. Hãy cập nhật Deplao.')); return; }
+    if (!api) { setError(tr('Bản app này chưa có tính năng Cloudflare. Hãy cập nhật Zagi.')); return; }
     setBusy('connect');
     setError(null);
     try {

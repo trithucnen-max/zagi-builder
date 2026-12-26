@@ -53,7 +53,7 @@ export async function saveClaudeDesktopPackage(): Promise<SavePackageResult> {
       return {
         ok: true,
         opened: true,
-        message: tr('Claude Desktop đang mở màn hình cài. Dán token ở ô Deplao MCP token rồi bấm Cài.'),
+        message: tr('Claude Desktop đang mở màn hình cài. Dán token ở ô Zagi MCP token rồi bấm Cài.'),
       };
     }
     return {

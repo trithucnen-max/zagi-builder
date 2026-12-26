@@ -98,7 +98,7 @@ export async function deletePersonMessages(view: TelegramManageView, person: Man
   const name = personName(person);
   const ok = await showConfirm({
     title: tr('Xoá mọi tin nhắn của {{name}}?', { name }),
-    message: tr('Tin của người này trong nhóm sẽ biến mất với mọi thành viên. Không hoàn tác được. Deplao vẫn giữ bản lưu, có ghi là đã xoá.'),
+    message: tr('Tin của người này trong nhóm sẽ biến mất với mọi thành viên. Không hoàn tác được. Zagi vẫn giữ bản lưu, có ghi là đã xoá.'),
     confirmText: tr('Xoá tin nhắn'),
   });
   if (!ok) return false;

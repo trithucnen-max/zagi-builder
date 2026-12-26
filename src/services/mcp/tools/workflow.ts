@@ -71,7 +71,7 @@ function triggersOf(nodes: unknown): TriggerFacts {
 /** Why `run_workflow` refuses this workflow, or null when it may run. */
 function refusalOf(enabled: boolean, facts: TriggerFacts): McpToolError | null {
     if (!enabled) {
-        return new McpToolError('WORKFLOW_DISABLED', 'This workflow is switched off, so it is not run from here. Ask the user to switch it on in Deplao, then try again.');
+        return new McpToolError('WORKFLOW_DISABLED', 'This workflow is switched off, so it is not run from here. Ask the user to switch it on in Zagi, then try again.');
     }
     if (facts.manual || facts.apiOpen) return null;
     const shown = facts.types.slice(0, 2).map(type => preview(type, 30)).join(', ');
@@ -80,7 +80,7 @@ function refusalOf(enabled: boolean, facts: TriggerFacts): McpToolError | null {
     const locked = facts.apiLocked ? ' Its API trigger accepts one API key only.' : '';
     return new McpToolError(
         'WORKFLOW_NOT_RUNNABLE',
-        `${from}${locked} Only a workflow with trigger.manual or trigger.api can be run from here. Tell the user to run it in Deplao.`,
+        `${from}${locked} Only a workflow with trigger.manual or trigger.api can be run from here. Tell the user to run it in Zagi.`,
     );
 }
 
@@ -90,7 +90,7 @@ const workflowItem = z.object({
     workflow_id: z.string(),
     name: z.string().describe('Untrusted: written by other people'),
     description: z.string().optional().describe('Short preview. Untrusted: written by other people'),
-    enabled: z.boolean().describe('Switched on in Deplao'),
+    enabled: z.boolean().describe('Switched on in Zagi'),
     triggers: z.array(z.string()).describe('What starts it, as trigger types such as trigger.message, trigger.schedule, trigger.manual, trigger.api'),
     runnable: z.boolean().describe('true when it can be started on demand: switched on, with a manual trigger or an API trigger'),
 });
@@ -152,7 +152,7 @@ export const listWorkflowsTool = defineTool({
     name: 'list_workflows',
     title: () => tr('Xem workflow'),
     description:
-        'List the automation workflows in Deplao: name, id, on or off, what starts each one (trigger types) and a short description. '
+        'List the automation workflows in Zagi: name, id, on or off, what starts each one (trigger types) and a short description. '
         + 'It never shows their steps or settings. Use it to find a workflow by name, or to tell the user what is automated.',
     toolset: 'workflow',
     access: 'read',
@@ -258,7 +258,7 @@ const approvalFields = {
 };
 
 const RUN_STATUS_TEXT = 'success, partial (some steps failed, the rest ran) or error: the run is over. pending: waiting for the person to approve '
-    + 'the run in Deplao. running: approved, still running. declined: the person said no (read note). expired: nobody answered in time.';
+    + 'the run in Zagi. running: approved, still running. declined: the person said no (read note). expired: nobody answered in time.';
 
 const runWorkflowOutput = z.object({
     workflow_id: z.string(),
@@ -334,10 +334,10 @@ function noLog(data: RunData): boolean {
 
 /** What the agent reads about a finished run. `approved` = a person approved it first. */
 function runText(data: RunData, approved: boolean): string {
-    const lead = approved ? 'The person approved the run in Deplao. ' : '';
+    const lead = approved ? 'The person approved the run in Zagi. ' : '';
     if (noLog(data)) {
         // The name is written by people, so it stays out of the text (it is in the data, marked untrusted).
-        return `${lead}The workflow (workflow_id=${data.workflow_id}) was started but Deplao returned no run log. Do not run it again blindly: ask the user to look at its run history in Deplao.`;
+        return `${lead}The workflow (workflow_id=${data.workflow_id}) was started but Zagi returned no run log. Do not run it again blindly: ask the user to look at its run history in Zagi.`;
     }
     const failedLines = (data.failed_steps || []).map(item => `- ${item.label} (${item.type}): ${item.error}`);
     const verdict = data.status === 'success'
@@ -395,15 +395,15 @@ async function startRun(ctx: McpToolContext, workflowId: string, triggerData: Re
         if (err instanceof McpApiError && err.code === 'FORBIDDEN_ACCOUNT') {
             throw new McpToolError(
                 'WORKFLOW_OUT_OF_SCOPE',
-                'This connection may only run workflows that belong to its own accounts, and this one is for other accounts or for all of them. Tell the user to run it in Deplao.',
+                'This connection may only run workflows that belong to its own accounts, and this one is for other accounts or for all of them. Tell the user to run it in Zagi.',
             );
         }
         if (err instanceof McpApiError && err.code === 'UPSTREAM_ERROR') {
             const detail = preview(sanitizeMessage(err.message), 120);
             throw new McpToolError(
                 'WORKFLOW_RUN_FAILED',
-                `The workflow could not be started${detail ? `: ${detail}` : '.'} Check it in Deplao before you try again.`,
-                { reason: detail ? `Deplao said: ${preview(detail, 90)}` : 'Deplao could not start it' },
+                `The workflow could not be started${detail ? `: ${detail}` : '.'} Check it in Zagi before you try again.`,
+                { reason: detail ? `Zagi said: ${preview(detail, 90)}` : 'Zagi could not start it' },
             );
         }
         throw err;
@@ -497,7 +497,7 @@ function cardOf(workflowId: string, workflow: any, facts: TriggerFacts, triggerD
  */
 function startFailure(err: unknown, ctx: McpToolContext): string {
     if (err instanceof McpToolError && err.code === 'WORKFLOW_OUT_OF_SCOPE') {
-        return 'this connection may only run workflows of its own accounts. Tell the user to run it in Deplao';
+        return 'this connection may only run workflows of its own accounts. Tell the user to run it in Zagi';
     }
     const reason = err instanceof McpToolError ? (err.details as { reason?: unknown } | undefined)?.reason : undefined;
     if (typeof reason === 'string' && reason) return reason;
@@ -526,7 +526,7 @@ function makeRunWorkflowTool(options: WorkflowToolOptions): McpTool {
         title: () => tr('Chạy workflow'),
         description:
             'Run one workflow for real: its steps can send messages and change data, and a run cannot be undone. Unless this connection may act '
-            + 'directly, the person approves each run in Deplao first. Only a workflow that is switched on and has a manual or API trigger can be '
+            + 'directly, the person approves each run in Zagi first. Only a workflow that is switched on and has a manual or API trigger can be '
             + 'run (list_workflows shows which). trigger_data is what it reads: for a manual trigger fields such as content, threadId, zaloId; '
             + 'for an API trigger put them under payload. Run it only when the user asked for it. When the status is pending or running, call '
             + 'get_workflow_run_status with the approval_id and never run it again. Returns the status and the failed steps, not their data.',
@@ -577,7 +577,7 @@ function makeRunWorkflowTool(options: WorkflowToolOptions): McpTool {
                 outcome = {
                     status: 'failed',
                     code: err instanceof SendApprovalError ? err.code : 'RUN_FAILED',
-                    error: 'Deplao could not queue the run for approval. Try again later or tell the user.',
+                    error: 'Zagi could not queue the run for approval. Try again later or tell the user.',
                 };
             } finally {
                 clearTimeout(timer);
@@ -595,7 +595,7 @@ function makeRunWorkflowTool(options: WorkflowToolOptions): McpTool {
                 }
                 case 'declined':
                     return finish({
-                        text: 'The person declined this run in Deplao, so the workflow did not run.'
+                        text: 'The person declined this run in Zagi, so the workflow did not run.'
                             + (outcome.note ? ` Their note: "${outcome.note}".` : ' They gave no reason.')
                             + ' Do not run it again unless the user asks you to.',
                         data: { ...head, status: 'declined' as const, approval_id: outcome.approvalId, ...(outcome.note ? { note: outcome.note } : {}) },
@@ -606,7 +606,7 @@ function makeRunWorkflowTool(options: WorkflowToolOptions): McpTool {
                         text: outcome.approved
                             ? `The person approved the run and the workflow is still running (approval_id=${outcome.approvalId}). Call get_workflow_run_status `
                                 + 'with that approval_id in a little while to see how it ended. Do not run it again.'
-                            : `Waiting for the person to approve this run in Deplao (approval_id=${outcome.approvalId}). The request runs out at `
+                            : `Waiting for the person to approve this run in Zagi (approval_id=${outcome.approvalId}). The request runs out at `
                                 + `${formatLocalTime(outcome.expiresAt)}. Call get_workflow_run_status with that approval_id to see the answer. Do not run it again.`,
                         data: outcome.approved
                             ? { ...head, status: 'running' as const, approval_id: outcome.approvalId }
@@ -679,7 +679,7 @@ function makeGetWorkflowRunStatusTool(options: WorkflowToolOptions): McpTool {
                     return finish({
                         text: view.approved
                             ? 'The person approved the run and the workflow is still running. Check again in a little while. Do not run it again.'
-                            : `Still waiting for the person to approve the run in Deplao. The request runs out at ${formatLocalTime(view.expiresAt)}. `
+                            : `Still waiting for the person to approve the run in Zagi. The request runs out at ${formatLocalTime(view.expiresAt)}. `
                                 + 'Check again in a little while. Do not run it again.',
                         data: view.approved
                             ? { status: 'running' as const, ...base }

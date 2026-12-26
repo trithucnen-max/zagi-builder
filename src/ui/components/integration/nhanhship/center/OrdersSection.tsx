@@ -558,7 +558,7 @@ export default function OrdersSection({ ctx }: ShipCenterSectionProps) {
           {!loading && items.length ? (
             <div className="border-t border-border px-4 py-3 text-center text-xs text-muted-foreground">
               {loadingMore ? <CenterLoading text={tr('Đang tải thêm…')} className="py-2" /> : null}
-              <span>{tr('Chỉ có đơn tạo qua Deplao. Đơn tạo trên ship.nhanh.vn xem ở đó.')}</span>
+              <span>{tr('Chỉ có đơn tạo qua Zagi. Đơn tạo trên ship.nhanh.vn xem ở đó.')}</span>
               <Button
                 variant="link"
                 size="sm"

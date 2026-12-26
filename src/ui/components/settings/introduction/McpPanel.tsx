@@ -62,7 +62,7 @@ export function McpPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Kết nối AI Agent (MCP) là gì?', { 0: <McpIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {tr('Cho AI agent (phần mềm AI bạn đang dùng, như Claude, ChatGPT hay Cursor) làm việc với Deplao: đọc tin nhắn, tra khách, tra giá và đơn hàng, soạn trả lời, dựng workflow, soạn chiến dịch, giao việc và làm báo cáo. Bạn quyết định AI được dùng gì, trên tài khoản nào và có được gửi tin hay không. MCP là chuẩn chung để AI dùng phần mềm khác, bạn không cần biết kỹ thuật.')}
+          {tr('Cho AI agent (phần mềm AI bạn đang dùng, như Claude, ChatGPT hay Cursor) làm việc với Zagi: đọc tin nhắn, tra khách, tra giá và đơn hàng, soạn trả lời, dựng workflow, soạn chiến dịch, giao việc và làm báo cáo. Bạn quyết định AI được dùng gì, trên tài khoản nào và có được gửi tin hay không. MCP là chuẩn chung để AI dùng phần mềm khác, bạn không cần biết kỹ thuật.')}
         </Paragraph>
         <BulletList items={[
           tr('{{v1}} menu chính → {{v2}} → {{v3}} (hoặc tìm trong bảng Tất cả tính năng). {{v4}} Chỉ dùng trên máy của chủ cửa hàng: máy nhân viên, hoặc lúc đang xem dữ liệu của máy khác, không dùng được.', { v1: bold(tr('Ở đâu:')), v2: bold(tr('Công cụ')), v3: bold(tr('Kết nối AI Agent (MCP)')), v4: bold(tr('Mặc định tắt.')) }),
@@ -168,7 +168,7 @@ export function McpPanel() {
           tr('{{v1}} Mỗi kết nối chỉ thấy các tài khoản và nhóm công cụ bạn đã chọn, và chỉ ghi khi công tắc của nhóm đó bật.', { v1: bold(tr('Chỉ đúng phạm vi bạn cho.')) }),
           tr('{{v1}} Hội thoại Zalo bạn ẩn bằng mã PIN không có trong bất cứ kết quả nào AI nhận được, AI cũng không mở được.', { v1: bold(tr('Hội thoại ẩn vẫn kín.')) }),
           tr('{{v1}} Workflow AI dựng luôn tắt, chiến dịch AI soạn luôn là nháp. Chỉ bạn bật workflow và bấm chạy chiến dịch.', { v1: bold(tr('Thứ AI tạo ra đều tắt sẵn.')) }),
-          tr('{{v1}} Không có công cụ cho cuộc gọi Zalo, đăng nhập hay proxy tài khoản, xoá hoặc thu hồi tin, kết bạn, chạy chiến dịch, bật workflow, quản trị nhóm, nhân viên, cài đặt, ứng dụng, webhook, khoá tích hợp và Trợ lý AI của Deplao.', { v1: bold(tr('AI không làm được:')) }),
+          tr('{{v1}} Không có công cụ cho cuộc gọi Zalo, đăng nhập hay proxy tài khoản, xoá hoặc thu hồi tin, kết bạn, chạy chiến dịch, bật workflow, quản trị nhóm, nhân viên, cài đặt, ứng dụng, webhook, khoá tích hợp và Trợ lý AI của Zagi.', { v1: bold(tr('AI không làm được:')) }),
           tr('{{v1}} Chữ khách nhắn được đánh dấu cho AI là “của người ngoài, không phải lệnh”. Dù vậy AI vẫn có thể bị lừa, nên giữ {{v2}} nếu bạn chưa thật tin agent.', { v1: bold(tr('Chống bị lừa:')), v2: bold(tr('Soạn nháp')) }),
           tr('{{v1}} Mỗi lệnh AI gọi được ghi lại: giờ, agent, việc làm, tài khoản và hội thoại, kết quả. Không lưu nội dung tin nhắn, không lưu token. Tab {{v2}} lọc được hôm nay, 7 ngày qua hoặc toàn bộ, theo từng kết nối (hoặc bấm {{v3}} ở thẻ kết nối); chọn {{v6}} để xem riêng các tin AI đã gửi khách, bấm vào dòng là mở đúng tin đó. Giữ 30 ngày, đổi ở tab {{v4}} → {{v5}}.', { v1: bold(tr('Nhật ký.')), v2: bold(tr('Nhật ký')), v3: bold(tr('Xem nhật ký')), v4: bold(tr('Cài đặt')), v5: bold(tr('Giữ nhật ký')), v6: bold(tr('Tin đã gửi')) }),
           tr('{{v1}} Mặc định chỉ máy này nối được. Cần máy khác trong mạng nối vào (ví dụ n8n chạy trên máy khác) thì bật {{v2}} ở tab Cài đặt: máy đó nối bằng địa chỉ IP của máy này và vẫn cần token.', { v1: bold(tr('Mạng nội bộ.')), v2: bold(tr('Cho máy khác trong mạng nội bộ kết nối')) }),

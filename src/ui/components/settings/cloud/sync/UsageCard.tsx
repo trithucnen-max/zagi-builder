@@ -476,7 +476,7 @@ export function UsageCard({ provider, accountId = null, reloadKey = '', initialR
 
           {view.sharedProject && (
             <p className="text-xs leading-relaxed text-muted-foreground">
-              {tr('Đang dùng client Google chung của Deplao: hạn mức ngày tính chung cho mọi người dùng Zagi, phí (nếu có) do Zagi chịu; bạn chỉ trả gói Google One.')}
+              {tr('Đang dùng client Google chung của Zagi: hạn mức ngày tính chung cho mọi người dùng Zagi, phí (nếu có) do Zagi chịu; bạn chỉ trả gói Google One.')}
             </p>
           )}
 

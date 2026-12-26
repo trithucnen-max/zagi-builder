@@ -61,7 +61,7 @@ export default function ConnectionList({ connections, loaded, error, running, no
             compact
             icon={<McpIcon className="size-6" />}
             title={tr('Chưa có AI agent nào kết nối')}
-            description={tr('Bấm "Kết nối AI agent" để Claude, ChatGPT, Gemini CLI, Cursor, VS Code… làm việc với Deplao.')}
+            description={tr('Bấm "Kết nối AI agent" để Claude, ChatGPT, Gemini CLI, Cursor, VS Code… làm việc với Zagi.')}
           />
         )
       ) : (

@@ -262,7 +262,7 @@ export function CloudPanel() {
           {tr('Ở chế độ ngrok và Cloudflare thủ công, Thanh toán, tích hợp và Webhook workflow vẫn dùng Địa chỉ tạm (đổi mỗi lần bật lại). Muốn cả ba dịch vụ có địa chỉ cố định, chọn Cloudflare tự động.')}
         </Callout>
         <BulletList items={[
-          tr('{{v1}} tunnel chạy lại ngay khi mở Deplao. Ở các chế độ khác Cloudflare tự động, chỉ Nhân viên và API tự bật lại, và chỉ khi máy chủ nhân viên (LAN) cũng tự chạy lúc mở app; Thanh toán và Webhook workflow bật lại ở bảng dịch vụ khi cần.', { v1: bold(tr('Tự bật khi mở app:')) }),
+          tr('{{v1}} tunnel chạy lại ngay khi mở Zagi. Ở các chế độ khác Cloudflare tự động, chỉ Nhân viên và API tự bật lại, và chỉ khi máy chủ nhân viên (LAN) cũng tự chạy lúc mở app; Thanh toán và Webhook workflow bật lại ở bảng dịch vụ khi cần.', { v1: bold(tr('Tự bật khi mở app:')) }),
           tr('Địa chỉ chỉ hoạt động khi Zagi đang mở trên máy chủ.'),
           tr('Đổi tên miền / tên máy hoặc đổi cách tạo địa chỉ thì địa chỉ cũ ngừng hoạt động — nhớ cập nhật ở Casso, SePay, phần mềm bán hàng, website và gửi địa chỉ mới cho nhân viên ở xa.'),
           tr('{{v1}} (Cloudflare tự động): tách tên riêng cho từng dịch vụ (shop, shop-pay, shop-hook) · Chuyển sang máy này khi đổi máy chủ · Ngắt máy lạ đang chạy cùng tunnel · Gỡ tunnel và địa chỉ.', { v1: bold(tr('Nâng cao')) }),

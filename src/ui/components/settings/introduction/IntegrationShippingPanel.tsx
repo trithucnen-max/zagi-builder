@@ -75,7 +75,7 @@ export function IntegrationShippingPanel() {
         <BulletList items={[
           tr('Đủ mục như ship.nhanh.vn: <strong class="text-foreground">Tổng quan, Vận đơn, Tạo vận đơn, Tra cước, Khiếu nại, Chăm sóc tự động, Cài đặt</strong>. Vận đơn lọc theo trạng thái, page, hãng, nhân viên, ngày.'),
           tr('Đơn cập nhật <strong class="text-foreground">realtime</strong> qua máy chủ Zagi; thông báo trong app (và trên máy tính nếu bật) khi đơn đổi trạng thái.'),
-          tr('Chỉ hiện đơn tạo qua Deplao. Đơn tạo trên ship.nhanh.vn xem tại đó; cuối danh sách Vận đơn có ghi rõ.'),
+          tr('Chỉ hiện đơn tạo qua Zagi. Đơn tạo trên ship.nhanh.vn xem tại đó; cuối danh sách Vận đơn có ghi rõ.'),
         ]} />
       </Card>
 

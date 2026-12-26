@@ -155,7 +155,7 @@ export default function PluginHub() {
   const sections: Array<{ id: HubSection; icon: React.ReactNode; title: string; desc: string; meta: React.ReactNode; isNew?: boolean }> = [
     {
       id: 'plugins', icon: <PluginIcon />, title: tr('Ứng dụng'),
-      desc: tr('Thêm tính năng chạy ngay trong Deplao: trang riêng, panel chat, node workflow…'),
+      desc: tr('Thêm tính năng chạy ngay trong Zagi: trang riêng, panel chat, node workflow…'),
       meta: <Badge size="sm" variant={plugins.length ? 'primary' : 'default'}>{plugins.length ? tr('{{count}} đã cài', { count: plugins.length }) : tr('Chưa cài')}</Badge>,
     },
     {

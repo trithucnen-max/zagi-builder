@@ -451,7 +451,7 @@ export class PluginApiBridge {
     /** Same rules as downloading media: needs media:read, and the first folder (an account id) must be one the plugin was granted. */
     private assertMediaAccess(principal: Principal, rel: string): void {
         if (!hasScope(principal, 'media:read')) {
-            throw new ApiError(403, 'FORBIDDEN_SCOPE', tr('Cần scope media:read để đọc video trong thư mục media của Deplao'), { required: 'media:read' });
+            throw new ApiError(403, 'FORBIDDEN_SCOPE', tr('Cần scope media:read để đọc video trong thư mục media của Zagi'), { required: 'media:read' });
         }
         const granted = principal.accountIds;
         if (granted === null) return;

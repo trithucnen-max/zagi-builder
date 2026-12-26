@@ -129,7 +129,7 @@ function WebhookSecurityCard({ type, name, info, required, onRefresh }: {
           </p>
         )}
         {!info?.lastAccepted && !info?.lastRejected && (
-          <p className="text-11 text-subtle-foreground">{tr('Chưa nhận webhook nào từ khi mở Deplao.')}</p>
+          <p className="text-11 text-subtle-foreground">{tr('Chưa nhận webhook nào từ khi mở Zagi.')}</p>
         )}
       </div>
     </div>

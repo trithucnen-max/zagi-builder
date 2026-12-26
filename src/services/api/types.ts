@@ -128,7 +128,7 @@ export const ERROR_CODES: Record<string, { status: number; description: string }
     FORBIDDEN_IP: { status: 403, description: tr('IP gọi không nằm trong danh sách cho phép của key') },
     FORBIDDEN_ERP: { status: 403, description: tr('Vai trò ERP của key không đủ quyền') },
     FORBIDDEN_GROUP: { status: 403, description: tr('Tài khoản không có quyền này trong nhóm Telegram (cần làm quản trị viên hoặc chủ nhóm)') },
-    PATH_FORBIDDEN: { status: 403, description: tr('Đường dẫn file nằm ngoài thư mục được phép (media của Deplao, dữ liệu của ứng dụng)') },
+    PATH_FORBIDDEN: { status: 403, description: tr('Đường dẫn file nằm ngoài thư mục được phép (media của Zagi, dữ liệu của ứng dụng)') },
     CONVERSATION_HIDDEN: { status: 403, description: tr('Hội thoại ẩn bằng mã PIN trên Zalo: chỉ chặn AI Agent (MCP), key API không bị ảnh hưởng') },
     AI_SHARED_USE_DISABLED: { status: 403, description: tr('Trợ lý này dùng gói AI cá nhân trên máy Boss, chưa bật cho nhân viên và phần mềm ngoài') },
     NOT_FOUND: { status: 404, description: tr('Không tìm thấy endpoint hoặc dữ liệu') },

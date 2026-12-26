@@ -90,7 +90,7 @@ const BUILD_RULES = [
         + 'and logic.forEach ("default" runs for each item, "done" once after the loop).',
     '- In text settings: {{ $trigger.<field> }}, {{ $node.<id>.<field> }} of a step that runs before, {{ $var.<name> }}, {{ $date.now }}, '
         + '{{ $date.today }}, {{ $pageId }}. One variable inside each {{ }}, no maths.',
-    '- Leave file paths, API keys, tokens, passwords and the AI assistant empty: the person fills them in Deplao.',
+    '- Leave file paths, API keys, tokens, passwords and the AI assistant empty: the person fills them in Zagi.',
     'The settings below are written in the language of the app.',
 ].join('\n');
 
@@ -222,7 +222,7 @@ export const listWorkflowNodeTypesTool = defineTool({
                 headline,
                 lines.length > 0 ? lines.join('\n') : undefined,
                 shown.length < listed.length ? truncationNote(shown.length, listed.length, 'steps', 'narrow it with search') : undefined,
-                pluginSteps > 0 ? `${pluginSteps} step${pluginSteps === 1 ? '' : 's'} of installed apps ${pluginSteps === 1 ? 'is' : 'are'} not listed: the person adds those in Deplao.` : undefined,
+                pluginSteps > 0 ? `${pluginSteps} step${pluginSteps === 1 ? '' : 's'} of installed apps ${pluginSteps === 1 ? 'is' : 'are'} not listed: the person adds those in Zagi.` : undefined,
             ]),
             data: { channel: args.channel, steps: shown, total: listed.length },
         });
@@ -254,7 +254,7 @@ const edgeInput = z.object({
 });
 
 const createWorkflowInput = z.object({
-    name: z.string().min(1).max(200).refine(value => value.trim() !== '', { message: 'name is empty' }).describe('Name shown in Deplao'),
+    name: z.string().min(1).max(200).refine(value => value.trim() !== '', { message: 'name is empty' }).describe('Name shown in Zagi'),
     description: z.string().max(2000).optional().describe('What it does, for the person who checks it'),
     channel: z.enum(API_CHANNELS).describe('Channel of the accounts it runs on'),
     account_ids: z.array(z.string().min(1).max(200)).max(MAX_ACCOUNTS).optional()
@@ -275,9 +275,9 @@ const createWorkflowOutput = z.object({
     created: z.boolean(),
     workflow_id: z.string().optional(),
     name: z.string(),
-    enabled: z.boolean().describe('Always false: the person switches it on in Deplao'),
+    enabled: z.boolean().describe('Always false: the person switches it on in Zagi'),
     steps: z.number().int().optional(),
-    needs_setup: z.array(setupItem).optional().describe('Settings the person still fills in Deplao before switching it on'),
+    needs_setup: z.array(setupItem).optional().describe('Settings the person still fills in Zagi before switching it on'),
     problems: z.array(z.string()).optional().describe('Why it was not created. Fix all of them, then call create_workflow again'),
     warnings: z.array(z.string()).optional(),
 });
@@ -392,10 +392,10 @@ export const createWorkflowTool = defineTool({
     name: 'create_workflow',
     title: () => tr('Tạo workflow (tắt sẵn)'),
     description:
-        'Create a new automation workflow in Deplao from steps and arrows. It is saved switched OFF and runs nothing until the person checks it '
-        + 'and switches it on in Deplao. Look the steps up with list_workflow_node_types first. Give each step an id (n1, n2...), use exactly '
+        'Create a new automation workflow in Zagi from steps and arrows. It is saved switched OFF and runs nothing until the person checks it '
+        + 'and switches it on in Zagi. Look the steps up with list_workflow_node_types first. Give each step an id (n1, n2...), use exactly '
         + 'one trigger and connect every other step with edges. File paths and secrets (API keys, tokens, passwords) stay empty: the person '
-        + 'fills them in Deplao. If the result lists problems, fix them all and call it again. Each call makes a new workflow.',
+        + 'fills them in Zagi. If the result lists problems, fix them all and call it again. Each call makes a new workflow.',
     toolset: 'workflow',
     access: 'create',
     scopes: ['workflow:read', 'workflow:write', 'accounts:read'],
@@ -409,7 +409,7 @@ export const createWorkflowTool = defineTool({
             if (refused.length > 0) {
                 throw new McpToolError(
                     'SETTING_NOT_ALLOWED',
-                    `Step ${preview(node.id, 40)} sets ${refused.slice(0, 2).map(key => preview(key, 30)).join(', ')}: file paths and secrets stay empty, the person fills them in Deplao.`,
+                    `Step ${preview(node.id, 40)} sets ${refused.slice(0, 2).map(key => preview(key, 30)).join(', ')}: file paths and secrets stay empty, the person fills them in Zagi.`,
                 );
             }
         }
@@ -480,7 +480,7 @@ export const createWorkflowTool = defineTool({
         return finish({
             text: renderSections([
                 `Workflow "${preview(name, 80)}" created, switched OFF (workflow_id=${workflowId || 'unknown'}, ${nodes.length} steps). It runs nothing until `
-                    + 'the person checks it and switches it on in Deplao (Workflow page). Tell the user that.',
+                    + 'the person checks it and switches it on in Zagi (Workflow page). Tell the user that.',
                 setupLine,
                 warnings.length > 0 ? `Notes:\n${warnings.map(item => `- ${item}`).join('\n')}` : undefined,
             ]),

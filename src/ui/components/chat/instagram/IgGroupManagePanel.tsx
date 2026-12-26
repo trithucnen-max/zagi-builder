@@ -108,7 +108,7 @@ export default function IgGroupManagePanel({ accountId, groupId, onBack, asModal
   const leave = async () => {
     const ok = await showConfirm({
       title: tr('Rời nhóm này?'),
-      message: tr('Bạn sẽ không nhận tin nhắn của nhóm nữa. Tin nhắn cũ vẫn còn trong Deplao.'),
+      message: tr('Bạn sẽ không nhận tin nhắn của nhóm nữa. Tin nhắn cũ vẫn còn trong Zagi.'),
       confirmText: tr('Rời nhóm'),
       variant: 'danger',
     });

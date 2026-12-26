@@ -85,7 +85,7 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
         route({
             method: 'POST', path: '/accounts/:accountId/conversations/:threadId/unread', scope: 'chat:manage', tags, operationId: 'markConversationUnread',
             summary: tr('Đánh dấu chưa đọc'),
-            description: tr('Như menu "Đánh dấu chưa đọc", mọi kênh: hội thoại giữ chưa đọc trong Deplao tới khi được mở hoặc đánh dấu đã đọc (đọc trên điện thoại hay tin tự gửi không xoá dấu). Zalo gắn thêm dấu trên server (`zalo:addUnreadMark`, `synced`). `reason: "ai_reply"` = AI vừa trả lời thay chủ tài khoản: làm theo Cài đặt → Hội thoại → "AI trả lời xong thì để chưa đọc" (tắt thì `skipped: "setting_off"`), không gắn dấu trên Zalo. Bỏ dấu bằng `DELETE …/unread`.'),
+            description: tr('Như menu "Đánh dấu chưa đọc", mọi kênh: hội thoại giữ chưa đọc trong Zagi tới khi được mở hoặc đánh dấu đã đọc (đọc trên điện thoại hay tin tự gửi không xoá dấu). Zalo gắn thêm dấu trên server (`zalo:addUnreadMark`, `synced`). `reason: "ai_reply"` = AI vừa trả lời thay chủ tài khoản: làm theo Cài đặt → Hội thoại → "AI trả lời xong thì để chưa đọc" (tắt thì `skipped: "setting_off"`), không gắn dấu trên Zalo. Bỏ dấu bằng `DELETE …/unread`.'),
             params: threadParams,
             body: s.object({
                 reason: s.enum(['manual', 'ai_reply'] as const).default('manual').describe(tr('`ai_reply`: AI vừa trả lời trong hội thoại này')),
@@ -111,7 +111,7 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
         route({
             method: 'DELETE', path: '/accounts/:accountId/conversations/:threadId/unread', scope: 'chat:manage', tags, operationId: 'clearConversationUnread',
             summary: tr('Bỏ đánh dấu chưa đọc (đã đọc + gỡ dấu trên Zalo)'),
-            description: tr('Như menu "Đánh dấu đã đọc", mọi kênh: đánh dấu đã đọc như `POST …/read` (gỡ cả dấu chưa đọc của Deplao), Zalo gỡ thêm dấu chưa đọc trên server (`zalo:removeUnreadMark`).'),
+            description: tr('Như menu "Đánh dấu đã đọc", mọi kênh: đánh dấu đã đọc như `POST …/read` (gỡ cả dấu chưa đọc của Zagi), Zalo gỡ thêm dấu chưa đọc trên server (`zalo:removeUnreadMark`).'),
             params: threadParams,
             handler: async ctx => {
                 const acc = await ctx.account(ctx.params.accountId);
@@ -129,7 +129,7 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
             method: pin ? 'POST' : 'DELETE', path: '/accounts/:accountId/conversations/:threadId/pin', scope: 'chat:manage', tags,
             operationId: pin ? 'pinConversation' : 'unpinConversation',
             summary: pin ? tr('Ghim hội thoại (trên kênh nếu kênh hỗ trợ)') : tr('Bỏ ghim hội thoại'),
-            description: tr('Như menu "Ghim hội thoại": Zalo, Telegram cá nhân, WhatsApp, Instagram ghim trên kênh (hiện ở mọi thiết bị); kênh khác thì ghim trong Deplao. `where` cho biết đã ghim ở đâu.'),
+            description: tr('Như menu "Ghim hội thoại": Zalo, Telegram cá nhân, WhatsApp, Instagram ghim trên kênh (hiện ở mọi thiết bị); kênh khác thì ghim trong Zagi. `where` cho biết đã ghim ở đâu.'),
             params: threadParams,
             handler: async (ctx: ApiContext) => {
                 const acc = await ctx.account(ctx.params.accountId);
@@ -153,8 +153,8 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
         })),
         route({
             method: 'POST', path: '/accounts/:accountId/conversations/:threadId/mute', scope: 'chat:manage', tags, operationId: 'muteConversation',
-            summary: tr('Tắt thông báo (lưu trong Deplao và đồng bộ lên kênh, trừ Telegram Bot)'),
-            description: tr('`until` = epoch ms hết hạn; bỏ trống hoặc 0 = vô thời hạn. `synced` = đã đồng bộ lên kênh hay chưa (kênh không hỗ trợ / lỗi mạng vẫn tắt trong Deplao).'),
+            summary: tr('Tắt thông báo (lưu trong Zagi và đồng bộ lên kênh, trừ Telegram Bot)'),
+            description: tr('`until` = epoch ms hết hạn; bỏ trống hoặc 0 = vô thời hạn. `synced` = đã đồng bộ lên kênh hay chưa (kênh không hỗ trợ / lỗi mạng vẫn tắt trong Zagi).'),
             params: threadParams,
             body: s.object({ until: s.timestamp().default(0) }).optional(),
             handler: async ctx => {
@@ -245,12 +245,12 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
         })),
         route({
             method: 'DELETE', path: '/accounts/:accountId/conversations/:threadId', scope: 'chat:manage', tags, operationId: 'deleteConversation',
-            summary: tr('Xoá hội thoại (toàn bộ tin trong Deplao; xoá cả trên Zalo / Messenger khi `delete_on_channel=true`)'),
-            description: tr('Không thể hoàn tác, bắt buộc `?confirm=true`. Như menu "Xóa hội thoại": mặc định chỉ xoá trong Deplao. `delete_on_channel=true` xoá cả trên kênh (Zalo theo tin cuối, Messenger khỏi hộp thư của tài khoản; người kia vẫn còn tin).'),
+            summary: tr('Xoá hội thoại (toàn bộ tin trong Zagi; xoá cả trên Zalo / Messenger khi `delete_on_channel=true`)'),
+            description: tr('Không thể hoàn tác, bắt buộc `?confirm=true`. Như menu "Xóa hội thoại": mặc định chỉ xoá trong Zagi. `delete_on_channel=true` xoá cả trên kênh (Zalo theo tin cuối, Messenger khỏi hộp thư của tài khoản; người kia vẫn còn tin).'),
             params: threadParams,
             query: s.object({
                 confirm: s.boolean().default(false).describe(tr('Phải là true')),
-                delete_on_channel: s.boolean().default(false).describe(tr('Xoá cả trên Zalo / Messenger (mặc định chỉ xoá trong Deplao)')),
+                delete_on_channel: s.boolean().default(false).describe(tr('Xoá cả trên Zalo / Messenger (mặc định chỉ xoá trong Zagi)')),
             }),
             handler: async ctx => {
                 if (!ctx.query.confirm) throw new ApiError(400, 'VALIDATION_ERROR', tr('Thêm ?confirm=true để xác nhận xoá hội thoại'));
@@ -280,7 +280,7 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
         }),
         route({
             method: 'POST', path: '/accounts/:accountId/conversations/:threadId/history/sync', scope: 'chat:read', tags, operationId: 'syncConversationHistory',
-            summary: tr('Tải tin cũ từ server của kênh vào Deplao'),
+            summary: tr('Tải tin cũ từ server của kênh vào Zagi'),
             description: [
                 tr('Lưu vào DB rồi đọc bằng `GET …/messages`. Telegram: `before_msg_id` = msg_id cũ nhất bạn đang có để lấy trang cũ hơn.'),
                 tr('Facebook, nhóm Zalo: dùng `next_cursor` của lần trước làm `before_cursor`. Zalo chỉ tải được nhóm (Zalo không cho tải lịch sử chat 1-1).'),

@@ -91,27 +91,27 @@ function notify(message: string, type: 'success' | 'error'): void {
 export async function removeAgentConfig(agentId: string, configFile?: string | null): Promise<boolean> {
   const name = getMcpAgentOrOther(agentId).name;
   const lines = [
-    tr('Deplao xoá mục "deplao" khỏi tệp cấu hình của {{name}}. Các mục khác giữ nguyên, bản cũ được lưu cạnh nó với đuôi .deplao-backup.', { name }),
+    tr('Zagi xoá mục "deplao" khỏi tệp cấu hình của {{name}}. Các mục khác giữ nguyên, bản cũ được lưu cạnh nó với đuôi .deplao-backup.', { name }),
   ];
   if (configFile) lines.push(tr('Tệp: {{file}}', { file: configFile }));
   lines.push(restartHint(agentId, name, 'remove'));
-  lines.push(tr('Kết nối trong Deplao vẫn còn. Muốn thu hồi token thì dùng Ngắt kết nối.'));
+  lines.push(tr('Kết nối trong Zagi vẫn còn. Muốn thu hồi token thì dùng Ngắt kết nối.'));
   const ok = await showConfirm({
-    title: tr('Gỡ Deplao khỏi {{name}}?', { name }),
+    title: tr('Gỡ Zagi khỏi {{name}}?', { name }),
     message: lines.join('\n\n'),
     confirmText: tr('Gỡ khỏi {{name}}', { name }),
     variant: 'danger',
   });
   if (!ok || !ipc.mcp) return false;
-  const fallback = tr('Chưa gỡ được Deplao khỏi {{name}}. Thử lại nhé.', { name });
+  const fallback = tr('Chưa gỡ được Zagi khỏi {{name}}. Thử lại nhé.', { name });
   try {
     const res = await ipc.mcp.clientsUnconfigure(agentId);
     if (isMcpFail(res)) {
-      notify(res.error ? tr('Chưa gỡ được Deplao khỏi {{name}}. {{reason}}', { name, reason: res.error }) : fallback, 'error');
+      notify(res.error ? tr('Chưa gỡ được Zagi khỏi {{name}}. {{reason}}', { name, reason: res.error }) : fallback, 'error');
       return false;
     }
     notifyClientsChanged();
-    notify(tr('Đã gỡ Deplao khỏi {{name}}', { name }), 'success');
+    notify(tr('Đã gỡ Zagi khỏi {{name}}', { name }), 'success');
     return true;
   } catch {
     notify(fallback, 'error');

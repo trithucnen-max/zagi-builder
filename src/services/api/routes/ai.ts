@@ -365,8 +365,8 @@ export function aiRoutes(deps: { pluginGrants?: PluginGrantLookup } = {}): Route
             method: 'GET', path: '/analytics/:report', scope: 'analytics:read', tags: ['Báo cáo'], operationId: 'getAnalyticsReport',
             summary: tr('Báo cáo (dashboard, message-volume, peak-hours, contact-growth, segmentation, campaign-comparison, outreach, friend-requests, workflows, ai, response-time, employee-response-time, orders, label-usage)'),
             description: [
-                tr('`employee-response-time`: tốc độ trả lời của từng nhân viên, tính như `response-time` (tin đầu tiên gửi sau tin của khách) và ghi cho nhân viên đã gửi tin đó từ Deplao của họ. Tin chủ shop gửi, gửi từ điện thoại, máy khác hay tự động nằm ở `notAttributed`. `waiting`: khách 1-1 nhắn sau cùng trong khoảng thời gian và chưa được trả lời.'),
-                tr('`orders`: đơn Ship Nhanh tạo trong Deplao trên máy này (của chủ shop và nhân viên), theo ngày và theo người lên đơn. `cod` là tiền thu hộ, không phải doanh thu. Đơn tạo trong phần mềm bán hàng (POS) hoặc trên máy khác không có ở đây.'),
+                tr('`employee-response-time`: tốc độ trả lời của từng nhân viên, tính như `response-time` (tin đầu tiên gửi sau tin của khách) và ghi cho nhân viên đã gửi tin đó từ Zagi của họ. Tin chủ shop gửi, gửi từ điện thoại, máy khác hay tự động nằm ở `notAttributed`. `waiting`: khách 1-1 nhắn sau cùng trong khoảng thời gian và chưa được trả lời.'),
+                tr('`orders`: đơn Ship Nhanh tạo trong Zagi trên máy này (của chủ shop và nhân viên), theo ngày và theo người lên đơn. `cod` là tiền thu hộ, không phải doanh thu. Đơn tạo trong phần mềm bán hàng (POS) hoặc trên máy khác không có ở đây.'),
             ].join('\n'),
             params: s.object({ report: s.enum(Object.keys(REPORTS) as any) }),
             query: s.object({

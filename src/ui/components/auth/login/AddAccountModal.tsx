@@ -820,7 +820,7 @@ function friendlyMessengerLiteError(raw: string | undefined): string {
   const text = String(raw || '');
   const screen = /(?:unexpected new screen|can't handle new screen)\s+([a-z0-9_.-]+)/i.exec(text);
   if (screen) {
-    return tr('Facebook yêu cầu một bước đăng nhập Zagi chưa hỗ trợ ({{screen}}). Hãy thử lại, đăng nhập trước trên facebook.com, hoặc gửi ảnh lỗi này cho Deplao.', {
+    return tr('Facebook yêu cầu một bước đăng nhập Zagi chưa hỗ trợ ({{screen}}). Hãy thử lại, đăng nhập trước trên facebook.com, hoặc gửi ảnh lỗi này cho Zagi.', {
       screen: screen[1].replace(/^com\.bloks\.www\./, ''),
     });
   }

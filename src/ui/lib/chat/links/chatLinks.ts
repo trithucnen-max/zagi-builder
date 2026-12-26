@@ -457,7 +457,7 @@ async function pressTelegramInlineButton(
         if (action.userId) openThread(accountId, action.userId, 0, { channel: 'telegram_user' });
         return;
       default:
-        notify(action.reason || tr('Loại nút này chưa hỗ trợ trong Deplao'), 'warning');
+        notify(action.reason || tr('Loại nút này chưa hỗ trợ trong Zagi'), 'warning');
     }
   } catch (err: any) {
     notify(tr('Bấm nút không được: {{v1}}', { v1: err?.message || err }));

@@ -27,7 +27,7 @@ const TARGET_USERS: InfoItem[] = [
   { icon: <UsersIcon className="w-5 h-5" />, title: tr('Đội nhóm bán hàng nhiều người'), desc: tr('Boss cấp tài khoản nhân viên, giao từng tài khoản chat và phân quyền từng module; nhân viên kết nối qua mạng LAN hoặc Internet, Boss theo dõi hiệu suất từng người.') },
   { icon: <BriefcaseIcon className="w-5 h-5" />, title: tr('Đại lý / Nhà phân phối'), desc: tr('Gửi bảng giá, sản phẩm mới cho mạng lưới đại lý bằng chiến dịch hoặc workflow; phân nhóm đại lý theo khu vực bằng nhãn.') },
   { icon: <SmartphoneIcon className="w-5 h-5" />, title: tr('Content Creator / KOC / KOL'), desc: tr('Gom tin nhắn từ người theo dõi về một chỗ, dùng AI trả lời câu hỏi thường gặp 24/7, chăm sóc người theo dõi thành khách mua hàng.') },
-  { icon: <TerminalIcon className="w-5 h-5" />, title: tr('Đội kỹ thuật / Tích hợp hệ thống'), desc: tr('Nối Zalo, Messenger, WhatsApp, Instagram, Telegram vào website, n8n hay phần mềm riêng qua Public API, webhook hoặc ứng dụng tự viết chạy ngay trong Deplao.') },
+  { icon: <TerminalIcon className="w-5 h-5" />, title: tr('Đội kỹ thuật / Tích hợp hệ thống'), desc: tr('Nối Zalo, Messenger, WhatsApp, Instagram, Telegram vào website, n8n hay phần mềm riêng qua Public API, webhook hoặc ứng dụng tự viết chạy ngay trong Zagi.') },
 ];
 
 // From the README "✨ Điểm nổi bật" (Highlights)

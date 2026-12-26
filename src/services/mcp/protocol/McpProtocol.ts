@@ -26,9 +26,9 @@ import { buildInstructions } from './instructions';
 import { loadSdk, passthroughSchema, PASSTHROUGH_VALIDATOR, type McpSdk } from './sdk';
 
 export const MCP_SERVER_NAME = 'zagi';
-export const MCP_SERVER_TITLE = 'Deplao';
+export const MCP_SERVER_TITLE = 'Zagi';
 export const MCP_WEBSITE_URL = 'https://basancorp.com';
-const SERVER_DESCRIPTION = 'Deplao desktop app: customer chats from Zalo, Telegram, Facebook, WhatsApp and Instagram, with CRM and tasks.';
+const SERVER_DESCRIPTION = 'Zagi desktop app: customer chats from Zalo, Telegram, Facebook, WhatsApp and Instagram, with CRM and tasks.';
 /** Open `subscriptions/listen` streams (2026-07-28 era) one process will hold. Deplao has nothing to push, so this is small. */
 const MAX_SUBSCRIPTIONS = 64;
 
@@ -177,7 +177,7 @@ export class McpProtocol {
             // McpToolProvider promises never to throw; a provider that does is a bug, and still must not leak internals.
             Logger.error(`[MCP] tool provider threw for ${name}: ${err instanceof Error ? err.message : String(err)}`);
             result = {
-                content: [{ type: 'text', text: 'Error INTERNAL_ERROR: Unexpected error inside Deplao. Do not retry more than once, and tell the user.' }],
+                content: [{ type: 'text', text: 'Error INTERNAL_ERROR: Unexpected error inside Zagi. Do not retry more than once, and tell the user.' }],
                 isError: true,
                 audit: { outcome: 'error', errorCode: 'INTERNAL_ERROR' },
             };

@@ -36,7 +36,7 @@ const GROUPS = [
     call('PATCH', '/settings', '{ "slow_mode_seconds": 30, "history_visible": false, "permissions": { "can_send_photos": false } }'),
     [
         tr('- Giá trị trùng với giá trị đang có thì không gọi Telegram, nên chạy lặp lại bao nhiêu lần cũng được.'),
-        tr('- Deplao kiểm tra hết các trường trước khi đổi. Có một trường không hợp lệ thì không trường nào bị đổi.'),
+        tr('- Zagi kiểm tra hết các trường trước khi đổi. Có một trường không hợp lệ thì không trường nào bị đổi.'),
         tr('- Telegram từ chối giữa chừng thì lỗi có `details: { "applied": […], "failed": […] }`, cho biết phần nào đã đổi xong.'),
     ].join('\n'),
 

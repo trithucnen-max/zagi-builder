@@ -180,7 +180,7 @@ export async function requireConversation(ctx: McpToolContext, accountId: string
         if (err instanceof McpApiError && err.status === 404) {
             throw new McpToolError(
                 'CONVERSATION_NOT_FOUND',
-                `No such conversation (or account). ${tool} only works in a chat that already exists in Deplao: take account_id and thread_id from list_conversations or search_contacts.`,
+                `No such conversation (or account). ${tool} only works in a chat that already exists in Zagi: take account_id and thread_id from list_conversations or search_contacts.`,
             );
         }
         throw err;

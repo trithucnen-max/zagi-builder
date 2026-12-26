@@ -377,9 +377,9 @@ export function useMessageActions(deps: {
         // The Zalo API only supports 3 pinned messages: pinning succeeds in the app but does not sync to the API
         showNotification(tr('Đã ghim (chỉ áp dụng trong app - Zalo giới hạn 3 tin ghim)'), 'success');
       } else if (facebookLocalOnly) {
-        showNotification(tr('Đã ghim trong Deplao (Messenger chưa nhận ghim từ Deplao)'), 'success');
+        showNotification(tr('Đã ghim trong Zagi (Messenger chưa nhận ghim từ Zagi)'), 'success');
       } else if (onTelegram.deplaoOnly) {
-        showNotification(tr('Đã ghim trong Deplao, chưa ghim được trên Telegram: {{reason}}', { reason: onTelegram.deplaoOnly }), 'warning');
+        showNotification(tr('Đã ghim trong Zagi, chưa ghim được trên Telegram: {{reason}}', { reason: onTelegram.deplaoOnly }), 'warning');
       } else {
         showNotification(tr('Đã ghim tin nhắn'), 'success');
       }

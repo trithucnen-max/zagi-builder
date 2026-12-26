@@ -15,7 +15,7 @@ import { stdioBridgeScriptPath } from './stdioBridge';
 import { buildZip, type ZipEntry } from './zipWriter';
 
 export const MCPB_MANIFEST_VERSION = '0.3';
-export const MCPB_FILE_STEM = 'Deplao';
+export const MCPB_FILE_STEM = 'Zagi';
 export const MCPB_FILE_EXT = '.mcpb';
 
 const SERVER_ENTRY = 'server/deplao-mcp.cjs';
@@ -118,10 +118,10 @@ export function buildMcpbManifest(appVersion: string, options: { icon: boolean }
             },
             url: {
                 type: 'string',
-                title: 'Deplao address (optional)',
+                title: 'Zagi address (optional)',
                 // The empty default matters: without a default a field left empty is not replaced and the bridge would get the
                 // text "${user_config.url}" as its address.
-                description: 'Leave empty: the bridge finds Deplao on this machine. Fill it in only if Deplao runs on another computer, '
+                description: 'Leave empty: the bridge finds Zagi on this machine. Fill it in only if Zagi runs on another computer, '
                     + 'for example http://192.168.1.20:9920/mcp.',
                 required: false,
                 default: '',

@@ -97,7 +97,7 @@ const cardSchema = s.object({
     duration_seconds: s.int().optional().describe(tr('Số giây nói chuyện (cuộc gọi có người nghe) hoặc độ dài bản ghi âm')),
     contacts: s.array(s.object({ name: s.string(), phones: s.array(s.string()), user_id: s.string() })).optional(),
     bank_bin: s.string().optional(),
-    account_number: s.string().optional().describe(tr('Chỉ có khi tin chứa sẵn số tài khoản (thẻ gửi từ Deplao). Thẻ nhận trên Zalo không kèm số')),
+    account_number: s.string().optional().describe(tr('Chỉ có khi tin chứa sẵn số tài khoản (thẻ gửi từ Zagi). Thẻ nhận trên Zalo không kèm số')),
     account_name: s.string().optional(),
     latitude: s.number().optional(),
     longitude: s.number().optional(),
@@ -285,8 +285,8 @@ export function chatRoutes(deps: ChatRouteDeps): RouteDef[] {
         }),
         route({
             method: 'PATCH', path: '/accounts/:accountId/conversations/:threadId', scope: 'chat:manage', tags, operationId: 'updateConversation',
-            summary: tr('Ghim, tắt thông báo, đặt biệt danh (trên Deplao)'),
-            description: tr('Các cờ lưu trên Deplao như UI: ghim cục bộ (db:setLocalPinnedConversation), tắt thông báo (db:setContactFlags), biệt danh (db:setContactAlias).'),
+            summary: tr('Ghim, tắt thông báo, đặt biệt danh (trên Zagi)'),
+            description: tr('Các cờ lưu trên Zagi như UI: ghim cục bộ (db:setLocalPinnedConversation), tắt thông báo (db:setContactFlags), biệt danh (db:setContactAlias).'),
             params: threadParams,
             body: s.object({
                 pinned: s.boolean().optional(),
@@ -571,7 +571,7 @@ export function chatRoutes(deps: ChatRouteDeps): RouteDef[] {
         route({
             method: 'DELETE', path: '/accounts/:accountId/conversations/:threadId/messages/:msgId', scope: 'chat:manage', tags, operationId: 'deleteMessageForMe',
             summary: tr('Xoá tin phía mình'),
-            description: tr('Zalo: zalo:deleteMessage (onlyMe) rồi đánh dấu trong DB như UI. Kênh khác: chỉ xoá khỏi DB của Deplao.'),
+            description: tr('Zalo: zalo:deleteMessage (onlyMe) rồi đánh dấu trong DB như UI. Kênh khác: chỉ xoá khỏi DB của Zagi.'),
             params: messageParams,
             handler: async ctx => {
                 const acc = await ctx.account(ctx.params.accountId);

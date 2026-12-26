@@ -1532,7 +1532,7 @@ export default function App() {
     ipc.app?.isElevated?.().then((elevated) => {
       if (elevated) {
         useAppStore.getState().showNotification(
-          tr('Deplao đang chạy bằng quyền quản trị — Windows chặn kéo-thả ảnh / file từ File Explorer vào app. Đóng và mở lại Deplao bình thường (không chọn "Run as administrator") để kéo-thả được.', {  }),
+          tr('Zagi đang chạy bằng quyền quản trị — Windows chặn kéo-thả ảnh / file từ File Explorer vào app. Đóng và mở lại Zagi bình thường (không chọn "Run as administrator") để kéo-thả được.', {  }),
           'warning',
         );
       }
@@ -2161,7 +2161,7 @@ export default function App() {
       {/* Auto-update notification - bottom-right corner */}
       <UpdateNotification />
       <AccountSwitcherOverlay />
-      {/* Incoming Telegram call: decline / open chat (Deplao cannot answer the call yet) */}
+      {/* Incoming Telegram call: decline / open chat (Zagi cannot answer the call yet) */}
       <TelegramIncomingCall />
     </div>
   );

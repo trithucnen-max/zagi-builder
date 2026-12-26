@@ -345,7 +345,7 @@ export function GoogleAccountBlock({ google, onStorage, inUse = false, initialCl
   const connect = async (client: GoogleClientInput | null) => {
     const api = cloudApi()?.google;
     if (typeof api?.connect !== 'function') {
-      notify(tr('Bản app này chưa có tính năng Google Drive. Hãy cập nhật Deplao.'), 'warning');
+      notify(tr('Bản app này chưa có tính năng Google Drive. Hãy cập nhật Zagi.'), 'warning');
       return;
     }
     cancelled.current = false;

@@ -427,7 +427,7 @@ export function telegramGroupRoutes(): RouteDef[] {
         route({
             method: 'DELETE', path: '/accounts/:accountId/groups/:groupId/members/:userId/messages', scope: 'chat:manage', tags, operationId: 'deleteGroupMemberMessages',
             summary: tr('Xoá mọi tin một người đã gửi trong siêu nhóm Telegram, với tất cả mọi người'),
-            description: tr('Không thể hoàn tác, bắt buộc `?confirm=true`. Deplao giữ bản sao và đánh dấu đã xoá.'),
+            description: tr('Không thể hoàn tác, bắt buộc `?confirm=true`. Zagi giữ bản sao và đánh dấu đã xoá.'),
             params: memberParams,
             query: s.object({ confirm: s.boolean().default(false) }),
             handler: async ctx => {

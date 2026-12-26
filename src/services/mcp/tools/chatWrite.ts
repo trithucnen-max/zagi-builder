@@ -52,7 +52,7 @@ const DRAFT_QUOTE_CHARS = 100;
 const accountIdField = z.string().min(1).max(200)
     .describe('Account of the conversation (account_id from list_accounts or list_conversations)');
 const threadIdField = z.string().min(1).max(200)
-    .describe('Conversation id (thread_id from list_conversations or search_contacts). The conversation must already exist in Deplao.');
+    .describe('Conversation id (thread_id from list_conversations or search_contacts). The conversation must already exist in Zagi.');
 
 function nonBlank(value: string): boolean {
     return value.trim() !== '';
@@ -83,7 +83,7 @@ export const draftReplyTool = defineTool({
         'Put a reply into the message box of a conversation as a draft. Nothing is sent: the person opens the chat, reads the draft, '
         + 'edits it and presses Send. An open chat shows the draft at once, but never over text the person is typing. Use this for every '
         + 'reply you write. Fails with DRAFT_EXISTS when the box already holds other text: ask the user, or call again with replace=true. '
-        + 'The conversation must already exist in Deplao.',
+        + 'The conversation must already exist in Zagi.',
     toolset: 'chat',
     access: 'draft',
     scopes: ['chat:read', 'chat:manage'],
@@ -124,9 +124,9 @@ export const draftReplyTool = defineTool({
 
 const attachmentInput = z.object({
     file_id: z.string().min(1).max(400).optional()
-        .describe('A file the shop already keeps in Deplao (library file or picture of a quick reply): the file_id from list_quick_replies.'),
+        .describe('A file the shop already keeps in Zagi (library file or picture of a quick reply): the file_id from list_quick_replies.'),
     url: z.string().max(2048).optional()
-        .describe('Public http(s) address of the file. Deplao downloads it. Private network addresses are refused.'),
+        .describe('Public http(s) address of the file. Zagi downloads it. Private network addresses are refused.'),
     data_base64: z.string().optional()
         .describe('The file itself, base64 encoded. Inline data counts against the 30 MB request size, so prefer url for big files.'),
     filename: z.string().min(1).max(200).optional().describe('File name with extension. Required with data_base64.'),
@@ -149,10 +149,10 @@ const sendMessageInput = z.object({
 
 const sendOutput = z.object({
     status: z.enum(['sent', 'declined', 'pending', 'expired'])
-        .describe('sent: delivered (approved: true when the person approved it in Deplao first). declined: the person said no (read note). '
+        .describe('sent: delivered (approved: true when the person approved it in Zagi first). declined: the person said no (read note). '
             + 'pending: still waiting, poll get_send_status. expired: nobody answered in time.'),
     approval_id: z.string().optional().describe('Pass to get_send_status while status is pending'),
-    approved: z.boolean().optional().describe('true: the person approved this message in Deplao before it went out'),
+    approved: z.boolean().optional().describe('true: the person approved this message in Zagi before it went out'),
     message_id: z.string().optional(),
     text: z.string().optional().describe('The text that went out, only when the person edited it before sending'),
     note: z.string().optional().describe('Why the person declined, when they said'),
@@ -162,11 +162,11 @@ const sendOutput = z.object({
 const sendStatusOutput = z.object({
     status: z.enum(['pending', 'sent', 'declined', 'expired', 'failed']),
     approval_id: z.string(),
-    approved: z.boolean().optional().describe('true: the person approved this message in Deplao before it went out'),
+    approved: z.boolean().optional().describe('true: the person approved this message in Zagi before it went out'),
     message_id: z.string().optional(),
     text: z.string().optional().describe('The text that went out (sent)'),
     note: z.string().optional().describe('Why the person declined, when they said'),
-    error: z.string().optional().describe('failed: the person approved but Deplao could not send it'),
+    error: z.string().optional().describe('failed: the person approved but Zagi could not send it'),
     error_code: z.string().optional(),
     expires_at: z.string().optional().describe('Local time the request runs out (pending) or ran out (expired)'),
 });
@@ -211,7 +211,7 @@ async function sendNow(ctx: McpToolContext, req: SendRequest): Promise<string | 
 export function shortReason(err: unknown, auth?: McpRequestAuth): string {
     const explained = explainError(err, auth);
     switch (explained.code) {
-        case 'ACCOUNT_OFFLINE': return 'the account is offline in Deplao';
+        case 'ACCOUNT_OFFLINE': return 'the account is offline in Zagi';
         case 'CHANNEL_UNSUPPORTED': return 'the channel does not support this kind of message';
         case 'NOT_FOUND': return 'the conversation, the quoted message or a file was not found';
         case 'UPSTREAM_ERROR': return 'the chat channel returned an error';
@@ -235,8 +235,8 @@ function uploadFailure(err: unknown, index: number, source: ApiUploadSource): un
     const code = failureCode(err);
     const label = `Attachment ${index + 1}`;
     if ('quickReply' in source) {
-        if (status === 404) return new McpToolError('FILE_NOT_FOUND', `${label}: this quick reply or its file is no longer in Deplao. Call list_quick_replies for the current ones.`);
-        if (status === 413) return new McpToolError('ATTACHMENT_FAILED', `${label} is larger than 100 MB. The person can send it from Deplao.`);
+        if (status === 404) return new McpToolError('FILE_NOT_FOUND', `${label}: this quick reply or its file is no longer in Zagi. Call list_quick_replies for the current ones.`);
+        if (status === 413) return new McpToolError('ATTACHMENT_FAILED', `${label} is larger than 100 MB. The person can send it from Zagi.`);
         if (status === 415) return new McpToolError('ATTACHMENT_FAILED', `${label}: this file of the quick reply is not a picture or a video, so it was not sent.`);
         return err;
     }
@@ -404,7 +404,7 @@ function makeSendMessageTool(options: ChatWriteOptions): McpTool {
         title: () => tr('Gửi tin nhắn'),
         description:
             'Send a message to an existing conversation as the account owner. Unless this connection may send directly, the person approves each '
-            + 'message in Deplao first: the result says what happened. A declined result carries the note of the person: read it and do not send the '
+            + 'message in Zagi first: the result says what happened. A declined result carries the note of the person: read it and do not send the '
             + 'same message again. Give text, up to 10 attachments, or both. An attachment is a file the shop already has (file_id from '
             + 'list_quick_replies), a public url, or data_base64 with filename. reply_to_message_id quotes a message. When the status is pending, '
             + 'call get_send_status with the approval_id and never send again. Other people see this message.',
@@ -487,7 +487,7 @@ function makeSendMessageTool(options: ChatWriteOptions): McpTool {
                 outcome = {
                     status: 'failed',
                     code: known ? err.code : 'SEND_FAILED',
-                    error: 'Deplao could not queue the message for approval. Try again later or tell the user.',
+                    error: 'Zagi could not queue the message for approval. Try again later or tell the user.',
                 };
             } finally {
                 clearTimeout(timer);
@@ -498,7 +498,7 @@ function makeSendMessageTool(options: ChatWriteOptions): McpTool {
                     const edited = outcome.text !== text;
                     const where = outcome.messageId ? `message_id=${outcome.messageId}` : 'the channel gave no message_id';
                     return finish({
-                        text: `Sent: the person approved it in Deplao (${where}).`
+                        text: `Sent: the person approved it in Zagi (${where}).`
                             + (edited ? ` The person changed the text first. Text that went out: "${preview(outcome.text, 300)}"` : ''),
                         data: {
                             status: 'sent' as const,
@@ -512,7 +512,7 @@ function makeSendMessageTool(options: ChatWriteOptions): McpTool {
                 }
                 case 'declined':
                     return finish({
-                        text: 'The person declined this message in Deplao, so nothing was sent.'
+                        text: 'The person declined this message in Zagi, so nothing was sent.'
                             + (outcome.note ? ` Their note: "${outcome.note}".` : ' They gave no reason.')
                             + ' Do not send it again unless the user asks you to.',
                         data: {
@@ -524,7 +524,7 @@ function makeSendMessageTool(options: ChatWriteOptions): McpTool {
                     });
                 case 'pending':
                     return finish({
-                        text: `Waiting for the person to approve this message in Deplao (approval_id=${outcome.approvalId}). The request runs out at `
+                        text: `Waiting for the person to approve this message in Zagi (approval_id=${outcome.approvalId}). The request runs out at `
                             + `${formatLocalTime(outcome.expiresAt)}. Call get_send_status with that approval_id to see the answer. Do not send the message again.`,
                         data: { status: 'pending' as const, approval_id: outcome.approvalId, expires_at: formatLocalTime(outcome.expiresAt) },
                         audit: { outcome: 'pending', approvalId: outcome.approvalId },
@@ -567,7 +567,7 @@ function makeGetSendStatusTool(options: ChatWriteOptions): McpTool {
             switch (view.status) {
                 case 'sent':
                     return finish({
-                        text: `Sent: the person approved it in Deplao${view.messageId ? ` (message_id=${view.messageId})` : ''}.`
+                        text: `Sent: the person approved it in Zagi${view.messageId ? ` (message_id=${view.messageId})` : ''}.`
                             + (view.text ? ` Text that went out: "${preview(view.text, 300)}"` : ''),
                         data: {
                             status: 'sent' as const,
@@ -602,7 +602,7 @@ function makeGetSendStatusTool(options: ChatWriteOptions): McpTool {
                     });
                 default:
                     return finish({
-                        text: `Still waiting for the person to approve it in Deplao. The request runs out at ${formatLocalTime(view.expiresAt)}. `
+                        text: `Still waiting for the person to approve it in Zagi. The request runs out at ${formatLocalTime(view.expiresAt)}. `
                             + 'Check again in a little while. Do not send the message again.',
                         data: { status: 'pending' as const, ...base, expires_at: formatLocalTime(view.expiresAt) },
                     });
@@ -681,7 +681,7 @@ export const reactToMessageTool = defineTool({
             await api(ctx, 'addReaction', { params: { accountId, threadId, msgId: args.message_id }, body: { emoji } });
         } catch (err) {
             if (err instanceof McpApiError && err.code === 'CHANNEL_UNSUPPORTED') {
-                throw new McpToolError('REACTION_NOT_SUPPORTED', `Reactions are not supported on ${channelName(channel)} in Deplao. Do not retry.`);
+                throw new McpToolError('REACTION_NOT_SUPPORTED', `Reactions are not supported on ${channelName(channel)} in Zagi. Do not retry.`);
             }
             if (err instanceof McpApiError && TELEGRAM_CHANNELS.has(channel) && /REACTION|EMOJI/i.test(err.message)) {
                 throw new McpToolError('INVALID_EMOJI', `Telegram refused that emoji here (a chat may allow only some). Try one of: ${telegramSample()}`);
@@ -712,7 +712,7 @@ export const markAsReadTool = defineTool({
     name: 'mark_as_read',
     title: () => tr('Đánh dấu đã đọc'),
     description:
-        'Mark a conversation as read in Deplao and tell the chat channel that the messages were seen. The other person may see the seen mark. '
+        'Mark a conversation as read in Zagi and tell the chat channel that the messages were seen. The other person may see the seen mark. '
         + 'Use it after the user has dealt with a chat, not while you only read it.',
     toolset: 'chat',
     access: 'chat_manage',
@@ -735,7 +735,7 @@ export const markAsReadTool = defineTool({
 const MAX_LABELS_PER_SIDE = 10;
 
 const labelRefList = (what: string) => z.array(z.string().min(1).max(100)).max(MAX_LABELS_PER_SIDE).default([])
-    .describe(`Labels to ${what}: ids from list_labels ("12" for a Deplao label, "zalo:5" for a Zalo label) or exact label names. Up to ${MAX_LABELS_PER_SIDE}.`);
+    .describe(`Labels to ${what}: ids from list_labels ("12" for a Zagi label, "zalo:5" for a Zalo label) or exact label names. Up to ${MAX_LABELS_PER_SIDE}.`);
 
 const labelsInput = z.object({
     account_id: accountIdField,
@@ -793,7 +793,7 @@ function resolveLabel(query: string, labels: AccountLabels): LabelTarget {
             `No label "${shown}" in this account. Known: ${knownLabels(labels, 90)}.${labels.zaloNote ? ` ${labels.zaloNote}` : ''} Use ids or exact names from list_labels.`,
         );
     }
-    const list = found.map(label => `${label.ref} (${label.kind === 'zalo' ? 'Zalo' : 'Deplao'})`).join(', ');
+    const list = found.map(label => `${label.ref} (${label.kind === 'zalo' ? 'Zalo' : 'Zagi'})`).join(', ');
     throw new McpToolError('LABEL_AMBIGUOUS', `"${shown}" matches several labels: ${list}. Use the id instead.`);
 }
 
@@ -819,8 +819,8 @@ export const updateConversationLabelsTool = defineTool({
     name: 'update_conversation_labels',
     title: () => tr('Gắn nhãn hội thoại'),
     description:
-        'Add or remove labels on one conversation. Give label ids from list_labels (12 for a Deplao label, zalo:5 for a Zalo label) or exact '
-        + 'label names; a name that matches several labels is refused. Deplao labels stay in Deplao. Zalo labels are written to the Zalo account '
+        'Add or remove labels on one conversation. Give label ids from list_labels (12 for a Zagi label, zalo:5 for a Zalo label) or exact '
+        + 'label names; a name that matches several labels is refused. Zagi labels stay in Zagi. Zalo labels are written to the Zalo account '
         + 'of the owner and show on the phone; a Zalo conversation holds one Zalo label, so adding one replaces the old one. Customers never see labels.',
     toolset: 'chat',
     access: 'chat_manage',

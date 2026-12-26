@@ -135,7 +135,7 @@ export function DesignSystemPage() {
   return (
     <div className="space-y-10 text-foreground">
       <p className="text-sm text-muted-foreground">
-        {tr('Bộ kit dùng chung của Deplao. Mọi màn dùng các thành phần này; chi tiết và quy tắc xem README.md cùng thư mục.')}
+        {tr('Bộ kit dùng chung của Zagi. Mọi màn dùng các thành phần này; chi tiết và quy tắc xem README.md cùng thư mục.')}
       </p>
 
       {/* ── Tokens ── */}
@@ -757,7 +757,7 @@ export function DesignSystemPage() {
           <DialogHeader>
             <div>
               <DialogTitle>{tr('Xoá hội thoại?')}</DialogTitle>
-              <DialogDescription>{tr('Tin nhắn sẽ bị xoá khỏi Deplao. Không thể hoàn tác.')}</DialogDescription>
+              <DialogDescription>{tr('Tin nhắn sẽ bị xoá khỏi Zagi. Không thể hoàn tác.')}</DialogDescription>
             </div>
             <DialogClose />
           </DialogHeader>

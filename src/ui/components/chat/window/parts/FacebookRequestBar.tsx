@@ -39,7 +39,7 @@ export default function FacebookRequestBar({ accountId, threadId, onDone }: {
   const remove = async () => {
     const ok = await showConfirm({
       title: tr('Xóa tin nhắn chờ này?'),
-      message: tr('Cuộc trò chuyện sẽ bị xóa khỏi Messenger và Deplao. Người gửi không nhận được thông báo.'),
+      message: tr('Cuộc trò chuyện sẽ bị xóa khỏi Messenger và Zagi. Người gửi không nhận được thông báo.'),
       confirmText: tr('Xóa'),
       variant: 'danger',
     });

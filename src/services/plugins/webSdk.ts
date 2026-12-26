@@ -12,13 +12,13 @@
  */
 export const WEB_SDK_VERSION = '1.0.0';
 
-export const WEB_SDK_JS = String.raw`/*! Deplao plugin SDK (web) v${'1.0.0'} */
+export const WEB_SDK_JS = String.raw`/*! Zagi plugin SDK (web) v${'1.0.0'} */
 (function () {
   'use strict';
   if (window.deplao && window.deplao.__sdk) return;
   var host = window.parent;
   if (!host || host === window) {
-    console.warn('[deplao] SDK chỉ chạy bên trong Deplao');
+    console.warn('[deplao] SDK chỉ chạy bên trong Zagi');
   }
   var nextId = 1;
   var pending = {};

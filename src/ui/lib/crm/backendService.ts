@@ -131,7 +131,7 @@ export async function scanGroupViaBackend(params: {
   if (!hasHiddenScanConsent()) {
     return {
       success: false, code: 'CONSENT_REQUIRED', groupId: params.groupId, totalMembers: 0, members: [],
-      error: tr('Chưa đồng ý quét qua máy chủ Deplao (CRM → Nhóm → Quét thành viên)'),
+      error: tr('Chưa đồng ý quét qua máy chủ Zagi (CRM → Nhóm → Quét thành viên)'),
     };
   }
   if (!params.cookie || !params.imei) {

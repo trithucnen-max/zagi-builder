@@ -177,7 +177,7 @@ export function guardRequest(req: GuardRequest, deps: GuardDeps): GuardResult {
     if (!token) return reject(401, 'Missing bearer token. Send "Authorization: Bearer <token>" with the token of an MCP connection.', challenge);
     if (token.startsWith('dpk_')) {
         // Not a failed guess: someone pasted the wrong kind of key. Say what to do instead of counting it against them.
-        return reject(401, 'This is a Public API key (dpk_). MCP needs its own token: create an MCP connection in Deplao (Tools > AI Agent Connections (MCP)) and use that token (dpm_).', challenge);
+        return reject(401, 'This is a Public API key (dpk_). MCP needs its own token: create an MCP connection in Zagi (Tools > AI Agent Connections (MCP)) and use that token (dpm_).', challenge);
     }
 
     // Like the Public API: a valid token always passes, even from a blocked address. Only wrong tokens are counted.
