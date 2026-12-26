@@ -98,11 +98,11 @@ AppImage + Debian .deb
 > 
 > Surface Pro 7 and older (Intel) → use the Windows x64 build above.
 
-[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.0-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi.v4.0.0.Surface.exe)
+[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.0-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-Setup-4.0.0-arm64.exe)
 
-**[Zagi.v4.0.0.Surface.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi.v4.0.0.Surface.exe)**
+**[Zagi-Setup-4.0.0-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.0/Zagi-Setup-4.0.0-arm64.exe)**
 
-NSIS Installer ARM64 · ~166 MB · Native optimization for Surface ARM
+NSIS Installer ARM64 · ~175 MB · Native optimization for Surface ARM
 
 </td>
 </tr>
