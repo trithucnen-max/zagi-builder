@@ -12,6 +12,8 @@ import { ApiError } from '../../../src/services/api/types';
 import PluginsPlatform from '../../../src/services/plugins/PluginsPlatform';
 import PluginNodeRegistry from '../../../src/services/plugins/PluginNodeRegistry';
 import PluginStore from '../../../src/services/plugins/PluginStore';
+import DatabaseService from '../../../src/services/database/DatabaseService';
+import { resolveThreadBotFromStorage, type PluginStorageRow } from '../../../src/services/plugins/threadBotCommands';
 import { tr } from '../../../src/shared/i18n';
 
 function fail(err: any): { success: false; error: string; code?: string; status?: number; details?: any } {
@@ -302,10 +304,8 @@ export function registerPluginIpc(): void {
                 return { success: true, attached: false, assistantName: '', commands: [] };
             }
 
-            const DatabaseService = require('../../../src/services/database/DatabaseService').default;
-            const { resolveThreadBotFromStorage } = require('../../../src/services/plugins/threadBotCommands');
             const db = DatabaseService.getInstance();
-            const rows = db.queryAll(
+            const rows = db.query<PluginStorageRow>(
                 `SELECT plugin_id, key, value_json FROM plugin_storage WHERE key IN ('groups', 'assistants')`,
                 [],
             );
