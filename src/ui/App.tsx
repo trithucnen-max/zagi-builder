@@ -1530,7 +1530,7 @@ export default function App() {
     setInitializing(false);
     // Running as "Run as administrator": Windows blocks dragging files from File Explorer into the app → tell the user once
     ipc.app?.isElevated?.().then((elevated) => {
-      if (elevated) {
+      if (elevated === true) {
         useAppStore.getState().showNotification(
           tr('Zagi đang chạy bằng quyền quản trị — Windows chặn kéo-thả ảnh / file từ File Explorer vào app. Đóng và mở lại Zagi bình thường (không chọn "Run as administrator") để kéo-thả được.', {  }),
           'warning',

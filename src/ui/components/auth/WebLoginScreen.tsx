@@ -112,9 +112,17 @@ export function WebLoginScreen() {
           </button>
         </form>
 
-        <p className="mt-5 text-center text-[11px] leading-relaxed text-muted-foreground">
-          Dùng tài khoản được tạo trong <strong className="text-foreground/80">Cài đặt → Nhân viên</strong> trên máy Chủ Zagi.
-        </p>
+        <div className="mt-5 rounded-xl border border-border/70 bg-muted/40 px-3.5 py-2.5 text-[11px] leading-relaxed text-muted-foreground space-y-1">
+          <p>
+            <strong className="text-foreground/90">• Quản trị (Admin / Boss):</strong> toàn quyền mọi module &amp; tự động thấy tất cả tài khoản.
+          </p>
+          <p>
+            <strong className="text-foreground/90">• Nhân viên:</strong> chỉ thấy các kênh &amp; module được phân quyền.
+          </p>
+          <p className="pt-0.5 text-[10.5px] text-muted-foreground/80">
+            Cả hai loại tài khoản đều tạo &amp; phân quyền trong <strong className="text-foreground/80">Cài đặt → Nhân viên</strong> trên máy Chủ Zagi.
+          </p>
+        </div>
       </div>
     </div>
   );

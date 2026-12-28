@@ -506,8 +506,9 @@ function buildWebElectronApi(): Record<string, any> {
     invoke: (channel: string, payload?: any) => proxyAction(channel, payload),
 
     app: wrapNamespace('app', {
-      getVersion: async () => (typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '4.0.5'),
+      getVersion: async () => (typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '4.0.8'),
       getPlatform: async () => 'web',
+      isElevated: async () => false,
       getPath: desktopNoop,
       relaunch: () => window.location.reload(),
       quit: () => {},

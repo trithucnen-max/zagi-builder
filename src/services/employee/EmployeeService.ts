@@ -24,7 +24,10 @@ import {
 import { tr } from '../../shared/i18n';
 
 const BCRYPT_ROUNDS = 12;
-const ALL_MODULES = ['chat', 'friends', 'crm', 'workflow', 'integration', 'analytics', 'ai_assistant', 'settings'] as const;
+const ALL_MODULES = ['chat', 'friends', 'crm', 'workflow', 'integration', 'analytics', 'ai_assistant', 'settings', 'erp'] as const;
+
+import { isAdminEmployeeRole } from './employeeTokenPolicy';
+export { isAdminEmployeeRole };
 /** Token check status (exists / enabled / revoke cutoff) cached this long: validateToken runs for EVERY request of an employee. */
 const TOKEN_STATE_TTL_MS = 5_000;
 
@@ -244,8 +247,7 @@ class EmployeeService {
             return this.runOnDb((db) => {
                 const employees = db.getEmployees();
                 return employees.map((emp: any) => {
-                    const permissions = db.getEmployeePermissions(emp.employee_id).map(p => ({ module: p.module as EmployeeModule, can_access: !!p.can_access }));
-                    const assigned_accounts = db.getEmployeeAccountAccess(emp.employee_id);
+                    const { permissions, assigned_accounts } = this.resolveEmployeeAccess(db, emp);
                     return { ...emp, permissions, assigned_accounts };
                 });
             });
@@ -255,13 +257,33 @@ class EmployeeService {
         }
     }
 
+    private resolveEmployeeAccess(db: DatabaseService, emp: any): {
+        permissions: Array<{ module: EmployeeModule; can_access: boolean }>;
+        assigned_accounts: string[];
+    } {
+        if (isAdminEmployeeRole(emp?.role)) {
+            const allAccountIds = (db.getAccounts() || [])
+                .map((a: any) => String(a.zalo_id || '').trim())
+                .filter(Boolean);
+            return {
+                permissions: ALL_MODULES.map((m) => ({ module: m as EmployeeModule, can_access: true })),
+                assigned_accounts: allAccountIds,
+            };
+        }
+        const permissions = db.getEmployeePermissions(emp.employee_id).map((p) => ({
+            module: p.module as EmployeeModule,
+            can_access: !!p.can_access,
+        }));
+        const assigned_accounts = db.getEmployeeAccountAccess(emp.employee_id);
+        return { permissions, assigned_accounts };
+    }
+
     public getEmployeeById(employeeId: string): EmployeeWithDetails | null {
         try {
             return this.runOnDb((db) => {
                 const emp = db.getEmployeeById(employeeId);
                 if (!emp) return null;
-                const permissions = db.getEmployeePermissions(emp.employee_id).map(p => ({ module: p.module as EmployeeModule, can_access: !!p.can_access }));
-                const assigned_accounts = db.getEmployeeAccountAccess(emp.employee_id);
+                const { permissions, assigned_accounts } = this.resolveEmployeeAccess(db, emp);
                 return { ...emp, permissions, assigned_accounts };
             });
         } catch (err: any) {
@@ -286,6 +308,12 @@ class EmployeeService {
     public getPermissions(employeeId: string): Record<string, boolean> {
         try {
             return this.runOnDb((db) => {
+                const emp = db.getEmployeeById(employeeId);
+                if (isAdminEmployeeRole(emp?.role)) {
+                    const full: Record<string, boolean> = {};
+                    for (const m of ALL_MODULES) full[m] = true;
+                    return full;
+                }
                 const perms = db.getEmployeePermissions(employeeId);
                 const result: Record<string, boolean> = {};
                 for (const m of ALL_MODULES) result[m] = false;
@@ -316,7 +344,15 @@ class EmployeeService {
     }
 
     public getAssignedAccounts(employeeId: string): string[] {
-        return this.runOnDb((db) => db.getEmployeeAccountAccess(employeeId));
+        return this.runOnDb((db) => {
+            const emp = db.getEmployeeById(employeeId);
+            if (isAdminEmployeeRole(emp?.role)) {
+                return (db.getAccounts() || [])
+                    .map((a: any) => String(a.zalo_id || '').trim())
+                    .filter(Boolean);
+            }
+            return db.getEmployeeAccountAccess(employeeId);
+        });
     }
 
     // ─── Auth ──────────────────────────────────────────────────────────
@@ -361,10 +397,9 @@ class EmployeeService {
                     issuedAt,
                 );
 
-                const permissions = db.getEmployeePermissions(emp.employee_id).map(p => ({ module: p.module as EmployeeModule, can_access: !!p.can_access }));
-                const assigned_accounts = db.getEmployeeAccountAccess(emp.employee_id);
+                const { permissions, assigned_accounts } = this.resolveEmployeeAccess(db, current);
 
-                return { success: true, token, employee: { ...emp, permissions, assigned_accounts } };
+                return { success: true, token, employee: { ...current, permissions, assigned_accounts } };
             });
         } catch (err: any) {
             Logger.error(`[EmployeeService] authenticate error: ${err.message}`);

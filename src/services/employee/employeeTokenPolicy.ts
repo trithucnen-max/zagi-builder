@@ -28,6 +28,11 @@ const TOKEN_VALID_AFTER_KEY_PREFIX = 'employee_tokens_valid_after_';
 /** app_settings: the largest `ts` issued to the employee, so that a later revoke also covers tokens issued while the clock was running fast. */
 const TOKEN_LAST_ISSUED_KEY_PREFIX = 'employee_tokens_last_issued_';
 
+export function isAdminEmployeeRole(role?: string | null): boolean {
+    const r = String(role || '').toLowerCase().trim();
+    return r === 'admin' || r === 'boss';
+}
+
 export function tokenValidAfterKey(employeeId: string): string {
   return `${TOKEN_VALID_AFTER_KEY_PREFIX}${employeeId}`;
 }

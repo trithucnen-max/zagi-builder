@@ -280,9 +280,6 @@ export function registerPluginIpc(): void {
         }
     });
 
-    // Cached cskhState per plugin (5s TTL) so switching conversations is instant
-    const cskhStateCache = new Map<string, { ts: number; data: any }>();
-
     ipcMain.handle('plugins:getThreadBotCommands', async (_e, params: { accountId?: string; threadId?: string; topicId?: string | number | null } = {}) => {
         try {
             const accountId = String(params?.accountId || '');
@@ -296,70 +293,29 @@ export function registerPluginIpc(): void {
                 return await proxyToBossWithResult('plugins:getThreadBotCommands', { accountId, threadId, topicId });
             }
 
-            const p = platform();
-            const enabled = p.manager.list().filter((rec: any) => rec.enabled && rec.runtime === 'local');
-            const now = Date.now();
-
-            for (const rec of enabled) {
-                const runtime = p.manager.runtimeFor(rec.id);
-                if (!runtime) continue;
-
-                let state: any = null;
-                const cached = cskhStateCache.get(rec.id);
-                if (cached && now - cached.ts < 5_000) {
-                    state = cached.data;
-                } else {
-                    try {
-                        state = await runtime.call('composer.command', { id: 'cskhState', context: {} }, 4_000);
-                        cskhStateCache.set(rec.id, { ts: now, data: state });
-                    } catch {
-                        // Plugin does not implement cskhState — skip cleanly
-                        cskhStateCache.set(rec.id, { ts: now, data: null });
-                        continue;
-                    }
-                }
-
-                if (!state || !Array.isArray(state.groups)) continue;
-                const binding = state.groups.find((g: any) =>
-                    g && !g.paused
-                    && String(g.accountId || '') === accountId
-                    && String(g.threadId || '') === threadId
-                    && (!g.topicId || String(g.topicId) === topicId)
-                );
-                if (!binding) continue;
-
-                const assistant = Array.isArray(state.assistants)
-                    ? state.assistants.find((a: any) => a && a.id === binding.assistantId)
-                    : null;
-                const assistantName = String(binding.botName || assistant?.name || rec.name || 'Zagi Connect AI');
-
-                const commands: Array<{ command: string; description: string; needsArgs?: boolean; argHint?: string }> = [];
-                const mentionRaw = String(binding.mentionName || '').trim();
-                if (mentionRaw.startsWith('/') && mentionRaw.length > 1) {
-                    const slugCmd = mentionRaw.slice(1).split(/\s+/)[0];
-                    if (slugCmd) {
-                        commands.push({
-                            command: slugCmd,
-                            argHint: tr('<nội dung>'),
-                            description: tr('Gọi trực tiếp trợ lý {{name}}', { name: assistantName }),
-                            needsArgs: true,
-                        });
-                    }
-                }
-
-                commands.push(
-                    { command: 'hoi', argHint: tr('<câu hỏi>'), description: tr('Hỏi nhanh trợ lý {{name}}', { name: assistantName }), needsArgs: true },
-                    { command: 'sau', description: tr('Đào sâu lại câu hỏi vừa hỏi bằng model mạnh'), needsArgs: false },
-                    { command: 'task', description: tr('Tạo công việc ERP từ câu trả lời gần nhất'), needsArgs: false },
-                    { command: 'trangthai', description: tr('Kiểm tra trạng thái & lượt dùng hôm nay của trợ lý'), needsArgs: false },
-                    { command: 'duan', description: tr('Xem tên trợ lý / dự án đang gắn vào hội thoại'), needsArgs: false },
-                    { command: 'xong', description: tr('Đóng phiên AI hiện tại, tin sau mở phiên mới'), needsArgs: false },
-                );
-
-                return { success: true, attached: true, assistantName, commands };
+            const enabledIds = new Set<string>(
+                platform().manager.list()
+                    .filter((rec: any) => rec.enabled)
+                    .map((rec: any) => String(rec.id)),
+            );
+            if (enabledIds.size === 0) {
+                return { success: true, attached: false, assistantName: '', commands: [] };
             }
 
-            return { success: true, attached: false, assistantName: '', commands: [] };
+            const DatabaseService = require('../../../src/services/database/DatabaseService').default;
+            const { resolveThreadBotFromStorage } = require('../../../src/services/plugins/threadBotCommands');
+            const db = DatabaseService.getInstance();
+            const rows = db.queryAll(
+                `SELECT plugin_id, key, value_json FROM plugin_storage WHERE key IN ('groups', 'assistants')`,
+                [],
+            );
+            const resolved = resolveThreadBotFromStorage(rows || [], {
+                accountId,
+                threadId,
+                topicId,
+                enabledPluginIds: enabledIds,
+            });
+            return { success: true, ...resolved };
         } catch (err) {
             return fail(err);
         }
