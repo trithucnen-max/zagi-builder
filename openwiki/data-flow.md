@@ -70,3 +70,20 @@ Internal API v1 / PhoneScanService -> structuredContent + concise text
   └── [4] Update landing/src/constants.ts (v4), trigger deploy-landing.yml,
            and update README.md, README.en.md & landing/index.html on main
 ```
+
+## 5. Zagi Web Online Flow (`https://1.zagi.vn`)
+```text
+Mobile / Desktop Browser -> https://1.zagi.vn (Cloudflare Tunnel -> 127.0.0.1:9900)
+  │  GET / -> HttpRelayService serves static dist/index.html + assets
+  ▼
+src/ui/main.tsx
+  │  Imports initWebBridge.ts FIRST (before ipc.ts evaluates!)
+  │  Detects non-Electron browser -> installs webElectronBridge on window.electronAPI
+  ▼
+WebLoginScreen.tsx -> POST /api/web/login (Admin or Employee credentials)
+  │  Sets HttpOnly session cookie + connects Socket.IO with session token
+  ▼
+React UI (App.tsx + MobileWebBottomBar.tsx)
+  ├── Invoke IPC -> POST /api/proxy/action -> HttpRelayService -> Main process handlers
+  └── Realtime events -> EventBroadcaster -> Socket.IO -> webElectronBridge listeners
+```

@@ -15,6 +15,7 @@
 | `PluginProtocol` / `webSdk` | `src/services/plugins/{PluginProtocol,webSdk}.ts` | `zagi-plugin://` custom protocol, CSP enforcement, `/__zagi/sdk.js` (`window.zagi`) |
 | `McpPlatform` / `tools/` | `src/services/mcp/tools/{index,phoneScan,campaigns,chat,...}.ts` | Native MCP server (`127.0.0.1:9920`, server name `zagi`, 34+ tools) |
 | `ApiRouter` / `WebhookOutboundService` | `src/services/api/` | Local REST API (`127.0.0.1:9900/docs`), `zgk_*` keys, `X-Zagi-*` signed webhooks |
+| `HttpRelayService` | `src/services/http/HttpRelayService.ts` | Boss/Employee relay server (port `9900`) + Zagi Web Online SPA server (`dist/`, HttpOnly auth, `/api/proxy/action`, Socket.IO) |
 | `EventBroadcaster` | `src/services/event/EventBroadcaster.ts` | Main → Renderer & Boss → Employee realtime event bus |
 
 ## PhoneScanService (`src/services/crm/phoneScan/PhoneScanService.ts`)
@@ -33,3 +34,8 @@
 - `list_phone_scan_batches` (`contacts` / `read`) — batches, overall stats, and per-account scan quotas.
 - `get_phone_scan_batch` (`contacts` / `read`) — batch detail + paginated/filtered phone items.
 - `create_phone_scan_batch` (`contacts` / `create`) — always creates batch with `status: 'paused'` for user review.
+
+## HttpRelayService (`src/services/http/HttpRelayService.ts`) — Zagi Web Online
+- Serves the built Vite SPA (`dist/`) on the Boss Employee Server (default port `9900`, exposed via Cloudflare Tunnel at `https://1.zagi.vn`).
+- Auth endpoints: `POST /api/web/login` (with login rate-limiting), `POST /api/web/logout`, `GET /api/web/me` using `HttpOnly; SameSite=Lax` cookies; supports both Admin (full access) and Employee accounts.
+- Proxies browser `window.electronAPI` calls through `POST /api/proxy/action` and streams realtime push events over Socket.IO.

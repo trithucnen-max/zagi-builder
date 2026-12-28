@@ -22,8 +22,11 @@ src/
 │   ├── zalo/                   # ZaloService (findUser + getMultiUsersByPhones), ZaloCallService
 │   └── {facebook,instagram,whatsapp,telegram,ai,erp,http,license,telemetry}/
 ├── shared/                     # Pure shared types/utils (crm/phoneScanTypes.ts, plugins/pluginCatalog.ts, salutationUtils.ts, i18n)
-├── ui/                         # React 18 UI (App.tsx, components/crm/scan/, store/, lib/ipc.ts)
-└── __tests__/                  # Jest unit tests (phoneScan.test.ts, salutationUtils.test.ts)
+├── bridge-e2ee/                # Go Facebook E2EE & Login bridges (fbchat-bridge-e2ee, fbchat-login-bridge; meta/ = mautrix/meta)
+├── bridge-whatsapp/            # Go WhatsApp bridge (deplao-whatsapp-bridge)
+├── bridge-instagram/           # Go Instagram bridge (deplao-instagram-bridge)
+├── ui/                         # React 18 UI (App.tsx, components/crm/scan/, components/web/, lib/web/, store/, lib/ipc.ts)
+└── __tests__/                  # Jest unit tests (phoneScan.test.ts, localLabels.test.ts, webUiServer.test.ts, salutationUtils.test.ts)
 
 packages/
 ├── plugin-sdk/                 # @zagi/plugin-sdk (web.js, index.d.ts, README.md)
@@ -44,4 +47,5 @@ scripts/
 2. **100% Native `zagi` Internal Protocol (v4.0.1+):** Manifests use `zagi-plugin.json` (`minZagiVersion`), UI frames load under `zagi-plugin://<id>/` with `/__zagi/sdk.js` exposing `window.zagi`, workers receive `ctx.zagi`, API keys use `zgk_*`, and outbound webhooks sign with `X-Zagi-*` headers.
 3. **Boss / Employee Workspace Mode:** `WorkspaceManager` determines `local` (Boss) vs `remote` (Employee). Remote mutations proxy to Boss via `proxyToBossWithResult(...)` in `electron/ipc/network/proxyHelper.ts`.
 4. **Zero-Cost GitHub App Store:** `PluginStore.ts` fetches `https://raw.githubusercontent.com/trithucnen-max/zagi-apps/main/catalog.json` and downloads `.zip` bundles directly from GitHub Releases with transparent permission review.
-5. **Hybrid Release Pipeline:** GitHub Actions (`build-all.yml`) builds Windows x64, Surface/Windows ARM64, and Linux x64, while macOS Universal (`arm64` + `x64`) is built, signed with `BASAN CORPORATION (JFT5TLZ3HK)`, and notarized locally via `./release-all.sh`.
+5. **Hybrid Release Pipeline & Universal Go Bridges:** GitHub Actions (`build-all.yml`) compiles all 4 Go bridges (`fbchat-bridge-e2ee`, `fbchat-login-bridge`, `deplao-whatsapp-bridge`, `deplao-instagram-bridge`) and builds Windows x64, Surface/Windows ARM64, and Linux x64, while macOS Universal (`arm64` + `x64`) is built, signed with `BASAN CORPORATION (JFT5TLZ3HK)`, and Apple-notarized locally via `caffeinate -di ./release-all.sh <version>`.
+6. **Zagi Web Online (`https://1.zagi.vn`):** `HttpRelayService` (port `9900`, exposed via Cloudflare Tunnel) serves the compiled React SPA (`dist/`) directly to desktop/mobile browsers with HttpOnly cookie auth (Admin full-access + Employee accounts), `/api/proxy/action` IPC relay, and Socket.IO realtime events.

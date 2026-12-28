@@ -16,6 +16,10 @@
 - **`.gitignore` Selective `scripts/` Tracking:** New release/build scripts under `scripts/` (like `scripts/release-all.mjs`) require `git add -f` to be tracked.
 - **Release Asset Filtering:** `scripts/release-all.mjs` filters `dist-electron-build/` by current `version` so old `.dmg`/`.zip` leftovers from previous local builds are never uploaded to a new GitHub Release.
 - **Jest `testMatch`:** Place Jest test files under `src/__tests__/**/*.test.ts` (tests outside `src/__tests__/` are not picked up by default config).
+- **ESM Import Hoisting in `src/ui/main.tsx`:** `initWebElectronBridgeIfNeeded()` MUST run before `ipc.ts` evaluates `window.electronAPI`. Keep `import './lib/web/initWebBridge'` as the very first side-effect import in `src/ui/main.tsx`.
+- **macOS Notarization Sleep Timeout:** Always run `./release-all.sh` wrapped with `caffeinate -di ./release-all.sh <version>` so macOS does not sleep mid-`codesign` (which causes `timestamps differ by ... seconds` failures).
+- **Go Bridges in `.gitignore`:** Keep `src/bridge-e2ee/build/`, `src/bridge-e2ee/meta/`, `src/bridge-whatsapp/build/`, and `src/bridge-instagram/build/` gitignored so `./release-all.sh`'s `git add -A` never tries to push 40–50 MB binaries.
+- **`HttpRelayService` Logout Method:** Use `this.unregisterEmployee(emp.employee_id, 'web_logout')` (not `endSession`).
 
 ## Anti-Patterns (Don't Do This)
 - **Never send bulk Zalo phone lookups without pacing:** Always preserve `PhoneScanService` Anti-Ban rules (max 5/chunk, 90–120s pacing, 60m single fallback on `-216`, 3m cooldown on `50004`).

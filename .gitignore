@@ -15,6 +15,7 @@ data/*
 tmp/
 docs/*
 !docs/fbchat-v*-vendor-manifest.json
+!docs/HUONG_DAN_SU_DUNG.md
 scripts/*
 !scripts/after-pack.js
 !scripts/build-bridge-e2ee.js

@@ -1,6 +1,6 @@
-# Zagi (`v4.0.1`) — OpenWiki
+# Zagi (`v4.0.4`) — OpenWiki
 
-> Multi-channel Electron + React + TypeScript + SQLite desktop suite managing Zalo, Facebook, Instagram, WhatsApp, and Telegram with CRM, Multi-Account Phone Scan, ERP, POS, Workflow Engine, AI Assistant, Zagi Plugin Platform (`zagi-plugin.json`), and Native MCP (`zagi`).
+> Multi-channel Electron + React + TypeScript + SQLite desktop & Web Online suite (`https://1.zagi.vn`) managing Zalo, Facebook Messenger, Instagram, WhatsApp, and Telegram with Go Bridges, CRM, Multi-Account Phone Scan, ERP, POS, Workflow Engine, AI Assistant, Zagi Plugin Platform (`zagi-plugin.json`), and Native MCP (`zagi`).
 
 ## Quick Navigation
 - [Architecture](./architecture.md) — tech stack, process model, release pipeline, and directory map
@@ -21,7 +21,8 @@ Zagi 4 is a local-first enterprise messaging & CRM desktop application for Vietn
 | Frontend UI | React 18 + TypeScript + Tailwind CSS + Vite (`src/ui/`) |
 | State & Data | Zustand stores (`src/ui/store/`) + typed IPC bridge (`src/ui/lib/ipc.ts`) |
 | Database | `better-sqlite3` (`src/services/database/DatabaseService.ts` + modular repositories) |
-| Channels | Zalo (`zca-js ^2.4.0`), Facebook, Instagram, WhatsApp, Telegram |
+| Channels | Zalo (`zca-js ^2.4.0`), Facebook (`fbchat-bridge-e2ee` + `fbchat-login-bridge` via `mautrix/meta`), WhatsApp (`deplao-whatsapp-bridge`), Instagram (`deplao-instagram-bridge`), Telegram |
+| Web Online | `HttpRelayService` (port `9900` + Cloudflare Tunnel `https://1.zagi.vn`), HttpOnly cookie auth, `webElectronBridge.ts` + Socket.IO, mobile-responsive UI |
 | Plugin Platform | `zagi-plugin.json`, `zagi-plugin://`, `/__zagi/sdk.js`, `window.zagi`, `ctx.zagi`, `@zagi/plugin-sdk`, `zagi-plugin` CLI |
 | Public API & MCP | Local REST OpenAPI (`127.0.0.1:9900/docs`, `zgk_*`, `X-Zagi-*`) + MCP (`127.0.0.1:9920`, server name `zagi`) |
 | Release Pipeline | `./release-all.sh` (`scripts/release-all.mjs`) + GitHub Actions (`build-all.yml`, `deploy-landing.yml`) |
@@ -36,4 +37,5 @@ Zagi 4 is a local-first enterprise messaging & CRM desktop application for Vietn
 - **Community Starter & App Store:** `community/zagi-plugin-starter/`, `community/zagi-apps-catalog/`, `community/zagi-app-builder-skill/`
 
 ## Changelog
+- **2026-12-28:** Updated OpenWiki for **Zagi v4.0.4** — added Zagi Web Online (`https://1.zagi.vn` via `HttpRelayService` + `webElectronBridge.ts` + mobile UI), Universal Go Bridges build & CI pipeline (`bridge-e2ee/meta`, `bridge-whatsapp`, `bridge-instagram`), Local Labels global/orphan management, `PhoneScanRepository.migrateLegacySchema()`, and `caffeinate -di ./release-all.sh` macOS signing notes.
 - **2026-12-26:** Full OpenWiki refresh for **Zagi v4.0.1** — documented Multi-Account Phone Scan (engine, repo, UI, MCP), 100% `zagi` internal protocol cutover (`zagi-plugin.json`, `zagi-plugin://`, `/__zagi/sdk.js`, `window.zagi`, `ctx.zagi`, `X-Zagi-*`, `zgk_*`), Zagi App Store (`trithucnen-max/zagi-apps`), and `./release-all.sh` multi-platform release pipeline.

@@ -4,6 +4,11 @@
 
 ## Key Screens & Modules
 - **Root Shell:** `src/ui/App.tsx` (navigation rail, active workspace/account switching, notifications, lock screen)
+- **Zagi Web Online (`src/ui/lib/web/`, `src/ui/components/web/`):**
+  - `initWebBridge.ts` — side-effect entry imported FIRST in `src/ui/main.tsx` before `ipc.ts`
+  - `webElectronBridge.ts` — shims `window.electronAPI` via `/api/proxy/action` + Socket.IO in web browsers
+  - `WebLoginScreen.tsx` — Admin & Employee web login UI
+  - `MobileWebBottomBar.tsx` — mobile-responsive bottom navigation bar for phones/tablets
 - **Chat:** `src/ui/components/chat/` (multi-channel conversation list, message window, composer, quick replies, plugin `ui:chat-panel`)
 - **CRM (`src/ui/components/crm/CRMPage.tsx`):**
   - Tabs (`CRMTabView` in `src/ui/store/crm/crmStore.ts`): `search`, `contacts`, `groups`, `requests`, **`phone_scan`**, `campaigns`, `history`
