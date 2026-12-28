@@ -542,7 +542,7 @@ func (f *Flow) continueWebAccountManager(ctx context.Context, input map[string]s
 	case errors.Is(err, instameow.ErrInstagramAccountManagerTwoFactorRequired):
 		return f.start(ctx, "That profile uses two-factor authentication. Log in with its own username and password to continue.")
 	case errors.Is(err, instameow.ErrInstagramAccountManagerSwitchFailed):
-		return f.start(ctx, "Instagram didn't let Deplao switch to that profile. Log in with its own username and password to continue.")
+		return f.start(ctx, "Instagram didn't let Zagi switch to that profile. Log in with its own username and password to continue.")
 	case err != nil:
 		return nil, fmt.Errorf("failed to select Instagram web Account Manager profile: %w", err)
 	case step != nil:

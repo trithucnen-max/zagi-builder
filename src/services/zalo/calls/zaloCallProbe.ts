@@ -110,7 +110,7 @@ function verdictOf(report: ZaloCallProbeReport): string {
     if (!report.ring) return 'OK: gọi được requestcall và tới được relay (chưa thử đổ chuông)';
     if (!report.request?.ok) return 'request bị từ chối';
     if (!report.ringRing?.received) return 'đã gửi request nhưng không nhận ring_ring trong 15 s';
-    return 'OK: máy bên kia đã đổ chuông, sự kiện ring_ring về tới Deplao';
+    return 'OK: máy bên kia đã đổ chuông, sự kiện ring_ring về tới Zagi';
 }
 
 export async function runZaloCallProbe(deps: ZaloCallProbeDeps, opts: ZaloCallProbeOptions): Promise<ZaloCallProbeReport> {

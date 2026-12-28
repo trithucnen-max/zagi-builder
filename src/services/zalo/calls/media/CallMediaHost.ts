@@ -58,7 +58,7 @@ export class CallMediaHost implements CallMediaControl {
         if (this.child) return this.child;
         if (this.stopped) throw new Error('media stopped');
         const { utilityProcess } = require('electron');
-        const child = utilityProcess.fork(callMediaWorkerPath(), [], { serviceName: 'Deplao Zalo call', stdio: 'pipe' });
+        const child = utilityProcess.fork(callMediaWorkerPath(), [], { serviceName: 'Zagi Zalo call', stdio: 'pipe' });
         child.on('message', (msg: any) => this.onMessage(msg));
         child.on('exit', (code: number) => {
             if (this.child !== child) return;

@@ -45,7 +45,7 @@ var instructionReasons = map[string]string{
 	"Instagram did not return the security state needed to continue. Please try again.":                                                                 "security_state_missing",
 	"Instagram couldn't sign you in. Check your account in Instagram before trying again.":                                                              "login_rejected",
 	"That profile uses two-factor authentication. Log in with its own username and password to continue.":                                               "profile_two_factor",
-	"Instagram didn't let Deplao switch to that profile. Log in with its own username and password to continue.":                                        "profile_switch_failed",
+	"Instagram didn't let Zagi switch to that profile. Log in with its own username and password to continue.":                                        "profile_switch_failed",
 	"Enter the verification code to continue.":                                                                                                          "code_required",
 	"The request did not complete on this device. Enter a fresh verification code and try again.":                                                       "code_request_failed",
 	"Instagram rejected that code. A fresh SMS code was requested. Enter it when it arrives.":                                                           "code_resent",
