@@ -4206,6 +4206,24 @@ class DatabaseService {
         this.run('DELETE FROM pinned_messages WHERE owner_zalo_id = ?', [zaloId]);
         this.run('DELETE FROM local_quick_messages WHERE owner_zalo_id = ?', [zaloId]);
         this.run('DELETE FROM local_label_threads WHERE owner_zalo_id = ?', [zaloId]);
+        // Clean up local_labels attached to this account (keep global labels with empty page_ids)
+        try {
+            const labelRows = this.query<{ id: number; page_ids: string }>(
+                'SELECT id, page_ids FROM local_labels WHERE page_ids LIKE ?',
+                [`%${zaloId}%`]
+            );
+            for (const row of labelRows) {
+                const ids = (row.page_ids || '').split(',').map(s => s.trim()).filter(Boolean);
+                if (!ids.includes(zaloId)) continue;
+                const remaining = ids.filter(id => id !== zaloId);
+                if (remaining.length === 0) {
+                    this.run('DELETE FROM local_label_threads WHERE label_id = ?', [row.id]);
+                    this.run('DELETE FROM local_labels WHERE id = ?', [row.id]);
+                } else {
+                    this.run('UPDATE local_labels SET page_ids = ?, updated_at = ? WHERE id = ?', [remaining.join(','), Date.now(), row.id]);
+                }
+            }
+        } catch { /* ignore if local_labels does not exist on very old DBs */ }
         this.run('DELETE FROM local_pinned_conversations WHERE owner_zalo_id = ?', [zaloId]);
         this.run('DELETE FROM message_drafts WHERE owner_zalo_id = ?', [zaloId]);
         this.run('DELETE FROM bank_cards WHERE owner_zalo_id = ?', [zaloId]);
@@ -8536,24 +8554,41 @@ class DatabaseService {
 
         try {
             const now = Date.now();
+            const trimmedName = (label.name || '').trim();
+            if (!trimmedName) return -1;
             const tc = label.textColor || '#FFFFFF';
             const shortcut = label.shortcut || '';
 
-            // 👉 Check for a duplicate name within each page_id
-            const pageIds = (label.pageIds || '').split(',').filter(Boolean);
+            // 👉 Check for a duplicate name (case-insensitive) across global labels and target accounts
+            const pageIds = (label.pageIds || '').split(',').map(s => s.trim()).filter(Boolean);
+            const normalizedPageIds = pageIds.join(',');
+            const idClause = label.id ? 'AND id != ?' : '';
+
+            // Always check against existing global labels (page_ids = '') to avoid shadowing/duplicates
+            const globalExisted = this.queryOne<any>(
+                `SELECT * FROM local_labels
+                 WHERE LOWER(TRIM(name)) = LOWER(?)
+                 AND TRIM(COALESCE(page_ids, '')) = ''
+                 ${idClause}
+                 LIMIT 1`,
+                label.id ? [trimmedName, label.id] : [trimmedName]
+            );
+            if (globalExisted) {
+                return globalExisted.id;
+            }
 
             for (const pid of pageIds) {
                 const existed = this.queryOne<any>(
                     `SELECT * FROM local_labels
-                 WHERE name = ?
-                 AND page_ids LIKE ?
-                 AND (${label.id ? 'id != ?' : '1=1'})
-                 LIMIT 1`,
-                    label.id ? [label.name, `%${pid}%`, label.id] : [label.name, `%${pid}%`]
+                     WHERE LOWER(TRIM(name)) = LOWER(?)
+                     AND (',' || REPLACE(COALESCE(page_ids, ''), ' ', '') || ',') LIKE ?
+                     ${idClause}
+                     LIMIT 1`,
+                    label.id ? [trimmedName, `%,${pid},%`, label.id] : [trimmedName, `%,${pid},%`]
                 );
 
                 if (existed) {
-                    // a label with the same name already exists in the page → skip it
+                    // a label with the same name already exists in the account → skip it
                     return existed.id;
                 }
             }
@@ -8568,11 +8603,11 @@ class DatabaseService {
                          updated_at=?
                      WHERE id=?`,
                     [
-                        label.name,
+                        trimmedName,
                         label.color,
                         tc,
                         label.emoji || '',
-                        label.pageIds,
+                        normalizedPageIds,
                         label.isActive ?? null,
                         label.sortOrder ?? null,
                         shortcut,
@@ -8587,11 +8622,11 @@ class DatabaseService {
                      (name, color, text_color, emoji, page_ids, is_active, sort_order, shortcut, created_at, updated_at)
                      VALUES (?,?,?,?,?,?,?,?,?,?)`,
                     [
-                        label.name,
+                        trimmedName,
                         label.color,
                         tc,
                         label.emoji || '',
-                        label.pageIds,
+                        normalizedPageIds,
                         label.isActive ?? 1,
                         label.sortOrder ?? 0,
                         shortcut,

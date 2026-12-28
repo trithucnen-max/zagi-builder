@@ -7,6 +7,7 @@ import { showConfirm } from '../../common/ConfirmDialog';
 import AccountSelectorDropdown, { AccountOption } from '../../common/accounts/AccountSelectorDropdown';
 import AccountMultiDropdown from '../../common/accounts/AccountMultiDropdown';
 import { syncZaloLabelsToLocalDB } from '@/lib/labels/labelUtils';
+import { filterLocalLabels } from '../../../../shared/labels/filterLocalLabels';
 import { CHANNEL, isZalo } from '@/lib/channels/channelHelper';
 import { KeyboardShortcutInput } from '../../common/inputs/KeyboardShortcutInput';
 import PageLoading from '@/components/common/PageLoading';
@@ -56,13 +57,14 @@ function ModalWrapper({ onClose, children, size = 'md', dirty = false }: {
 
 // ─── LabelRow ─────────────────────────────────────────────────────────────────
 function LabelRow({
-  item, getAccountName, getAccountPhone, getAccountAvatar,
+  item, getAccountName, getAccountPhone, getAccountAvatar, isKnownAccount,
   onEdit, onDelete, onToggleActive, isDragging,
 }: {
   item: LocalLabel;
   getAccountName: (id: string) => string;
   getAccountPhone: (id: string) => string;
   getAccountAvatar: (id: string) => string | undefined;
+  isKnownAccount: (id: string) => boolean;
   onEdit: () => void; onDelete: () => void; onToggleActive: () => void;
   isDragging?: boolean;
 }) {
@@ -122,23 +124,30 @@ function LabelRow({
       {/* Account badges */}
       <div className="mt-2 pl-5 flex flex-wrap gap-1.5">
         {pageIds.length > 0 ? pageIds.map(pid => {
+          const known = isKnownAccount(pid);
           const name = getAccountName(pid);
           const phone = getAccountPhone(pid);
           const avatar = getAccountAvatar(pid);
           return (
-            <div key={pid} className="flex items-center gap-1.5 bg-card rounded-full px-2 py-0.5 border border-border/50">
+            <div key={pid} className={`flex items-center gap-1.5 rounded-full px-2 py-0.5 border ${known ? 'bg-card border-border/50' : 'bg-amber-500/10 border-amber-500/30'}`}>
               {avatar ? (
                 <img src={avatar} alt="" className="w-3.5 h-3.5 rounded-full object-cover shrink-0" />
               ) : (
-                <div className="w-3 h-3 bg-blue-600 rounded-full flex items-center justify-center text-7 text-white font-bold uppercase shrink-0">
-                  {(name || '?').charAt(0)}
+                <div className={`w-3 h-3 rounded-full flex items-center justify-center text-7 text-white font-bold uppercase shrink-0 ${known ? 'bg-blue-600' : 'bg-amber-500'}`}>
+                  {known ? (name || '?').charAt(0) : '!'}
                 </div>
               )}
-              <span className="text-11 text-muted-foreground truncate max-w-[8.75rem]">{name}</span>
+              <span className={`text-11 truncate max-w-[10rem] ${known ? 'text-muted-foreground' : 'text-amber-600 dark:text-amber-400'}`}>
+                {known ? name : `${tr('Tài khoản cũ')} · ${pid}`}
+              </span>
               {phone && <span className="text-11 text-muted-foreground">· {phone}</span>}
             </div>
           );
-        }) : <span className="text-11 text-muted-foreground italic">{tr('Chưa gắn tài khoản nào')}</span>}
+        }) : (
+          <span className="inline-flex items-center gap-1 rounded-full bg-blue-500/10 border border-blue-500/20 px-2 py-0.5 text-11 text-blue-600 dark:text-blue-400">
+            {tr('Tất cả tài khoản (dùng chung)')}
+          </span>
+        )}
       </div>
     </div>
   );
@@ -830,6 +839,7 @@ export default function LabelSettings({ accounts, filterAccounts, searchText }: 
 
   const getAccountPhone = (zaloId: string) => accounts.find(a => a.zalo_id === zaloId)?.phone || '';
   const getAccountAvatar = (zaloId: string) => accounts.find(a => a.zalo_id === zaloId)?.avatar_url;
+  const isKnownAccount = (zaloId: string) => accounts.some(a => a.zalo_id === zaloId);
 
   // ─── Fetch ────────────────────────────────────────────────────────────────
   const fetchLocalLabels = async () => {
@@ -868,18 +878,10 @@ export default function LabelSettings({ accounts, filterAccounts, searchText }: 
   }, [labelSource, activeZaloId]);
 
   // ─── Filtered ─────────────────────────────────────────────────────────────
-  const filteredLabels = useMemo(() => {
-    const q = searchText.toLowerCase();
-    return localLabels
-      .filter(l => {
-        if (filterAccounts.length > 0) {
-          const pageIds = (l.page_ids || '').split(',').filter(Boolean);
-          if (!filterAccounts.some(id => pageIds.includes(id))) return false;
-        }
-        return !q || l.name.toLowerCase().includes(q);
-      })
-      .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0) || a.name.localeCompare(b.name));
-  }, [localLabels, filterAccounts, searchText]);
+  const filteredLabels = useMemo(
+    () => filterLocalLabels(localLabels, filterAccounts, accounts, searchText),
+    [localLabels, filterAccounts, accounts, searchText]
+  );
 
   // ─── Label Actions ────────────────────────────────────────────────────────
   const handleDeleteLabel = async (id: number) => {
@@ -1037,7 +1039,7 @@ export default function LabelSettings({ accounts, filterAccounts, searchText }: 
                 onDragEnd={() => handleLabelReorder(filteredLabels)}
                 className={labelDragOver === idx && labelDragging !== idx ? 'ring-2 ring-primary/50 rounded-xl' : ''}
               >
-                <LabelRow item={item} getAccountName={getAccountName} getAccountPhone={getAccountPhone} getAccountAvatar={getAccountAvatar}
+                <LabelRow item={item} getAccountName={getAccountName} getAccountPhone={getAccountPhone} getAccountAvatar={getAccountAvatar} isKnownAccount={isKnownAccount}
                   onEdit={() => setLabelModal({ open: true, data: item })}
                   onDelete={() => handleDeleteLabel(item.id)}
                   onToggleActive={() => handleToggleLabelActive(item)}
