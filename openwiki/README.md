@@ -1,4 +1,4 @@
-# Zagi (`v4.0.6`) — OpenWiki
+# Zagi (`v4.0.7`) — OpenWiki
 
 > Multi-channel Electron + React + TypeScript + SQLite desktop & Web Online suite (`https://1.zagi.vn`) managing Zalo, Facebook Messenger, Instagram, WhatsApp, and Telegram with Go Bridges, CRM, Multi-Account Phone Scan, ERP, POS, Workflow Engine, AI Assistant, Zagi Plugin Platform (`zagi-plugin.json`), and Native MCP (`zagi`).
 
@@ -37,5 +37,5 @@ Zagi 4 is a local-first enterprise messaging & CRM desktop application for Vietn
 - **Community Starter & App Store:** `community/zagi-plugin-starter/`, `community/zagi-apps-catalog/`, `community/zagi-app-builder-skill/`
 
 ## Changelog
-- **2026-12-28:** Updated OpenWiki for **Zagi v4.0.6** — added Zagi Web Online (`https://1.zagi.vn` via `HttpRelayService` + `webElectronBridge.ts` + mobile UI), Universal Go Bridges build & CI pipeline (`bridge-e2ee/meta`, `bridge-whatsapp`, `bridge-instagram`), Local Labels global/orphan management, `PhoneScanRepository.migrateLegacySchema()`, and `caffeinate -di ./release-all.sh` macOS signing notes.
+- **2026-12-28:** Updated OpenWiki for **Zagi v4.0.7** — added Zagi Web Online (`https://1.zagi.vn` via `HttpRelayService` + `webElectronBridge.ts` + mobile UI), Universal Go Bridges build & CI pipeline (`bridge-e2ee/meta`, `bridge-whatsapp`, `bridge-instagram`), Local Labels global/orphan management, `PhoneScanRepository.migrateLegacySchema()`, and `caffeinate -di ./release-all.sh` macOS signing notes.
 - **2026-12-26:** Full OpenWiki refresh for **Zagi v4.0.1** — documented Multi-Account Phone Scan (engine, repo, UI, MCP), 100% `zagi` internal protocol cutover (`zagi-plugin.json`, `zagi-plugin://`, `/__zagi/sdk.js`, `window.zagi`, `ctx.zagi`, `X-Zagi-*`, `zgk_*`), Zagi App Store (`trithucnen-max/zagi-apps`), and `./release-all.sh` multi-platform release pipeline.
