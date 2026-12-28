@@ -297,8 +297,8 @@ export function registerPluginIpc(): void {
 
             const enabledIds = new Set<string>(
                 platform().manager.list()
-                    .filter((rec: any) => rec.enabled)
-                    .map((rec: any) => String(rec.id)),
+                    .filter((rec) => rec.status === 'enabled' || rec.running)
+                    .map((rec) => String(rec.id)),
             );
             if (enabledIds.size === 0) {
                 return { success: true, attached: false, assistantName: '', commands: [] };
