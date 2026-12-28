@@ -149,7 +149,7 @@ function LocalMsgRow({
         </div>
         <div className="pt-0.5 shrink-0">
           <span className="bg-card text-blue-300 text-11 font-mono px-1.5 py-0.5 rounded border border-border whitespace-nowrap">
-            /{item.keyword}
+            \{item.keyword}
           </span>
           {(item.sort_order ?? 0) > 0 && (
             <span className="block mt-1 text-center text-9 text-muted-foreground font-mono">#{item.sort_order}</span>

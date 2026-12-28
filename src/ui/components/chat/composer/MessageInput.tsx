@@ -27,8 +27,15 @@ import { openTelegramMiniApp } from '@/lib/chat/telegram/telegramMiniApp';
 import DataAccessor, { isReadFailure, readFailureMessage } from '@/lib/data/DataAccessor';
 import { useEmployeeResync } from '@/hooks/accounts/useEmployeeResync';
 import { useMentionMembers } from '@/hooks/chat/useMentionMembers';
-import { botListKey, useBotCommandStore, type BotCommandItem } from '@/store/telegram/botCommandStore';
-import { botCommandKeyAction, suggestBotCommands, typedBotCommand } from '@/lib/chat/telegram/botCommandSuggest';
+import { botListKey, threadBotKey, useBotCommandStore, type BotCommandItem } from '@/store/telegram/botCommandStore';
+import {
+  botCommandKeyAction,
+  matchQuickMessageTrigger,
+  matchSlashTrigger,
+  suggestBotCommands,
+  typedBotCommand,
+  type SlashCommandItem,
+} from '@/lib/chat/telegram/botCommandSuggest';
 import { listKeyAction, matchQuickMessages } from '@/lib/chat/composer/composerLists';
 import { useAiReplySuggestions } from '@/hooks/chat/useAiReplySuggestions';
 import { aiSuggestKindOf } from '@/lib/chat/composer/aiReplySuggestions';
@@ -172,6 +179,7 @@ export default function MessageInput() {
   const [showBotMenu, setShowBotMenu] = useState(false);
   const [botCmdSelectedIdx, setBotCmdSelectedIdx] = useState(0);
   const botMenuRef = useRef<HTMLDivElement>(null);
+  const botPopupRef = useRef<HTMLDivElement>(null);
   // Voice recording states
   const [isRecording, setIsRecording] = useState(false);
   const [recordingDuration, setRecordingDuration] = useState(0);
@@ -258,17 +266,6 @@ export default function MessageInput() {
   const activeTopicId = composerTarget ? composerTarget.topicId : storeTopicId;
   // Notes saved for this conversation: their number shows on the composer's note button
   const conversationNotes = useConversationNoteCount(commentMode ? null : activeAccountId, commentMode ? null : activeThreadId);
-  // Commands of the bot in this chat: the Menu button and the "/" suggestions
-  const botKey = botListKey(activeAccountId, activeThreadId);
-  const botCommands = useBotCommandStore((s) => s.lists[botKey]);
-  const botCommandsLoading = useBotCommandStore((s) => !!s.reading[botKey]) && !botCommands;
-  // The text of a message being edited is not a command being typed
-  const commandText = editingMsg ? '' : text;
-  const botSuggestions = showBotMenu ? suggestBotCommands(botCommands ?? NO_BOT_COMMANDS, commandText) : NO_BOT_COMMANDS;
-  // While a command is typed the list goes away once nothing starts with it
-  const botListShown = showBotMenu && (botSuggestions.length > 0 || botCommandsLoading || !commandText.startsWith('/'));
-  // The lit row of a list is the one Enter takes, also after the list got shorter
-  const botLitIdx = Math.min(botCmdSelectedIdx, botSuggestions.length - 1);
   const quickMatches = React.useMemo(
     () => (showQuickDropdown ? matchQuickMessages(quickMessages, quickFilter) : []), [showQuickDropdown, quickMessages, quickFilter],
   );
@@ -302,6 +299,36 @@ export default function MessageInput() {
     if (targetContact) return targetContact.channel === channel ? targetContact : { ...targetContact, channel };
     return activeThreadId ? ({ contact_id: activeThreadId, channel } as NonNullable<typeof storeContact>) : undefined;
   }, [targetContact, accountChannel, activeThreadId]);
+
+  // Bot slash commands ("/"):
+  // - Telegram Bot 1-1 chat: uses that bot's dynamic commands from Telegram (useBotCommandStore).
+  // - Other conversations: ONLY active when an AI assistant (e.g. Zagi Connect AI) is attached to THIS conversation,
+  //   showing that specific assistant's name & commands.
+  const isTelegramBotChat = isTelegramUser(activeContact?.channel) && activeContact?.is_cov_bot === 1;
+  const botKey = botListKey(activeAccountId, activeThreadId);
+  const tBotKey = threadBotKey(activeAccountId, activeThreadId, activeTopicId);
+  const tgBotCommands = useBotCommandStore((s) => s.lists[botKey]);
+  const threadBotInfo = useBotCommandStore((s) => s.threadBots[tBotKey]);
+  const hasAttachedThreadBot = !isTelegramBotChat && Boolean(threadBotInfo?.attached && threadBotInfo.commands.length > 0);
+  const hasAttachedBot = isTelegramBotChat || hasAttachedThreadBot;
+  const botCommandsLoading = isTelegramBotChat && useBotCommandStore((s) => !!s.reading[botKey]) && !tgBotCommands;
+  const effectiveBotCommands: readonly SlashCommandItem[] = React.useMemo(
+    () => (isTelegramBotChat ? (tgBotCommands ?? NO_BOT_COMMANDS) : (threadBotInfo?.commands ?? NO_BOT_COMMANDS)),
+    [isTelegramBotChat, tgBotCommands, threadBotInfo],
+  );
+  // The text of a message being edited is not a command being typed
+  const commandText = editingMsg ? '' : text;
+  const botSuggestions = showBotMenu && hasAttachedBot ? suggestBotCommands(effectiveBotCommands, commandText) : NO_BOT_COMMANDS;
+  // While a command is typed the list goes away once nothing starts with it
+  const botListShown = showBotMenu && hasAttachedBot && (botSuggestions.length > 0 || botCommandsLoading || !commandText.startsWith('/'));
+  // The lit row of a list is the one Enter takes, also after the list got shorter
+  const botLitIdx = Math.min(botCmdSelectedIdx, botSuggestions.length - 1);
+
+  // Look up whether this conversation has an attached Zagi Connect AI / plugin assistant
+  useEffect(() => {
+    if (isTelegramBotChat || !activeAccountId || !activeThreadId) return;
+    void useBotCommandStore.getState().refreshThreadBot(activeAccountId, activeThreadId, activeTopicId);
+  }, [isTelegramBotChat, activeAccountId, activeThreadId, activeTopicId]);
   // Draft: the comments section keeps its own draft (not mixed with the draft of the discussion group itself)
   const draftThreadId = commentMode && activeThreadId ? `${activeThreadId}#comments:${activeTopicId}` : activeThreadId;
   const draftTargetRef = useRef({ accountId: activeAccountId, threadId: draftThreadId });
@@ -508,10 +535,10 @@ export default function MessageInput() {
     item?.scrollIntoView({ block: 'nearest' });
   }, [mentionLitIdx, showMentionDropdown]);
 
-  // Both lists belong to the "/…" or "@…" being typed: once it left the box (sent, cleared, replaced) they must not come back over
+  // Lists belong to the "\…", "/…" or "@…" being typed: once it left the box (sent, cleared, replaced) they must not come back over
   // another text, for example when a member search on Telegram answers late
   useLayoutEffect(() => {
-    if (!text.startsWith('/')) setShowQuickDropdown(false);
+    if (!text.startsWith('\\')) setShowQuickDropdown(false);
     if (!text.includes('@')) setShowMentionDropdown(false);
   }, [text]);
 
@@ -753,8 +780,8 @@ export default function MessageInput() {
       return;
     }
 
-    // Skip if starts with "/" (quick message trigger) or "@" (mention)
-    if (kw.startsWith('/') || kw.startsWith('@')) {
+    // Skip if starts with "/" (bot command), "\" (quick message trigger) or "@" (mention)
+    if (kw.startsWith('/') || kw.startsWith('\\') || kw.startsWith('@')) {
       setInlineStickerSuggestions([]);
       return;
     }
@@ -2717,13 +2744,13 @@ export default function MessageInput() {
   // An open list belongs to the conversation it was opened in, and to the text typed there: not to a message being edited
   useEffect(() => { setShowBotMenu(false); setShowQuickDropdown(false); }, [activeAccountId, activeThreadId, editingMsg?.msg_id]);
 
-  // Close bot menu when clicking outside
+  // Close bot menu when clicking outside both the trigger button and the popup
   useEffect(() => {
     if (!showBotMenu) return;
     const handler = (e: MouseEvent) => {
-      if (botMenuRef.current && !botMenuRef.current.contains(e.target as Node)) {
-        setShowBotMenu(false);
-      }
+      const target = e.target as Node;
+      if (botMenuRef.current?.contains(target) || botPopupRef.current?.contains(target)) return;
+      setShowBotMenu(false);
     };
     document.addEventListener('mousedown', handler, true);
     return () => document.removeEventListener('mousedown', handler, true);
@@ -2798,7 +2825,11 @@ export default function MessageInput() {
     setBotCmdSelectedIdx(0);
     if (showBotMenu) return;
     setShowBotMenu(true);
-    if (activeAccountId && activeThreadId) void useBotCommandStore.getState().refresh(activeAccountId, activeThreadId);
+    if (isTelegramBotChat && activeAccountId && activeThreadId) {
+      void useBotCommandStore.getState().refresh(activeAccountId, activeThreadId);
+    } else if (activeAccountId && activeThreadId) {
+      void useBotCommandStore.getState().refreshThreadBot(activeAccountId, activeThreadId, activeTopicId);
+    }
   };
   const handleToggleBotMenu = () => {
     if (showBotMenu) setShowBotMenu(false);
@@ -2806,15 +2837,23 @@ export default function MessageInput() {
   };
 
   /**
-   * A command picked from the list (click, Enter) goes out at once, as in Telegram, and answers the message being replied to.
-   * Only the command being typed leaves the box: another text, or a message being edited, stays.
+   * A command picked from the list (click, Enter):
+   * - If `needsArgs` (e.g. /hoi, /sau, /task): fills "/cmd " into the box so the user can type the question.
+   * - Otherwise (e.g. /trangthai, /duan, /xong, Telegram bot commands): sends at once on the active channel.
    */
-  const handleSendBotCommand = (command: string) => {
+  const handleSendBotCommand = (cmdOrName: SlashCommandItem | string) => {
     if (!activeAccountId || !activeThreadId) return;
+    const command = typeof cmdOrName === 'string' ? cmdOrName : cmdOrName.command;
+    const needsArgs = typeof cmdOrName === 'object' && cmdOrName !== null ? !!cmdOrName.needsArgs : false;
+    if (needsArgs) {
+      fillBotCommand(command);
+      return;
+    }
     setShowBotMenu(false);
     const quote = buildQuotePayload(replyTo);
+    const channel = (activeContact?.channel || accountChannel || CHANNEL.ZALO) as any;
     sendTextNow({
-      channel: CHANNEL.TELEGRAM_USER, accountId: activeAccountId, threadId: activeThreadId, threadType: activeThreadType,
+      channel, accountId: activeAccountId, threadId: activeThreadId, threadType: activeThreadType,
       text: `/${command}`, quote,
     });
     if (quote) finishReply(replyTo);
@@ -3165,25 +3204,25 @@ export default function MessageInput() {
       setMentionTriggerPos(-1);
     }
 
-    const isSlashAtStart = textBeforeCursor.match(/^\/([^\s]*)$/);
-    // Bot conversation: / → show bot commands menu
-    const isBotChat = isTelegramUser(activeContact?.channel) && activeContact?.is_cov_bot === 1;
-    if (isSlashAtStart) {
-      if (isBotChat) {
-        if (editingMsg) setShowBotMenu(false); // the edited text is saved, never sent as a command
-        else openBotMenu();
-        setShowQuickDropdown(false);
-      } else {
-        setShowQuickDropdown(true);
-        setQuickFilter(isSlashAtStart[1]);
-        setQuickTriggerPos(0);
-        setQuickSelectedIdx(0);
-      }
+    const slashQuery = matchSlashTrigger(textBeforeCursor);
+    const quickQuery = matchQuickMessageTrigger(textBeforeCursor);
+    if (slashQuery !== null) {
+      if (editingMsg || !hasAttachedBot) setShowBotMenu(false);
+      else openBotMenu();
+      setShowQuickDropdown(false);
+      setQuickFilter('');
+      setQuickTriggerPos(-1);
+    } else if (quickQuery !== null) {
+      setShowBotMenu(false);
+      setShowQuickDropdown(true);
+      setQuickFilter(quickQuery);
+      setQuickTriggerPos(0);
+      setQuickSelectedIdx(0);
     } else {
       setShowQuickDropdown(false);
       setQuickFilter('');
       setQuickTriggerPos(-1);
-      if (isBotChat) setShowBotMenu(false);
+      if (hasAttachedBot) setShowBotMenu(false);
     }
 
     updateActiveFmtsAtPos(realCursor, activeRanges);
@@ -3234,14 +3273,14 @@ export default function MessageInput() {
           if (e.key === 'ArrowDown') { e.preventDefault(); setBotCmdSelectedIdx(Math.min(botLitIdx + 1, last)); return; }
           if (e.key === 'ArrowUp') { e.preventDefault(); setBotCmdSelectedIdx(Math.max(botLitIdx - 1, 0)); return; }
         }
-        const picked = last >= 0 ? botSuggestions[botLitIdx].command : undefined;
+        const pickedItem = last >= 0 ? botSuggestions[botLitIdx] : undefined;
         const newLine = e.key === 'Enter' && e.shiftKey;
-        const action = newLine ? null : botCommandKeyAction(e.key, picked, { text, editing: !!editingMsg });
+        const action = newLine ? null : botCommandKeyAction(e.key, pickedItem, { text, editing: !!editingMsg });
         if (action) {
           if (!composing || e.key === 'Tab') e.preventDefault(); // a Tab must not open the next conversation, composing or not
-          if (composing || !picked) return;
-          if (action === 'fill') fillBotCommand(picked);
-          else if (action === 'send' && !e.repeat && !overlayOpen()) handleSendBotCommand(picked); // the same rules as the Enter below
+          if (composing || !pickedItem) return;
+          if (action === 'fill') fillBotCommand(pickedItem.command);
+          else if (action === 'send' && !e.repeat && !overlayOpen()) handleSendBotCommand(pickedItem); // the same rules as the Enter below
           return;
         }
       }
@@ -4315,40 +4354,71 @@ export default function MessageInput() {
             >
               {menuBtnLabel}
             </button>
-            {botListShown && (
-              <div className="absolute bottom-full left-0 mb-2 w-80 bg-card border border-border rounded-xl shadow-2xl z-50 max-h-72 overflow-y-auto">
-                {botCommandsLoading ? (
-                  <div className="flex items-center justify-center py-6 text-muted-foreground text-xs">
-                    <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mr-2" />
-                    {tr('Đang tải lệnh...')}
-                  </div>
-                ) : botSuggestions.length === 0 ? (
-                  <div className="py-6 text-center text-subtle-foreground text-xs">
-                    {tr('Bot này chưa có lệnh nào')}
-                  </div>
-                ) : (
-                  <div className="py-1">
-                    {botSuggestions.map((cmd, idx) => (
-                      <button
-                        key={cmd.command}
-                        data-bot-cmd
-                        onClick={() => handleSendBotCommand(cmd.command)}
-                        // Not mouseenter: a pointer that only rests where the list opens must not change what Enter sends
-                        onMouseMove={() => setBotCmdSelectedIdx(idx)}
-                        className={`w-full flex items-start gap-3 px-4 py-2.5 text-left ${idx === botLitIdx ? 'bg-accent' : ''}`}
-                      >
-                        <span className="text-blue-400 font-medium text-sm flex-shrink-0">/{cmd.command}</span>
-                        <span className="text-muted-foreground text-xs mt-0.5 leading-relaxed">{cmd.description}</span>
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
           </div>
           </>
         )})()}
-        {/* Quick message dropdown - show whenever / is typed at start (skip for bot chats) */}
+        {/* Attached AI Assistant "/" button (like Telegram's Menu button): shown ONLY in conversations with an attached assistant */}
+        {hasAttachedThreadBot && (
+          <div ref={botMenuRef} className="relative flex-shrink-0 mb-0.5">
+            <button
+              type="button"
+              onClick={handleToggleBotMenu}
+              title={tr('Lệnh trợ lý {{name}} (gõ /)', { name: threadBotInfo?.assistantName || 'AI' })}
+              className={`px-2.5 py-2 text-xs font-mono font-semibold rounded-xl transition-colors ${showBotMenu ? 'bg-blue-600 text-white-important' : 'bg-blue-600/80 text-white-important hover:bg-blue-500'} press`}
+            >
+              /
+            </button>
+          </div>
+        )}
+        {/* Bot slash-command dropdown: shown ONLY in Telegram Bot chats or conversations with an attached AI assistant */}
+        {botListShown && (
+          <div
+            ref={botPopupRef}
+            className="absolute bottom-full left-3 mb-2 w-96 max-w-[calc(100%-1.5rem)] bg-card border border-border rounded-xl shadow-2xl z-50 overflow-hidden"
+          >
+            <div className="flex items-center justify-between px-3.5 py-2 border-b border-border/70 text-11 text-muted-foreground">
+              <span className="font-semibold text-foreground truncate">
+                {isTelegramBotChat
+                  ? tr('Lệnh bot Telegram')
+                  : `🤖 ${threadBotInfo?.assistantName || tr('Trợ lý AI')}`}
+              </span>
+              <span className="flex-shrink-0 ml-2">{tr('Enter chọn · Tab điền · Esc đóng')}</span>
+            </div>
+            <div className="max-h-72 overflow-y-auto">
+              {botCommandsLoading ? (
+                <div className="flex items-center justify-center py-6 text-muted-foreground text-xs">
+                  <div className="w-4 h-4 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mr-2" />
+                  {tr('Đang tải lệnh...')}
+                </div>
+              ) : botSuggestions.length === 0 ? (
+                <div className="py-6 text-center text-subtle-foreground text-xs">
+                  {tr('Bot này chưa có lệnh nào')}
+                </div>
+              ) : (
+                <div className="py-1">
+                  {botSuggestions.map((cmd, idx) => (
+                    <button
+                      key={cmd.command}
+                      data-bot-cmd
+                      onMouseDown={(e) => e.preventDefault()}
+                      onClick={() => handleSendBotCommand(cmd)}
+                      // Not mouseenter: a pointer that only rests where the list opens must not change what Enter sends
+                      onMouseMove={() => setBotCmdSelectedIdx(idx)}
+                      className={`w-full flex items-start gap-3 px-4 py-2.5 text-left ${idx === botLitIdx ? 'bg-accent' : ''}`}
+                    >
+                      <span className="text-blue-400 font-medium text-sm flex-shrink-0 font-mono">
+                        /{cmd.command}
+                        {cmd.argHint ? <span className="text-muted-foreground font-normal ml-1 text-xs">{cmd.argHint}</span> : null}
+                      </span>
+                      <span className="text-muted-foreground text-xs mt-0.5 leading-relaxed">{cmd.description}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        )}
+        {/* Quick message dropdown - show whenever "\" is typed at start on any channel */}
         {showQuickDropdown && (
           <div className="absolute bottom-full left-3 right-3 mb-1 z-30">
             <QuickMessageDropdown

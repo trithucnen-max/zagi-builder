@@ -153,7 +153,7 @@ function QuickMsgPicker({ getAuth, accountId, channel, onSelect, onClose }: {
             <button key={item.id} onClick={() => { onSelect(item); onClose(); }}
               className="w-full flex flex-col px-3 py-2 hover:bg-muted text-left transition-colors gap-0.5">
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-11 text-blue-400 font-mono bg-blue-500/10 px-1.5 py-0.5 rounded flex-shrink-0">/{item.keyword}</span>
+                <span className="text-11 text-blue-400 font-mono bg-blue-500/10 px-1.5 py-0.5 rounded flex-shrink-0">\{item.keyword}</span>
                 {imgCount > 0 && <span className="inline-flex items-center gap-1 text-11 text-muted-foreground"><ImageIcon className="size-3" />{trx('{{imgCount}} ảnh', { imgCount })}</span>}
                 {vidCount > 0 && <span className="inline-flex items-center gap-1 text-11 text-muted-foreground"><VideoIcon className="size-3" />{trx('{{vidCount}} video', { vidCount })}</span>}
               </div>

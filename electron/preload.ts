@@ -888,6 +888,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     subscribeEvents:   (pluginId: string, types: string[]) => ipcRenderer.invoke('plugins:events:subscribe', { pluginId, types }),
     unsubscribeEvents: (pluginId?: string) => ipcRenderer.invoke('plugins:events:unsubscribe', { pluginId }),
     command:           (pluginId: string, buttonId: string, context?: any) => ipcRenderer.invoke('plugins:command', { pluginId, buttonId, context }),
+    getThreadBotCommands: (params: { accountId: string; threadId: string; topicId?: string | number | null }) =>
+      ipcRenderer.invoke('plugins:getThreadBotCommands', params),
   },
   // ─── Cloudflare (Internet & Cloud) ──────────────────────────────
   cloudflare: cloudflareBridge,

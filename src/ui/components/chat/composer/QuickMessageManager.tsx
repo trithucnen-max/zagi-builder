@@ -770,7 +770,7 @@ export function QuickMessageManagerPanel({ onClose, onSelect }: { onClose: () =>
                   className="flex items-start gap-3 px-4 py-3 hover:bg-muted/50 group transition-colors cursor-pointer"
                 >
                   <div className="flex-1 min-w-0">
-                    <span className="inline-block bg-muted text-foreground text-xs font-semibold px-2 py-0.5 rounded-md mb-1.5">/{item.keyword}</span>
+                    <span className="inline-block bg-muted text-foreground text-xs font-semibold px-2 py-0.5 rounded-md mb-1.5">\{item.keyword}</span>
                     {/* Zalo-style media thumbnail */}
                     {item.media?.items?.[0] && (
                       <img src={item.media.items[0].thumbUrl || item.media.items[0].normalUrl}
@@ -852,7 +852,7 @@ export function QuickMessageManagerPanel({ onClose, onSelect }: { onClose: () =>
   );
 }
 
-// ─── Quick Message Dropdown (shown when typing "/" at start of input) ─────────
+// ─── Quick Message Dropdown (shown when typing "\" at start of input) ─────────
 /**
  * Shows exactly the messages it is given, in that order (matchQuickMessages): the text box takes the lit one by its position.
  * One row is lit at a time, moved by the arrow keys and by the pointer.
@@ -897,7 +897,7 @@ export function QuickMessageDropdown({
               className={`w-full text-left px-4 py-3 border-b border-border/40 last:border-0 ${idx === selectedIdx ? 'bg-accent' : ''}`}>
               <div className="flex items-start gap-3">
                 <div className="flex-1 min-w-0">
-                  <span className="inline-block bg-muted text-foreground text-xs font-semibold px-2 py-0.5 rounded-md mb-1">/{item.keyword}</span>
+                  <span className="inline-block bg-muted text-foreground text-xs font-semibold px-2 py-0.5 rounded-md mb-1">\{item.keyword}</span>
                   <p className="text-sm text-foreground/80 truncate leading-snug">{item.message.title}</p>
                   {/* Local media badge */}
                   {item._localMedia && item._localMedia.length > 0 && (

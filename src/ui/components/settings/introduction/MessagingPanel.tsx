@@ -112,15 +112,15 @@ export function MessagingPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Tin nhắn nhanh', { 0: <LightningIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {trx('Lưu sẵn các mẫu tin hay dùng, gõ <0>/</0> ở đầu ô soạn tin để gọi ra theo từ khoá — đỡ gõ lại cùng một nội dung mỗi ngày.', { 0: <code className="px-1 rounded border border-border bg-muted text-foreground font-mono" /> })}
+          {trx('Lưu sẵn các mẫu tin hay dùng, gõ <0>\\</0> ở đầu ô soạn tin để gọi ra theo từ khoá — đỡ gõ lại cùng một nội dung mỗi ngày.', { 0: <code className="px-1 rounded border border-border bg-muted text-foreground font-mono" /> })}
         </Paragraph>
         <BulletList items={[
-          tr('{{v1}} gõ / và vài chữ của từ khoá hoặc nội dung → chọn bằng ↑ ↓ → {{v2}} hoặc {{v3}} để chèn. Hoặc bấm nút "Tin nhắn nhanh" trên thanh công cụ.', { v1: b(tr('Dùng:')), v2: kbd('Enter'), v3: kbd('Tab') }),
+          tr('{{v1}} gõ \\ và vài chữ của từ khoá hoặc nội dung → chọn bằng ↑ ↓ → {{v2}} hoặc {{v3}} để chèn. Hoặc bấm nút "Tin nhắn nhanh" trên thanh công cụ.', { v1: b(tr('Dùng:')), v2: kbd('Enter'), v3: kbd('Tab') }),
           tr('{{v1}} mẫu Local gửi được nhiều ảnh và video cùng nội dung (ảnh / video gửi trước, chữ gửi sau).', { v1: b(tr('Kèm ảnh / video:')) }),
           tr('{{v1}} Local — lưu trong Zagi, không bị Zalo giới hạn số lượng; Zalo — lưu trên Zalo, dùng được cả trên điện thoại nhưng có thể bị giới hạn nếu không dùng gói trả phí của Zalo. Các kênh khác dùng Local.', { v1: b(tr('Hai chế độ với Zalo:')) }),
           tr('{{v1}} Cài đặt → Tin nhắn nhanh/Nhãn → Tin nhắn nhanh: thêm / sửa / xoá, lưu một mẫu cho nhiều tài khoản cùng lúc, sao chép tin nhắn nhanh từ tài khoản này sang tài khoản khác.', { v1: b(tr('Quản lý tập trung:')) }),
           tr('Phím tắt gõ đúng đứng đầu danh sách, tin đang tắt không hiện. Lưu một phím tắt đã có tin khác dùng thì app hiện tin đó, chỉ thay khi bạn bấm {{v1}}.', { v1: b(tr('Ghi đè bằng bản này')) }),
-          tr('Khi chat với bot trên Telegram, gõ / sẽ hiện danh sách lệnh của bot thay cho tin nhắn nhanh. Bấm vào lệnh hoặc nhấn {{v1}} là gửi luôn; nhấn {{v2}} để điền lệnh vào ô rồi viết thêm.', { v1: kbd('Enter'), v2: kbd('Tab') }),
+          tr('Gõ / ở đầu ô soạn tin để mở danh sách lệnh bot kiểu Telegram (/hoi, /sau, /task, /trangthai, /duan, /xong — hoặc lệnh riêng khi chat với bot Telegram). Nhấn {{v1}} để điền lệnh cần tham số hoặc gửi ngay lệnh chạy tức thì; nhấn {{v2}} để điền lệnh vào ô rồi viết thêm.', { v1: kbd('Enter'), v2: kbd('Tab') }),
         ]} />
       </Card>
 

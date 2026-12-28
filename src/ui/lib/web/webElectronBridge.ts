@@ -669,6 +669,8 @@ function buildWebElectronApi(): Record<string, any> {
     plugins: wrapNamespace('plugins', {
       list: async () => ({ success: true, plugins: [] }),
       store: async () => ({ success: true, apps: [] }),
+      getThreadBotCommands: (params: { accountId: string; threadId: string; topicId?: string | number | null }) =>
+        proxyAction('plugins:getThreadBotCommands', params),
       onChanged: () => () => {},
     }, { desktopOnly: true }),
     mcp: wrapNamespace('mcp', {

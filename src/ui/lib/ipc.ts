@@ -439,6 +439,8 @@ export interface PluginsIpc {
   subscribeEvents: (pluginId: string, types: string[]) => PlResult;
   unsubscribeEvents: (pluginId?: string) => PlResult;
   command: (pluginId: string, buttonId: string, context?: any) => PlResult<{ result: any }>;
+  getThreadBotCommands: (params: { accountId: string; threadId: string; topicId?: string | number | null }) =>
+    PlResult<{ attached: boolean; assistantName: string; commands: Array<{ command: string; description: string; needsArgs?: boolean; argHint?: string }> }>;
 }
 
 /** Event pushed by main on 'wa:event' / 'ig:event' (src/services/whatsapp/waEvents.ts, src/services/instagram/igEvents.ts). */

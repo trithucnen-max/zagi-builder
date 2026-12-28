@@ -35,7 +35,7 @@ export default function ConversationSettings() {
   }, [accounts]);
 
   return (
-    <SettingsPage title={tr('Hội thoại')} description={tr('Tin nhắn nhanh (gõ / để chèn khi chat) và nhãn phân loại hội thoại.')} fill>
+    <SettingsPage title={tr('Hội thoại')} description={tr('Tin nhắn nhanh (gõ \\ để chèn khi chat) và nhãn phân loại hội thoại.')} fill>
       {/* Items + account filter + search */}
       <div className="mb-3 flex flex-shrink-0 flex-wrap items-center gap-2">
         <SegmentedControl

@@ -60,6 +60,8 @@ export const EMPLOYEE_PROXY_IPC_CHANNELS: ReadonlySet<string> = new Set([
   'workflow:save', 'workflow:delete', 'workflow:toggle', 'workflow:clone', 'workflow:cloneAll',
   // Zalo message images Boss has not saved yet → Boss downloads them with the account session (chat module; only the message id, the link is read from the Boss DB)
   'file:ensureMessageImage',
+  // Thread-scoped AI assistant slash commands (read-only lookup of which assistant is bound to a conversation)
+  'plugins:getThreadBotCommands',
 ]);
 
 /** Channel with its own handling in executeProxyAction (Boss gets the auth of the assigned account itself). */
