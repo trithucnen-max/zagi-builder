@@ -137,7 +137,7 @@ export function moveRow(draft: BotMenuDraft, id: string, index: number): BotMenu
   return { ...draft, rows };
 }
 
-/** Replaces the whole list with one that exists already (a menu of another language, the last one Deplao wrote). */
+/** Replaces the whole list with one that exists already (a menu of another language, the last one Zagi wrote). */
 export function replaceCommands(draft: BotMenuDraft, commands: readonly BotMenuCommand[], button = draft.button): BotMenuDraft {
   const before = new Map(draft.rows.map((row) => [row.command, row]));
   const known = new Set([...draft.removed, ...draft.rows.flatMap((row) => row.origin ?? [])]);

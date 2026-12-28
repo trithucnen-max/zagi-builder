@@ -1,6 +1,6 @@
 /**
  * A document (msg_type 'file') whose file is an ordinary picture: e.g. a screenshot that Telegram sent "as a file" (no compression),
- * which Telegram Desktop does for pasted images. Deplao draws it like a photo in the chat (renderer isMediaType), so it belongs with
+ * which Telegram Desktop does for pasted images. Zagi draws it like a photo in the chat (renderer isMediaType), so it belongs with
  * the photos: the "Ảnh/Video" panel and the photo viewer list it, the "File" panel does not (DB: mediaMessagesQuery builds the same
  * rule in SQL). SVG stays a file: icons / documents, an <img> of them breaks.
  */

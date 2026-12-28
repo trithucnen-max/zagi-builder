@@ -1,7 +1,7 @@
 /**
  * Delivery orders report (report "orders" of the API and MCP): the Ship Nhanh orders kept in shipping_orders.
  *
- * Only orders created from Deplao on this computer have a row: the owner's, and the ones employees create through it. Orders
+ * Only orders created from Zagi on this computer have a row: the owner's, and the ones employees create through it. Orders
  * made in a POS (Nhanh.vn, KiotViet, Haravan, Sapo, Pancake), on the Ship Nhanh website or on another computer are not here.
  * cod_amount is the cash the carrier collects on delivery, not the value of the order (a prepaid order collects 0), so the
  * report calls it cash on delivery, never revenue. Statuses are the last ones this computer received.
@@ -17,7 +17,7 @@ export interface OrderTotals {
 
 export interface CreatorOrders {
     /**
-     * Who made the orders: 'employee' (named in `name`), 'owner' (by hand in Deplao, no employee), or the automation that
+     * Who made the orders: 'employee' (named in `name`), 'owner' (by hand in Zagi, no employee), or the automation that
      * made them: 'workflow', 'api', 'plugin', 'excel'.
      */
     kind: string;

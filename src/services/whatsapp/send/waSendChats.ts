@@ -3,7 +3,7 @@
  * check, user info, blocklist, privacy, profile.
  *
  * Delete chat follows the rule of the other channels: local by default; the WhatsApp copy is deleted only when the user
- * ticks it (and then the Deplao copy stays unless they also ask for it).
+ * ticks it (and then the Zagi copy stays unless they also ask for it).
  */
 import { tr } from '../../../shared/i18n';
 import { normalizeWaJid, waConversationId, waPhoneJid, waThreadType } from '../../../shared/whatsapp/jid';
@@ -93,7 +93,7 @@ export interface DeleteChatPayload extends WaChatPayload {
   /** Also delete the chat on WhatsApp (the phone). Off by default. */
   deleteOnWhatsApp?: boolean;
   deleteMedia?: boolean;
-  /** Delete the Deplao copy. Default: yes when WhatsApp is untouched, no when it is deleted there. */
+  /** Delete the Zagi copy. Default: yes when WhatsApp is untouched, no when it is deleted there. */
   deleteLocal?: boolean;
 }
 

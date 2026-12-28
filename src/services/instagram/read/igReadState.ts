@@ -1,9 +1,9 @@
 /**
  * Read state of Instagram conversations, both ways:
- *  - Instagram -> Deplao: readReceipt (the other side saw my messages: contacts.peer_read_ts + event:receipt / event:seen,
+ *  - Instagram -> Zagi: readReceipt (the other side saw my messages: contacts.peer_read_ts + event:receipt / event:seen,
  *    like services/receipts/peerReceipts), markRead / markUnread from my other devices (unread count, marked_unread),
  *    typing (event:typing);
- *  - Deplao -> Instagram: markIgThreadRead, called by the chat layer (ig:markAsRead) when liveReadSync decides the user
+ *  - Zagi -> Instagram: markIgThreadRead, called by the chat layer (ig:markAsRead) when liveReadSync decides the user
  *    read the conversation (on screen + present); never from the receive path (no echo loop).
  * Instagram has no separate "delivered": a read mark also counts as delivered.
  */
@@ -103,13 +103,13 @@ export function emitIgTyping(accountId: string, d: { threadId?: string; senderId
   safeEmit('event:typing', { zaloId: accountId, threadId, userId, channel: IG });
 }
 
-// ─── Deplao -> Instagram ────────────────────────────────────────────────────
+// ─── Zagi -> Instagram ────────────────────────────────────────────────────
 
 const lastReadSent = new Map<string, { at: number; marker: string }>();
 const READ_MIN_INTERVAL_MS = 2_000;
 
 /**
- * The user read the conversation in Deplao: unread 0 here, then Instagram's markRead up to the newest received message.
+ * The user read the conversation in Zagi: unread 0 here, then Instagram's markRead up to the newest received message.
  * The presence / on-screen gate lives in the renderer (liveReadSync); this only throttles repeats (2 s, same marker).
  */
 export async function markIgThreadRead(accountId: string, threadId: string): Promise<{ success: boolean; error?: string }> {

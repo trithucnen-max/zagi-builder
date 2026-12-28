@@ -1,6 +1,6 @@
 /**
  * Instagram's CDN (*.cdninstagram.com, instagram.*.fbcdn.net) answers with `Cross-Origin-Resource-Policy: same-origin`, so Chromium
- * blocks those pictures in the Deplao window (net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin) and Instagram avatars stay blank.
+ * blocks those pictures in the Zagi window (net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin) and Instagram avatars stay blank.
  * The header only stops other sites from embedding the file; the main window shows these links on purpose (account, conversation
  * and member avatars are kept as fresh CDN links, like the Facebook account avatar), so it is dropped for the pictures and media
  * the main window itself loads from these hosts. Other windows, frames and resource types keep the response as it is.

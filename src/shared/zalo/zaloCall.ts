@@ -51,7 +51,7 @@ export type ZaloCallEndReason =
 export type ZaloCallRefusal = 'zalo_error' | 'no_relay' | 'no_response' | 'host_offline' | 'host_unreachable' | 'host_refused';
 
 /**
- * The first name worth showing for the call peer. Deplao keeps placeholder contact rows whose name is just the Zalo id
+ * The first name worth showing for the call peer. Zagi keeps placeholder contact rows whose name is just the Zalo id
  * (an employee machine's own database is full of them), and the chat header falls back to the id: neither is a name.
  */
 export function callPeerName(peerId: string, ...names: Array<string | null | undefined>): string {
@@ -65,7 +65,7 @@ export function callPeerName(peerId: string, ...names: Array<string | null | und
 
 export interface ZaloCallView {
     callId: number;
-    /** The Deplao account (Zalo id) the call goes through, and its name. */
+    /** The Zagi account (Zalo id) the call goes through, and its name. */
     zaloId: string;
     accountName: string;
     peerId: string;

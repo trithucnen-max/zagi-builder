@@ -286,7 +286,7 @@ const (
 	CallTerminate   = "terminate"
 )
 
-// Call is the call event (notification only, Deplao never answers).
+// Call is the call event (notification only, Zagi never answers).
 type Call struct {
 	Kind      string `json:"kind"`
 	CallID    string `json:"callId"`

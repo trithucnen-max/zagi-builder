@@ -838,7 +838,7 @@ async function saveSentBotMessage(
     attachments,
     topicId: BotIngress.botMessageTopicId(sentResult) || undefined,
     replyToMessageId: answered,
-    // A chat Deplao has not seen before gets its own name, not the bot's
+    // A chat Zagi has not seen before gets its own name, not the bot's
   }, undefined, String(sentResult?.chat?.title || '') || botPersonName(sentResult?.chat));
 
   try {

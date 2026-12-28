@@ -1,4 +1,4 @@
-// Command deplao-instagram-bridge is Deplao's Instagram DM bridge (protocol
+// Command deplao-instagram-bridge is Zagi's Instagram DM bridge (protocol
 // v3, one process per account, login and chat in one binary). It runs
 // instameow from the vendored mautrix-meta. Contract:
 // docs/bridges/instagram-rpc.md.

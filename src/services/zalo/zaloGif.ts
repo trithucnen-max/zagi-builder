@@ -52,7 +52,7 @@ export async function downloadZaloGif(candidates: unknown): Promise<string> {
             if (finalUrl && !isZaloGifUrl(finalUrl)) throw new Error(`redirected to ${new URL(finalUrl).host}`);
             const buf = Buffer.from(res.data);
             if (!isGifData(buf)) throw new Error('not a GIF file');
-            const dir = path.join(os.tmpdir(), 'deplao-gif');
+            const dir = path.join(os.tmpdir(), 'zagi-gif');
             await fs.promises.mkdir(dir, { recursive: true });
             const file = path.join(dir, `gif_${Date.now()}_${Math.random().toString(36).slice(2, 8)}.gif`);
             await fs.promises.writeFile(file, buf);

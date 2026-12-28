@@ -1,6 +1,6 @@
 /**
  * Shop lookups, read only: products and stock, orders, money received, from the sales software (Nhanh.vn, KiotViet, Haravan, Sapo,
- * Pancake POS), Ship Nhanh and the payment services (Casso, SePay) connected in Deplao. One shape whatever the software
+ * Pancake POS), Ship Nhanh and the payment services (Casso, SePay) connected in Zagi. One shape whatever the software
  * (src/services/integrations/shop). IPC channels: integration:list, integration:execute (lookup actions only), db:getContactById.
  *
  * The raw actions of one integration, creating orders included, stay under /integrations with their own scopes: shop:read cannot

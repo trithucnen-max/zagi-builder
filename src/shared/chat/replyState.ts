@@ -20,7 +20,7 @@ import { answeredCallSql, isAnsweredCall } from './callCard';
 /** A message type that does not show who is waiting for whom. */
 export const REPLY_STATE_IGNORED_MSG_TYPES: readonly string[] = [
   'system', 'chat.webcontent', 'chat.webcontent.v2', 'chat.list.action', 'chat.ecard', 'fb.template', 'deleted',
-  // Local rows Deplao writes itself
+  // Local rows Zagi writes itself
   'deplao.ship_order', 'call.recording',
 ];
 

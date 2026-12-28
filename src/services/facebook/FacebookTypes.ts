@@ -256,7 +256,7 @@ export interface FBMQTTMessage {
   isE2EE?: boolean;
   /** Content the bridge cannot display (view once, payment…) → replacement text, no empty bubble is saved */
   unsupported?: string;
-  /** Self-delete timer on Messenger (ms, encrypted chats): Messenger deletes the message, Deplao keeps it and shows the timer */
+  /** Self-delete timer on Messenger (ms, encrypted chats): Messenger deletes the message, Zagi keeps it and shows the timer */
   ttl?: number;
   /**
    * Thread kind when the source really knows it (MQTT thread key, bridge thread type, E2EE chat JID). `type` above can be a

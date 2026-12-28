@@ -3,7 +3,7 @@
  *
  * Boss / shop machine only: keeps `NhanhShipState`, runs the OAuth connect flow (section 3.2), starts the realtime
  * stream after the app has settled, writes changes into `shipping_orders` and emits the four `nhanhship:*` channels.
- * An employee machine (remote workspace) never starts the stream, never calls the Deplao server and never emits.
+ * An employee machine (remote workspace) never starts the stream, never calls the Zagi server and never emits.
  */
 import { powerMonitor, shell } from 'electron';
 import Logger from '../../../utils/Logger';
@@ -965,7 +965,7 @@ export class NhanhShipService implements NhanhShipServiceLike {
     const db = this.shipDb();
     const row = message.orderCode ? getByOrderCode(db, message.orderCode) : null;
     const pageId = String(message.pageId || row?.page_id || '');
-    // A ticket for an order created outside Deplao (no page id, no row) has no account id: only the
+    // A ticket for an order created outside Zagi (no page id, no row) has no account id: only the
     // shop machine receives it. accountId: '' keeps the relay from sending it to employee machines.
     const accountId = row?.account_id || (pageId ? accountIdOfPage(pageId) : '') || '';
     EventBroadcaster.emit('nhanhship:changed', {

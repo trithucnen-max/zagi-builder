@@ -123,7 +123,7 @@ export const igIpc = {
   acceptRequest: m<IgChatArg, { folder: string }>('acceptRequest'),
   pinChat: m<IgChatArg & { pin?: boolean }>('pinChat'),
   muteChat: m<IgChatArg & { mute?: boolean; durationSec?: number; until?: number }, { mutedUntil: number }>('muteChat'),
-  /** Deplao copy only by default; `deleteOnInstagram` also deletes the chat on Instagram (`markSpam`: future requests go to spam). */
+  /** Zagi copy only by default; `deleteOnInstagram` also deletes the chat on Instagram (`markSpam`: future requests go to spam). */
   deleteChat: m<IgChatArg & { deleteOnInstagram?: boolean; markSpam?: boolean; deleteLocal?: boolean }, { deletedOnInstagram: boolean; deletedLocal: boolean }>('deleteChat'),
   loadMoreHistory: m<IgChatArg & { limit?: number }, { inserted: number; hasMore: boolean }>('loadMoreHistory'),
   // "Tải tin nhắn cũ" over a time range (Boss only; ms, null = no limit)

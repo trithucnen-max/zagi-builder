@@ -208,7 +208,7 @@ export function handleMediaRetry(accountId: string, data: any): void {
   const target = data?.target;
   const db = openWaDb();
   if (!db || !target?.id) return;
-  // The retry target is the chat as Deplao sent it in requestMediaRetry (already the conversation id).
+  // The retry target is the chat as Zagi sent it in requestMediaRetry (already the conversation id).
   const threadId = String(target.chat || '');
   const msgId = String(target.id);
   const key = retryKey(accountId, threadId, msgId);

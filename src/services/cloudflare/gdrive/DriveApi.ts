@@ -51,7 +51,7 @@ export interface DriveFetchResponse {
 }
 export type DriveFetch = (url: string, init: any) => Promise<DriveFetchResponse>;
 
-/** Drive file metadata (only the fields Deplao asks for; Drive returns int64 numbers as strings). */
+/** Drive file metadata (only the fields Zagi asks for; Drive returns int64 numbers as strings). */
 export interface DriveFileMeta {
     id: string;
     name?: string;

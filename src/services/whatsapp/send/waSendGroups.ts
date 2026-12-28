@@ -29,7 +29,7 @@ export async function createGroup(p: { accountId: string; name: string; particip
   return { group: res?.group, threadId };
 }
 
-/** Group details; members carry the names stored in Deplao (the bridge rarely sends one). */
+/** Group details; members carry the names stored in Zagi (the bridge rarely sends one). */
 export async function getGroupInfo(p: WaChatPayload) {
   const accountId = requireAccount(p.accountId);
   const res = await bridge<{ group: WaGroup }>(accountId, 'getGroupInfo', { jid: chatJid(p.threadId) });

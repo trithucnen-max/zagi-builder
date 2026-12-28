@@ -1,5 +1,5 @@
 /**
- * What a Bot API Message holds, the way Deplao stores it (messages.content, msg_type, attachments). Used for the messages a bot
+ * What a Bot API Message holds, the way Zagi stores it (messages.content, msg_type, attachments). Used for the messages a bot
  * receives and for the one Telegram hands back after a forward.
  */
 import type { TelegramForwardCard } from '../../../shared/telegram/telegramForward';

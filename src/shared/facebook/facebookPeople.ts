@@ -10,6 +10,6 @@ export interface FacebookPersonResult {
   isGroup?: boolean;
   canMessage: boolean;
   verified?: boolean;
-  /** Deplao already has a conversation with this person / group. */
+  /** Zagi already has a conversation with this person / group. */
   hasConversation?: boolean;
 }

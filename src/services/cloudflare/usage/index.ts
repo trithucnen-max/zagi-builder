@@ -1,7 +1,7 @@
 /**
  * Usage & cost of the selected storage (Settings → Data sync): `core.usage`.
  *
- *  - Counts Deplao operations on this machine (UsageMeter): R2Client calls recordR2 after every request to R2, and the Google Drive client
+ *  - Counts Zagi operations on this machine (UsageMeter): R2Client calls recordR2 after every request to R2, and the Google Drive client
  *    calls recordGoogle. Hot path: O(1), never throws.
  *  - R2 (period = UTC calendar month): account-wide figures via GraphQL Analytics (r2Analytics) once Cloudflare is connected:
  *    cached for 10 minutes; a refresh re-reads if the last read is ≥ 60 s old. Token missing the "Account Analytics: Read" permission / error → use
@@ -56,7 +56,7 @@ export function r2NoteFailed(reason: string): string {
 export interface CloudUsageDeps {
     /** Cloudflare core: lazy getter (never called inside createCloudUsage). */
     core: () => CloudflareCore;
-    /** Bytes Deplao has pushed to the storage (uploaded media + DB copies), used when there are no account-wide figures. */
+    /** Bytes Zagi has pushed to the storage (uploaded media + DB copies), used when there are no account-wide figures. */
     localStoredBytes?: () => number;
     /** Default userData/cloud-usage.json (late require('electron')). */
     filePath?: () => string;
@@ -185,7 +185,7 @@ class CloudUsage implements CloudUsageModule {
             classA = account.data.classA;
             classB = account.data.classB;
         } else {
-            // No account-wide figures: the storage Deplao has pushed is treated as unchanged since the start of the month.
+            // No account-wide figures: the storage Zagi has pushed is treated as unchanged since the start of the month.
             storedBytes = this.localStoredBytes();
             gbMonthSoFar = (storedBytes / BYTES_PER_GB) * elapsedDays / BILLING_PERIOD_DAYS;
             classA = local.classA;
@@ -230,7 +230,7 @@ class CloudUsage implements CloudUsageModule {
                 costProjected: r2OpsCostUsd(projectedB, 'B'),
                 source,
             },
-            // Downloads from R2 are free; for information only, Deplao's count on this machine.
+            // Downloads from R2 are free; for information only, Zagi's count on this machine.
             { id: 'r2Egress', unit: 'bytes', used: local.bytesDown, limit: null, projected: null, costSoFar: 0, costProjected: 0, source: 'local' },
         ];
         return {

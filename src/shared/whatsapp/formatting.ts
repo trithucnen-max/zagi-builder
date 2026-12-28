@@ -1,11 +1,11 @@
 /**
- * WhatsApp text formatting <-> Deplao rich text (pure, shared by main + renderer).
+ * WhatsApp text formatting <-> Zagi rich text (pure, shared by main + renderer).
  *
  * WhatsApp keeps formatting as markers inside the text: *bold*, _italic_, ~strike~, `inline code`, ```mono```,
  * "> " quote lines, "- " / "* " bullets, "1. " numbered lists. Mentions are "@<user part of the JID>" tokens plus the
  * JID list in ContextInfo.MentionedJID.
  *
- * Deplao rich text = the Zalo style ranges the bubbles draw ({ start, len, st }: b, i, s, u, colours, sizes, lst_1 / lst_2)
+ * Zagi rich text = the Zalo style ranges the bubbles draw ({ start, len, st }: b, i, s, u, colours, sizes, lst_1 / lst_2)
  * and mention ranges ({ pos, len, uid }). Offsets are UTF-16 indexes.
  *
  * Read (fromWhatsAppText): bold / italic / strike markers become styles and leave the text; code, quote and list markers stay
@@ -90,7 +90,7 @@ function shiftPos(pos: number, removed: number[]): number {
 }
 
 /**
- * WhatsApp text -> Deplao rich text.
+ * WhatsApp text -> Zagi rich text.
  * @param mentions MentionedJID list of the message
  * @param nameOf   display name of a mentioned JID (falls back to the number / id)
  */
@@ -175,7 +175,7 @@ function styleParts(st: string): string[] {
 }
 
 /**
- * Deplao rich text -> WhatsApp text + MentionedJID list.
+ * Zagi rich text -> WhatsApp text + MentionedJID list.
  * Mention uids must be JIDs (phone JID or LID); a mention whose uid is not a JID keeps its text and is not sent as a mention.
  */
 export function toWhatsAppText(input: { text: string; styles?: WaRichStyle[] | null; mentions?: WaRichMention[] | null }): { text: string; mentions: string[] } {

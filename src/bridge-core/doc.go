@@ -1,4 +1,4 @@
-// Package bridgecore is the shared core of Deplao's protocol v3 chat bridges
+// Package bridgecore is the shared core of Zagi's protocol v3 chat bridges
 // (WhatsApp, Instagram). It uses the Go standard library only. Bridges import
 // it through a local replace directive and never fetch it:
 //

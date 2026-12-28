@@ -44,7 +44,7 @@ module.exports = async function afterPack(context) {
       icon: iconPath,
       'version-string': {
         ProductName:      pkg.build.productName || pkg.name,
-        // Tên hiện ở Task Manager, Ứng dụng khởi động, Trình trộn âm lượng, hộp thoại tường lửa: giữ ngắn "Deplao"
+        // Tên hiện ở Task Manager, Ứng dụng khởi động, Trình trộn âm lượng, hộp thoại tường lửa: giữ ngắn "Zagi"
         // (trước đây là cả câu mô tả trong package.json). Dev: scripts/patch-electron-icon.js cũng dùng productName.
         FileDescription:  pkg.build.productName || pkg.name,
         CompanyName:      'Basancorp',

@@ -4,16 +4,15 @@
     <meta charset="utf-8" />
     <title>Zagi</title>
     <script>
-      // Zagi đã chuyển về https://deplaoapp.com: mọi đường dẫn cũ dưới /deplao-builder
-      // chuyển thẳng sang đúng trang tương ứng, giữ nguyên query và hash.
+      // Zagi: chuyển hướng về https://zagi.vn
       (function (l) {
-        var base = '/deplao-builder';
+        var base = '/zagi-builder';
         var path = l.pathname.indexOf(base) === 0 ? l.pathname.slice(base.length) : l.pathname;
         if (path.charAt(0) !== '/') path = '/' + path;
-        l.replace('https://deplaoapp.com' + path + l.search + l.hash);
+        l.replace('https://zagi.vn' + path + l.search + l.hash);
       })(window.location);
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=https://deplaoapp.com/" /></noscript>
+    <noscript><meta http-equiv="refresh" content="0; url=https://zagi.vn/" /></noscript>
   </head>
   <body></body>
 </html>

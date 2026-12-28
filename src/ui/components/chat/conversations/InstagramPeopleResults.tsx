@@ -1,6 +1,6 @@
 /**
  * "Trên Instagram" results of the global search for an Instagram account: Instagram's people search. Opening one starts the DM
- * (the first message creates the chat on Instagram) and adds the conversation to Deplao.
+ * (the first message creates the chat on Instagram) and adds the conversation to Zagi.
  */
 import React from 'react';
 import { Spinner } from '@/components/common/PageLoading';

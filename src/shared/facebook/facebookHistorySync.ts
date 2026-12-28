@@ -17,7 +17,7 @@ export type FbHistorySyncStage = HistorySyncStage;
 export type FbHistorySyncRange = HistorySyncRange;
 /**
  * range = the sync over a time range the user picked; catchup = the automatic run that loads the messages missed while
- * Deplao was off, the computer slept or Messenger was disconnected (FacebookCoverage).
+ * Zagi was off, the computer slept or Messenger was disconnected (FacebookCoverage).
  */
 export type FbHistorySyncKind = HistorySyncKind;
 /** Facebook account (facebook_id = zalo_id in the account list); the shared progress shape of every channel. */

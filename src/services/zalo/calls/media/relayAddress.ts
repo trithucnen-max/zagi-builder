@@ -1,6 +1,6 @@
 /**
  * A relay address Zalo's call setup may name: IPv4 "ip:port", a real port, and not an address of this machine or its local
- * network, so call setup data can never make Deplao send UDP into the LAN. Ported from zcall-web `session.rs` relay_addr
+ * network, so call setup data can never make Zagi send UDP into the LAN. Ported from zcall-web `session.rs` relay_addr
  * (BSD-3-Clause, see ../NOTICE). Tests pass `allowLocal` to talk to a fake relay on loopback.
  */
 import * as net from 'net';

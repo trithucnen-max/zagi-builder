@@ -1,5 +1,5 @@
 /**
- * Names Deplao's renderer processes for the "[Hiệu năng] RAM …" log lines (src/utils/startup/memoryMonitor.ts): pid → which
+ * Names Zagi's renderer processes for the "[Hiệu năng] RAM …" log lines (src/utils/startup/memoryMonitor.ts): pid → which
  * window it draws (main window, in-app browser, DevTools, Facebook login…). Only the host of a page is written, never the
  * full URL: the Logs can be sent to support.
  */

@@ -1,6 +1,6 @@
 /**
  * "Trên Messenger" results of the global search for a Facebook account: Messenger's people search (friends, other
- * people, Pages, the account's groups). Opening one starts the chat on Messenger and adds the conversation to Deplao.
+ * people, Pages, the account's groups). Opening one starts the chat on Messenger and adds the conversation to Zagi.
  */
 import React from 'react';
 import { ipc } from '@/lib/ipc';

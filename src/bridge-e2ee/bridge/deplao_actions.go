@@ -1,6 +1,6 @@
 package bridge
 
-// DEPLAO_ADAPTER: conversation and people actions Deplao needs on top of
+// DEPLAO_ADAPTER: conversation and people actions Zagi needs on top of
 // fbchat-v2: people search, starting a chat, message requests, mute, delete,
 // delete for me, group members / admins / photo, polls and end-to-end
 // encrypted read receipts. Ids cross the Electron boundary as strings

@@ -1,13 +1,13 @@
 /**
  * Facebook conversation settings synced to Messenger: mute (from the conversation list, group info and conversation info)
- * and deleting a conversation. Deplao saves its own state first; Messenger sync is best effort and its error is returned
+ * and deleting a conversation. Zagi saves its own state first; Messenger sync is best effort and its error is returned
  * for a notification.
  */
 import { ipc } from '@/lib/ipc';
 import { tr } from '../../../../shared/i18n';
 
 /**
- * Mute on Messenger. `until` uses Deplao's mute format: 0 = until turned back on, Unix ms = until then.
+ * Mute on Messenger. `until` uses Zagi's mute format: 0 = until turned back on, Unix ms = until then.
  * Returns an error text, or null when Messenger accepted it.
  */
 export async function syncFacebookMute(accountId: string, threadId: string, muted: boolean, until = 0): Promise<string | null> {
@@ -21,7 +21,7 @@ export async function syncFacebookMute(accountId: string, threadId: string, mute
   }
 }
 
-/** Delete the conversation from the Messenger inbox too (before Deplao deletes its copy). Error text or null. */
+/** Delete the conversation from the Messenger inbox too (before Zagi deletes its copy). Error text or null. */
 export async function deleteFacebookThread(accountId: string, threadId: string): Promise<string | null> {
   try {
     const res = await ipc.fb?.deleteThread({ accountId, threadId });

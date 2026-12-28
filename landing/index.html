@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Zagi đã chuyển về https://deplaoapp.com: chuyển hướng ngay, giữ nguyên đường dẫn, query và hash -->
+    <!-- Zagi: trang chủ chính thức https://zagi.vn -->
     <script>
       (function (l) {
-        var base = '/deplao-builder';
+        var base = '/zagi-builder';
         var path = l.pathname.indexOf(base) === 0 ? l.pathname.slice(base.length) : l.pathname;
         var search = l.search;
         // Đến từ 404.html cũ dạng "/?/terms&utm_source=x" (SPA trick của GitHub Pages)
@@ -18,10 +18,10 @@
         }
         if (path.charAt(0) !== '/') path = '/' + path;
         if (path === '/index.html') path = '/';
-        l.replace('https://deplaoapp.com' + path + search + l.hash);
+        l.replace('https://zagi.vn' + path + search + l.hash);
       })(window.location);
     </script>
-    <noscript><meta http-equiv="refresh" content="0; url=https://deplaoapp.com/" /></noscript>
+    <noscript><meta http-equiv="refresh" content="0; url=https://zagi.vn/" /></noscript>
 
     <!-- Primary SEO -->
     <title>Zagi - Phần Mềm Quản Lý Zalo & Facebook Đa Tài Khoản | CRM & WorkFlow & AI</title>
@@ -36,7 +36,7 @@
     <meta property="og:url" content="https://trithucnen-max.github.io/zagi-builder/" />
     <meta property="og:title" content="Zagi - Phần Mềm Quản Lý Zalo & Facebook Đa Tài Khoản & CRM & WorkFlow & AI" />
     <meta property="og:description" content="Phần mềm giúp bạn quản lý nhiều tài khoản Zalo & Facebook cùng lúc. CRM & Workflow & AI giúp bạn triển khai chiến dịch nhắn tin thông minh, chăm sóc khách hàng tự động và vận hành toàn bộ trong một giao diện duy nhất." />
-    <meta property="og:image" content="/deplao-builder/image/og-image.png" />
+    <meta property="og:image" content="/zagi-builder/image/og-image.png" />
     <meta property="og:locale" content="vi_VN" />
     <meta property="og:site_name" content="Zagi" />
 
@@ -44,7 +44,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Zagi - Phần Mềm Quản Lý Zalo & Facebook Đa Tài Khoản & CRM & WorkFlow & AI" />
     <meta name="twitter:description" content="Phần mềm giúp bạn quản lý nhiều tài khoản Zalo & Facebook cùng lúc. CRM & Workflow & AI giúp bạn triển khai chiến dịch nhắn tin thông minh, chăm sóc khách hàng tự động và vận hành toàn bộ trong một giao diện duy nhất." />
-    <meta name="twitter:image" content="/deplao-builder/image/og-image.png" />
+    <meta name="twitter:image" content="/zagi-builder/image/og-image.png" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/zagi-builder/icon.png" />

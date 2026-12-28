@@ -711,7 +711,7 @@ declare global {
         markAsRead: (params: { zaloId: string; contactId: string; keepMark?: boolean }) => Promise<any>;
         /** Read up to one message (scrolling through unread messages): returns the unread count left */
         markReadUpTo: (params: { zaloId: string; contactId: string; timestamp: number; msgId: string }) => Promise<{ success: boolean; error?: string; unread?: number | null }>;
-        /** "Đánh dấu chưa đọc" kept in the DB until read in Deplao (services/chat/unread/markedUnread). */
+        /** "Đánh dấu chưa đọc" kept in the DB until read in Zagi (services/chat/unread/markedUnread). */
         setMarkedUnread: (params: { zaloId: string; contactId: string; reason?: 'manual' | 'ai_reply' }) => Promise<{ success: boolean; marked?: boolean; unread?: number; skipped?: string; error?: string }>;
         /** Mark as replied / unmark (does not send a message); returns the new state of each conversation. */
         markConversationsReplied: (params: { zaloId: string; contactIds: string[]; replied?: boolean }) => Promise<{ success: boolean; items: Array<{ contact_id: string; is_replied: number | null; reply_marked_at: number }>; error?: string }>;
@@ -948,7 +948,7 @@ declare global {
         flashFrame: (active: boolean) => void;
         /** Windows: the app is running with admin rights (drag-and-drop from File Explorer is blocked) */
         isElevated?: () => Promise<boolean>;
-        /** Launch Deplao when the computer starts (saved per machine, src/utils/startup/autoLaunch.ts) */
+        /** Launch Zagi when the computer starts (saved per machine, src/utils/startup/autoLaunch.ts) */
         getAutoLaunch?: () => Promise<AutoLaunchStatus>;
         setAutoLaunch?: (patch: { enabled?: boolean; hidden?: boolean }) => Promise<AutoLaunchStatus & { success: boolean; error?: string }>;
       };

@@ -534,7 +534,7 @@ export function handleNewsletterLive(accountId: string, data: any): void {
   if (items.length) safeEmit('event:messagesRepaired', { zaloId: accountId, threadId, items });
 }
 
-// ─── System lines Deplao writes itself (identity change, group changes) ───
+// ─── System lines Zagi writes itself (identity change, group changes) ───
 
 /** Stores a system line (msg_type 'system') and shows it like a message (no unread, no toast, workflows skip it). */
 export function saveWaSystemLine(accountId: string, threadId: string, id: string, text: string, ts: number, system: WaStoredMeta['system']): void {

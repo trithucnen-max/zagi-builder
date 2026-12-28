@@ -4,7 +4,7 @@
  */
 import type { ComponentType } from 'react';
 
-/** Sections of ship.nhanh.vn, adjusted for Deplao. Only the ones in SHIP_CENTER_SECTIONS are shown. */
+/** Sections of ship.nhanh.vn, adjusted for Zagi. Only the ones in SHIP_CENTER_SECTIONS are shown. */
 export type ShipCenterSectionId = 'overview' | 'orders' | 'create' | 'rate' | 'tickets' | 'warehouse' | 'care' | 'settings';
 
 export interface ShipCenterSectionParams {

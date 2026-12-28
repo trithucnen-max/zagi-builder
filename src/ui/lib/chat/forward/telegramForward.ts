@@ -82,7 +82,7 @@ export function forwardThroughTelegram(
 }
 
 /**
- * Units still to be sent as new messages after Telegram answered: the ones it left out (deleted there but kept in Deplao), or all of
+ * Units still to be sent as new messages after Telegram answered: the ones it left out (deleted there but kept in Zagi), or all of
  * them when the source cannot be forwarded (protected chat, chat the account left). Any other failure leaves nothing to send again.
  */
 export function unitsToSendAsNew(run: ForwardRun, result: ForwardResult): any[][] {

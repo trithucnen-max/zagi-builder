@@ -219,8 +219,8 @@ async function unpinMessage(channel: string | undefined, zaloId: string, threadI
   const onTelegram = await changeTelegramPin(channel, { accountId: zaloId, chatId: threadId, messageId: msgId }, 'unpin');
   if (onTelegram.stopped && pinWriteFailed({ success: false, error: onTelegram.stopped })) return false;
   if (pinWriteFailed(await ipc.db?.unpinMessage({ zaloId, threadId, msgId }))) return false;
-  if (onTelegram.deplaoOnly) {
-    useAppStore.getState().showNotification?.(tr('Đã bỏ ghim trong Zagi, trên Telegram chưa bỏ được: {{reason}}', { reason: onTelegram.deplaoOnly }), 'warning');
+  if (onTelegram.zagiOnly) {
+    useAppStore.getState().showNotification?.(tr('Đã bỏ ghim trong Zagi, trên Telegram chưa bỏ được: {{reason}}', { reason: onTelegram.zagiOnly }), 'warning');
   }
   return true;
 }

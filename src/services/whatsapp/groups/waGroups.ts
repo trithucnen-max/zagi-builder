@@ -58,7 +58,7 @@ function memberName(accountId: string, memberId: string, p: { displayName?: stri
 }
 
 /**
- * Participants with the name Deplao knows for each one (address book > business name > push name). The bridge sends a
+ * Participants with the name Zagi knows for each one (address book > business name > push name). The bridge sends a
  * displayName only for some community members, so without this the group panel and the API show bare phone numbers.
  * Nobody known keeps an empty name; the caller decides how to show the phone.
  */

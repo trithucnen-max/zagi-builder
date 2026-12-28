@@ -7,7 +7,7 @@
  * file → sendFile. Types Zalo does not allow to be forwarded (calls, polls, notification cards, OA news, interactive content /
  * bank cards, system messages...) → `unsupported` to hide the "Chuyển tiếp" (Forward) button.
  *
- * WhatsApp / Instagram: view-once media, WhatsApp polls / events and messages Deplao cannot show stay unsupported; a WhatsApp
+ * WhatsApp / Instagram: view-once media, WhatsApp polls / events and messages Zagi cannot show stay unsupported; a WhatsApp
  * location / contact card and an Instagram shared post go out as text on other channels; WhatsApp text loses its *bold* markers
  * outside WhatsApp (Zalo keeps the bold / italic / strike as styles).
  */
@@ -199,7 +199,7 @@ const waMeta = (msg: any): Record<string, any> | null =>
 
 const mapsLink = (lat: number, lng: number) => `https://www.google.com/maps?q=${lat},${lng}`;
 
-/** WhatsApp text as Deplao rich text: markers removed, bold / italic / strike as styles, mentions by name. */
+/** WhatsApp text as Zagi rich text: markers removed, bold / italic / strike as styles, mentions by name. */
 export function getWhatsAppRichText(msg: any, nameOf?: ForwardTextOptions['nameOf']): { text: string; styles: ZaloTextStyle[] } {
   const raw = typeof msg?.content === 'string' ? msg.content : '';
   if (!raw.trim()) return { text: '', styles: [] };

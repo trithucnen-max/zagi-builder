@@ -1,6 +1,6 @@
 package bridge
 
-// DEPLAO_ADAPTER: extra events and message data Deplao shows: thread folders
+// DEPLAO_ADAPTER: extra events and message data Zagi shows: thread folders
 // (message requests), mute and delete of threads, polls, call logs, Bloks
 // template cards and typing / calls in end-to-end encrypted chats. Ids that can
 // exceed 2^53 are JSON strings.
@@ -42,7 +42,7 @@ const (
 	FolderSpam    = "spam"
 )
 
-// ThreadUpdate is a thread row with the fields Deplao keeps.
+// ThreadUpdate is a thread row with the fields Zagi keeps.
 type ThreadUpdate struct {
 	ThreadID         string `json:"threadId"`
 	Type             int    `json:"type"`
@@ -646,7 +646,7 @@ func jidUserID(jid waTypes.JID) string {
 func (c *Client) handleE2EEExtras(evt interface{}) bool {
 	switch e := evt.(type) {
 	case *events.Connected:
-		// A reconnected socket starts "unavailable": restore what Deplao asked for (the usual handler still runs)
+		// A reconnected socket starts "unavailable": restore what Zagi asked for (the usual handler still runs)
 		if c.e2eeAvailable.Load() {
 			go func() {
 				if err := c.SetE2EEPresence(true); err != nil {

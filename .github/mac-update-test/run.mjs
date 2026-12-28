@@ -1,6 +1,6 @@
-// Updates a real Deplao the way a person does, on a clean Mac (.github/workflows/test-mac-update.yml): puts the old build in
+// Updates a real Zagi the way a person does, on a clean Mac (.github/workflows/test-mac-update.yml): puts the old build in
 // /Applications, opens it, presses the two buttons of the update popup, then waits until macOS has put the new build in
-// place and opened it. It replaces the Deplao of the machine, so it refuses to run anywhere but on GitHub.
+// place and opened it. It replaces the Zagi of the machine, so it refuses to run anywhere but on GitHub.
 //
 // usage: node run.mjs <folder> [--refused]        what it saw goes to ./result
 //   <folder>/old   the .zip of the version a person has

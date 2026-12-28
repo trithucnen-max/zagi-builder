@@ -4,8 +4,8 @@
  *    (groups: one member is enough, like Telegram); read-self / played-self = read on the phone -> unread 0;
  *  - typing -> event:typing, presence -> event:userPresence;
  *  - chatState pin / archive / mute / read / star -> local pin, archive flag, mute, marked_unread, starred messages;
- *    delete / deleteForMe / clear from the phone keep the Deplao copy (local delete only when the user asks);
- *  - markWaChatRead: Deplao -> WhatsApp read. The renderer's liveReadSync decides when (chat on screen, user present);
+ *    delete / deleteForMe / clear from the phone keep the Zagi copy (local delete only when the user asks);
+ *  - markWaChatRead: Zagi -> WhatsApp read. The renderer's liveReadSync decides when (chat on screen, user present);
  *    this sends the receipts of the unread incoming messages.
  */
 import { normalizeWaJid, isWaGroupJid } from '../../../shared/whatsapp/jid';
@@ -156,14 +156,14 @@ export function handleChatState(accountId: string, data: any): void {
       break;
     }
     default:
-      // delete / deleteForMe / clear / label / labelEdit / labelMessage / deleteMedia: the Deplao copy stays; the UI may
+      // delete / deleteForMe / clear / label / labelEdit / labelMessage / deleteMedia: the Zagi copy stays; the UI may
       // offer the same action locally.
       break;
   }
   safeEmitWa('chatState', accountId, { accountId, ...data, ...(threadId ? { threadId } : {}) });
 }
 
-// ─── Deplao -> WhatsApp read ──────────────────────────────────────────────
+// ─── Zagi -> WhatsApp read ──────────────────────────────────────────────
 
 /**
  * Marks a conversation read on WhatsApp: receipts for the incoming messages after the last one we read, grouped by

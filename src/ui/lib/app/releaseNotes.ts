@@ -1,4 +1,4 @@
-/** Release notes for the update window, as the GitHub releases of Deplao show them: in English, whatever the interface language. */
+/** Release notes for the update window, as the GitHub releases of Zagi show them: in English, whatever the interface language. */
 import { GITHUB_RELEASES_API_URL } from './appLinks';
 import { markdownToHtml } from './markdownHtml';
 

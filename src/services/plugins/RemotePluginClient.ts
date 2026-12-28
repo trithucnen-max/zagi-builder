@@ -1,10 +1,10 @@
 /**
  * RemotePluginClient: the "remote" runtime: plugin logic that runs on a third party's server.
  *
- * Deplao → plugin: POST {remote.baseUrl}/rpc   body { id, method, params }
- *   X-Deplao-Plugin: <id>   X-Zagi-Timestamp: <seconds>   X-Zagi-Signature: v1=<HMAC-SHA256(secret, ts + "." + body)>
+ * Zagi → plugin: POST {remote.baseUrl}/rpc   body { id, method, params }
+ *   X-Zagi-Plugin: <id>   X-Zagi-Timestamp: <seconds>   X-Zagi-Signature: v1=<HMAC-SHA256(secret, ts + "." + body)>
  *   Returns HTTP 200 { result } or { error: { code, message } }.
- * Plugin → Deplao: calls API v1 with an API key created automatically at install (tied to plugin_id, revoked on uninstall).
+ * Plugin → Zagi: calls API v1 with an API key created automatically at install (tied to plugin_id, revoked on uninstall).
  *
  * A remote server that is temporarily down when the app starts → only logs a warning, does not disable the plugin.
  */

@@ -6,7 +6,7 @@
  *   add_campaign_recipients  listAccounts, getCampaign (a draft of that account), getConversation (the chats exist), addCampaignContacts
  *
  * Both need the "campaign drafts" switch of the contacts toolset (access "create", tools/registry.ts). The campaign is saved as a
- * draft and sends nothing: the person checks it and starts it in Deplao (CRM, Chiến dịch). No MCP tool starts a campaign, and
+ * draft and sends nothing: the person checks it and starts it in Zagi (CRM, Chiến dịch). No MCP tool starts a campaign, and
  * the API scope that would (campaigns:run) is never given to an AI connection (auth/scopes.ts). add_campaign_recipients only
  * touches a draft, so nothing it adds goes out before the person has looked at it.
  *
@@ -159,7 +159,7 @@ async function loadChats(ctx: McpToolContext, accountId: string, ids: readonly s
     });
 }
 
-/** A chat as a recipient, with the name, phone and picture Deplao knows (a name given by the agent wins). */
+/** A chat as a recipient, with the name, phone and picture Zagi knows (a name given by the agent wins). */
 function chatContact(row: any, fallbackId: string, name = ''): CampaignContact {
     const displayName = name || shortName(row?.display_name || row?.alias);
     const phone = text(row?.phone).slice(0, 30);
@@ -258,7 +258,7 @@ async function listRecipients(ctx: McpToolContext, account: AccountRef, rows: re
     return { contacts, skipped: rows.length - contacts.length, ownMessages, phones };
 }
 
-/** What addCampaignContacts answered. An older Deplao answers without counts: then every row counts as added. */
+/** What addCampaignContacts answered. An older Zagi answers without counts: then every row counts as added. */
 function countsOf(res: any, rows: number): { added: number; updated: number; matched: number } {
     const counted = typeof res?.added === 'number';
     return {

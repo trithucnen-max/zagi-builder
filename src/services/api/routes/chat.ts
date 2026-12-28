@@ -603,7 +603,7 @@ export function chatRoutes(deps: ChatRouteDeps): RouteDef[] {
                 } else if (acc.channel === CHANNELS.TELEGRAM_USER && acc.online) {
                     await ctx.call('telegramUser:pinMessage', { accountId: acc.id, chatId: String(row.thread_id), messageId: String(row.msg_id).replace(/^tg_/, '') });
                 } else if (acc.channel === CHANNELS.TELEGRAM_BOT && acc.online) {
-                    // A bot without the pin right keeps the pin in Deplao only, as in the app
+                    // A bot without the pin right keeps the pin in Zagi only, as in the app
                     await ctx.call('telegram:pinMessage', { accountId: acc.id, chatId: String(row.thread_id), messageId: String(row.msg_id) }).catch(() => null);
                 }
                 await ctx.call('db:pinMessage', {

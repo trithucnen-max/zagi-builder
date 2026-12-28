@@ -1,7 +1,7 @@
 /**
  * Zalo reminder cards (chat.ecard with the action "action.open.reminder"). Zalo cuts long reminder titles in the card it
  * sends ("Gia hạn OA: UWE Bristol - ..."); the group board topic (getReminder with the card's topicId) keeps the whole
- * title. Deplao looks it up once and saves it in the message content as `fullTitle`.
+ * title. Zagi looks it up once and saves it in the message content as `fullTitle`.
  * Pure helpers shared by the main process (lookup + save) and the card in the chat window.
  */
 
@@ -13,7 +13,7 @@ export interface ZaloReminderCardInfo {
   topicId: string;
   /** Title as Zalo sent it, without the leading emoji. May end with "..." when Zalo cut it. */
   title: string;
-  /** Whole title saved by Deplao after a lookup; '' until then. */
+  /** Whole title saved by Zagi after a lookup; '' until then. */
   fullTitle: string;
   /** Zalo's own date line ("Thứ Tư, 25 tháng 11 lúc 10:28"), shown when the reminder time is missing. */
   description: string;

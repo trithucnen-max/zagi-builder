@@ -141,7 +141,7 @@ class WorkspaceManager {
 
     /**
      * First-time migration: create default workspace from existing DB.
-     * Supports upgrading from Zagi v3 (zagi-tool.db / zagi-config.json) as well as Deplao (deplao-tool.db / deplao-config.json).
+     * Supports upgrading from Zagi v3 (zagi-tool.db / zagi-config.json) as well as Zagi (deplao-tool.db / deplao-config.json).
      */
     private migrateFromLegacy(): void {
         Logger.log('[WorkspaceManager] No workspaces.json found - creating default workspace from legacy DB');

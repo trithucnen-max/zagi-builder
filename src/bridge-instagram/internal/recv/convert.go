@@ -32,7 +32,7 @@ const (
 type converter struct {
 	// self is the own FB id (sender id of own messages); "" = unknown.
 	self string
-	// threadID is the thread key (Deplao threadId) the caller resolved;
+	// threadID is the thread key (Zagi threadId) the caller resolved;
 	// "" falls back to the message's own chat id (thread_fbid).
 	threadID string
 }

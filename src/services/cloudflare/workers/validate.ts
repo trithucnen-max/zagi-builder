@@ -24,7 +24,7 @@ export const WORKERS_PERMISSION_LABELS = {
 
 /**
  * Extra permissions needed when attaching a domain to a Worker: list domains (zones) and read DNS records so no existing record is overwritten.
- * Deplao's sample token-creation link already has both (Zone Read, DNS Edit). Not part of `missing` in status: only needed when
+ * Zagi's sample token-creation link already has both (Zone Read, DNS Edit). Not part of `missing` in status: only needed when
  * an app attaches a domain.
  */
 export const DOMAIN_PERMISSION_LABELS = {
@@ -33,7 +33,7 @@ export const DOMAIN_PERMISSION_LABELS = {
 } as const;
 
 /**
- * Error codes returned to the app → HTTP status of DeplaoApiError. Contract codes: CF_NOT_CONNECTED, CF_PERMISSION,
+ * Error codes returned to the app → HTTP status of ZagiApiError. Contract codes: CF_NOT_CONNECTED, CF_PERMISSION,
  * CF_NAME_FORBIDDEN, CF_BUNDLE_INVALID, CF_API, PLUGIN_PERMISSION; plus the shared API codes VALIDATION_ERROR, NOT_FOUND, CONFLICT.
  */
 export const WORKERS_ERROR_STATUS: Readonly<Record<string, number>> = {
@@ -43,7 +43,7 @@ export const WORKERS_ERROR_STATUS: Readonly<Record<string, number>> = {
     CF_BUNDLE_INVALID: 400,
     CF_API: 502,
     PLUGIN_PERMISSION: 403,
-    /** The user clicks "Không" (No) in Deplao's confirmation dialog (attaching a domain). */
+    /** The user clicks "Không" (No) in Zagi's confirmation dialog (attaching a domain). */
     CF_DECLINED: 403,
     VALIDATION_ERROR: 400,
     NOT_FOUND: 404,

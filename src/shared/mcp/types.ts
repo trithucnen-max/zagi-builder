@@ -19,7 +19,7 @@ export const MCP_DEFAULT_TOOLSETS: McpToolsetId[] = ['chat', 'contacts'];
  * How a connection may send messages.
  * none   = read only (no chat write tools at all)
  * draft  = draft_reply only, the person presses Send (used when an input names no mode)
- * ask    = send_message / react_to_message, every message waits for approval in Deplao
+ * ask    = send_message / react_to_message, every message waits for approval in Zagi
  * direct = send without asking (red warning in the UI; preselected in the connect dialog, see formModel.ts)
  */
 export const MCP_SEND_MODES = ['none', 'draft', 'ask', 'direct'] as const;
@@ -36,9 +36,9 @@ export interface McpWritePermissions {
     erp: boolean;
     /** run_workflow */
     workflow: boolean;
-    /** create_workflow: a new workflow is always switched off, the person turns it on in Deplao */
+    /** create_workflow: a new workflow is always switched off, the person turns it on in Zagi */
     workflow_drafts: boolean;
-    /** create_campaign: a new campaign is always a draft, the person starts it in Deplao */
+    /** create_campaign: a new campaign is always a draft, the person starts it in Zagi */
     campaign_drafts: boolean;
 }
 
@@ -172,7 +172,7 @@ export interface McpToolCallLog {
     tookMs: number;
     /** The message that went out (send_message). */
     messageId: string | null;
-    /** Read from the chat when the log is listed (services/mcp/audit/logChats); absent when the conversation is not in Deplao. */
+    /** Read from the chat when the log is listed (services/mcp/audit/logChats); absent when the conversation is not in Zagi. */
     chat?: McpLogChat;
 }
 
@@ -305,14 +305,14 @@ export const MCP_EVENTS = {
 } as const;
 
 /**
- * Why Deplao will not touch the config file of an agent: it cannot be read (as JSON, or as TOML for ChatGPT), is a link, is huge,
- * is not an object (JSON), or keeps its servers in a form Deplao does not edit ('layout', TOML: `mcp_servers = { ... }`, dotted
+ * Why Zagi will not touch the config file of an agent: it cannot be read (as JSON, or as TOML for ChatGPT), is a link, is huge,
+ * is not an object (JSON), or keeps its servers in a form Zagi does not edit ('layout', TOML: `mcp_servers = { ... }`, dotted
  * keys, [[mcp_servers]]).
  */
 export type McpConfigError = 'parse' | 'symlink' | 'too_large' | 'not_object' | 'layout';
 
 /**
- * What mcp:clients:list says about one agent on this machine. Only the agents Deplao can write the config of are listed
+ * What mcp:clients:list says about one agent on this machine. Only the agents Zagi can write the config of are listed
  * (src/services/mcp/clients/autoConfigure.ts); "installed" means the agent's own folder exists, no program is ever started.
  */
 export interface McpClientDetect {
@@ -320,11 +320,11 @@ export interface McpClientDetect {
     installed: boolean;
     /** The config file has a "deplao" entry. */
     configured?: boolean;
-    /** The file Deplao reads and writes for this agent, the home folder shown as "~". Only for an installed agent. */
+    /** The file Zagi reads and writes for this agent, the home folder shown as "~". Only for an installed agent. */
     configFile?: string;
-    /** Deplao can write the config of this agent (mcp:clients:configure), whether it is installed or not. */
+    /** Zagi can write the config of this agent (mcp:clients:configure), whether it is installed or not. */
     autoConfig?: boolean;
-    /** Set when the config file is there but Deplao will not touch it; `configured` is then false (unknown). */
+    /** Set when the config file is there but Zagi will not touch it; `configured` is then false (unknown). */
     configError?: McpConfigError;
 }
 
@@ -353,8 +353,8 @@ export interface McpIpcContract {
     };
     'mcp:clients:list': { req: void; res: McpIpcResult<{ clients: McpClientDetect[] }> };
     /**
-     * Builds the Claude Desktop package (.mcpb, never holds a token), saves it in the Downloads folder as "Deplao.mcpb"
-     * ("Deplao (2).mcpb"... when taken) and opens it. `opened: false` = no program took the file: it is shown in its folder.
+     * Builds the Claude Desktop package (.mcpb, never holds a token), saves it in the Downloads folder as "Zagi.mcpb"
+     * ("Zagi (2).mcpb"... when taken) and opens it. `opened: false` = no program took the file: it is shown in its folder.
      * Failures: BRIDGE_MISSING (no stdio bridge in this build), SAVE_FAILED.
      */
     'mcp:clients:saveMcpb': { req: void; res: McpIpcResult<{ fileName: string; opened: boolean }> };

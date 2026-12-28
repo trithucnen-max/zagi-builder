@@ -1,6 +1,6 @@
 /**
  * Nhanh Ship (TH-01) shared constants. Used by the main process, the renderer and tests.
- * The app never holds a Nhanh token: each machine holds an x-ship-key issued by the Deplao server.
+ * The app never holds a Nhanh token: each machine holds an x-ship-key issued by the Zagi server.
  */
 import { tr } from '../../i18n';
 
@@ -70,5 +70,5 @@ export const TICKET_REASONS: ReadonlyArray<{ value: number; label: string }> = [
 export const MAX_TICKET_IMAGES = 5;
 export const MAX_TICKET_IMAGE_BYTES = 20 * 1024 * 1024;
 
-/** Timeout of one Deplao server call. */
+/** Timeout of one Zagi server call. */
 export const NHANH_SHIP_HTTP_TIMEOUT_MS = 30_000;

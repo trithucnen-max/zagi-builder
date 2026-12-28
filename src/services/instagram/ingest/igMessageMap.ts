@@ -193,7 +193,7 @@ export function parseIgReactions(raw: unknown): IgReactionsJson {
   return { total: 0, lastReact: '', emoji: {} };
 }
 
-/** Maps a bridge message; `quoted` = stored row of the replied message when Deplao has it. */
+/** Maps a bridge message; `quoted` = stored row of the replied message when Zagi has it. */
 export function mapIgMessage(
   msg: IgWireMessage,
   quoted?: { content?: string; msg_type?: string; sender_id?: string } | null,

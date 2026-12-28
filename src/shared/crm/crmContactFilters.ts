@@ -21,7 +21,7 @@ export interface CRMContactFilters {
   localLabelIds?: number[];
   /**
    * Chosen labels grouped by name. A contact must match EVERY group (AND across names) and matches a group when it has
-   * ANY label of it (OR inside): one of `localIds` (Deplao) or one of `zaloConversations` (conversation list of the group's Zalo labels).
+   * ANY label of it (OR inside): one of `localIds` (Zagi) or one of `zaloConversations` (conversation list of the group's Zalo labels).
    * A group with neither matches nothing. Replaces the two legacy fields above (still honoured).
    */
   labelGroups?: Array<{ localIds?: number[]; zaloConversations?: string[] }>;

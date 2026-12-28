@@ -1,5 +1,5 @@
 /**
- * AI transcription of voice messages and call recordings (Deplao): reads the local audio file of a message, asks the
+ * AI transcription of voice messages and call recordings (Zagi): reads the local audio file of a message, asks the
  * default AI assistant (API-key assistant, or a plugin provider when it supports audio) for the text, stores it in
  * message_transcripts and emits event:messageTranscript so every window / the employee machine updates at once.
  *

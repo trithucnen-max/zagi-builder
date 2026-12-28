@@ -757,7 +757,7 @@ class ZaloCallService {
                 ringtone: zaloCallRingtoneView(settings),
             };
         }
-        // Prefer the name and avatar saved in Deplao (alias first) over the ones in the event; on an employee machine the
+        // Prefer the name and avatar saved in Zagi (alias first) over the ones in the event; on an employee machine the
         // Boss's (sent with the relayed call) come before this machine's cache.
         const peerId = session.snapshot().peerId;
         const routeKey = this.callRouteKey(zaloId, voipCallIdOf(event));

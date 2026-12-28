@@ -104,7 +104,7 @@ export function buildMcpbManifest(appVersion: string, options: { icon: boolean }
                 },
             },
         },
-        // The tools come from Deplao at run time, they are not listed here.
+        // The tools come from Zagi at run time, they are not listed here.
         tools_generated: true,
         compatibility: { platforms: ['darwin', 'win32', 'linux'], runtimes: { node: '>=18.0.0' } },
         user_config: {
@@ -215,7 +215,7 @@ export function buildMcpb(appVersion: string, assets: McpbAssets = loadMcpbAsset
 }
 
 /**
- * Writes the package into `dir` as "Deplao.mcpb"; when that name is taken "Deplao (2).mcpb", "Deplao (3).mcpb"...
+ * Writes the package into `dir` as "Zagi.mcpb"; when that name is taken "Zagi (2).mcpb", "Zagi (3).mcpb"...
  * A file that exists is never overwritten, and a partly written one (disk full) is removed.
  */
 export function writeMcpbFile(dir: string, bundle: Buffer): { fileName: string; file: string } {

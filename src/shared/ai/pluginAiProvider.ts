@@ -1,5 +1,5 @@
 /**
- * Contract between Deplao and plugins that provide AI (the "Ứng dụng" platform of an assistant).
+ * Contract between Zagi and plugins that provide AI (the "Ứng dụng" platform of an assistant).
  *
  * Pure module shared by main and renderer: no Node or Electron imports.
  * An assistant on the plugin platform stores `platform = 'plugin'` and points at its provider with
@@ -25,7 +25,7 @@ export function parsePluginAiRef(value: string | null | undefined): { pluginId: 
     return { pluginId: rest.slice(0, slash), providerId: rest.slice(slash + 1) };
 }
 
-/** Which Deplao feature asked for the completion; plugins show it in their activity log. */
+/** Which Zagi feature asked for the completion; plugins show it in their activity log. */
 export type AiOriginFeature = 'suggestions' | 'chat' | 'workflow' | 'plugin' | 'employee' | 'api' | 'test';
 
 export interface AiRequestOrigin {
@@ -52,7 +52,7 @@ export interface PluginAiCompleteRequest {
     maxTokens: number;
     temperature?: number;
     origin: AiRequestOrigin;
-    /** Epoch milliseconds after which Deplao stops waiting. */
+    /** Epoch milliseconds after which Zagi stops waiting. */
     deadlineMs: number;
 }
 
@@ -72,7 +72,7 @@ export interface PluginAiTranscribeRequest {
     /** MIME type of the file (audio/webm, audio/ogg, audio/wav, audio/mpeg...). */
     mimeType: string;
     origin: AiRequestOrigin;
-    /** Epoch milliseconds after which Deplao stops waiting. */
+    /** Epoch milliseconds after which Zagi stops waiting. */
     deadlineMs: number;
 }
 
@@ -94,7 +94,7 @@ export const PLUGIN_AI_ERROR_CODES = [
 
 export type PluginAiErrorCode = typeof PLUGIN_AI_ERROR_CODES[number];
 
-/** Error codes after which Deplao may call the assistant's fallback assistant (one hop only). */
+/** Error codes after which Zagi may call the assistant's fallback assistant (one hop only). */
 export const FALLBACK_ERROR_CODES: ReadonlySet<PluginAiErrorCode> = new Set<PluginAiErrorCode>([
     'AI_LIMIT',
     'AI_AUTH',

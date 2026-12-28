@@ -30,7 +30,7 @@ function plainPhotoCaption(raw: string): string {
  * media label such as "🖼️ Hình ảnh".
  *
  * Telegram stores the sender's text as typed, so it is never read as Zalo's JSON, even when the text is JSON itself (a pasted
- * webhook payload) or a bare number: parsed, such a text has no `title` and the caption vanished. Deplao's optimistic rows for
+ * webhook payload) or a bare number: parsed, such a text has no `title` and the caption vanished. Zagi's optimistic rows for
  * photos being sent carry no channel and Zalo-shaped JSON, so they still read as JSON.
  */
 export function photoCaption(msg: any): string {

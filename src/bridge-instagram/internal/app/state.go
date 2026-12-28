@@ -17,7 +17,7 @@ const StateVersion = 1
 //
 // Account id: IGID is the Instagram user id (PolarisViewer.ID, equal to the
 // ds_user_id cookie and to the native session user_id). It is the same across
-// logins of one account; Deplao stores accounts.zalo_id = "ig_" + IGID. FBID
+// logins of one account; Zagi stores accounts.zalo_id = "ig_" + IGID. FBID
 // (Client.GetOwnFBID) is the internal Meta id used as the sender id of own
 // messages.
 type State struct {

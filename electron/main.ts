@@ -280,7 +280,7 @@ let tray: Tray | null = null;
 /** Unread count in the tray tooltip (Windows only, as before) and the AI send requests waiting for approval (MCP, all platforms). */
 let trayUnreadCount = 0;
 let mcpPendingApprovals = 0;
-/** "Deplao - 3 tin chưa đọc · 2 tin AI chờ duyệt": the unread part as it always was, the approvals part only while some wait. */
+/** "Zagi - 3 tin chưa đọc · 2 tin AI chờ duyệt": the unread part as it always was, the approvals part only while some wait. */
 function refreshTrayTooltip() {
   const base = trayUnreadCount > 0 ? tr('Zagi - {{count}} tin chưa đọc', { count: trayUnreadCount }) : 'Zagi';
   tray?.setToolTip(mcpPendingApprovals > 0 ? `${base} · ${tr('{{count}} tin AI chờ duyệt', { count: mcpPendingApprovals })}` : base);
@@ -290,7 +290,7 @@ let rendererReportedReady = false;
 let bootWatchdog: ReturnType<typeof createBootWatchdog> | null = null;
 
 // ─── Launch at login (src/utils/startup/autoLaunch.ts) ─────────────────────────────────
-// Create when needed: userData is only correct after app.setName('Deplao').
+// Create when needed: userData is only correct after app.setName('Zagi').
 let autoLaunchInstance: AutoLaunch | null = null;
 function getAutoLaunch(): AutoLaunch {
   autoLaunchInstance ??= createAutoLaunch({
@@ -592,7 +592,7 @@ function createWindow() {
     if (cachedNormalIcon && !cachedNormalIcon.isEmpty()) {
       mainWindow?.setIcon(cachedNormalIcon);
     }
-    // Launch at login with "Chạy ngầm ở khay" on: stays in the tray, notifies once (click the tray or open Deplao again to show the window).
+    // Launch at login with "Chạy ngầm ở khay" on: stays in the tray, notifies once (click the tray or open Zagi again to show the window).
     // Otherwise the window opens like a normal start.
     if (startHiddenAtLogin) {
       startHiddenAtLogin = false;
@@ -619,7 +619,7 @@ function createWindow() {
   }, 8_000).unref();
 
   // Links / navigation (app/mainWindowLinks): the preload attaches electronAPI to every page of this window → the main window only stays in the
-  // Deplao UI. Web links (link not caught by a click, window.open, target="_blank", middle click, Telegram mini apps) open
+  // Zagi UI. Web links (link not caught by a click, window.open, target="_blank", middle click, Telegram mini apps) open
   // in the machine's browser to keep the login session; no Electron window is opened.
   const linkOptions = { isDev, devOrigin: 'http://localhost:27799', entryFile: path.join(__dirname, '../../dist/index.html') };
   // Telegram / Zalo group links: the UI opens the conversation / Mini App inside the app (app:openChatLink), not in the browser
@@ -765,7 +765,7 @@ function createWindow() {
     try { return mainWindow && !mainWindow.isDestroyed() ? mainWindow.webContents.id : null; } catch { return null; }
   };
 
-  // CSP: blocks external inline scripts in production, applies only to Deplao's own content (app/rendererCsp). The internal browser
+  // CSP: blocks external inline scripts in production, applies only to Zagi's own content (app/rendererCsp). The internal browser
   // and Telegram mini apps that share the session stay as in the dev build; deplao-plugin:// app pages keep their own CSP.
   // ⚠️ Also only ONE onHeadersReceived listener for this session (see the note below): the Instagram CDN fix
   // (app/cdnResourcePolicy) runs in the same listener, in the dev build too.
@@ -910,7 +910,7 @@ function createTray() {
 
   tray = new Tray(icon.isEmpty() ? nativeImage.createEmpty() : icon);
 
-  tray.setToolTip('Deplao');
+  tray.setToolTip('Zagi');
   tray.setContextMenu(buildTrayMenu());
 
   // Double-click the tray → open the app
@@ -1053,8 +1053,8 @@ function registerWindowControls() {
       require('child_process').execFile('net', ['session'], { windowsHide: true, timeout: 5000 }, (err: unknown) => resolve(!err));
     }).then((elevated) => {
       if (elevated) {
-        Logger.warn('[Kéo thả] Deplao đang chạy bằng quyền quản trị (Run as administrator) — Windows chặn kéo-thả file '
-          + 'từ File Explorer vào app. Mở lại Deplao bình thường để kéo-thả được.');
+        Logger.warn('[Kéo thả] Zagi đang chạy bằng quyền quản trị (Run as administrator) — Windows chặn kéo-thả file '
+          + 'từ File Explorer vào app. Mở lại Zagi bình thường để kéo-thả được.');
       }
       return elevated;
     });
@@ -1430,7 +1430,7 @@ function deferQuitForCloudShutdown(event: { preventDefault(): void }): boolean {
 app.whenReady().then(async () => {
   // Main thread blocked ≥ 1 s (sync SQLite, long loops…) → Log "[Hiệu năng] …" (performance) to find the cause of "Not Responding".
   startMainThreadWatchdog();
-  // RAM per process (main, windows by name, GPU…) → Log "[Hiệu năng] RAM Deplao …" (performance) every 30 minutes, and
+  // RAM per process (main, windows by name, GPU…) → Log "[Hiệu năng] RAM Zagi …" (performance) every 30 minutes, and
   // "[Hiệu năng] RAM cao …" as soon as one process passes 1.5 GB
   startMemoryMonitor(() => app.getAppMetrics(), {
     labels: createProcessLabeler({

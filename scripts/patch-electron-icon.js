@@ -3,7 +3,7 @@
 /**
  * patch-electron-icon.js
  *
- * Patches the Electron dev binary with Deplao's icon and version metadata.
+ * Patches the Electron dev binary with Zagi's icon and version metadata.
  * Run once after `npm install` or any time the electron package is updated.
  *
  * Only applicable on Windows - on macOS/Linux the app bundle handles icons.

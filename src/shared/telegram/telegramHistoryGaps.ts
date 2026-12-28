@@ -9,9 +9,9 @@
  */
 
 /** A jump between consecutive stored ids of a channel / supergroup bigger than this means missing messages (a deleted message or a
- *  service message Deplao does not store leaves a hole of one or two). */
+ *  service message Zagi does not store leaves a hole of one or two). */
 export const TELEGRAM_ID_GAP = 20;
-/** Private chat / basic group: fewer missing messages than this are taken for service messages Deplao does not store. */
+/** Private chat / basic group: fewer missing messages than this are taken for service messages Zagi does not store. */
 export const TELEGRAM_MISSING_MIN = 3;
 
 /** Channel / supergroup: its messages are numbered on their own. */

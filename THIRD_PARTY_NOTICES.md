@@ -1,6 +1,6 @@
 # Third-party notices
 
-Deplao is licensed under the PolyForm Shield License 1.0.0 (see [LICENSE](LICENSE)). This file lists the parts of Deplao
+Zagi is licensed under the PolyForm Shield License 1.0.0 (see [LICENSE](LICENSE)). This file lists the parts of Zagi
 and of its installers that come under other licenses, with the notices those licenses ask for.
 
 In an installed app, LICENSE, TRADEMARKS.md, this file and the license files named below are in the `licenses` folder of
@@ -8,7 +8,7 @@ the app's resources (`resources/licenses` on Windows and Linux, `Contents/Resour
 
 ## Code contributed under the MIT License
 
-Some code in Deplao was contributed under the MIT License. Its notice:
+Some code in Zagi was contributed under the MIT License. Its notice:
 
 ```text
 MIT License
@@ -46,7 +46,7 @@ Their full notices are in `src/services/zalo/calls/NOTICE` (in the app: `license
 
 ## Messenger and Instagram bridges
 
-The installers include separate programs that Deplao starts and talks to over standard input and output:
+The installers include separate programs that Zagi starts and talks to over standard input and output:
 
 - `fbchat-bridge-e2ee` and `fbchat-login-bridge` (Messenger), built from `src/bridge-e2ee`;
 - `deplao-instagram-bridge` (Instagram), built from `src/bridge-instagram`.
@@ -59,13 +59,13 @@ They are licensed under the GNU Affero General Public License 3.0 (text in `src/
   fbchat-v2;
 - whatsmeow (https://github.com/tulir/whatsmeow), Copyright (c) Tulir Asokan, Mozilla Public License 2.0.
 
-Source code: each release is built from https://github.com/babyvibe/deplao-builder at the tag of that release (for example
+Source code: each release is built from https://github.com/trithucnen-max/zagi-builder at the tag of that release (for example
 `v26.12.3`), folders `src/bridge-e2ee`, `src/bridge-instagram` and `src/bridge-core`, plus the submodule
 `src/bridge-e2ee/meta` (mautrix-meta at the pinned commit). Build steps are in `src/bridge-e2ee/README.md`.
 
 ## WhatsApp bridge
 
-`deplao-whatsapp-bridge`, built from `src/bridge-whatsapp`, is Deplao code under Deplao's license, linked with:
+`deplao-whatsapp-bridge`, built from `src/bridge-whatsapp`, is Zagi code under Zagi's license, linked with:
 
 - whatsmeow (go.mau.fi/whatsmeow), Copyright (c) Tulir Asokan, Mozilla Public License 2.0 (https://mozilla.org/MPL/2.0/),
   used unmodified; its source is at https://github.com/tulir/whatsmeow, at the version pinned in
@@ -121,16 +121,16 @@ The other Go modules of each bridge are listed in its `go.mod` and `go.sum`, und
 
 ## FFmpeg
 
-Deplao runs FFmpeg as a separate program for voice messages and video. The installers ship the FFmpeg build of the npm
+Zagi runs FFmpeg as a separate program for voice messages and video. The installers ship the FFmpeg build of the npm
 package ffmpeg-static, licensed under the GNU General Public License 3.0 or later. Its license text and build notes are the
 `.LICENSE` and `.README` files next to the program (`node_modules/ffmpeg-static/`, in the app under
 `resources/app.asar.unpacked/`). FFmpeg source code: https://ffmpeg.org/download.html.
 
 ## Telegram library
 
-Deplao uses GramJS (npm `telegram`, MIT License). GramJS depends on @cryptography/aes (Copyright Konstantin Darutkin,
-GPL-3.0-or-later, https://github.com/spalt08/cryptography), which is installed and shipped with it, but Deplao does not
-run it: at startup Deplao replaces the two GramJS modules that would load it with its own code
+Zagi uses GramJS (npm `telegram`, MIT License). GramJS depends on @cryptography/aes (Copyright Konstantin Darutkin,
+GPL-3.0-or-later, https://github.com/spalt08/cryptography), which is installed and shipped with it, but Zagi does not
+run it: at startup Zagi replaces the two GramJS modules that would load it with its own code
 (`src/services/telegram/crypto`). The GPL-3.0 text ships with FFmpeg (see above).
 
 ## Electron and Chromium
@@ -140,7 +140,7 @@ The app runs on Electron (MIT License), which includes Chromium and other compon
 
 ## npm packages
 
-Deplao is built from many npm packages, listed in `package.json` and `package-lock.json`. Each keeps its own license,
+Zagi is built from many npm packages, listed in `package.json` and `package-lock.json`. Each keeps its own license,
 mostly MIT, ISC, Apache-2.0 or BSD, and its license file is in its folder under `node_modules`. Of note: sharp
 (Apache-2.0) uses libvips (LGPL-3.0-or-later), which ships as a separate shared library in the `@img/sharp-*` packages.
 
@@ -156,10 +156,10 @@ The AI connection (MCP server, `src/services/mcp`) is built on these npm package
   2.0, used by the SDK;
 - zod (https://github.com/colinhacks/zod), Copyright (c) 2025 Colin McDonnell, MIT License;
 - jsonc-parser (https://github.com/microsoft/node-jsonc-parser), Copyright (c) Microsoft, MIT License, used to add or
-  remove Deplao in the config files of AI agents on this computer without disturbing their comments and formatting.
+  remove Zagi in the config files of AI agents on this computer without disturbing their comments and formatting.
 
 The Apache License 2.0 text is at https://www.apache.org/licenses/LICENSE-2.0 and in the `LICENSE` files named above.
-Deplao uses these packages unmodified. The MCP client package (`@modelcontextprotocol/client`, Apache License 2.0) is a
+Zagi uses these packages unmodified. The MCP client package (`@modelcontextprotocol/client`, Apache License 2.0) is a
 development dependency used by tests only and is not part of the installers.
 
 ## Reading PDF and Excel files
@@ -171,7 +171,7 @@ development dependency used by tests only and is not part of the installers.
   `resources/app.asar.unpacked/`);
 - SheetJS Community Edition (npm `xlsx`, https://sheetjs.com), Copyright (C) 2012-present SheetJS LLC, Apache License 2.0.
 
-Deplao uses these packages unmodified.
+Zagi uses these packages unmodified.
 
 ## Brand logos and icons
 

@@ -26,7 +26,7 @@ interface SendBase extends IgChatPayload {
   replyTo?: IgReplyInput | string | null;
 }
 
-/** Quote kept with the stored message (the sender and text come from the replied row when Deplao has it). */
+/** Quote kept with the stored message (the sender and text come from the replied row when Zagi has it). */
 function quoteOf(accountId: string, threadId: string, reply: IgReplyInput | string | null | undefined) {
   const messageId = replyTarget(reply);
   if (!messageId) return undefined;

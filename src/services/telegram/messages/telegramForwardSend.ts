@@ -1,7 +1,7 @@
 /**
  * Forward of a personal account (messages.forwardMessages): Telegram copies the messages itself and puts "Chuyển tiếp từ …" on them.
  * GramJS does not hand the answer of a call to the update handlers, so every new message in it is saved here through the same path as
- * a message sent from another device; without that the forward would only show in Deplao after the next history sync.
+ * a message sent from another device; without that the forward would only show in Zagi after the next history sync.
  */
 import { TELEGRAM_FORWARD_MAX, telegramMessageNumber, type TelegramForwardResult } from '../../../shared/telegram/telegramForward';
 import { tr } from '../../../shared/i18n';

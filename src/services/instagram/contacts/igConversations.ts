@@ -5,8 +5,8 @@
  * - Message requests ("Tin nhắn chờ", folder pending / hidden): is_in_others = 1 + fb_request = 1, the columns the
  *   Messenger requests use (no new column). is_in_others only changes when the folder changes, so a conversation the
  *   user moved to "Khác" by hand stays there. Accepting is the chat layer's action (acceptRequest).
- * - Mute: is_muted + mute_until (Deplao format: 0 = forever). Pin: local_pinned_conversations (the list's pins).
- * - Delete on Instagram: the Deplao copy is kept (delete-local rule); ig_threads.deleted_at only records it.
+ * - Mute: is_muted + mute_until (Zagi format: 0 = forever). Pin: local_pinned_conversations (the list's pins).
+ * - Delete on Instagram: the Zagi copy is kept (delete-local rule); ig_threads.deleted_at only records it.
  */
 import type { IgFolder, IgThread } from '../../../models/instagram';
 import { IG, igDeps, safeEmit, safeEmitIg, type IgDb } from '../ingest/igIngestDeps';
@@ -111,7 +111,7 @@ export function applyIgThread(db: IgDb, accountId: string, thread: IgThread & { 
   if (folderChanged) setRequestFlags(db, accountId, threadId, request);
 
   applyIgMute(db, accountId, threadId, Number(thread.mutedUntil) || 0);
-  // Only pins Instagram set are undone here: a conversation the user pinned in Deplao stays pinned.
+  // Only pins Instagram set are undone here: a conversation the user pinned in Zagi stays pinned.
   if (!!thread.pinned !== prevPinned) applyIgPin(db, accountId, threadId, !!thread.pinned, { emit: false });
   if (isGroup) applyIgGroupRoster(db, accountId, threadId, thread.participants || [], thread.adminIds);
   // Read marks of the other participants: "đã xem" ticks on my messages.
@@ -174,7 +174,7 @@ export function applyIgThreadMute(db: IgDb, accountId: string, threadId: string,
   });
 }
 
-/** Pinned conversation on Instagram -> pinned in the Deplao list. Returns true when it changed. */
+/** Pinned conversation on Instagram -> pinned in the Zagi list. Returns true when it changed. */
 export function applyIgPin(db: IgDb, accountId: string, threadId: string, pinned: boolean, opts: { emit?: boolean } = {}): boolean {
   db.run(`UPDATE ig_threads SET pinned = ? WHERE owner_zalo_id = ? AND thread_id = ?`, [pinned ? 1 : 0, accountId, threadId]);
   const changed = pinned
@@ -190,7 +190,7 @@ export function applyIgPin(db: IgDb, accountId: string, threadId: string, pinned
   return changed > 0;
 }
 
-/** Conversation deleted on Instagram (other device): Deplao keeps its copy, the thread is only flagged. */
+/** Conversation deleted on Instagram (other device): Zagi keeps its copy, the thread is only flagged. */
 export function applyIgThreadDelete(db: IgDb, accountId: string, threadId: string): void {
   db.run(
     `INSERT INTO ig_threads (owner_zalo_id, thread_id, deleted_at, updated_at) VALUES (?, ?, ?, ?)

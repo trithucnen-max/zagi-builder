@@ -95,7 +95,7 @@ export interface IgStatus {
   loginActive: boolean;
 }
 
-/** Status of an account as Deplao reports it (main process → renderer). */
+/** Status of an account as Zagi reports it (main process → renderer). */
 export type IgAccountStatus =
   | 'stopped' | 'connecting' | 'connected' | 'disconnected'
   | 'auth_error' | 'checkpoint' | 'suspended' | 'rate_limited';

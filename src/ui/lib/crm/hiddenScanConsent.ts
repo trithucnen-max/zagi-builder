@@ -1,5 +1,5 @@
 /**
- * Consent to "Quét thành viên nhóm ẩn qua máy chủ Deplao" (Hidden group member scan via the Deplao server) (Zalo). Saved per machine (localStorage), OFF by default from 26.11.0.
+ * Consent to "Quét thành viên nhóm ẩn qua máy chủ Zagi" (Hidden group member scan via the Zagi server) (Zalo). Saved per machine (localStorage), OFF by default from 26.11.0.
  *
  * Why consent is needed: the hidden group member scan runs on the deplaoapp.com server (kept private, not in the app's public source code),
  * so the app must send the ZALO LOGIN SESSION (cookie + IMEI) of the account being scanned to the server
@@ -51,7 +51,7 @@ export function getHiddenScanConsent(): HiddenScanConsent {
   return cached;
 }
 
-/** Agreed to send the Zalo login session to the Deplao server to scan hidden groups (on this machine). */
+/** Agreed to send the Zalo login session to the Zagi server to scan hidden groups (on this machine). */
 export function hasHiddenScanConsent(): boolean {
   return getHiddenScanConsent().granted;
 }

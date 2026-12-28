@@ -1,7 +1,7 @@
 /**
  * labels.ts: labels of an account for list_labels and the `label` filter of list_conversations.
  *
- * Two kinds exist side by side: Deplao labels (local, listLabels, id "12") and Zalo labels (kept on the Zalo server, shared
+ * Two kinds exist side by side: Zagi labels (local, listLabels, id "12") and Zalo labels (kept on the Zalo server, shared
  * with the phone, listZaloLabels, id "zalo:5"). Calls: listLabels, listZaloLabels, listLabelConversations.
  */
 import { foldSearchText } from '../../../shared/chat/searchFold';
@@ -32,7 +32,7 @@ function isSwitchedOff(flag: unknown): boolean {
 export function mapDeplaoLabels(raw: unknown): DeplaoLabel[] {
     if (!Array.isArray(raw)) return [];
     return raw
-        // A label switched off in Deplao is hidden in the app too (the routes say false, a raw database row says 0).
+        // A label switched off in Zagi is hidden in the app too (the routes say false, a raw database row says 0).
         .filter(row => row && !isSwitchedOff(row.is_active) && Number.isFinite(Number(row.id)) && String(row.name || '').trim())
         .map(row => ({
             id: Number(row.id),
@@ -64,7 +64,7 @@ export interface AccountLabels {
     zaloNote?: string;
 }
 
-/** The labels of one account. An error of the Deplao labels is the caller's; the Zalo labels are optional. */
+/** The labels of one account. An error of the Zagi labels is the caller's; the Zalo labels are optional. */
 export async function loadLabels(ctx: McpToolContext, accountId: string, withZalo: boolean): Promise<AccountLabels> {
     const deplao = mapDeplaoLabels(await api(ctx, 'listLabels', { params: { accountId } }));
     if (!withZalo) return { deplao, zalo: [] };
@@ -85,8 +85,8 @@ export interface LabelMatches {
 }
 
 /**
- * Labels that a name or an id points to. "12" is a Deplao label id, "zalo:5" a Zalo label id, anything else is a name
- * (accents and case do not matter; a Deplao and a Zalo label of the same name both match).
+ * Labels that a name or an id points to. "12" is a Zagi label id, "zalo:5" a Zalo label id, anything else is a name
+ * (accents and case do not matter; a Zagi and a Zalo label of the same name both match).
  */
 export function matchLabels(query: string, deplao: readonly DeplaoLabel[], zalo: readonly ZaloLabel[]): LabelMatches {
     const raw = String(query || '').trim();
@@ -117,7 +117,7 @@ export interface LabelThreads {
     total: number;
 }
 
-/** Conversations of the matched labels in one account (Deplao: listLabelConversations, Zalo: the label's own list). */
+/** Conversations of the matched labels in one account (Zagi: listLabelConversations, Zalo: the label's own list). */
 export async function threadsOfLabels(ctx: McpToolContext, accountId: string, matches: LabelMatches): Promise<LabelThreads> {
     const all = new Set<string>();
     for (const label of matches.deplao) {

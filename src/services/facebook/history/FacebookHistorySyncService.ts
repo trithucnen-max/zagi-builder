@@ -10,7 +10,7 @@
  *  All requests follow a real user's pace (the account's FacebookHumanPacer: random pauses, break time, per-minute / per-hour caps,
  *  slowing down when Facebook is slow); signs of blocking / an expired session stop everything to protect the account.
  *
- * The same job also runs by itself as the catch-up of messages missed while Deplao was off, the computer slept or Messenger was
+ * The same job also runs by itself as the catch-up of messages missed while Zagi was off, the computer slept or Messenger was
  * disconnected (`catchUp`, started by FacebookService from FacebookCoverage): range = from that moment up to now, only conversations
  * Facebook lists as active since then, and their unread counts are taken from Facebook. A popup sync started meanwhile replaces it.
  */
@@ -151,7 +151,7 @@ export default class FacebookHistorySyncService {
   }
 
   /**
-   * Load the messages missed since `sinceMs` (FacebookService: Deplao was off, the computer slept, Messenger was disconnected).
+   * Load the messages missed since `sinceMs` (FacebookService: Zagi was off, the computer slept, Messenger was disconnected).
    * Runs at once, or after the job running for this account (merged with other requests: the earliest start wins).
    * `onDone` gets the outcome.
    */

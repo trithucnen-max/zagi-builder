@@ -199,7 +199,7 @@ export class WhatsAppAdapter extends BaseChannelAdapter {
     return guard(async () => outcome(await waIpc.setDisappearing(params)));
   }
 
-  /** Deplao copy only by default; `deleteOnWhatsApp` also deletes the chat on the phone. */
+  /** Zagi copy only by default; `deleteOnWhatsApp` also deletes the chat on the phone. */
   async deleteChat(params: { accountId: string; threadId: string; deleteOnWhatsApp?: boolean }): Promise<ActionResult> {
     return guard(async () => outcome(await waIpc.deleteChat(params)));
   }

@@ -1,4 +1,4 @@
-/*! Deplao plugin SDK (web) v1.0.0 */
+/*! Zagi plugin SDK (web) v1.0.0 */
 (function () {
   'use strict';
   if (window.zagi && window.zagi.__sdk) return;

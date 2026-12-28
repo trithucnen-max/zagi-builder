@@ -1,12 +1,12 @@
 /**
  * DNS records for "Cloudflare tự động" (automatic Cloudflare): each name is one CNAME `<tunnelId>.cfargotunnel.com`, proxied, ttl auto,
- * comment `deplao:<tunnelId>` (marks a record created by Deplao: only records with this mark may be edited / deleted).
+ * comment `deplao:<tunnelId>` (marks a record created by Zagi: only records with this mark may be edited / deleted).
  *
  * Decided by the record that currently exists for the name (GET /zones/{z}/dns_records?name.exact=<fqdn>):
  *   none                                              → create it
  *   CNAME pointing at this exact tunnel               → reuse it (fix a missing proxied / comment)
  *   CNAME pointing at another *.cfargotunnel.com with a deplao: comment → repoint it to this tunnel (machine changed)
- *   anything else (A/AAAA, another CNAME, a tunnel that is not Deplao's…) → CloudError('DNS_CONFLICT'): nothing is written
+ *   anything else (A/AAAA, another CNAME, a tunnel that is not Zagi's…) → CloudError('DNS_CONFLICT'): nothing is written
  * Check all the names first, then write; a failure midway → delete the records created in this run.
  */
 import { CloudError, type CloudflareApi } from '../contracts';
@@ -53,7 +53,7 @@ function contentOf(record: DnsRecord): string {
     return normalizeHostname(record?.content);
 }
 
-/** Records that belong to this tunnel: carry Deplao's comment for this tunnel, or a CNAME pointing at this exact tunnel. */
+/** Records that belong to this tunnel: carry Zagi's comment for this tunnel, or a CNAME pointing at this exact tunnel. */
 export function isRecordOfTunnel(record: DnsRecord, tunnelId: string): boolean {
     if (!record) return false;
     if (String(record.comment || '') === dnsComment(tunnelId)) return true;

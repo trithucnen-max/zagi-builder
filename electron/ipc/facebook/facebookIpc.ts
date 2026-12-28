@@ -203,7 +203,7 @@ async function withFacebookService<T>(accountId: string, run: (service: Facebook
 ipcMain.handle('fb:searchPeople', async (_event, params: { accountId: string; query: string }) =>
   withFacebookService(params.accountId, service => service.searchPeople(String(params.query || ''))));
 
-/** Start a chat with a person from the search: Messenger thread + conversation in Deplao. */
+/** Start a chat with a person from the search: Messenger thread + conversation in Zagi. */
 ipcMain.handle('fb:startChat', async (_event, params: {
   accountId: string; userId: string; name?: string; avatarUrl?: string; isGroup?: boolean;
 }) => withFacebookService(params.accountId, service => service.startChat({
@@ -221,7 +221,7 @@ ipcMain.handle('fb:deleteThread', async (_event, params: { accountId: string; th
 ipcMain.handle('fb:acceptMessageRequest', async (_event, params: { accountId: string; threadId: string }) =>
   withFacebookService(params.accountId, service => service.acceptMessageRequest(String(params.threadId || ''))));
 
-/** "Xóa (chỉ mình tôi)" on Messenger (ordinary messages; encrypted ones are only hidden in Deplao: synced false). */
+/** "Xóa (chỉ mình tôi)" on Messenger (ordinary messages; encrypted ones are only hidden in Zagi: synced false). */
 ipcMain.handle('fb:deleteMessageForMe', async (_event, params: { accountId: string; threadId: string; messageId: string }) =>
   withFacebookService(params.accountId, service => service.deleteMessageForMe(String(params.threadId || ''), String(params.messageId || ''))));
 
@@ -364,7 +364,7 @@ async function connectFacebookAccount(
   const listenerConnected = service.isListenerActuallyConnected();
   const e2eeConnected = service.isE2EEConnected();
   if (!ready) {
-    throw new Error(tr('Đã kết nối Facebook nhưng chưa nhận được tin mới. Deplao sẽ tự thử lại.'));
+    throw new Error(tr('Đã kết nối Facebook nhưng chưa nhận được tin mới. Zagi sẽ tự thử lại.'));
   }
 
   service.resetListenerRetryCount?.();

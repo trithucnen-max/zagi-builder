@@ -89,7 +89,7 @@ type Client struct {
 	historyDevice *securehistory.Device
 	// DEPLAO_ADAPTER: threads whose full info was requested in this run (deplao_events.go).
 	requestedThreadInfo sync.Map
-	// DEPLAO_ADAPTER: WhatsApp presence Deplao wants for encrypted chats
+	// DEPLAO_ADAPTER: WhatsApp presence Zagi wants for encrypted chats
 	// (deplao_actions.go), sent again after the encrypted socket reconnects.
 	e2eeAvailable atomic.Bool
 	// DEPLAO_ADAPTER: Facebook thread keys of encrypted chats and the
@@ -401,7 +401,7 @@ func (c *Client) ConnectE2EE() error {
 }
 
 // connectE2EE keeps fbchat-v2 2.3.2's guarantee that a failed attempt never
-// leaves a partially initialized client behind, with Deplao's ordering:
+// leaves a partially initialized client behind, with Zagi's ordering:
 // first-time registration happens before prepare so that whatsmeow is built
 // from the already-registered device and restored sessions keep their keys.
 func (c *Client) connectE2EE(operations e2eeConnectOperations) (err error) {

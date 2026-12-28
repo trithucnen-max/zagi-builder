@@ -4,7 +4,7 @@
  * gets the same payload from the preload (electron/ipc/i18n/i18nIpc.ts). A missing or broken catalog means Vietnamese text.
  *
  * Electron paths (app.getAppPath, userData) are read inside the functions, never at import time: userData is only
- * correct after app.setName('Deplao') (electron/bootstrap.ts).
+ * correct after app.setName('Zagi') (electron/bootstrap.ts).
  */
 import { app } from 'electron';
 import * as fs from 'fs';

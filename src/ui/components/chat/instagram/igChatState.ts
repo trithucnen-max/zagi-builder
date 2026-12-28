@@ -28,7 +28,7 @@ export const syncIgUnmute = (accountId: string, threadId: string) =>
 export const acceptIgRequest = (accountId: string, threadId: string) =>
   run(() => igIpc.acceptRequest({ accountId, threadId }));
 
-/** Deletes the chat on Instagram (the other people keep it) and in Deplao. markSpam: future requests of this person go to spam. */
+/** Deletes the chat on Instagram (the other people keep it) and in Zagi. markSpam: future requests of this person go to spam. */
 export const deleteIgChat = (accountId: string, threadId: string, opts: { markSpam?: boolean } = {}) =>
   run(() => igIpc.deleteChat({ accountId, threadId, deleteOnInstagram: true, deleteLocal: false, ...(opts.markSpam ? { markSpam: true } : {}) }));
 

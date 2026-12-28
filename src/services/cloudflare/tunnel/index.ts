@@ -73,7 +73,7 @@ function createTunnelServiceRunner(): CloudTunnelRunner {
         publicUrl: input.publicUrl,
         // Fixed address: if the first start fails (no network yet…), it still retries by itself
         keepAlive: true,
-        // Ingress is managed by Deplao through the API (many names / paths): not matched like a single Public Hostname
+        // Ingress is managed by Zagi through the API (many names / paths): not matched like a single Public Hostname
         managedIngress: true,
     });
     return {

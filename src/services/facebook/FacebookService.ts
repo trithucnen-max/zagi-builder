@@ -202,9 +202,9 @@ export class FacebookService {
   /** WhatsApp presence sent for the encrypted chats ("available" while one is on screen or being typed in). */
   private e2eePresence: 'available' | 'unavailable' = 'unavailable';
   private e2eePresenceTimer: ReturnType<typeof setTimeout> | null = null;
-  /** Encrypted chat on screen in Deplao (fb:setViewingChat), '' when none. */
+  /** Encrypted chat on screen in Zagi (fb:setViewingChat), '' when none. */
   private viewingEncryptedChat = '';
-  /** Ordinary (not encrypted) chat on screen; the LightSpeed app state is "foreground" meanwhile so typing reaches Deplao. */
+  /** Ordinary (not encrypted) chat on screen; the LightSpeed app state is "foreground" meanwhile so typing reaches Zagi. */
   private viewingOrdinaryChat = '';
   private appForeground = false;
   private appForegroundTimer: ReturnType<typeof setTimeout> | null = null;
@@ -555,7 +555,7 @@ export class FacebookService {
       });
 
       this.listener.on('reaction', (data: { messageId: string; reaction: string; actorFbId: string; threadId: string }) => {
-        // An empty reaction is a removal (it used to be dropped, so a removed reaction stayed in Deplao)
+        // An empty reaction is a removal (it used to be dropped, so a removed reaction stayed in Zagi)
         if (data?.messageId && data?.actorFbId && this.acceptReactionEvent(data.messageId, data.actorFbId, data.reaction || '')) {
           this.persistReactionToDB(data.messageId, data.actorFbId, data.reaction || '');
           EventBroadcaster.emit('fb:onReaction', {
@@ -1027,7 +1027,7 @@ export class FacebookService {
               msgType: origRow2.msg_type || 'text',
             });
           } else if (msg.replyToText || msg.replyToSenderId) {
-            // Original older than what Deplao has: the text / sender the reply carried
+            // Original older than what Zagi has: the text / sender the reply carried
             broadcastQuoteData = JSON.stringify({
               msgId: msg.replyToMessageId,
               msg: msg.replyToText || '',
@@ -2404,7 +2404,7 @@ export class FacebookService {
       }
 
       case 'disappearing': {
-        // Disappearing-message timer of an encrypted chat changed (Messenger deletes; Deplao keeps the messages)
+        // Disappearing-message timer of an encrypted chat changed (Messenger deletes; Zagi keeps the messages)
         const threadId = String(data?.threadId || '').replace(/@.*$/, '');
         if (!/^\d+$/.test(threadId)) break;
         const ttlMs = (Number(data?.seconds) || 0) * 1000;
@@ -2419,14 +2419,14 @@ export class FacebookService {
       }
 
       case 'e2eeDropped':
-        // Encrypted message the bridge received but Deplao does not show (kinds and ids only): kept in the log
+        // Encrypted message the bridge received but Zagi does not show (kinds and ids only): kept in the log
         Logger.warn(`[FacebookService:${this.accountId}] Encrypted message not shown (${String(data?.reason || '?')}):`
           + ` ${String(data?.detail || '').slice(0, 400)}${data?.messageId ? ` id=${data.messageId}` : ''}`
           + `${data?.chatJid ? ` chat=${data.chatJid}` : ''}${data?.senderId ? ` sender=${data.senderId}` : ''}${data?.fromMe ? ' fromMe' : ''}`);
         break;
 
       case 'threadDeleted':
-        // Deleted on another device: the conversation and its messages stay in Deplao (nothing is removed automatically)
+        // Deleted on another device: the conversation and its messages stay in Zagi (nothing is removed automatically)
         Logger.log(`[FacebookService:${this.accountId}] Messenger reported thread ${data?.threadId} deleted on another device`);
         break;
 
@@ -2477,7 +2477,7 @@ export class FacebookService {
         if (threadId && watermark && readerId && readerId !== this.getFacebookId()) {
           recordPeerReceipt(this.getFacebookId(), threadId, { readTs: watermark });
         } else if (threadId && watermark && readerId === this.getFacebookId()) {
-          // Read on another device (phone, Messenger web): Deplao clears its unread count too
+          // Read on another device (phone, Messenger web): Zagi clears its unread count too
           this.applyReadElsewhere(threadId, watermark);
         }
         break;
@@ -2612,7 +2612,7 @@ export class FacebookService {
       replyToSenderId: data.replyTo?.senderId != null ? String(data.replyTo.senderId) : undefined,
       ...(data.replyTo?.text ? { replyToText: String(data.replyTo.text) } : {}),
       ...(data.unsupported ? { unsupported: String(data.unsupported) } : {}),
-      // The chat's disappearing timer: Messenger deletes the message, Deplao keeps it and shows the timer
+      // The chat's disappearing timer: Messenger deletes the message, Zagi keeps it and shows the timer
       ...(Number(data.disappearSeconds) > 0 ? { ttl: Number(data.disappearSeconds) * 1000 } : {}),
     };
 
@@ -2865,7 +2865,7 @@ export class FacebookService {
   }
 
   /**
-   * MQTT admin text (Deplao's own listener): call logs become the call card, everything else a system line. The bridge
+   * MQTT admin text (Zagi's own listener): call logs become the call card, everything else a system line. The bridge
    * reports the same message ids, so whichever source comes second is a duplicate.
    */
   private handleMqttAdminText(data: any): void {
@@ -3417,8 +3417,8 @@ export class FacebookService {
 
   /**
    * The way a 1:1 send tries first. Messenger can keep two chats with the same person, the normal one and the encrypted one,
-   * listed as two conversations there while Deplao shows one: a reply sent the other way lands in the chat the person is not
-   * reading. So the reply follows the person's newest message, unless a later send of Deplao learnt the way (a refusal and the
+   * listed as two conversations there while Zagi shows one: a reply sent the other way lands in the chat the person is not
+   * reading. So the reply follows the person's newest message, unless a later send of Zagi learnt the way (a refusal and the
    * other way working). Without either: encrypted first, unless the chat is known to be normal.
    */
   public preferredSendWay(threadId: string): 'e2ee' | 'normal' {
@@ -3437,8 +3437,8 @@ export class FacebookService {
   }
 
   /**
-   * Give the bridge what Deplao saved about encrypted chats after it starts: their Facebook thread keys (LightSpeed
-   * events of a chat are reported under its id, its tasks use the key) and their disappearing timers (Deplao's sends
+   * Give the bridge what Zagi saved about encrypted chats after it starts: their Facebook thread keys (LightSpeed
+   * events of a chat are reported under its id, its tasks use the key) and their disappearing timers (Zagi's sends
    * carry them).
    */
   private async seedBridgeThreadState(): Promise<void> {
@@ -3458,7 +3458,7 @@ export class FacebookService {
     }
   }
 
-  /** Messenger conversation read on another device: Deplao's unread count follows (never sends a read back). */
+  /** Messenger conversation read on another device: Zagi's unread count follows (never sends a read back). */
   private applyReadElsewhere(threadId: string, readUpToMs: number): void {
     let result: { unread?: number; mentionCleared: boolean } = { mentionCleared: false };
     try { result = DatabaseService.getInstance().applyFBReadElsewhere(this.getFacebookId(), threadId, readUpToMs); } catch { return; }
@@ -3537,7 +3537,7 @@ export class FacebookService {
     });
   }
 
-  /** Name and picture Deplao has for a Facebook person (contact, else a group member row). */
+  /** Name and picture Zagi has for a Facebook person (contact, else a group member row). */
   private storedPerson(userId: string): { name: string; avatar: string } | null {
     try {
       const db = DatabaseService.getInstance();
@@ -4594,7 +4594,7 @@ export class FacebookService {
         const lineAttachments = JSON.stringify([pollUpdateAttachment(String(poll.pollId), stored.msg_id)]);
         const linked = db.attachFBPollUpdate(owner, threadId, lineId, lineAttachments);
         if (linked === 'attached') {
-          // Deplao's MQTT listener saved the line first: the line on screen gets the link
+          // Zagi's MQTT listener saved the line first: the line on screen gets the link
           EventBroadcaster.emit('fb:onMessagePatch', { fbAccountId: owner, threadId, messageId: lineId, attachments: lineAttachments });
         } else if (linked === 'missing') {
           const senderId = String(data.senderId ?? '');
@@ -4610,8 +4610,8 @@ export class FacebookService {
   }
 
   /**
-   * Pinned messages from Messenger: a full list (clear) replaces the remote pins of the conversation (Deplao's own notes
-   * stay), otherwise single pins / unpins. The pin row copies the stored message when Deplao has it.
+   * Pinned messages from Messenger: a full list (clear) replaces the remote pins of the conversation (Zagi's own notes
+   * stay), otherwise single pins / unpins. The pin row copies the stored message when Zagi has it.
    */
   private applyBridgePins(data: any): void {
     const threadId = String(data?.threadId || '');
@@ -4723,7 +4723,7 @@ export class FacebookService {
   }
 
   /**
-   * The chat on screen in Deplao (null = none / window in the background). While an encrypted chat is shown the account
+   * The chat on screen in Zagi (null = none / window in the background). While an encrypted chat is shown the account
    * is "available" on the WhatsApp layer, so typing works both ways; one minute after it leaves the screen it goes back
    * to "unavailable" (like mautrix-meta's viewing-chat presence).
    */
@@ -4749,7 +4749,7 @@ export class FacebookService {
     this.appForeground = true;
     this.scheduleAppBackground();
     if (was) return;
-    // Deplao's own Messenger MQTT (typing topics) and the bridge's LightSpeed socket
+    // Zagi's own Messenger MQTT (typing topics) and the bridge's LightSpeed socket
     this.listener?.setForeground(true);
     const bridge = this.e2eeBridge;
     if (!bridge?.isAlive() || !bridge.supportsCapability('appState')) return;
@@ -4869,7 +4869,7 @@ export class FacebookService {
   public setGroupPhoto(threadId: string, localPath: string, mimeType?: string) { return threadActions.setGroupPhoto(this.threadActionContext(), threadId, localPath, mimeType); }
 
   /**
-   * Vote in a poll Deplao shows (fb.poll): the account's choice is stored right away, then sent through the bridge
+   * Vote in a poll Zagi shows (fb.poll): the account's choice is stored right away, then sent through the bridge
    * (GraphQL vote as fallback for an older bridge).
    */
   public async votePollInThread(threadId: string, pollId: string, optionIds: string[]): Promise<{ success: boolean; error?: string }> {
@@ -4960,7 +4960,7 @@ export class FacebookService {
     if (route.kind === 'user') {
       if (!this.isE2EEConnected()) return { success: false, error: tr('E2EE bridge chưa sẵn sàng.') };
       // The encrypted message key is tied to the original sender JID. An
-      // internal Deplao account UUID is not a valid JID.
+      // internal Zagi account UUID is not a valid JID.
       if (!route.senderId) return { success: false, error: tr('Thiếu người gửi của tin nhắn E2EE.') };
       return this.sendE2EEReaction(
         normalizeChatJid(route.threadId),

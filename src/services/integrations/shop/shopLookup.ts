@@ -1,6 +1,6 @@
 /**
  * shopLookup.ts: answers "is it in stock", "where is my order", "has the money arrived" from the software the shop connected in
- * Deplao, whichever it is. Read only: it calls lookup actions of the adapters and nothing else.
+ * Zagi, whichever it is. Read only: it calls lookup actions of the adapters and nothing else.
  *
  * Every source is asked at the same time; one that fails or is too slow is named in `failed` and the others still answer.
  * Orders are only returned when they really carry the phone number (or the code) that was asked for: several platforms quietly
@@ -222,7 +222,7 @@ export async function findOrders(deps: ShopDeps, question: OrderQuestion): Promi
         }
       }
     }
-    // A parcel deleted in Deplao is nobody's order any more
+    // A parcel deleted in Zagi is nobody's order any more
     if (source.type === 'nhanhship') found = found.filter(({ raw }) => raw?.statusGroup !== 'deleted');
     const names = source.type === 'nhanhship' && found.length > 0 ? await carrierNames(deps, source) : null;
     const rows = found

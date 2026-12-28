@@ -1,7 +1,7 @@
 /**
- * local-media:// URLs: Deplao's own scheme for files on this machine (protocol handler in electron/main.ts).
+ * local-media:// URLs: Zagi's own scheme for files on this machine (protocol handler in electron/main.ts).
  *
- * Deplao writes them in "slash form": the file path right after "local-media://", not percent-encoded.
+ * Zagi writes them in "slash form": the file path right after "local-media://", not percent-encoded.
  *   local-media:///D:/data/media/123/a.mp4     (Windows drive)
  *   local-media:///media/123/a.jpg             (relative to the data folder)
  *   local-media:///Users/me/data/a.jpg         (macOS / Linux)
@@ -55,7 +55,7 @@ function decodeEscapes(value: string): string {
  *   "/media/" when that file does not exist, as before. In host form the first folder is lower case ("/users/…"), so
  *   on a case-sensitive disk the caller has to match it with the real folder name.
  *
- * Only the host form is percent-decoded: the slash form is written by Deplao without encoding.
+ * Only the host form is percent-decoded: the slash form is written by Zagi without encoding.
  * Returns '' when the value is not a local-media URL.
  */
 export function localMediaUrlToPath(url: string, opts: { windows: boolean }): string {
@@ -72,7 +72,7 @@ export function localMediaUrlToPath(url: string, opts: { windows: boolean }): st
     if (opts.windows && drive) return `${drive[1].toUpperCase()}:${tail || '/'}`;
     filePath = `/${decodeEscapes(host)}${tail}`;
   } else {
-    // Slash form: a Windows file name cannot contain "?", so the first "?" starts Deplao's own query
+    // Slash form: a Windows file name cannot contain "?", so the first "?" starts Zagi's own query
     const end = rest.indexOf('?');
     filePath = '/' + (end >= 0 ? rest.slice(0, end) : rest).replace(/^\/+/, '');
   }

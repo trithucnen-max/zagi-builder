@@ -2,7 +2,7 @@
  * nodeAdapter.ts: Node http <-> web Request / Response, for the MCP SDK (docs/mcp/design.md §4).
  *
  * The SDK serves web-standard Request / Response. The official Node adapter pulls in hono, so this is the small piece
- * Deplao needs instead: read a bounded body, build a Request, and stream the Response back with proper backpressure.
+ * Zagi needs instead: read a bounded body, build a Request, and stream the Response back with proper backpressure.
  * An SSE response gets `X-Accel-Buffering: no` (so a tunnel does not hold the stream back) and its headers are flushed at
  * once. A client that goes away aborts the Request's signal and cancels the stream, which cancels the running tool.
  */
@@ -172,7 +172,7 @@ export async function writeWebResponse(res: ServerResponse, response: Response, 
     }
 }
 
-/** A JSON-RPC style error body, for answers Deplao gives before the SDK is involved (guards, 413, 500). */
+/** A JSON-RPC style error body, for answers Zagi gives before the SDK is involved (guards, 413, 500). */
 export function sendJsonError(
     res: ServerResponse,
     status: number,

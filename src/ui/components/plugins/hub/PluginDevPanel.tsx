@@ -17,22 +17,22 @@ const CLI = 'node packages/plugin-cli/bin/zagi-plugin.js';
 export const DOC_LINKS: Array<{ hash: string; title: string; desc: string }> = [
   { hash: '#guide/plugins', title: tr('Ứng dụng: bắt đầu'), desc: tr('Tạo ứng dụng đầu tiên, cấu trúc thư mục, chạy thử, đóng gói.') },
   { hash: '#guide/plugin-reference', title: tr('Ứng dụng: tham chiếu'), desc: tr('Manifest, quyền, SDK zagi.*, backend, node workflow, route, lịch chạy.') },
-  { hash: '#overview', title: tr('Toàn bộ API'), desc: tr('Mọi endpoint ứng dụng gọi được qua deplao.<nhóm>.<tên>(…), có thử gọi trực tiếp.') },
+  { hash: '#overview', title: tr('Toàn bộ API'), desc: tr('Mọi endpoint ứng dụng gọi được qua zagi.<nhóm>.<tên>(…), có thử gọi trực tiếp.') },
   { hash: '#guide/events', title: tr('Sự kiện realtime'), desc: tr('Tin nhắn mới, đổi trạng thái… nhận bằng zagi.events.on().') },
 ];
 
 export const SDK_CHEATSHEET: Array<[string, string]> = [
   ['zagi.ready(cb)', tr('Chờ Zagi gửi ngữ cảnh, theme, cài đặt rồi mới chạy.')],
-  ['zagi.chat.sendMessage({…})', tr('Gọi bất kỳ API v1 theo tên: deplao.<nhóm>.<operationId>(tham số).')],
-  ['deplao.api.request(method, path, opts)', tr('Gọi API v1 theo đường dẫn (khi cần tự ghép URL).')],
+  ['zagi.chat.sendMessage({…})', tr('Gọi bất kỳ API v1 theo tên: zagi.<nhóm>.<operationId>(tham số).')],
+  ['zagi.api.request(method, path, opts)', tr('Gọi API v1 theo đường dẫn (khi cần tự ghép URL).')],
   ['zagi.events.on(type, cb)', tr('Nhận sự kiện realtime (vd message.received).')],
   ['zagi.ui.context() / onContext(cb)', tr('Hội thoại đang mở — dùng trong panel chat.')],
   ['zagi.ui.toast / openConversation / insertComposerText / navigate', tr('Điều khiển giao diện Zagi.')],
   ['zagi.storage.get / set / list / delete', tr('Lưu dữ liệu riêng của ứng dụng (không đụng DB của Zagi).')],
-  ['deplao.settings.get() / onChange(cb)', tr('Đọc cài đặt người dùng nhập ở trang Ứng dụng, API & Webhook.')],
+  ['zagi.settings.get() / onChange(cb)', tr('Đọc cài đặt người dùng nhập ở trang Ứng dụng, API & Webhook.')],
   ['zagi.backend.call(name, params)', tr('Gọi lệnh trong backend của ứng dụng (commands).')],
   ['zagi.media.upload(file)', tr('Tải file lên để gửi kèm tin nhắn.')],
-  ['zagi.secrets.get / set / delete', tr('Lưu khoá bí mật của ứng dụng, mã hoá trên máy, deplao.storage không đọc được (backend, cần quyền storage).')],
+  ['zagi.secrets.get / set / delete', tr('Lưu khoá bí mật của ứng dụng, mã hoá trên máy, zagi.storage không đọc được (backend, cần quyền storage).')],
   ['zagi.ui.notify({ title, body, level })', tr('Hiện thông báo trong Zagi từ backend, mỗi ứng dụng tối đa 1 thông báo trong 5 giây.')],
   ['zagi.ui.pickFolder({ title })', tr('Mở hộp thoại chọn thư mục, trả { path } hoặc null (chỉ trang giao diện, ứng dụng chạy local).')],
   ['zagi.media.extractFrames({ path, everySec, max })', tr('Tách khung hình JPEG từ video để AI xem (backend, tối đa 24 khung).')],

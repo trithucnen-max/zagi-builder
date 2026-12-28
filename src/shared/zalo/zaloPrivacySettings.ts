@@ -1,5 +1,5 @@
 /**
- * zaloPrivacySettings.ts: Zalo privacy settings (ZL-02, SRS Deplao): table shared by main (checks the key / value before calling Zalo) + renderer (draws the Settings → Account → Zalo privacy screen).
+ * zaloPrivacySettings.ts: Zalo privacy settings (ZL-02, SRS Zagi): table shared by main (checks the key / value before calling Zalo) + renderer (draws the Settings → Account → Zalo privacy screen).
  *
  * zca-js 2.2.0: getSettings() → UserSetting; updateSettings(type, value), one setting at a time. The two write keys
  * archivedChatStatus / quickMessageStatus (camelCase) differ from the read fields archived_chat_status / quick_message_status.

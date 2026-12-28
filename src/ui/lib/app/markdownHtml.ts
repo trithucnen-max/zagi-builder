@@ -1,7 +1,7 @@
 import { githubIssueUrl } from './appLinks';
 
 /**
- * Markdown to HTML with the tags GitHub makes for a release of Deplao: headings, nested lists, rules, quotes, code, bold,
+ * Markdown to HTML with the tags GitHub makes for a release of Zagi: headings, nested lists, rules, quotes, code, bold,
  * italic, strikethrough, links, pictures, "#123" (an issue); a single line break stays a line break. No library. HTML
  * written in the text is shown as text, comments are dropped. "@name" stays text too: GitHub links it to whoever has that
  * name. What it returns still goes through DOMPurify where it is drawn.

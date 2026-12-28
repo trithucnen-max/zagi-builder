@@ -48,7 +48,7 @@ function threadRef(ctx: ThreadActionContext, threadId: string): FacebookThreadRe
 }
 
 export interface PersonSearchResult extends FacebookPersonResult {
-  /** Deplao already has a conversation with this person / group. */
+  /** Zagi already has a conversation with this person / group. */
   hasConversation: boolean;
 }
 
@@ -78,7 +78,7 @@ export async function searchPeople(ctx: ThreadActionContext, query: string): Pro
 }
 
 /**
- * Opens a chat with a person: Messenger creates the 1:1 thread (and the encrypted chat) and Deplao adds the
+ * Opens a chat with a person: Messenger creates the 1:1 thread (and the encrypted chat) and Zagi adds the
  * conversation to the list with the name / picture from the search. Without a bridge that can do it, the conversation
  * is still added: the first message creates the thread.
  */
@@ -150,7 +150,7 @@ export async function deleteThread(ctx: ThreadActionContext, threadId: string): 
   }
 }
 
-/** Accept a message request: Messenger moves it to the inbox, Deplao out of "Khác". */
+/** Accept a message request: Messenger moves it to the inbox, Zagi out of "Khác". */
 export async function acceptMessageRequest(ctx: ThreadActionContext, threadId: string): Promise<ActionResult> {
   const id = cleanId(threadId);
   if (!ID.test(id)) return { success: false, error: tr('Hội thoại không hợp lệ') };
@@ -169,7 +169,7 @@ export async function acceptMessageRequest(ctx: ThreadActionContext, threadId: s
 
 /**
  * "Xóa (chỉ mình tôi)" synced to Messenger for ordinary messages. Encrypted messages have no such task: they are only
- * hidden in Deplao (synced: false).
+ * hidden in Zagi (synced: false).
  */
 export async function deleteMessageForMe(ctx: ThreadActionContext, threadId: string, messageId: string): Promise<ActionResult<{ synced: boolean }>> {
   const id = cleanId(threadId);

@@ -511,7 +511,7 @@ export async function react(ctx: ApiContext, acc: AccountInfo, row: any, emoji: 
 
 /**
  * Saves the account's own reaction after react() (emoji null = removed), only where the chat window saves it itself after a tap
- * (useMessageActions), so Deplao counts what the platform shows:
+ * (useMessageActions), so Zagi counts what the platform shows:
  * - Zalo: nothing here. Zalo sends every reaction back to this session and that copy is saved once (useZaloEvents, or
  *   EventBroadcaster.broadcastReaction while an employee workspace is open), as for the workflow node or the phone; a tap in the
  *   app skips that copy instead (localReactionRegistry). Each Zalo tap adds +1, so saving here as well counted an API reaction twice.

@@ -155,7 +155,7 @@ async function buildRequest(deps: TelegramManageDeps, ctx: TelegramChatContext, 
         peer: await ctx.peer(),
         bannedRights: new Api.ChatBannedRights({
           ...telegramRightsFromPermissions(next),
-          // Not shown in Deplao: keep what Telegram has
+          // Not shown in Zagi: keep what Telegram has
           ...(current?.manageLinkedPeers ? { manageLinkedPeers: true } : {}),
           untilDate: 0,
         }),
@@ -309,7 +309,7 @@ export function createTelegramGroupSettings(deps: TelegramManageDeps) {
     }
   }
 
-  /** Basic group → supergroup (messages.migrateChat). The chat gets a new id; Deplao links both conversations. */
+  /** Basic group → supergroup (messages.migrateChat). The chat gets a new id; Zagi links both conversations. */
   async function upgradeGroup(accountId: string, chatId: string): Promise<TelegramManageResult<{ chatId: string }>> {
     return withTelegramChat(deps, accountId, chatId, async (ctx) => {
       if (ctx.channelLike) throw new TelegramManageError(tr('Nhóm này đã là siêu nhóm'));

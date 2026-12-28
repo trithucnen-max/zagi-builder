@@ -1,5 +1,5 @@
 /**
- * savedFiles.ts: the files a shop keeps ready in Deplao (docs/mcp/tools.md §3.2, §3.3): the media library (price lists, product
+ * savedFiles.ts: the files a shop keeps ready in Zagi (docs/mcp/tools.md §3.2, §3.3): the media library (price lists, product
  * pictures, documents) and the pictures / videos of saved quick replies.
  *
  * list_quick_replies gives each of them a file_id; send_message and get_attachment take it back. An id only names a row (a

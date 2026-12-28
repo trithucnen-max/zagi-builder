@@ -82,7 +82,7 @@ export type ErpRoleName = 'owner' | 'admin' | 'manager' | 'member' | 'guest';
 
 export interface Principal {
     /**
-     * 'system' = internal Deplao call (reads the account list, anonymous for public routes).
+     * 'system' = internal Zagi call (reads the account list, anonymous for public routes).
      * 'mcp' = an AI agent connected through the MCP server (src/services/mcp), one principal per connection.
      */
     kind: 'apikey' | 'employee' | 'plugin' | 'system' | 'mcp';

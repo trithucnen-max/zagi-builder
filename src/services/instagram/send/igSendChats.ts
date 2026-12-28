@@ -3,7 +3,7 @@
  * groups (create, title, picture, members, admins, leave), history and media.
  *
  * Delete chat follows the rule of the other channels: local by default; the Instagram copy is deleted only when the user
- * ticks it (and then the Deplao copy stays unless they also ask for it).
+ * ticks it (and then the Zagi copy stays unless they also ask for it).
  */
 import { tr } from '../../../shared/i18n';
 import { BridgeError } from '../../bridges/BridgeError';
@@ -23,7 +23,7 @@ import {
 
 // ─── Read state, requests ─────────────────────────────────────────────────
 
-/** Unread 0 in Deplao, then Instagram's mark read (the renderer decides when: chat on screen, user present). */
+/** Unread 0 in Zagi, then Instagram's mark read (the renderer decides when: chat on screen, user present). */
 export async function markRead(p: IgChatPayload) {
   const res = await markIgThreadRead(requireAccount(p.accountId), requireThread(p.threadId));
   if (!res.success) throw new BridgeError('NETWORK', res.error || tr('Không đánh dấu đã đọc được'));
@@ -68,7 +68,7 @@ export interface DeleteChatPayload extends IgChatPayload {
   deleteOnInstagram?: boolean;
   /** With the Instagram delete: future requests from this person go to spam. */
   markSpam?: boolean;
-  /** Delete the Deplao copy. Default: yes when Instagram is untouched, no when it is deleted there. */
+  /** Delete the Zagi copy. Default: yes when Instagram is untouched, no when it is deleted there. */
   deleteLocal?: boolean;
 }
 

@@ -98,7 +98,7 @@ function upgradeToolsets(db: ApiDb): void {
 }
 
 /**
- * Requests waiting for the person live in memory only: one that still waited when Deplao closed was never sent. Runs before the
+ * Requests waiting for the person live in memory only: one that still waited when Zagi closed was never sent. Runs before the
  * first call of this session, so it never touches a request that is still open.
  */
 function closeLostApprovals(db: ApiDb): void {

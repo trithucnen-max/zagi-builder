@@ -33,7 +33,7 @@ const linkButton = 'text-11 font-medium text-blue-400 hover:underline';
  * Connection flow for Nhanh Ship (shop machine only).
  * Not connected: the three preparation steps + "Kết nối Ship Nhanh".
  * Waiting: reopen / cancel with the remaining time of the browser window.
- * Revoked / needs reconnect: reconnect. Locked: contact Deplao.
+ * Revoked / needs reconnect: reconnect. Locked: contact Zagi.
  */
 export default function ConnectPanel({ compact = false, onChanged }: ConnectPanelProps) {
   const state = useNhanhShipStore(s => s.state);

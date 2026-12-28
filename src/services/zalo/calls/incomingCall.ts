@@ -1,5 +1,5 @@
 /**
- * Should a `request` voip event ring in Deplao? Zalo also sends the caller's own sessions its `request` (and `cancel`), so an
+ * Should a `request` voip event ring in Zagi? Zalo also sends the caller's own sessions its `request` (and `cancel`), so an
  * echo of our own call must not ring as an incoming one: it carries our call id, our Zalo id as `uidN` (the sender: zcall-web
  * call.js takes `uidN` as the caller) or our media uid (`fromId` of our requestcall) as `uidFrom`. Zalo PC also drops
  * controls older than 60 s.
@@ -18,7 +18,7 @@ export interface IncomingVerdict {
 }
 
 export function incomingVerdict(input: {
-    /** The Deplao account (its own Zalo id). */
+    /** The Zagi account (its own Zalo id). */
     zaloId: string;
     data: Record<string, any>;
     ageMs: number;

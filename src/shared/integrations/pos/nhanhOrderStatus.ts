@@ -1,6 +1,6 @@
 /**
  * Order status codes of Nhanh.vn POS (open API v3), copied from the "Order status" table of
- * https://developers.nhanh.group/pos/model-constant/ (read 2026-12-23). Codes 1-15, which Deplao used to list, do not exist.
+ * https://developers.nhanh.group/pos/model-constant/ (read 2026-12-23). Codes 1-15, which Zagi used to list, do not exist.
  *
  * `name` is Nhanh's own wording and stays raw Vietnamese: workflows filter on it (trigger.posWebhook). Where it is drawn it
  * goes through a display table with tr() (IntegrationQuickPanel).

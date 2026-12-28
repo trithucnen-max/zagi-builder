@@ -42,7 +42,7 @@ export interface MessageCard {
   duration_seconds?: number;
   /** contact: one card, several on WhatsApp. */
   contacts?: CardContact[];
-  /** bank_account, only when the message itself holds them (cards sent from Deplao). */
+  /** bank_account, only when the message itself holds them (cards sent from Zagi). */
   bank_bin?: string;
   account_number?: string;
   account_name?: string;

@@ -1,9 +1,9 @@
 /**
  * stdioBridge.ts: how an AI agent that can only start a program (stdio) runs the stdio <-> HTTP bridge on this machine
  * (docs/mcp/plan.md C4). The bridge is resources/mcp/deplao-mcp.cjs: plain Node, no dependencies, it talks to the MCP
- * endpoint of Deplao over HTTP and finds that endpoint itself (DEPLAO_MCP_URL, else <userData>/mcp/endpoint.json).
+ * endpoint of Zagi over HTTP and finds that endpoint itself (DEPLAO_MCP_URL, else <userData>/mcp/endpoint.json).
  *
- * The command is Deplao's own executable started as a Node (ELECTRON_RUN_AS_NODE=1): Deplao.exe when packaged, electron.exe
+ * The command is Zagi's own executable started as a Node (ELECTRON_RUN_AS_NODE=1): Zagi.exe when packaged, electron.exe
  * in a dev run. The person needs no Node install. The agent adds the token (DEPLAO_MCP_TOKEN) to the environment: this file
  * never sees one.
  *

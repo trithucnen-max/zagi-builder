@@ -1,5 +1,5 @@
 /**
- * Event types Deplao registers for you on KiotViet / Sapo (Integrations → platform page → "Đăng ký webhook tự động" (Register webhooks automatically)) and the
+ * Event types Zagi registers for you on KiotViet / Sapo (Integrations → platform page → "Đăng ký webhook tự động" (Register webhooks automatically)) and the
  * rules for the receiving address. Pure: used by the renderer (event picker, webhook list) and main (services/integrations/posWebhookRegistration.ts).
  *
  * KiotViet (kiotviet.vn → Public API → 2.11 Webhook): Type = order.update, invoice.update, customer.update / delete,
@@ -64,7 +64,7 @@ function parseUrl(value: unknown): URL | null {
 const trimPath = (path: string): string => path.replace(/\/+$/, '');
 
 /**
- * The address Deplao registers for an event: <base address>/webhook/<connection id>. Sapo adds `?event=<topic>` so the event name
+ * The address Zagi registers for an event: <base address>/webhook/<connection id>. Sapo adds `?event=<topic>` so the event name
  * does not depend on the topic header (IntegrationRegistry reads the `?event=` override).
  */
 export function deplaoWebhookUrl(type: WebhookRegistrationType, baseUrl: string, integrationId: string, event: string): string {
@@ -84,11 +84,11 @@ export function sameWebhookUrl(a: string, b: string): boolean {
 }
 
 /**
- * Webhook on the platform compared with this Deplao connection:
- *  - current: exactly the address Deplao will register now;
- *  - stale: belongs to Deplao but the address is old (the temporary address has changed, or ?event=… is missing): /webhook/<connection id> on any host,
+ * Webhook on the platform compared with this Zagi connection:
+ *  - current: exactly the address Zagi will register now;
+ *  - stale: belongs to Zagi but the address is old (the temporary address has changed, or ?event=… is missing): /webhook/<connection id> on any host,
  *    or /webhook/<type> on the current address itself;
- *  - other: another system (or Deplao on another machine).
+ *  - other: another system (or Zagi on another machine).
  */
 export type WebhookOwnership = 'current' | 'stale' | 'other';
 

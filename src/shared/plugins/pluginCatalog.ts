@@ -1,5 +1,5 @@
 /**
- * pluginCatalog: types and pure helpers for the app store (catalog of Deplao apps hosted on GitHub).
+ * pluginCatalog: types and pure helpers for the app store (catalog of Zagi apps hosted on GitHub).
  * Shared by main (PluginStore) and the renderer. No Node / Electron imports.
  */
 

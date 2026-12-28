@@ -1,5 +1,5 @@
 /**
- * Rights of a Telegram group as the Bot API names them (snake_case, true = allowed) ↔ Deplao's keys (groupManage.ts).
+ * Rights of a Telegram group as the Bot API names them (snake_case, true = allowed) ↔ Zagi's keys (groupManage.ts).
  * The Bot API ignores a field it does not know and treats a missing one as "not allowed", so a wrong name silently takes the right away:
  * the names below come from core.telegram.org/bots/api (ChatPermissions, ChatAdministratorRights) and every one is sent explicitly.
  * Test: src/__tests__/telegram/telegramBotGroups.test.ts

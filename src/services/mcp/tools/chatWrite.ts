@@ -9,7 +9,7 @@
  *   update_conversation_labels  getConversation, listLabels, listZaloLabels, add/removeConversationLabel, assign/removeZaloLabel
  *
  * A tool never touches data itself: it calls API v1 operations. What an agent may do depends on the send mode of its
- * connection (draft: only draft_reply; ask: a person approves every send_message in Deplao; direct: sent at once), and
+ * connection (draft: only draft_reply; ask: a person approves every send_message in Zagi; direct: sent at once), and
  * on the "chat_manage" switch for mark_as_read and update_conversation_labels. Visibility is the registry's job.
  */
 import { z } from 'zod';
@@ -328,7 +328,7 @@ async function libraryPreview(ctx: McpToolContext, uuid: string, resizer: ImageR
         ?? (await draw(await bestEffort(ctx, api(ctx, 'downloadLibraryItem', input))));
 }
 
-/** A library file goes out by its id: Deplao already has it, so nothing is downloaded or copied here. */
+/** A library file goes out by its id: Zagi already has it, so nothing is downloaded or copied here. */
 async function prepareLibraryFile(ctx: McpToolContext, uuid: string, index: number, resizer: ImageResizer, withPreview: boolean): Promise<PreparedFile> {
     const label = `Attachment ${index + 1}`;
     let item: any;
@@ -825,7 +825,7 @@ export const updateConversationLabelsTool = defineTool({
     toolset: 'chat',
     access: 'chat_manage',
     scopes: ['chat:read', 'chat:manage'],
-    // openWorld: Zalo labels are stored on the Zalo server, so this call can leave Deplao.
+    // openWorld: Zalo labels are stored on the Zalo server, so this call can leave Zagi.
     annotations: writeAnnotations({ idempotentHint: true, openWorldHint: true }),
     input: labelsInput,
     output: labelsOutput,

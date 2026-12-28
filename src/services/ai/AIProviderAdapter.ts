@@ -116,7 +116,7 @@ function geminiPayload(messages: AIProviderMessage[], model: string, maxTokens: 
   };
 }
 
-/** How long Deplao waits for a plugin provider; the plugin receives it as req.deadlineMs. */
+/** How long Zagi waits for a plugin provider; the plugin receives it as req.deadlineMs. */
 const PLUGIN_AI_DEADLINE_MS = 180_000;
 
 function pluginMessages(messages: AIProviderMessage[]): PluginAiMessage[] {

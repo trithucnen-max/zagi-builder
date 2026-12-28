@@ -564,7 +564,7 @@ export type TelegramReactionMode = 'all' | 'official' | 'some' | 'none';
 export interface TelegramReactionSetting {
   mode: TelegramReactionMode;
   emoticons: string[];
-  /** Custom emoji (document ids) chosen on Telegram: kept when Deplao saves the list. */
+  /** Custom emoji (document ids) chosen on Telegram: kept when Zagi saves the list. */
   customIds: string[];
   /** Different reactions on one post of a channel; 0 = Telegram's default. */
   limit: number;

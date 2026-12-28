@@ -101,7 +101,7 @@ export async function importIgMailboxBatch(
           const status = saveIgMessage(db, accountId, { ...(t.lastMessage as IgWireMessage), threadId }, 'backfill').status;
           if (status === 'new') {
             inserted++;
-            // Messages came while Deplao was away: load back to the newest stored one. A conversation new to the machine
+            // Messages came while Zagi was away: load back to the newest stored one. A conversation new to the machine
             // (started while away, or beyond what the first sync loaded) gets one page of recent messages.
             if (prevNewest > 0) gaps.push({ threadId, sinceTs: prevNewest });
             else if (initialDone) gaps.push({ threadId, sinceTs: 0 });

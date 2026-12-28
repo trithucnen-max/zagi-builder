@@ -1,5 +1,5 @@
 /**
- * Disappearing messages of encrypted Messenger chats: Messenger deletes the messages after the chat's timer, Deplao keeps
+ * Disappearing messages of encrypted Messenger chats: Messenger deletes the messages after the chat's timer, Zagi keeps
  * them and only shows the timer (contacts.fb_disappearing_ttl, messages.ttl in ms).
  */
 import { tr } from '../i18n';

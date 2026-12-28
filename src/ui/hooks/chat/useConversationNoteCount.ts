@@ -1,5 +1,5 @@
 /**
- * Number of notes saved in Deplao for the open conversation (crm notes of that contact / group), shown on the composer's note button
+ * Number of notes saved in Zagi for the open conversation (crm notes of that contact / group), shown on the composer's note button
  * so a conversation with notes is noticed on opening it. Read when the conversation opens, again when a note is saved or deleted
  * anywhere (crm:noteChanged, Boss and employees) and when the note window closes (`refresh`).
  */

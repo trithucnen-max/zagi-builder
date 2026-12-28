@@ -119,7 +119,7 @@ export async function handleInstagramEvent(accountId: string, event: BridgeEvent
 
 /**
  * The bridge dropped its seq id and reloads the inbox itself: that mailbox event fills the conversations whose newest
- * message is missing. When no mailbox comes, Deplao asks for it.
+ * message is missing. When no mailbox comes, Zagi asks for it.
  */
 function onResnapshot(accountId: string): void {
   try {

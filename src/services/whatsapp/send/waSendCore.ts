@@ -106,7 +106,7 @@ export interface WaTextInput {
   mentionAll?: boolean;
 }
 
-/** Deplao rich text -> WhatsApp text + MentionedJID list. */
+/** Zagi rich text -> WhatsApp text + MentionedJID list. */
 export function whatsappText(input: WaTextInput): { text: string; mentions: string[] } {
   return toWhatsAppText({ text: String(input.text ?? ''), styles: input.styles, mentions: input.mentions });
 }

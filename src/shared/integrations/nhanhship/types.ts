@@ -1,5 +1,5 @@
 /**
- * Nhanh Ship (TH-01) shared types: renderer state, order views, realtime events and Deplao server payloads.
+ * Nhanh Ship (TH-01) shared types: renderer state, order views, realtime events and Zagi server payloads.
  * Pure types only (no electron, no renderer imports).
  */
 
@@ -133,7 +133,7 @@ export interface RateQuote {
   estimate?: string;
 }
 
-// ─── Deplao server payloads (nhanh-ship-api.md) ──────────────────────────────
+// ─── Zagi server payloads (nhanh-ship-api.md) ──────────────────────────────
 
 export interface ShipConnectionInfo {
   businessId: string;

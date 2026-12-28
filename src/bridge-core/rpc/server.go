@@ -1,5 +1,5 @@
 // Package rpc implements the protocol v3 JSON-lines server used by every new
-// Deplao bridge. See the bridgecore package doc for the wire format.
+// Zagi bridge. See the bridgecore package doc for the wire format.
 //
 // Typical main:
 //

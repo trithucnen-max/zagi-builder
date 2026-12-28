@@ -205,7 +205,7 @@ export function useMcpLogs(query: McpLogQuery, enabled: boolean) {
 }
 
 /**
- * The agents Deplao can write the config of (found on this machine or not: `installed` says which), each with whether its config
+ * The agents Zagi can write the config of (found on this machine or not: `installed` says which), each with whether its config
  * already has the "deplao" entry. Loads when `enabled` turns true, when an entry was written or removed
  * (notifyClientsChanged) and when the window gets the focus back (the person may have installed an agent meanwhile).
  */

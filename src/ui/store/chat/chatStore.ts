@@ -223,9 +223,9 @@ export interface ContactItem {
   reply_marked_at?: number;
   /** 1 = has unread messages with an @mention (name tag or @all) */
   has_mention?: number;
-  /** 1 = marked "chưa đọc" (by hand, or after an AI reply): unread_count stays >= 1 until read in Deplao (services/chat/unread/markedUnread) */
+  /** 1 = marked "chưa đọc" (by hand, or after an AI reply): unread_count stays >= 1 until read in Zagi (services/chat/unread/markedUnread) */
   marked_unread?: number;
-  /** Zalo auto-deletes new messages after N ms (ZL-05, 0 = off); Deplao still keeps the messages */
+  /** Zalo auto-deletes new messages after N ms (ZL-05, 0 = off); Zagi still keeps the messages */
   zalo_auto_delete_ttl?: number;
   /** 1 = conversation is hidden on Zalo (ZL-03, a PIN is needed to view it) */
   zalo_hidden?: number;
@@ -258,7 +258,7 @@ export interface ContactItem {
   fb_participant_count?: number;
   /** Why Messenger does not let the account reply ("blocked" = the account blocked the person); '' = it can */
   fb_cannot_reply?: string;
-  /** Disappearing timer of an encrypted Messenger chat (ms, 0 = off); Messenger deletes, Deplao keeps the messages */
+  /** Disappearing timer of an encrypted Messenger chat (ms, 0 = off); Messenger deletes, Zagi keeps the messages */
   fb_disappearing_ttl?: number;
 }
 
@@ -332,7 +332,7 @@ interface ChatStore {
   updateContact: (zaloId: string, contact: Partial<ContactItem> & { contact_id: string }) => void;
   setActiveThread: (threadId: string | null, type?: number) => void;
   incrementUnread: (zaloId: string, contactId: string) => void;
-  /** Read in Deplao: unread 0 and the "chưa đọc" mark removed. keepMark (read elsewhere / my own message): a marked conversation stays at 1. */
+  /** Read in Zagi: unread 0 and the "chưa đọc" mark removed. keepMark (read elsewhere / my own message): a marked conversation stays at 1. */
   clearUnread: (zaloId: string, contactId: string, opts?: { keepMark?: boolean }) => void;
   /** Set is_replied=1 + unread_count=0 for the conversation (when I sent the last message; a "chưa đọc" mark keeps it at 1) */
   markReplied: (zaloId: string, contactId: string) => void;

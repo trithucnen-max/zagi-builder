@@ -1,5 +1,5 @@
 /**
- * NhanhShipRealtime: WebSocket to the Deplao Ship Nhanh live hub (`/live?since=`), with a polling fallback.
+ * NhanhShipRealtime: WebSocket to the Zagi Ship Nhanh live hub (`/live?since=`), with a polling fallback.
  *
  *  - Sends `ping` every 30 s; 75 s without any message → close and reconnect.
  *  - Reconnects after 1, 2, 5, 10, 30, 60 s (+ up to 20% jitter); `resumeNow()` (OS resume / unlock) reconnects at once.

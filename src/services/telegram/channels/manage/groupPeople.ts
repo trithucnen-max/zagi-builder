@@ -294,7 +294,7 @@ export function createTelegramGroupPeople(deps: TelegramManageDeps) {
     });
   }
 
-  /** Deletes every message of one person in a supergroup, for everyone; Deplao keeps its copies marked as deleted. */
+  /** Deletes every message of one person in a supergroup, for everyone; Zagi keeps its copies marked as deleted. */
   function deleteMemberMessages(accountId: string, chatId: string, userId: string): Promise<TelegramManageResult<{ marked: number }>> {
     return withTelegramChat(deps, accountId, chatId, async (ctx) => {
       requireSupergroup(ctx);

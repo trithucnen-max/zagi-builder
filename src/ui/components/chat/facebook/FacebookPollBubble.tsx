@@ -1,5 +1,5 @@
 /**
- * Messenger poll (fb.poll): question, options with the people who chose them, and voting from Deplao. Messenger polls
+ * Messenger poll (fb.poll): question, options with the people who chose them, and voting from Zagi. Messenger polls
  * allow several choices; a tap toggles one option and sends the account's whole choice list (fb:votePollInThread).
  * Counts are the votes Zagi has seen since the poll was saved. Like Messenger, each option shows the avatars of the
  * people who chose it; the "N người đã bình chọn" line opens who chose what.

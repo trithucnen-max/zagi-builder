@@ -1,5 +1,5 @@
 /**
- * NhanhShipApi: every call to the Deplao Ship Nhanh server (nhanh-ship-api.md).
+ * NhanhShipApi: every call to the Zagi Ship Nhanh server (nhanh-ship-api.md).
  * The app holds no Nhanh token; each request carries `x-api-key` and, once connected, `x-ship-key`.
  * Logs are written by the caller; this class never logs a body (it may contain receiver data).
  */

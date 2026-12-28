@@ -108,7 +108,7 @@ export const BRAND_LOGOS: Record<BrandKey, { src: string; name: string; full: bo
   'google-maps': { src: logo_google_maps, name: 'Google Maps', full: false },
   'notion': { src: logo_notion, name: 'Notion', full: false },
   'discord': { src: logo_discord, name: 'Discord', full: false },
-  // AI agents and editors that connect to Deplao over MCP (the MCP connection page).
+  // AI agents and editors that connect to Zagi over MCP (the MCP connection page).
   'cursor': { src: logo_cursor, name: 'Cursor', full: false },
   'vscode': { src: logo_vscode, name: 'Visual Studio Code', full: false },
   'github-copilot': { src: logo_github_copilot, name: 'GitHub Copilot', full: false },

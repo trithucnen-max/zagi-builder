@@ -1,5 +1,5 @@
 /**
- * pluginCatalogStore: the app store (catalog of Deplao apps on GitHub) as seen by the Apps page, plus the one install
+ * pluginCatalogStore: the app store (catalog of Zagi apps on GitHub) as seen by the Apps page, plus the one install
  * flow shared by every way of installing (store, GitHub link, .zip, dev folder). Use selectors when reading.
  */
 import { create } from 'zustand';

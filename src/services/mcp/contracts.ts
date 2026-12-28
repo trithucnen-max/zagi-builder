@@ -68,7 +68,7 @@ export interface McpCallContext {
 }
 
 /**
- * The only way tools reach Deplao data: one API v1 operation per call (docs/mcp/design.md §8).
+ * The only way tools reach Zagi data: one API v1 operation per call (docs/mcp/design.md §8).
  * Phase A: in-process ApiPlatform.invoke(target, { …, surface: 'mcp' }). Phase E: REST to the Boss machine.
  * Resolves with the API envelope: { status, payload: { success, data, pagination?, error? } }.
  */
@@ -81,7 +81,7 @@ export interface ApiCaller {
     }): Promise<{ status: number; payload: any }>;
     /**
      * Puts a file where `sendMessage` finds it as `upload_id` (the temporary upload store). The id belongs to the caller's
-     * connection: no other principal can use it. A URL is downloaded by Deplao and never from a private network. A file of a
+     * connection: no other principal can use it. A URL is downloaded by Zagi and never from a private network. A file of a
      * saved quick reply is looked up again from the quick reply (a tool can name the row, never a path) and copied only when it
      * really is a picture or a video.
      * Rejects with a McpApiError (400 URL refused, 404 quick reply or its file gone, 413 too big, 415 not a picture or video,
@@ -91,7 +91,7 @@ export interface ApiCaller {
 }
 
 /**
- * A file for an upload: a public http(s) URL that Deplao downloads, the bytes themselves (`mime` may be empty: guessed from the
+ * A file for an upload: a public http(s) URL that Zagi downloads, the bytes themselves (`mime` may be empty: guessed from the
  * name), or a picture / video of a saved quick reply.
  */
 export type ApiUploadSource =
@@ -104,7 +104,7 @@ export interface QuickReplyFileRef {
     accountId: string;
     replyId: number;
     index: number;
-    /** true: a quick reply kept on Zalo's server (shared with the phone), false: one of Deplao. */
+    /** true: a quick reply kept on Zalo's server (shared with the phone), false: one of Zagi. */
     onZalo: boolean;
 }
 
@@ -135,11 +135,11 @@ export interface ApiUploadResult {
  *               approval card, because a workflow can send messages
  *  create       the drafts switch of the tool's toolset: write.workflow_drafts (workflow) or write.campaign_drafts
  *               (contacts). What it creates stays off (a workflow switched off, a campaign in draft) until the person
- *               turns it on in Deplao
+ *               turns it on in Zagi
  */
 export type McpToolAccess = 'read' | 'draft' | 'send' | 'chat_manage' | 'write' | 'run' | 'create';
 
-/** MCP tool annotations. All four are mandatory on every Deplao tool so a client can decide what to confirm. */
+/** MCP tool annotations. All four are mandatory on every Zagi tool so a client can decide what to confirm. */
 export interface McpToolAnnotations {
     readOnlyHint: boolean;
     destructiveHint: boolean;

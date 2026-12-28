@@ -4,7 +4,7 @@
  *  - anti-peeking: names, pictures, the latest message in the list and the messages in a chat are blurred until the pointer is
  *    over them (hooks/chat/useChatDisplay puts one attribute per option on <html>, index.css does the blur);
  *  - statuses: "đang soạn tin" (typing) and "đã xem" (seen) are not sent to Zalo / Telegram / Facebook while hidden; the
- *    conversation is still marked read inside Deplao;
+ *    conversation is still marked read inside Zagi;
  *  - message text size, drag across messages to select them, chat wallpaper, message translation.
  */
 import { create } from 'zustand';

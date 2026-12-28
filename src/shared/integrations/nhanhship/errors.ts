@@ -1,6 +1,6 @@
 /**
  * Error codes of the Ship Nhanh flow → Vietnamese sentences (wrapped in tr()).
- * `message` from Deplao server is the last resort; it must never contain receiver personal data.
+ * `message` from Zagi server is the last resort; it must never contain receiver personal data.
  */
 import { tr } from '../../i18n';
 import { formatNumber } from '../../i18n/format';

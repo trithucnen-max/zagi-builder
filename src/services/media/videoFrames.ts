@@ -3,7 +3,7 @@
  * video to a vision model. ffmpeg runs as a child process without a shell and only ever receives a path this module
  * resolved itself plus numbers it validated; the plugin never supplies an argument.
  *
- * Only two kinds of folder may hold the source video: Deplao's media folder and the calling plugin's own data folder.
+ * Only two kinds of folder may hold the source video: Zagi's media folder and the calling plugin's own data folder.
  * The check runs on the real path (symlinks and junctions followed), the same way the media download route does it.
  */
 import * as crypto from 'crypto';
@@ -26,7 +26,7 @@ const PROBE_TIMEOUT_MS = 20_000;
 const FRAME_TIMEOUT_MS = 30_000;
 const FRAMES_KEEP_MS = 24 * 60 * 60 * 1000;
 
-/** Where a source video may live: `media` = Deplao's media folder, `plugin` = the plugin's data folder. */
+/** Where a source video may live: `media` = Zagi's media folder, `plugin` = the plugin's data folder. */
 export interface FrameRoot {
   kind: 'media' | 'plugin';
   dir: string;

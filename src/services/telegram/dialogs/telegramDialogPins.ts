@@ -83,7 +83,7 @@ export function releaseFromArchive(db: DialogPinsDb, accountId: string, chatIds:
 }
 
 /**
- * Chats stored as archived that a COMPLETE archive listing does not contain (unarchived while Deplao was closed, or a pinned chat
+ * Chats stored as archived that a COMPLETE archive listing does not contain (unarchived while Zagi was closed, or a pinned chat
  * an earlier archive pass took as archived) go back to the main list. `archivedIds` = the archive listing without the main list's
  * pinned chats; `listedIds` = every chat the account still has (main or archive listing): rows of other chats are left alone.
  */

@@ -53,7 +53,7 @@ export function requestCallRefusal(r: ZaloCallApiResult, d: any): ZaloCallRefusa
     if (r.host) return HOST_REFUSAL[r.host];
     if (!r.ok) return r.errorCode !== null && r.errorCode !== undefined && r.errorCode !== '' ? 'zalo_error' : 'no_response';
     if (d && typeof d === 'object' && Number(d.status || 0) !== 0) return 'zalo_error';
-    // A plain answer without relays or session (or one Deplao could not read): Zalo opens no call now.
+    // A plain answer without relays or session (or one Zagi could not read): Zalo opens no call now.
     return 'no_relay';
 }
 
@@ -344,7 +344,7 @@ export class ZaloCallSession {
         void this.finish('hangup');
     }
 
-    /** The name / avatar saved in Deplao, shown instead of the ones in Zalo's event. */
+    /** The name / avatar saved in Zagi, shown instead of the ones in Zalo's event. */
     setPeerInfo(name: string, avatar: string): void {
         if (this.ended) return;
         if (name) this.view.peerName = name;

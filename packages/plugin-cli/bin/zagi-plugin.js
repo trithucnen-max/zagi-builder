@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * zagi-plugin — tạo, kiểm tra, đóng gói plugin Deplao.
+ * zagi-plugin — tạo, kiểm tra, đóng gói plugin Zagi.
  *
  *   zagi-plugin create <thư-mục> [--runtime web|local|remote] [--id vn.acme.ten] [--name "Tên"]
  *   zagi-plugin validate <thư-mục>

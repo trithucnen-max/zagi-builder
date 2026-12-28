@@ -2,7 +2,7 @@
  * Which way a Facebook 1:1 message goes when the first way is refused (pure part, used by FacebookService / FacebookSendService).
  *
  * A Messenger 1:1 chat is end-to-end encrypted (bridge) or normal (web send), and Messenger can upgrade a normal chat to encrypted
- * at any time without telling anyone. Deplao sends the way it knows for the chat. When Messenger clearly refuses the message (it
+ * at any time without telling anyone. Zagi sends the way it knows for the chat. When Messenger clearly refuses the message (it
  * answered with an error, so nothing was delivered) it tries the other way once and remembers the way that went through.
  * A timeout, a lost connection or an unclear answer is never sent the other way: the message may have been delivered.
  */

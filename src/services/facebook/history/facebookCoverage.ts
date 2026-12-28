@@ -2,7 +2,7 @@
  * Which stretch of time one Facebook account may have missed Messenger messages in, for the automatic catch-up
  * (FacebookHistorySyncService.catchUp).
  *
- * Deplao only receives messages while it runs and Messenger delivers them. Nothing brings back what arrived meanwhile:
+ * Zagi only receives messages while it runs and Messenger delivers them. Nothing brings back what arrived meanwhile:
  *  - a fresh connect (app start, Kết nối lại, a new cookie) starts MQTT from the current sequence id;
  *  - the bridge drops older messages that Messenger hands over again after its LightSpeed socket reconnects;
  *  - its first page only holds the newest messages of a few conversations.

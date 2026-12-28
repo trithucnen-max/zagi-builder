@@ -1,14 +1,14 @@
 /**
- * Launch Deplao automatically when the computer starts (OS login). Many users restart the computer and forget to open the app → they miss messages, and they look
+ * Launch Zagi automatically when the computer starts (OS login). Many users restart the computer and forget to open the app → they miss messages, and they look
  * like they have stopped using it. On by default (including machines updated from an older version); turn it off / change it in Settings → Notifications → Launch at startup.
  *
  * - Windows / macOS: app.setLoginItemSettings. Windows writes the Run key (HKCU) with `--autostart`; it does not override a "Tắt" (Off) choice made in
- *   Task Manager when syncing at app start (only when the user turns it on again in Deplao).
+ *   Task Manager when syncing at app start (only when the user turns it on again in Zagi).
  * - Linux: Electron does not support it → an XDG file `~/.config/autostart/deplao.desktop` (AppImage: the path of the .AppImage file).
  * - Opened by the OS: the window opens like a normal start (as other chat apps do). "Chạy ngầm ở khay" (autoLaunchHidden, off by
  *   default) keeps it in the tray instead, with one tray notification.
  * - The choice is saved per machine (userData/deplao-config.json: autoLaunch, autoLaunchHidden), not per workspace / DB.
- * - Linux / macOS: an entry created by Deplao that was removed in the OS (Startup Applications, Login Items) → treated as off, not recreated automatically.
+ * - Linux / macOS: an entry created by Zagi that was removed in the OS (Startup Applications, Login Items) → treated as off, not recreated automatically.
  *   Windows always recreates it when missing (a changed install folder makes the old key no longer match, and the two cases cannot be told apart).
  * - Dev builds (not packaged) never register: they would register node_modules' electron.exe.
  */
@@ -16,7 +16,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { tr } from '../../shared/i18n';
 
-/** Command-line arguments when the OS launches Deplao automatically (Windows / Linux). */
+/** Command-line arguments when the OS launches Zagi automatically (Windows / Linux). */
 export const AUTOSTART_ARG = '--autostart';
 const LINUX_DESKTOP_FILE = 'deplao.desktop';
 
@@ -51,7 +51,7 @@ export interface AutoLaunchEnv {
 interface StoredChoice {
   autoLaunch?: boolean;
   autoLaunchHidden?: boolean;
-  /** Deplao created the auto-launch entry (so it can tell whether the user removed it in the OS) */
+  /** Zagi created the auto-launch entry (so it can tell whether the user removed it in the OS) */
   autoLaunchApplied?: boolean;
 }
 
@@ -141,7 +141,7 @@ export function createAutoLaunch(env: AutoLaunchEnv) {
     }
   };
 
-  /** explicit = the user just turned it on in Deplao: it is turned on again even if the OS has this entry disabled. */
+  /** explicit = the user just turned it on in Zagi: it is turned on again even if the OS has this entry disabled. */
   const register = (explicit: boolean) => {
     if (env.platform === 'linux') {
       const content = readDesktopEntry();

@@ -156,7 +156,7 @@ function LabelFilterDropdown({ allLabels, filterLabelIds, filterLocalLabelIds, o
   localLabels?: LocalLabelItem[];
   supportsZaloLabels: boolean;
 }) {
-  const deplaoLabels = useMemo(
+  const zagiLabels = useMemo(
     () => (localLabels ?? []).map(label => ({ id: label.id, name: label.name, color: label.color })),
     [localLabels],
   );
@@ -167,7 +167,7 @@ function LabelFilterDropdown({ allLabels, filterLabelIds, filterLocalLabelIds, o
   const value = useMemo(() => ({ deplao: filterLocalLabelIds, zalo: filterLabelIds }), [filterLocalLabelIds, filterLabelIds]);
 
   return (
-    <LabelMultiSelect controlSize="sm" wrapperClassName="w-44" deplaoLabels={deplaoLabels} zaloLabels={zaloLabels}
+    <LabelMultiSelect controlSize="sm" wrapperClassName="w-44" zagiLabels={zagiLabels} zaloLabels={zaloLabels}
       value={value} onChange={next => onChange({ filterLocalLabelIds: next.deplao, filterLabelIds: next.zalo })} />
   );
 }

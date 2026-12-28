@@ -9,7 +9,7 @@
 process.env.WS_NO_BUFFER_UTIL = '1';
 process.env.WS_NO_UTF_8_VALIDATE = '1';
 
-// Set the app name BEFORE anything else: Electron locks the data folder (userData = %APPDATA%/Deplao) the first time code asks for it
+// Set the app name BEFORE anything else: Electron locks the data folder (userData = %APPDATA%/Zagi) the first time code asks for it
 // The dev build runs straight from the bootstrap file, so its default name is "Electron" → if code asks for userData before main.ts
 // sets the name, the app opens an empty new DB in %APPDATA%/Electron (incident 22/10/2026). main.ts sets it again anyway (harmless).
 require('electron').app.setName(process.env.ZAGI_APP_NAME || 'Zagi');
@@ -23,7 +23,7 @@ try {
   console.warn('[bootstrap] i18n:', err?.message || err);
 }
 
-// Telegram: GramJS gets Deplao's AES (IGE and CTR) instead of its GPL-3.0 @cryptography/aes. Must run before anything loads a
+// Telegram: GramJS gets Zagi's AES (IGE and CTR) instead of its GPL-3.0 @cryptography/aes. Must run before anything loads a
 // telegram module, the API layer below included (it loads telegram/tl/AllTLObjects, which loads GramJS's crypto), see
 // src/services/telegram/crypto/gramjsCrypto.ts.
 try {

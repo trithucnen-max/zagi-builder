@@ -1,4 +1,4 @@
-// Command fbchat-login-bridge runs Deplao's Facebook credential login
+// Command fbchat-login-bridge runs Zagi's Facebook credential login
 // ("Đăng nhập tài khoản", Messenger Lite) wizard.
 //
 // DEPLAO_ADAPTER: this helper is not part of fbchat-v2. The E2EE bridge stays

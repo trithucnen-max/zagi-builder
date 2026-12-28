@@ -91,7 +91,7 @@ export function buildCsp(rec: PluginRecord, devOrigin = DEV_RENDERER_ORIGIN): st
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
-        // Who may embed the app pages: the app itself, the installed Deplao UI (file://) and the dev build (Vite). Do not use
+        // Who may embed the app pages: the app itself, the installed Zagi UI (file://) and the dev build (Vite). Do not use
         // '*': under CSP, '*' only matches http/https/ws/wss, so it would block the installed file:// UI (blank page) and also allow
         // any external web page to embed it.
         `frame-ancestors 'self' file: ${devOrigin}`,

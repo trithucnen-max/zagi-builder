@@ -4,7 +4,7 @@
 //
 // The state machine is ported from mautrix-meta pkg/igconnector
 // login_native.go and login.go (AGPL-3.0, see LICENSE) without the Matrix
-// bridge parts. Deplao differences: the Android (CAA) API is tried first and
+// bridge parts. Zagi differences: the Android (CAA) API is tried first and
 // the web flow is the fallback; there is no cookie login (a web challenge is
 // answered by Node's verification window).
 package login
@@ -76,7 +76,7 @@ type Flow struct {
 	webLoginRejections     int
 	pendingNativeSession   *types.InstagramNativeSession
 
-	// Deplao: credentials kept for the Android -> web fallback.
+	// Zagi: credentials kept for the Android -> web fallback.
 	fallbackIdentifier string
 	fallbackPassword   string
 
@@ -443,7 +443,7 @@ func (f *Flow) tryNativeLogin(ctx context.Context) (*bridgev2.LoginStep, error) 
 	return nil, nil
 }
 
-// fallbackToWeb (Deplao): the Android API returned a step the bridge cannot
+// fallbackToWeb (Zagi): the Android API returned a step the bridge cannot
 // complete safely, so the same credentials go through the web flow. The
 // Android API was already tried, so a web rejection goes to the window.
 func (f *Flow) fallbackToWeb(ctx context.Context) (*bridgev2.LoginStep, error) {

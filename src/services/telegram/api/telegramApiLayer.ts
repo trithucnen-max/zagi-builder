@@ -7,7 +7,7 @@
  * while Telegram Desktop (layer 232) shows them in full.
  *
  * GramJS builds the whole `Api.*` class set when its module loads, from the schema string in `telegram/tl/apiTl.js`, and sends
- * `invokeWithLayer(AllTLObjects.LAYER, …)` on connect. Deplao puts the new schema (telegramApiSchema.ts) into the Node module cache
+ * `invokeWithLayer(AllTLObjects.LAYER, …)` on connect. Zagi puts the new schema (telegramApiSchema.ts) into the Node module cache
  * BEFORE GramJS is first loaded, and changes LAYER: node_modules is not edited, and it works in the packaged app too.
  * It must be called before any `require('telegram')`: electron/bootstrap.ts calls it right after `app.setName`.
  *

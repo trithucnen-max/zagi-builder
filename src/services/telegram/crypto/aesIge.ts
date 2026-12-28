@@ -1,11 +1,11 @@
 /**
- * AES-256-IGE, the cipher of MTProto packets, written for Deplao in plain TypeScript: a table-driven AES-256 (FIPS-197) and
+ * AES-256-IGE, the cipher of MTProto packets, written for Zagi in plain TypeScript: a table-driven AES-256 (FIPS-197) and
  * the IGE chaining MTProto uses. The 32-byte IV holds the "previous ciphertext" block (first half) and the "previous
  * plaintext" block (second half):
  *
  *   encrypt: y[i] = E(x[i] ^ y[i-1]) ^ x[i-1]        decrypt: x[i] = D(y[i] ^ x[i-1]) ^ y[i-1]
  *
- * Why not a library: GramJS uses @cryptography/aes, which is GPL-3.0, and GPL code must not run inside Deplao (LICENSE,
+ * Why not a library: GramJS uses @cryptography/aes, which is GPL-3.0, and GPL code must not run inside Zagi (LICENSE,
  * THIRD_PARTY_NOTICES.md). Why not node:crypto: IGE chains every block, so AES-256-ECB from node:crypto costs one native call
  * per 16 bytes, about 5 times slower than this file (100 ms against 20 ms per MB on a laptop).
  *

@@ -17,7 +17,7 @@ export const WA_BROADCAST_SERVER = 'broadcast';
 export const WA_STATUS_JID = 'status@broadcast';
 export const WA_ACCOUNT_PREFIX = 'wa_';
 
-/** Servers Deplao ignores (bots, hosted, interop...). */
+/** Servers Zagi ignores (bots, hosted, interop...). */
 const IGNORED_SERVERS = new Set(['bot', 'hosted', 'hosted.lid', 'msgr', 'interop']);
 
 export type WaJidKind = 'user' | 'lid' | 'group' | 'newsletter' | 'status' | 'broadcast' | 'ignored' | 'unknown';
@@ -156,7 +156,7 @@ export function waChatType(chat: unknown): 'user' | 'lid' | 'group' | 'newslette
   return k === 'ignored' || k === 'unknown' ? null : k;
 }
 
-/** Deplao thread type: groups and newsletters are "group" threads (1), person chats and status are 0. */
+/** Zagi thread type: groups and newsletters are "group" threads (1), person chats and status are 0. */
 export function waThreadType(chat: unknown): 0 | 1 {
   const k = waJidKind(chat);
   return k === 'group' || k === 'newsletter' ? 1 : 0;

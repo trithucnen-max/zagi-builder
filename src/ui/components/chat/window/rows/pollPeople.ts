@@ -1,5 +1,5 @@
 /**
- * Name + avatar of the people who voted in a poll card: the account itself ("Bạn"), contacts, group members. Ids Deplao
+ * Name + avatar of the people who voted in a poll card: the account itself ("Bạn"), contacts, group members. Ids Zagi
  * knows nothing about yet show their id until the member list loads.
  */
 import { toLocalMediaUrl } from '@/lib/media/localMedia';

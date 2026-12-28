@@ -135,26 +135,6 @@ const DownloadCTA: React.FC = () => {
           ))}
         </div>
 
-        <div className="mt-12 text-center aos-element delay-4">
-          <p className="text-slate-500 text-sm mb-3">Chưa tìm thấy câu trả lời?</p>
-          <a
-            href="https://zalo.me/g/deplao"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-secondary inline-flex items-center gap-2 text-sm px-6 py-3 no-underline"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"
-              />
-            </svg>
-            Liên hệ hỗ trợ
-          </a>
-        </div>
-
         <div className="mt-16 text-center aos-element delay-5">
           <div className="stellar-panel rounded-[2rem] p-8 md:p-10 relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-br from-slate-900/5 via-transparent to-blue-600/10 pointer-events-none" />

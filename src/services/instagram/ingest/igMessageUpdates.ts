@@ -1,7 +1,7 @@
 /**
  * Changes to stored Instagram messages: edit (content + "đã chỉnh sửa" + history), unsend (recalled, original kept),
  * reactions (one per person, full set re-emitted like Telegram's event:telegramReaction), pinned messages
- * (pinned_messages + event:pinsUpdated). A change for a message Deplao does not have is dropped (history brings it whole).
+ * (pinned_messages + event:pinsUpdated). A change for a message Zagi does not have is dropped (history brings it whole).
  */
 import { tr } from '../../../shared/i18n';
 import { IG, igDeps, type IgDb, safeEmit } from './igIngestDeps';

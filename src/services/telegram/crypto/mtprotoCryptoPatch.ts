@@ -36,7 +36,7 @@ const ENCRYPT_MARKERS = [
     'new IGE_1.IGE(key, iv).encryptIge(Buffer.concat([data, padding]))',
 ];
 
-const INSTALLED = Symbol.for('deplao.telegramCryptoOffload');
+const INSTALLED = Symbol.for('zagi.telegramCryptoOffload');
 
 export interface CryptoOffloadHandle {
     decrypt: boolean;

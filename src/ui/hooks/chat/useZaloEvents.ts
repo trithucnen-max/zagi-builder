@@ -811,7 +811,7 @@ export function useZaloEvents() {
   useEffect(() => { requestNotificationPermission(); }, []);
 
   // ── QR login finished while the Add Account window was closed ─────────
-  // Users often close the window after the phone reports success while Deplao is still fetching the session: main still saves + connects the
+  // Users often close the window after the phone reports success while Zagi is still fetching the session: main still saves + connects the
   // account, but the list is only loaded inside that window → the account only appears after reopening the app. Always reload it here.
   useEffect(() => {
     const unsub = ipc.on('qr:update', (data: any) => {
@@ -1479,7 +1479,7 @@ export function useZaloEvents() {
         if (!isEmployeeMode()) DataAccessor.markAsRead({ zaloId, contactId: threadId, keepMark: true }).catch(() => {});
         // A reply in the open conversation = read → report to the platform if there are still incoming messages not yet reported (e.g. a conversation reopened at
         // startup that was never reported); if reported up to the latest incoming message, liveReadSync does not send it again
-        // (replyState is not checked: a message sent from Deplao already updated the last message time before the echo comes back → replyState is usually undefined)
+        // (replyState is not checked: a message sent from Zagi already updated the last message time before the echo comes back → replyState is usually undefined)
         const chatNow = useChatStore.getState();
         if (!isSilent && windowFocusedRef.current && isChatPaneVisible()
           && chatNow.activeThreadId === threadId && useAccountStore.getState().activeAccountId === zaloId) {
@@ -2079,7 +2079,7 @@ export function useZaloEvents() {
       }
       // Read on another machine (the employee's REST mark-read call emits { zaloId, contactId, unread: 0 }): the unread count is
       // shared data on the Boss DB → clear it here too. Only change state when there is an unread count (no extra re-render).
-      // markedUnread 0 = read in Deplao, the "chưa đọc" mark went too; without it (read on a phone, the platform's own count)
+      // markedUnread 0 = read in Zagi, the "chưa đọc" mark went too; without it (read on a phone, the platform's own count)
       // a marked conversation stays at 1, like the Boss DB
       if (zaloId && data?.contactId && Number(data?.unread) === 0) {
         const contactId = String(data.contactId);
@@ -2091,7 +2091,7 @@ export function useZaloEvents() {
         return;
       }
       // Zalo read on another machine up to one message, then a new message arrived (main services/zalo/zaloReadElsewhere): the new message count is still correct.
-      // Read part of the way through unread messages (Deplao on this or another machine, read_progress): the count only goes down
+      // Read part of the way through unread messages (Zagi on this or another machine, read_progress): the count only goes down
       if (zaloId && data?.contactId && (data?.source === 'zalo_read_elsewhere' || data?.source === 'read_progress') && Number(data?.unread) > 0) {
         const contactId = String(data.contactId);
         const unread = Number(data.unread);

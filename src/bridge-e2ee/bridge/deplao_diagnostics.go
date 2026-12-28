@@ -1,11 +1,11 @@
 package bridge
 
-// DEPLAO_ADAPTER: diagnostics of encrypted traffic that shows nothing in Deplao,
+// DEPLAO_ADAPTER: diagnostics of encrypted traffic that shows nothing in Zagi,
 // so a Messenger notice missing from a chat can be traced in the app log:
 //   - whatsmeow's warnings and errors (a message it gave up decoding or
 //     decrypting, a stanza it ignored) and its "Unhandled ..." debug lines; it
-//     only logs them, and Deplao runs the bridge with logging off;
-//   - messages without content whose metadata changes no setting Deplao knows;
+//     only logs them, and Zagi runs the bridge with logging off;
+//   - messages without content whose metadata changes no setting Zagi knows;
 //   - WhatsApp-format messages, which Messenger accounts do not show.
 // Only field names, enum names, integers (timers, times, versions) and ids are
 // reported, never text, links or keys (whatsmeow's lines carry ids and errors).
@@ -25,7 +25,7 @@ import (
 
 const EventTypeE2EEDropped EventType = "e2eeDropped"
 
-// E2EEDropped is an encrypted message Deplao received but does not show.
+// E2EEDropped is an encrypted message Zagi received but does not show.
 type E2EEDropped struct {
 	Reason    string `json:"reason"`
 	Detail    string `json:"detail,omitempty"`
@@ -125,7 +125,7 @@ func (c *Client) watchE2EEDrops(e2eeClient *whatsmeow.Client) {
 }
 
 // reportMetadataOnly reports a message without content whose metadata changes no
-// setting Deplao knows (a disappearing timer notice is handled, not reported).
+// setting Zagi knows (a disappearing timer notice is handled, not reported).
 func (c *Client) reportMetadataOnly(e *events.FBMessage) {
 	if e == nil || e.Message != nil || e.FBApplication == nil {
 		return

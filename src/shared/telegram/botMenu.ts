@@ -38,7 +38,7 @@ export interface BotMenuList extends BotMenuListKey {
 /** Button next to the message box. 'default' = never set, Telegram opens the command list. */
 export type BotMenuButton = { type: 'default' } | { type: 'commands' } | { type: 'web_app'; text: string; url: string };
 
-/** The menu as Deplao wrote it last: tells when another program changed it since, and lets the user take it back. */
+/** The menu as Zagi wrote it last: tells when another program changed it since, and lets the user take it back. */
 export interface BotMenuSaved {
   commands: BotMenuCommand[];
   button: BotMenuButton;
@@ -65,7 +65,7 @@ export interface BotMenuSnapshot {
 /** Languages checked for a list of their own. The Bot API has no call that names the languages in use. */
 export const BOT_MENU_LANGUAGES = ['vi', 'en', 'zh'] as const;
 
-/** Every list Deplao reads: the ones private chats use (with languages), then the group ones. */
+/** Every list Zagi reads: the ones private chats use (with languages), then the group ones. */
 export const BOT_MENU_READS: readonly BotMenuListKey[] = [
   { scope: 'default', language: '' },
   { scope: 'all_private_chats', language: '' },
@@ -157,7 +157,7 @@ export function settledButton(read: BotMenuButton, write: BotMenuButtonWrite | u
   return recent?.replaced.some((old) => sameButton(old, read)) ? recent.button : read;
 }
 
-/** Deplao's last version when the menu on Telegram is no longer that one, else null. */
+/** Zagi's last version when the menu on Telegram is no longer that one, else null. */
 export function replacedMenu(snapshot: BotMenuSnapshot): BotMenuSaved | null {
   const { lastSaved } = snapshot;
   if (!lastSaved) return null;
@@ -193,7 +193,7 @@ export function commandFromTitle(title: string, taken: Iterable<string> = []): s
   if (!title.trim()) return '';
   const used = new Set(taken);
   let name = stripAccents(title).replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-  // Deplao (and Telegram's own examples) only know commands that start with a letter
+  // Zagi (and Telegram's own examples) only know commands that start with a letter
   if (name && !/^[a-z]/.test(name)) name = `menu_${name}`;
   name = fitCommand(name);
   if (name && !used.has(name)) return name;

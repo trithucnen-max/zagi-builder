@@ -51,7 +51,7 @@ function inviteName(invite: any): { link: string; title: string } {
   return { link: String(invite?.link || ''), title: String(invite?.title || '') };
 }
 
-/** One TL action → the object the renderer reads. An action Deplao does not know stays visible as `other`. */
+/** One TL action → the object the renderer reads. An action Zagi does not know stays visible as `other`. */
 export function mapTelegramAdminLogAction(action: any, map: TelegramAdminLogMapper): TelegramAdminLogAction {
   const kind = String(action?.className || '').replace(/^ChannelAdminLogEventAction/, '');
   const person = (participant: any) => map.name(participant?.userId != null ? String(participant.userId) : map.peerId(participant?.peer));

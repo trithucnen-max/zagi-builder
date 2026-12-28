@@ -111,7 +111,7 @@ export function callLogFromAttachment(att: any): { missed: boolean; video: boole
 export interface FbPollOption {
   id: string;
   text: string;
-  /** People who chose this option (as far as Deplao has seen the votes). */
+  /** People who chose this option (as far as Zagi has seen the votes). */
   voter_ids: string[];
   voters: number;
   chosen?: boolean;
@@ -191,7 +191,7 @@ export function applyPollVotes(stored: FbPollAttachment, poll: BridgePollInfo, o
   return { ...stored, options, total_voters: countVoters(options) };
 }
 
-/** The account's own choice changed in Deplao (optimistic update before Messenger confirms). */
+/** The account's own choice changed in Zagi (optimistic update before Messenger confirms). */
 export function withOwnPollChoice(stored: FbPollAttachment, optionIds: string[], ownId: string): FbPollAttachment {
   const chosen = new Set(optionIds.map(String));
   const own = String(ownId || '');

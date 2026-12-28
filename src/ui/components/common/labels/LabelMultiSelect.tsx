@@ -6,7 +6,7 @@
  *
  * ```tsx
  * <LabelMultiSelect
- *   deplaoLabels={localLabels.map((l) => ({ id: l.id, name: l.name, color: l.color }))}
+ *   zagiLabels={localLabels.map((l) => ({ id: l.id, name: l.name, color: l.color }))}
  *   zaloLabels={zaloLabels}
  *   value={{ deplao: localIds, zalo: zaloIds }}
  *   onChange={(next) => { setLocalIds(next.deplao); setZaloIds(next.zalo); }}
@@ -25,7 +25,7 @@ export interface LabelSelection {
 }
 
 export interface LabelMultiSelectProps {
-  deplaoLabels: LabelLike[];
+  zagiLabels: LabelLike[];
   /** Empty or missing on channels without Zalo labels. */
   zaloLabels?: LabelLike[];
   value: LabelSelection;
@@ -56,7 +56,7 @@ interface Row {
 }
 
 export default function LabelMultiSelect({
-  deplaoLabels,
+  zagiLabels,
   zaloLabels = NO_LABELS,
   value,
   onChange,
@@ -68,18 +68,18 @@ export default function LabelMultiSelect({
   id,
 }: LabelMultiSelectProps) {
   const [tab, setTab] = useState<Tab>('all');
-  const hasBoth = deplaoLabels.length > 0 && zaloLabels.length > 0;
+  const hasBoth = zagiLabels.length > 0 && zaloLabels.length > 0;
   const activeTab: Tab = hasBoth ? tab : zaloLabels.length > 0 ? 'zalo' : 'deplao';
 
-  const merged = useMemo(() => mergeLabelsByName(deplaoLabels, zaloLabels), [deplaoLabels, zaloLabels]);
+  const merged = useMemo(() => mergeLabelsByName(zagiLabels, zaloLabels), [zagiLabels, zaloLabels]);
 
   const rows = useMemo<Row[]>(() => {
     if (activeTab === 'all') return merged.map((m) => ({ ...m, key: `n:${m.key}` }));
     if (activeTab === 'deplao') {
-      return deplaoLabels.map((l) => ({ key: `l:${l.id}`, name: l.name, color: l.color, deplaoIds: [l.id], zaloIds: [] }));
+      return zagiLabels.map((l) => ({ key: `l:${l.id}`, name: l.name, color: l.color, deplaoIds: [l.id], zaloIds: [] }));
     }
     return zaloLabels.map((l) => ({ key: `z:${l.id}`, name: l.name, color: l.color, deplaoIds: [], zaloIds: [l.id] }));
-  }, [activeTab, merged, deplaoLabels, zaloLabels]);
+  }, [activeTab, merged, zagiLabels, zaloLabels]);
 
   const deplaoSet = useMemo(() => new Set(value.deplao), [value.deplao]);
   const zaloSet = useMemo(() => new Set(value.zalo), [value.zalo]);
@@ -109,7 +109,7 @@ export default function LabelMultiSelect({
 
   const selected = useMemo(() => {
     const byName = new Map(merged.map((m) => [m.key, m]));
-    return groupChosenLabels(value, deplaoLabels, zaloLabels).map((group) => {
+    return groupChosenLabels(value, zagiLabels, zaloLabels).map((group) => {
       const info = byName.get(group.key);
       return {
         key: group.key,
@@ -117,7 +117,7 @@ export default function LabelMultiSelect({
         icon: <LabelDot color={info?.color} />,
       };
     });
-  }, [value, deplaoLabels, zaloLabels, merged]);
+  }, [value, zagiLabels, zaloLabels, merged]);
 
   // MultiSelect reports the new list of fully chosen rows: diff it to find the rows added / removed.
   const handleChange = (keys: string[]) => {

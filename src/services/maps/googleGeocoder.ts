@@ -1,6 +1,6 @@
 /**
  * Google Geocoding API (address → coordinates) with the shop's own key, chosen in Ship Nhanh settings
- * ("Định vị cho giao hoả tốc"). Deplao holds no Google key and pays nothing: the shop's Google Cloud billing account does.
+ * ("Định vị cho giao hoả tốc"). Zagi holds no Google key and pays nothing: the shop's Google Cloud billing account does.
  *
  * Pricing when written (12-2026): 10,000 free requests a month, then 5 USD per 1,000.
  * Terms: results may be cached for 30 days at most and only used with Google maps, so they stay in memory (6 h) and are

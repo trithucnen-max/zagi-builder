@@ -301,7 +301,7 @@ export const WA_SESSION_EVENT_TYPES = [
   'offlineSyncPreview', 'offlineSyncCompleted', 'reachoutTimelock',
 ] as const;
 
-// ─── Deplao side: account status as the lifecycle service reports it ─────
+// ─── Zagi side: account status as the lifecycle service reports it ─────
 
 export type WaAccountState =
   | 'stopped' | 'starting' | 'connecting' | 'connected' | 'disconnected' | 'loggedOut'

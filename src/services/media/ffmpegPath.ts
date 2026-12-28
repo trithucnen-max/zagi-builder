@@ -1,5 +1,5 @@
 /**
- * Path of the ffmpeg program that ships with Deplao. The binary comes from the ffmpeg-static package (GPL-3.0): Deplao only runs
+ * Path of the ffmpeg program that ships with Zagi. The binary comes from the ffmpeg-static package (GPL-3.0): Zagi only runs
  * it as a separate program and never loads that package's JavaScript, so no GPL code runs inside the app (LICENSE,
  * THIRD_PARTY_NOTICES.md). Same lookup as ffmpeg-static: FFMPEG_BIN wins, else the binary next to its package.json; packaged
  * builds keep it outside the asar (app.asar.unpacked). Without it, the ffmpeg on PATH.

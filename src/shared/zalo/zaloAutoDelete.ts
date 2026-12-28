@@ -1,9 +1,9 @@
 /**
- * zaloAutoDelete.ts: auto-delete messages on Zalo (ZL-05, SRS Deplao): pure part shared by main + renderer.
+ * zaloAutoDelete.ts: auto-delete messages on Zalo (ZL-05, SRS Zagi): pure part shared by main + renderer.
  *
  * zca-js 2.2.0: updateAutoDeleteChat(ttl: ChatTTL, threadId, type) with ChatTTL (ms) = 0 | 1 day | 7 days | 14 days;
  * getAutoDeleteChat() → { convers: [{ destId, isGroup, ttl, createdAt }] } (only conversations where it is turned on).
- * Zalo deletes messages on the Zalo devices; Deplao always keeps the messages stored on the machine.
+ * Zalo deletes messages on the Zalo devices; Zagi always keeps the messages stored on the machine.
  */
 
 import { tr } from '../i18n';
@@ -31,7 +31,7 @@ export function zaloAutoDeleteLabel(ttl: number | null | undefined): string {
   return tr('{{v1}} giờ', { v1: Math.max(1, Math.round(value / 3_600_000)) });
 }
 
-/** Label for a message past its auto-delete time: Zalo has deleted it on the Zalo devices, Deplao still keeps the content (FR-ZL05.6). */
+/** Label for a message past its auto-delete time: Zalo has deleted it on the Zalo devices, Zagi still keeps the content (FR-ZL05.6). */
 export const ZALO_TTL_EXPIRED_LABEL = tr('Đã tự xoá trên Zalo');
 
 /** Zalo's delete / recall event can arrive a little before the expiry time (machine clock skew). */

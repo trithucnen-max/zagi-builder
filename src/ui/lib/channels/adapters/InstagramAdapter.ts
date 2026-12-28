@@ -178,7 +178,7 @@ export class InstagramAdapter extends BaseChannelAdapter {
     return guard(async () => outcome(await igIpc.muteChat(params)));
   }
 
-  /** Deplao copy only by default; `deleteOnInstagram` also deletes the chat on Instagram. */
+  /** Zagi copy only by default; `deleteOnInstagram` also deletes the chat on Instagram. */
   async deleteChat(params: { accountId: string; threadId: string; deleteOnInstagram?: boolean; markSpam?: boolean }): Promise<ActionResult> {
     return guard(async () => outcome(await igIpc.deleteChat(params)));
   }

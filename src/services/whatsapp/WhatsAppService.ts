@@ -575,7 +575,7 @@ export class WhatsAppService {
       await p.proc.stop();
       const existing = this.deps.getAccounts().some((a) => a.zalo_id === accountId);
       const finalDir = this.store.accountDir(accountId);
-      // Re-login: the old store holds a dead device; Deplao data (DB, media) is elsewhere and stays.
+      // Re-login: the old store holds a dead device; Zagi data (DB, media) is elsewhere and stays.
       await this.supervisorInstance?.stop(accountId, 'relogin');
       if (fs.existsSync(finalDir)) removeDirWithRetry(finalDir);
       moveDirWithRetry(p.dir, finalDir);

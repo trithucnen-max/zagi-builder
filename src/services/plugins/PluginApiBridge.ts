@@ -70,7 +70,7 @@ export interface BridgeDeps {
     notifyUi?: (payload: PluginNotifyPayload) => void;
     /** Folder dialog behind zagi.ui.pickFolder (default: the Electron dialog on the main window). */
     pickFolder?: (title: string) => Promise<string | null>;
-    /** Deplao's media folder (default: FileStorageService.getBaseDir()). */
+    /** Zagi's media folder (default: FileStorageService.getBaseDir()). */
     mediaRoot?: () => string;
     /** ffmpeg runner and binary for zagi.media.extractFrames (default: the copy bundled with the app). */
     frames?: FrameDeps;
@@ -105,7 +105,7 @@ const CLOUDFLARE_TIMEOUTS_MS = {
     deploy: 10 * 60_000,
     zones: 60_000,
     domains: 60_000,
-    /** This includes the time spent waiting for the user to answer Deplao's confirmation dialog. */
+    /** This includes the time spent waiting for the user to answer Zagi's confirmation dialog. */
     domainAttach: 10 * 60_000,
     domainDetach: 60_000,
 };
@@ -433,7 +433,7 @@ export class PluginApiBridge {
 
     /**
      * zagi.media.extractFrames (backend): JPEG stills from a video through the bundled ffmpeg. The video must be in the plugin's own data
-     * folder or in Deplao's media folder (checked on the real path); the media folder also needs the media:read scope and an account the
+     * folder or in Zagi's media folder (checked on the real path); the media folder also needs the media:read scope and an account the
      * plugin was granted. Frames are written under <data folder>/frames/<id>/.
      */
     private async extractFrames(rec: PluginRecord, principal: Principal, p: any, origin: 'ui' | 'backend'): Promise<ExtractedFrames> {

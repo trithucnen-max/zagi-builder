@@ -11,7 +11,7 @@ package bridge
 //   - encrypted groups: members, admins, name and timer changes, their info,
 //     and adding / removing members or leaving through the encrypted socket;
 //   - the disappearing-message timer of encrypted chats, read from incoming
-//     messages and attached to the messages Deplao sends;
+//     messages and attached to the messages Zagi sends;
 //   - block / unblock through LightSpeed.
 
 import (
@@ -108,7 +108,7 @@ func (h *hybridThreads) empty() bool {
 	return len(h.byKey) == 0
 }
 
-// SetHybridThreads restores links Deplao saved in an earlier run; returns how many were new.
+// SetHybridThreads restores links Zagi saved in an earlier run; returns how many were new.
 func (c *Client) SetHybridThreads(links []*HybridThread) int {
 	added := 0
 	for _, link := range links {
@@ -171,7 +171,7 @@ func (c *Client) learnHybridThreads(tbl *table.LSTable) {
 }
 
 // remapHybridThreadKeys rewrites the hybrid thread keys of a table to their chat
-// ids, so every row Deplao reports names the conversation Deplao knows
+// ids, so every row Zagi reports names the conversation Zagi knows
 // (mautrix-meta MapWhatsAppThreadKey). It runs before the table is handled.
 func (c *Client) remapHybridThreadKeys(tbl *table.LSTable) {
 	if tbl == nil || c.hybrid.empty() {
@@ -575,7 +575,7 @@ type DisappearingSetting struct {
 	Stale bool `json:"stale,omitempty"`
 }
 
-// chatTimer is the timer Deplao's own messages to a chat carry. inferredOff = turned
+// chatTimer is the timer Zagi's own messages to a chat carry. inferredOff = turned
 // off as learned from a message without a timer; settingTs then stays the time of
 // the change it ended.
 type chatTimer struct {
@@ -644,7 +644,7 @@ func messageTimerSettingForm(e *events.FBMessage) (*waMsgApplication.MessageAppl
 	return nil, "", ""
 }
 
-// rememberChatTimer keeps a chat's timer for the messages Deplao sends; an older
+// rememberChatTimer keeps a chat's timer for the messages Zagi sends; an older
 // setting (by its timestamp) never replaces a newer one. True when the timer changed.
 func (c *Client) rememberChatTimer(chatJID string, seconds, settingTs int64) bool {
 	if chatJID == "" || seconds < 0 {
@@ -662,7 +662,7 @@ func (c *Client) rememberChatTimer(chatJID string, seconds, settingTs int64) boo
 	return !known
 }
 
-// SetChatTimers restores the timers Deplao saved in an earlier run (chat JID → seconds).
+// SetChatTimers restores the timers Zagi saved in an earlier run (chat JID → seconds).
 func (c *Client) SetChatTimers(timers map[string]int64) {
 	for chatJID, seconds := range timers {
 		if _, known := c.chatTimers.Load(chatJID); !known {
@@ -682,7 +682,7 @@ func (c *Client) noteMessageTimer(e *events.FBMessage) {
 			return
 		}
 		if e.Message == nil {
-			// Neither content nor a timer: nothing Deplao shows, reported for the log (deplao_diagnostics.go)
+			// Neither content nor a timer: nothing Zagi shows, reported for the log (deplao_diagnostics.go)
 			c.reportMetadataOnly(e)
 			return
 		}
@@ -728,7 +728,7 @@ func (c *Client) olderThanKnownTimer(chatJID string, settingTs int64) bool {
 	return known.settingTs > settingTs || known.inferredOff && known.settingTs == settingTs
 }
 
-// withChatTimer adds the chat's timer to the metadata of a message Deplao sends,
+// withChatTimer adds the chat's timer to the metadata of a message Zagi sends,
 // so it disappears for the other people like Messenger's own messages
 // (mautrix-meta msgconv/to-whatsapp.go).
 func (c *Client) withChatTimer(chatJID waTypes.JID, metadata *waMsgApplication.MessageApplication_Metadata) *waMsgApplication.MessageApplication_Metadata {

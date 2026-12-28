@@ -224,7 +224,7 @@ export function chatExtraRoutes(deps: ChatRouteDeps): RouteDef[] {
                 } else if (acc.online && acc.channel === CHANNELS.FACEBOOK) {
                     synced = await trySync(() => ctx.call('fb:setThreadMute', { accountId: acc.id, threadId, muteUntilMs: into ? -1 : 0 }));
                 } else if (BRIDGE_PREFIX[acc.channel] === 'ig') {
-                    // Instagram has no archive: the folder only exists in Deplao
+                    // Instagram has no archive: the folder only exists in Zagi
                     synced = false;
                 } else if (acc.online && BRIDGE_PREFIX[acc.channel] === 'wa') {
                     // "Khác" is WhatsApp's own archive (an archived chat is silent there)

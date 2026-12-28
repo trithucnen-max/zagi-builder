@@ -4,7 +4,7 @@
  * the next time the app freezes you can see right away what caused it (Settings → Logs, filter "Hiệu năng" (Performance)):
  *  - startMainThreadWatchdog(): a 1 s timer; a delay ≥ BLOCK_LOG_MS → "Luồng chính bị chặn ~X s (N s sau khi mở app, …)" (main thread blocked ~X s, N s after app start).
  *    The line also says how much CPU time the process used meanwhile and how much RAM is free: 20 s blocked with 0.4 s of CPU means it was
- *    waiting for the disk (RAM full, Windows moved Deplao to the page file), not computing.
+ *    waiting for the disk (RAM full, Windows moved Zagi to the page file), not computing.
  *  - timeIpc(): measures the synchronous part of an IPC handler (handlerRegistry wraps every ipcMain.handle) → writes the channel name.
  * A smaller delay (≥ PRESSURE_LAG_MS) is not logged here but tells background work to back off for a while (ioPressure.ts).
  */

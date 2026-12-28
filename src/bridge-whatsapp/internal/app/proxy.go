@@ -40,7 +40,7 @@ func ParseProxyURL(raw string) (*url.URL, error) {
 
 // applyProxy sets the proxy for the pre-login and logged-in websocket and
 // for media upload / download. "" disables proxies, including the
-// environment ones, so Deplao's per-account setting is the only source.
+// environment ones, so Zagi's per-account setting is the only source.
 func applyProxy(cli *whatsmeow.Client, raw string) error {
 	u, err := ParseProxyURL(raw)
 	if err != nil {

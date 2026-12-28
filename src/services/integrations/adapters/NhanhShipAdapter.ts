@@ -1,6 +1,6 @@
 /**
  * Ship Nhanh adapter (type 'nhanhship'): every action of section 3.7 of the app contract.
- * The app never stores a Nhanh token; each call goes through the Deplao server with this machine's x-ship-key.
+ * The app never stores a Nhanh token; each call goes through the Zagi server with this machine's x-ship-key.
  */
 import { IntegrationAdapter, TestResult, type IntegrationConfig } from '../IntegrationAdapter';
 import { cloudSettings } from '../../cloudflare/cloudSettings';

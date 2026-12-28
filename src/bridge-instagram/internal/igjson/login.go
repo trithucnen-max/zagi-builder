@@ -111,7 +111,7 @@ type LoginCookieSource struct {
 }
 
 // LoginAccount is the account a finished login belongs to. IGID is the
-// stable account id (Deplao stores accounts.zalo_id = "ig_" + IGID).
+// stable account id (Zagi stores accounts.zalo_id = "ig_" + IGID).
 type LoginAccount struct {
 	IGID      string `json:"igid"`
 	FBID      string `json:"fbid,omitempty"`

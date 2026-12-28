@@ -1,9 +1,9 @@
 /**
- * Keeps GramJS's GPL-3.0 dependency @cryptography/aes out of the Deplao process. GramJS 2.26.22 loads it from two modules:
+ * Keeps GramJS's GPL-3.0 dependency @cryptography/aes out of the Zagi process. GramJS 2.26.22 loads it from two modules:
  * - telegram/crypto/IGE.js: AES-256-IGE of every MTProto packet;
  * - telegram/crypto/crypto.js: GramJS's browser crypto, which telegram/crypto/CTR.js also uses in Node (AES-CTR of the
  *   obfuscated and MTProxy transports). telegram/tl/AllTLObjects and require('telegram') load it with the rest of GramJS.
- * Both modules are put into the Node module cache BEFORE GramJS loads them, with the same exports built on Deplao's
+ * Both modules are put into the Node module cache BEFORE GramJS loads them, with the same exports built on Zagi's
  * aesIge.ts and node:crypto (same technique as telegramApiLayer.ts), so the GPL library never runs. node_modules is not
  * edited and it works in the packaged app. GramJS reads `IGE_1.IGE` and `crypto.createCipheriv` at each call, so
  * mtprotoCryptoPatch.ts can still swap the IGE class later.
@@ -132,7 +132,7 @@ export const GRAMJS_CRYPTO_MODULES: ReadonlyArray<{ request: string; exports: ()
 ];
 
 export interface GramjsCryptoState {
-    /** GramJS uses Deplao's modules (every module was switched). */
+    /** GramJS uses Zagi's modules (every module was switched). */
     installed: boolean;
     /** GramJS had already loaded one of its own modules (and with it @cryptography/aes) before the switch. */
     late?: boolean;
@@ -153,7 +153,7 @@ const defaultDeps = (): GramjsCryptoDeps => ({
 
 let state: GramjsCryptoState | null = null;
 
-/** Switch GramJS to Deplao's crypto modules. Several calls are harmless (only the first has an effect). Never throws. */
+/** Switch GramJS to Zagi's crypto modules. Several calls are harmless (only the first has an effect). Never throws. */
 export function installGramjsCrypto(deps: GramjsCryptoDeps = defaultDeps()): GramjsCryptoState {
     if (state) return state;
     let installed = true;

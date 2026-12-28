@@ -184,7 +184,7 @@ async function saveMcpbPackage(): Promise<McpIpcResult<{ fileName: string; opene
     } catch (err: any) {
         Logger.warn(`[mcpIpc] mcpb not built: ${err?.code || err?.name || 'error'}`);
         if (err instanceof McpbError) {
-            return fail(tr('Bản Deplao này chưa có bộ cầu nối cho Claude Desktop. Cài lại Deplao rồi thử lại.'), err.code);
+            return fail(tr('Bản Zagi này chưa có bộ cầu nối cho Claude Desktop. Cài lại Zagi rồi thử lại.'), err.code);
         }
         return fail(tr('Chưa tạo được gói cho Claude Desktop. Thử lại nhé.'), 'BUILD_FAILED');
     }

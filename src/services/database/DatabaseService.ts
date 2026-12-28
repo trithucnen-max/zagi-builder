@@ -2082,7 +2082,7 @@ class DatabaseService {
                 Logger.log('[DatabaseService] Migration: added is_edited column');
             }
 
-            // Zalo sets an auto-delete time for messages (ms, ZL-05): only for showing the countdown: Deplao does not delete messages by TTL
+            // Zalo sets an auto-delete time for messages (ms, ZL-05): only for showing the countdown: Zagi does not delete messages by TTL
             const hasTtl = cols.some((c: any) => c.name === 'ttl');
             if (!hasTtl) {
                 conn().exec(`ALTER TABLE messages ADD COLUMN ttl INTEGER DEFAULT 0`);
@@ -2627,13 +2627,13 @@ class DatabaseService {
                 Logger.log('[DatabaseService] Migration: added fb_cannot_reply to contacts');
                 needSave = true;
             }
-            // Facebook: disappearing-message timer of an encrypted chat (ms; Messenger deletes, Deplao keeps the messages)
+            // Facebook: disappearing-message timer of an encrypted chat (ms; Messenger deletes, Zagi keeps the messages)
             if (!names.includes('fb_disappearing_ttl')) {
                 conn().exec(`ALTER TABLE contacts ADD COLUMN fb_disappearing_ttl INTEGER DEFAULT 0`);
                 Logger.log('[DatabaseService] Migration: added fb_disappearing_ttl to contacts');
                 needSave = true;
             }
-            // Zalo: auto-delete time for messages (ms, ZL-05 - Deplao only displays it, does not delete messages) and conversations hidden by PIN (ZL-03)
+            // Zalo: auto-delete time for messages (ms, ZL-05 - Zagi only displays it, does not delete messages) and conversations hidden by PIN (ZL-03)
             if (!names.includes('zalo_auto_delete_ttl')) {
                 conn().exec(`ALTER TABLE contacts ADD COLUMN zalo_auto_delete_ttl INTEGER DEFAULT 0`);
                 Logger.log('[DatabaseService] Migration: added zalo_auto_delete_ttl to contacts');
@@ -4031,7 +4031,7 @@ class DatabaseService {
 
     /**
      * Encrypts the login session before writing accounts.cookies with safeStorage: only this machine + this Windows account can decrypt it
-     * (dev and the installed build share the userData %APPDATA%\Deplao folder, so they share the key). A value that is already encrypted (and can be decrypted) is kept
+     * (dev and the installed build share the userData %APPDATA%\Zagi folder, so they share the key). A value that is already encrypted (and can be decrypted) is kept
      * as is, not encrypted twice; safeStorage not ready → stored as is, encryptStoredCredentials encrypts it on the next DB open.
      */
     private encryptCookiesForStorage(value: string | null | undefined): string {
@@ -4506,7 +4506,7 @@ class DatabaseService {
                     row.params
                 );
             }
-            // Zalo message with an auto-delete time (ms) → saved to show the countdown; Deplao does not delete messages by TTL
+            // Zalo message with an auto-delete time (ms) → saved to show the countdown; Zagi does not delete messages by TTL
             const ttl = Number(rawMessage?.data?.ttl) || 0;
             if (ttl > 0) this.setMessageTtl(ownerZaloId, String(row.params[0]), ttl);
 
@@ -4621,7 +4621,7 @@ class DatabaseService {
 
     /**
      * The same Zalo message = same account + conversation + sender + cliMsgId (the sender's id, in milliseconds). The phone
-     * does not store a real id (GlbMsgId = 0) for messages I sent from another device (Deplao / Zalo PC) → the synced copy carries the temporary id `mb_…`
+     * does not store a real id (GlbMsgId = 0) for messages I sent from another device (Zagi / Zalo PC) → the synced copy carries the temporary id `mb_…`
      * and before this was added as a second copy (a customer reported: syncing today's messages duplicated the sent messages).
      */
     private findZaloRowByCli(
@@ -5621,7 +5621,7 @@ class DatabaseService {
         /** Last message within a time range (ms, already computed from the renderer's local date and time). */
         fromTs?: number;
         toTs?: number;
-        /** "Có ghi chú" (Has notes): conversations with a Deplao note (crm_notes), optionally written within a time range (ms). */
+        /** "Có ghi chú" (Has notes): conversations with a Zagi note (crm_notes), optionally written within a time range (ms). */
         notesOnly?: boolean;
         notesFromTs?: number;
         notesToTs?: number;
@@ -5824,13 +5824,13 @@ class DatabaseService {
         return changed;
     }
 
-    /** Auto-delete time (ms) that Zalo attaches to a message - for display only; Deplao does not delete messages by TTL. */
+    /** Auto-delete time (ms) that Zalo attaches to a message - for display only; Zagi does not delete messages by TTL. */
     public setMessageTtl(ownerZaloId: string, msgId: string, ttl: number): void {
         if (!this.initialized || !msgId || !(ttl > 0) || !this.hasColumn('messages', 'ttl')) return;
         this.run('UPDATE messages SET ttl = ? WHERE owner_zalo_id = ? AND msg_id = ?', [ttl, ownerZaloId, msgId]);
     }
 
-    /** Auto-delete (ms) currently on for a Zalo conversation; 0 = off / unknown. Messages sent from Deplao carry this ttl (FR-ZL05.7). */
+    /** Auto-delete (ms) currently on for a Zalo conversation; 0 = off / unknown. Messages sent from Zagi carry this ttl (FR-ZL05.7). */
     public getContactAutoDeleteTtl(ownerZaloId: string, contactId: string): number {
         if (!this.initialized || !contactId) return 0;
         const row = this.queryOne<{ zalo_auto_delete_ttl: number | null }>(
@@ -5841,7 +5841,7 @@ class DatabaseService {
 
     /**
      * The messages in `msgIds` (msg_id or cli_msg_id) have passed their auto-delete time on Zalo: their delete / unsend events come from Zalo
-     * cleaning up expired messages → Deplao keeps the content and does not mark them "đã thu hồi" (unsent) (FR-ZL05.6).
+     * cleaning up expired messages → Zagi keeps the content and does not mark them "đã thu hồi" (unsent) (FR-ZL05.6).
      */
     public zaloTtlExpiredMessageIds(
         ownerZaloId: string, msgIds: string[], threadId?: string, now: number = Date.now(), graceMs: number = ZALO_TTL_EXPIRY_GRACE_MS,
@@ -6798,7 +6798,7 @@ class DatabaseService {
      * of doing raw string replacement.
      *
      * Example:
-     *   baseDir = "C:\Users\Admin\AppData\Roaming\Deplao\media"
+     *   baseDir = "C:\Users\Admin\AppData\Roaming\Zagi\media"
      *   stored  = {"main":"C:\\Users\\Admin\\...\\media\\zaloId\\date\\img.jpg"}
      *   →         {"main":"zaloId/date/img.jpg"}
      *
@@ -7184,7 +7184,7 @@ class DatabaseService {
     /**
      * contacts.marked_unread: "chưa đọc" set by hand (any channel) or after an AI reply (services/chat/unread/markedUnread). The
      * trigger keeps such a conversation at unread_count >= 1 whatever lowers the count (read on another device, the platform's own
-     * count, my own messages), so only a read in Deplao (markAsRead without keepMark) takes it away. Runs on every DB open.
+     * count, my own messages), so only a read in Zagi (markAsRead without keepMark) takes it away. Runs on every DB open.
      */
     public ensureMarkedUnreadSchema(): void {
         if (!currentDb()) return;
@@ -7200,7 +7200,7 @@ class DatabaseService {
     }
 
     /**
-     * Marks the conversation unread and keeps it so until it is read in Deplao. A Facebook account given by its Deplao UUID is
+     * Marks the conversation unread and keeps it so until it is read in Zagi. A Facebook account given by its Zagi UUID is
      * looked up by its Facebook id (the contacts owner). Returns the owner id actually used and the new unread count; null when
      * the conversation is not in the DB.
      */
@@ -7225,7 +7225,7 @@ class DatabaseService {
     }
 
     /**
-     * Read in Deplao: unread count 0 and the "chưa đọc" mark removed. `keepMark` (my own message came back, sent here, from the
+     * Read in Zagi: unread count 0 and the "chưa đọc" mark removed. `keepMark` (my own message came back, sent here, from the
      * phone or by an AI reply) leaves the mark, so such a conversation stays at 1. Returns true when the mark is still there.
      */
     public markAsRead(ownerZaloId: string, contactId: string, opts?: { keepMark?: boolean }): boolean {
@@ -11947,7 +11947,7 @@ class DatabaseService {
                   msgType: orig2.msg_type || 'text',
                 });
               } else if (msg.reply_text || msg.reply_sender_id) {
-                // The original is older than what Deplao has: keep the text / sender the reply carried (was "[Tin nhắn]" with no name)
+                // The original is older than what Zagi has: keep the text / sender the reply carried (was "[Tin nhắn]" with no name)
                 quoteData = JSON.stringify({
                   msgId: msg.reply_to_id,
                   msg: msg.reply_text || '',
@@ -12093,7 +12093,7 @@ class DatabaseService {
                 Logger.warn(`[DB:saveFBMessage] upgrade template row error: ${err.message}`);
             }
         }
-        // Poll: Deplao's own MQTT listener usually saves the admin line ("… đã tạo cuộc thăm dò ý kiến") first, then the bridge brings
+        // Poll: Zagi's own MQTT listener usually saves the admin line ("… đã tạo cuộc thăm dò ý kiến") first, then the bridge brings
         // the same message with the poll → the poll card replaces the line (never the other way round)
         if (!isNewMessage && !msg.is_unsent && msg.type === FB_POLL_MSG_TYPE && hasNewAttachments) {
             try {
@@ -12150,7 +12150,7 @@ class DatabaseService {
             }
         }
         // A message the account sends in an encrypted chat with disappearing messages on carries the chat's timer (the bridge sends it
-        // with the timer too): the clock shows next to the time, Deplao keeps the message
+        // with the timer too): the clock shows next to the time, Zagi keeps the message
         if (isNewMessage && msg.is_self) {
             try {
                 const timer = this.queryOne<{ ttl: number | null }>(
@@ -12367,7 +12367,7 @@ class DatabaseService {
 
     /**
      * Mute state from Messenger: -1 = muted until turned back on, > now = muted until then, otherwise not muted.
-     * contacts keeps Deplao's own format (mute_until 0 = forever). Returns true when the row changed.
+     * contacts keeps Zagi's own format (mute_until 0 = forever). Returns true when the row changed.
      */
     public applyFBThreadMute(accountId: string, threadId: string, muteExpireTimeMs: number): boolean {
         const ownerId = this.fbOwnerId(accountId);
@@ -12460,7 +12460,7 @@ class DatabaseService {
         return renamed;
     }
 
-    /** The stored Facebook poll message (fb.poll) of a poll id, if Deplao has it. */
+    /** The stored Facebook poll message (fb.poll) of a poll id, if Zagi has it. */
     public findFBPollMessage(ownerId: string, threadId: string, pollId: string): { msg_id: string; attachments: string } | undefined {
         if (!/^\d+$/.test(pollId)) return undefined;
         return this.queryOne<{ msg_id: string; attachments: string }>(

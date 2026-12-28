@@ -1,6 +1,6 @@
 /**
- * The use cases of the MCP intro ("Một ngày với AI agent"): what a person asks an AI agent, which Deplao tools the agent
- * calls, and what happens in Deplao. Pure data so a test can check that every tool named here is a real tool of the MCP
+ * The use cases of the MCP intro ("Một ngày với AI agent"): what a person asks an AI agent, which Zagi tools the agent
+ * calls, and what happens in Zagi. Pure data so a test can check that every tool named here is a real tool of the MCP
  * server: the intro never promises what the tools cannot do.
  */
 import { tr } from '../../../shared/i18n';
@@ -20,7 +20,7 @@ export interface McpUseCase {
   tools: string[];
   /** The answer of the agent. */
   reply: string;
-  /** What Deplao does, two short points. */
+  /** What Zagi does, two short points. */
   points: string[];
   /** Why the person stays in control. */
   control: string;

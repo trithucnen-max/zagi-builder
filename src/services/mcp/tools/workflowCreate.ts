@@ -9,8 +9,8 @@
  * shape of a new workflow are those of the workflow AI assistant of the editor (ui/components/workflow/ai/aiCopilot.ts:
  * validateProposal, materializeProposal), so a workflow made here opens in the editor like one that assistant made, and the
  * problems an agent reads are the ones that assistant gets. Nothing here switches a workflow on: the person checks it and
- * turns it on in Deplao. A setting that points into this computer (a file path) or holds a secret (key, token, password) is
- * refused: the person fills those in Deplao. Steps of installed apps (plugins) are not offered here.
+ * turns it on in Zagi. A setting that points into this computer (a file path) or holds a secret (key, token, password) is
+ * refused: the person fills those in Zagi. Steps of installed apps (plugins) are not offered here.
  */
 import { randomUUID } from 'crypto';
 import { z } from 'zod';
@@ -455,7 +455,7 @@ export const createWorkflowTool = defineTool({
                 body: {
                     name,
                     description: collapse(args.description ?? ''),
-                    // Never switched on from here: the person checks the workflow and turns it on in Deplao.
+                    // Never switched on from here: the person checks the workflow and turns it on in Zagi.
                     enabled: false,
                     channel: args.channel,
                     account_ids: accountIds,

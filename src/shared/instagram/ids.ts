@@ -1,7 +1,7 @@
 /**
  * Instagram id helpers (pure, main + renderer).
  *
- * - Account id in Deplao: `ig_<igid>` (accounts.zalo_id); igid = Instagram user id (ds_user_id).
+ * - Account id in Zagi: `ig_<igid>` (accounts.zalo_id); igid = Instagram user id (ds_user_id).
  * - Thread / user ids are large numbers: always kept as strings, never passed through Number().
  * - Message ids look like `mid.$cAAB...`: contain dots, never numeric, never split on '_' or '.'.
  */
@@ -27,7 +27,7 @@ export function igAccountId(igid: unknown): string {
   return id.startsWith(IG_ACCOUNT_PREFIX) ? id : `${IG_ACCOUNT_PREFIX}${id}`;
 }
 
-/** igid of a Deplao account id (`ig_123` → `123`); '' when it is not an Instagram account id. */
+/** igid of a Zagi account id (`ig_123` → `123`); '' when it is not an Instagram account id. */
 export function igidFromAccountId(accountId: unknown): string {
   const id = igIdString(accountId);
   if (!id.startsWith(IG_ACCOUNT_PREFIX)) return '';

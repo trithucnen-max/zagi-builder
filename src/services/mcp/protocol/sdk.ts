@@ -20,9 +20,9 @@ export function isSdkLoaded(): boolean {
 }
 
 /**
- * A "validator" that accepts everything. Deplao validates tool arguments itself (zod, in McpToolRegistry) so that a bad
+ * A "validator" that accepts everything. Zagi validates tool arguments itself (zod, in McpToolRegistry) so that a bad
  * call still reaches the registry, is audited, and comes back as `isError: true` with the list of bad fields. The SDK
- * would otherwise answer a bad call with its own text before our code runs. Also used for elicitation, which Deplao
+ * would otherwise answer a bad call with its own text before our code runs. Also used for elicitation, which Zagi
  * never does.
  */
 export const PASSTHROUGH_VALIDATOR = {

@@ -1,6 +1,6 @@
 /**
  * Vietnamese texts for the `reason` ids of Instagram login steps and login errors (docs/bridges/instagram-rpc.md).
- * The bridge sends English text plus a stable reason; Deplao shows its own text per reason.
+ * The bridge sends English text plus a stable reason; Zagi shows its own text per reason.
  * Bridge errors come as "<reason>: <English text>" with a protocol errorCode.
  */
 import { tr } from '../i18n';

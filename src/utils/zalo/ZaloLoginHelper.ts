@@ -1224,7 +1224,7 @@ class ZaloLoginHelper {
         MobileSyncService.getInstance().attachToApi(zaloId, connection.api);
         // Zalo calls: voicecall API + call events (act_type "voip", WS cmd 601)
         ZaloCallService.getInstance().attachToApi(zaloId, connection.api);
-        // Read on the phone / Zalo PC: cmd 504 / 524 (zca-js does not emit an event yet) → clear the unread count in Deplao
+        // Read on the phone / Zalo PC: cmd 504 / 524 (zca-js does not emit an event yet) → clear the unread count in Zagi
         attachZaloReadElsewhere(zaloId, connection.api, (items) => EventBroadcaster.broadcastZaloReadElsewhere(zaloId, items));
 
         listener.start({ retryOnClose: true });

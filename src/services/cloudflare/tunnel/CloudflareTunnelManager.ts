@@ -230,7 +230,7 @@ export class CloudflareTunnelManager implements CloudTunnelModule {
     private queue: Promise<unknown> = Promise.resolve();
     /** The tunnel token is kept only in RAM (fetched again on each app launch: 1 request). */
     private tokenCache: { tunnelId: string; token: string } | null = null;
-    /** Ingress applied in this session (tunnel + Deplao's rules): if it matches, do not GET/PUT again. */
+    /** Ingress applied in this session (tunnel + Zagi's rules): if it matches, do not GET/PUT again. */
     private appliedIngress: string | null = null;
     /** The most recent error when allocating / starting the process. */
     private lastError: string | null = null;

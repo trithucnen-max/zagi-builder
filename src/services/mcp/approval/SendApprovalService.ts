@@ -1,5 +1,5 @@
 /**
- * SendApprovalService: the queue of what an AI agent wants to do while the person approves each one in Deplao: messages
+ * SendApprovalService: the queue of what an AI agent wants to do while the person approves each one in Zagi: messages
  * (send_message) and workflow runs (run_workflow) (docs/mcp/design.md §6.4, docs/mcp/tools.md §3.3, §3.6, docs/mcp/plan.md B2).
  *
  * Pure in-memory and free of Electron: everything it touches (renderer events, taskbar / tray count, connection check,

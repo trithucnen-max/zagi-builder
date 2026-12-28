@@ -311,7 +311,7 @@ func checkMediaFile(path, givenMime, kind string) (*mediaFile, error) {
 }
 
 // waveform turns the caller's amplitudes into Instagram's 0..1 range. Values
-// above 1 are taken as 0..255 (the Deplao recorder scale).
+// above 1 are taken as 0..255 (the Zagi recorder scale).
 func waveform(in []float64) []float64 {
 	if len(in) == 0 {
 		return nil

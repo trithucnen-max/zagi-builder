@@ -692,7 +692,7 @@ export default function TargetSelector({ zaloId, channel = CHANNEL.ZALO, allLabe
               </>
             ) : (
               <LabelMultiSelect controlSize="sm" wrapperClassName="w-full max-w-[22rem]"
-                deplaoLabels={labelPickerDeplao} zaloLabels={labelPickerZalo} value={labelPickerValue}
+                zagiLabels={labelPickerDeplao} zaloLabels={labelPickerZalo} value={labelPickerValue}
                 onChange={next => { setSelectedLocalLabelIds(next.deplao); setSelectedZaloLabelIds(next.zalo); }} />
             )}
 

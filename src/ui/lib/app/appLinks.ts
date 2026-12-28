@@ -34,7 +34,7 @@ export function githubLatestDownloadUrl(fileName: string): string {
   return `${GITHUB_RELEASES_URL}/latest/download/${fileName}`;
 }
 
-/** A link as written for people: no https:// or www., no trailing slash ("t.me/DeplaoCommunity"). */
+/** A link as written for people: no https:// or www., no trailing slash ("t.me/ZagiCommunity"). */
 export function linkLabel(url: string): string {
   return url.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/$/, '');
 }

@@ -1,9 +1,9 @@
 /**
- * McpPlatform.ts: the MCP server of Deplao (docs/mcp/design.md §3, §4, §5.2).
+ * McpPlatform.ts: the MCP server of Zagi (docs/mcp/design.md §3, §4, §5.2).
  *
  * A dedicated listener on 127.0.0.1:<mcp_port> (0.0.0.0 with mcp_allow_lan), independent of the Public API server and of
  * the api_enabled switch. One endpoint, POST /mcp, served by the official SDK for both protocol eras (protocol/McpProtocol.ts)
- * behind the guards of http/guard.ts. Tools reach Deplao data only through the in-process API (tools/).
+ * behind the guards of http/guard.ts. Tools reach Zagi data only through the in-process API (tools/).
  *
  * Costs nothing while MCP is off: getMcpPlatform() creates the object lazily, start() opens no port when the switch is off,
  * and the SDK is only required when the first /mcp request passes the guards.
@@ -297,7 +297,7 @@ export class McpPlatform {
         this.endpointFile = null;
         if (!file) return;
         try {
-            // Only our own file: another running Deplao may have written its own after a crash of ours.
+            // Only our own file: another running Zagi may have written its own after a crash of ours.
             const current = JSON.parse(fs.readFileSync(file, 'utf8'));
             if (current && current.pid === process.pid) fs.unlinkSync(file);
         } catch { /* already gone */ }
@@ -400,7 +400,7 @@ function productionDeps(): McpPlatformDeps {
     const connections = () => (require('./auth/McpConnectionService').default as typeof import('./auth/McpConnectionService').default).getInstance();
     const auditLog = () => (require('./audit/McpAuditLog').default as typeof import('./audit/McpAuditLog').default).getInstance();
     const runtime = () => require('../api/runtime') as typeof import('../api/runtime');
-    // Requests waiting for the person in Deplao (phase B). A count is never worth failing the status: 0 when it cannot be read.
+    // Requests waiting for the person in Zagi (phase B). A count is never worth failing the status: 0 when it cannot be read.
     const pendingApprovals = (): number => {
         try {
             return (require('./approval/SendApprovalService') as typeof import('./approval/SendApprovalService')).getSendApprovalService().pendingCount();

@@ -3,7 +3,7 @@
  * and place links without coordinates in the URL.
  *
  * Only a plain GET with a browser user agent: no cookies, no key, nothing about the shop. Redirects are followed by hand
- * and only to map hosts (a link from a chat message cannot make Deplao call another server), the body read is capped
+ * and only to map hosts (a link from a chat message cannot make Zagi call another server), the body read is capped
  * and the whole lookup has a timeout.
  */
 import {

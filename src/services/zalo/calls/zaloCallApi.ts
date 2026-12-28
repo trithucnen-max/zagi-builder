@@ -13,7 +13,7 @@ import { zaloCallPathTakesImei } from './callProtocol';
 
 /** Host of Zalo web's voicecall API when the login's service map has none (`zpw_service_map_v3.voice_call`). */
 export const ZALO_VOICE_CALL_FALLBACK_DOMAIN = 'https://voicecall-wpa.chat.zalo.me';
-const CUSTOM_NAME = 'deplaoVoiceCall';
+const CUSTOM_NAME = 'zagiVoiceCall';
 const PATH_RE = /^\/api\/voicecall\/[a-z0-9/]+$/;
 
 export interface ZaloCallApiResult<T = any> {

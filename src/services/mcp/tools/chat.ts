@@ -906,7 +906,7 @@ export const listQuickRepliesTool = defineTool({
                 const same = (a: QuickReplyItem, b: QuickReplyItem): boolean => a.keyword === b.keyword && a.text === b.text && (!!a.files || !b.files);
                 for (const row of Array.isArray(remote) ? remote : []) {
                     const reply = quickReplyOf(row, 'zalo', accountId);
-                    // Copied into Deplao earlier: the same quick reply twice only costs room
+                    // Copied into Zagi earlier: the same quick reply twice only costs room
                     if (!replies.some(known => same(known, reply))) replies.push(reply);
                 }
             } catch (err) {

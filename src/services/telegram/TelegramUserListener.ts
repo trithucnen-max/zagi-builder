@@ -264,7 +264,7 @@ function noteTelegramGroupUpgrade(accountId: string, chatId: string, message: an
 const upgradeChecked = new Set<string>();
 
 /**
- * Opening a supergroup: whether it was upgraded from a basic group (ChannelFull.migratedFromChatId), for upgrades Deplao did not see
+ * Opening a supergroup: whether it was upgraded from a basic group (ChannelFull.migratedFromChatId), for upgrades Zagi did not see
  * happen. `linked` = a new link, so the chat window reloads to show the old group's history.
  */
 export async function linkUpgradedGroup(accountId: string, chatId: string): Promise<{ success: boolean; oldChatId?: string; linked?: boolean; error?: string }> {
@@ -855,7 +855,7 @@ async function reconcileTelegramDialogMembership(
       persistTelegramDialogState(accountId, chatId, dialog, dialog.entity, undefined, false);
     }
 
-    // Chats stored as archived that a complete archive listing does not have go back to the main list: unarchived while Deplao
+    // Chats stored as archived that a complete archive listing does not have go back to the main list: unarchived while Zagi
     // was closed (the update was missed), or pinned chats an earlier archive pass took as archived. Telegram's archive listing
     // also returns the main list's pinned chats: those are not archived.
     if (snapshotLegComplete(archivedDialogs)) {
@@ -1253,7 +1253,7 @@ type NormalizedTelegramReactions = {
   emoji: Record<string, { total: number; users: Record<string, number> }>;
 };
 
-/** Convert the aggregate MTProto reaction payload into Deplao's display model.
+/** Convert the aggregate MTProto reaction payload into Zagi's display model.
  * Telegram only provides identities for a recent subset of reactors, so counts
  * remain authoritative while the users map contains only identities Telegram
  * actually returned (including the current account when marked as my).
@@ -2300,10 +2300,10 @@ function withDeadline<T>(promise: Promise<T>, ms: number, label: string): Promis
  * calls (getDialogs/getMessages iterators, getMe, GetState). */
 function installRpcDeadline(client: TelegramClient): void {
   const anyClient = client as any;
-  if (anyClient.__deplaoRpcDeadline || typeof anyClient.invoke !== 'function') return;
+  if (anyClient.__zagiRpcDeadline || typeof anyClient.invoke !== 'function') return;
   const invoke = anyClient.invoke.bind(client);
-  anyClient.__deplaoRpcDeadline = true;
-  // Newer layers have "communities" (Community / DialogCommunity): remove them from the results before GramJS / Deplao read them, otherwise GramJS
+  anyClient.__zagiRpcDeadline = true;
+  // Newer layers have "communities" (Community / DialogCommunity): remove them from the results before GramJS / Zagi read them, otherwise GramJS
   // iterDialogs throws "Cannot cast Community" and the whole conversation list load breaks (telegramLayerCompat.ts)
   anyClient.invoke = (request: any, ...rest: any[]) => withDeadline(
     invoke(request, ...rest),
@@ -5695,7 +5695,7 @@ async function handleNewMessage(accountId: string, event: NewMessageEvent, clien
         // UI: shown in the comments section, but does not create a conversation or count as unread
         ...(commentOnly ? { _commentOnly: true } : {}),
         // Forwarded by a workflow (forwardMessages): shown like any other message, but it starts no workflow
-        ...((event as any).__deplaoFromWorkflow ? { _fromWorkflow: true } : {}),
+        ...((event as any).__zagiFromWorkflow ? { _fromWorkflow: true } : {}),
         data: {
           uidFrom: senderId,
           idTo: chatId,
@@ -7127,7 +7127,7 @@ async function backfillSavedMessagesHistory(accountId: string, client: TelegramC
 }
 
 /**
- * Saved Messages (= chat with myself; Deplao shows it as My Documents). A conversation is only created from the chat list scan (fetchMissedMessages: the 200-300 most recent chats, skipped when incremental sync already covers everything), so this rarely used chat never gets one. Each sync asks for it separately (messages.getPeerDialogs, 1 call) → saves the conversation (channel telegram_user); if Telegram has a message newer than the mark on the machine, it catches up like fetchMissedMessages: no message yet → the 100 newest; already has some → every message after the mark from oldest to newest (up to RECOVERY_MESSAGES_PER_DIALOG; the next pass loads the rest, no gap).
+ * Saved Messages (= chat with myself; Zagi shows it as My Documents). A conversation is only created from the chat list scan (fetchMissedMessages: the 200-300 most recent chats, skipped when incremental sync already covers everything), so this rarely used chat never gets one. Each sync asks for it separately (messages.getPeerDialogs, 1 call) → saves the conversation (channel telegram_user); if Telegram has a message newer than the mark on the machine, it catches up like fetchMissedMessages: no message yet → the 100 newest; already has some → every message after the mark from oldest to newest (up to RECOVERY_MESSAGES_PER_DIALOG; the next pass loads the rest, no gap).
  * The first time there are scattered messages on the machine → background history load (backfillSavedMessagesHistory).
  */
 async function syncSavedMessages(accountId: string, client: TelegramClient): Promise<number> {
@@ -7659,7 +7659,7 @@ export async function getBotCommands(accountId: string, botId: string): Promise<
 export interface MiniAppRequestOptions {
   /** Conversation where the Mini App opens (button in a bot's message in a group → the group); none = private chat with the bot. */
   peerId?: string;
-  /** UI colors (tgWebAppThemeParams) matching the Deplao theme; main filters them again (sanitizeMiniAppTheme). */
+  /** UI colors (tgWebAppThemeParams) matching the Zagi theme; main filters them again (sanitizeMiniAppTheme). */
   themeParams?: unknown;
 }
 
@@ -9932,7 +9932,7 @@ export async function forwardMessages(
       const { Api } = require('telegram');
       return new Api.InputPeerSelf(); // Saved Messages
     },
-    save: (message) => handleNewMessage(accountId, { message, __deplaoFromWorkflow: options.fromWorkflow } as any, client, 'history'),
+    save: (message) => handleNewMessage(accountId, { message, __zagiFromWorkflow: options.fromWorkflow } as any, client, 'history'),
     friendlyError: friendlyTelegramActionError,
     log: (level, event, data) => tgLog(level, accountId, 'history', event, data),
   }, { fromChatId, toChatId, messageIds });
@@ -12113,7 +12113,7 @@ export async function setChatHistoryTtl(accountId: string, chatId: string, perio
 
 /**
  * Permanently delete the group / channel for everyone (creator only): channels.DeleteChannel / messages.DeleteChat. The conversation in
- * Deplao changes to "không còn khả dụng" (unavailable) (old messages kept, removed from the main inbox), as when the group is deleted from another machine.
+ * Zagi changes to "không còn khả dụng" (unavailable) (old messages kept, removed from the main inbox), as when the group is deleted from another machine.
  */
 export async function deleteChat(accountId: string, chatId: string): Promise<{ success: boolean; error?: string }> {
   const conn = ensureConnected(accountId);
@@ -12311,7 +12311,7 @@ export async function getCallHistory(
 }
 
 // ── Incoming calls ───────────────────────────────────────────────────────────────
-// Deplao does not yet have Telegram's call engine (tgcalls: WebRTC + a private signaling protocol that Telegram does not publish), so
+// Zagi does not yet have Telegram's call engine (tgcalls: WebRTC + a private signaling protocol that Telegram does not publish), so
 // it cannot answer: it only reports "có cuộc gọi đến" (incoming call) so the user can answer on the phone / Telegram, or decline at once.
 // Does not call phone.receivedCall (that would make Telegram treat this machine as busy and reject other calls).
 
@@ -14885,7 +14885,7 @@ export type TelegramPollVoter = { id: string; name: string; avatar: string; opti
 /**
  * Who voted in a public poll, like "Xem kết quả" in the Telegram app (messages.getPollVotes): one page of voters, of one option when
  * `option` (base64 option bytes) is given; `nextOffset` asks for the next page. Telegram answers once the account voted or the poll
- * closed (POLL_VOTE_REQUIRED) and never for channel polls (BROADCAST_FORBIDDEN). Names come with the answer, pictures from Deplao's store.
+ * closed (POLL_VOTE_REQUIRED) and never for channel polls (BROADCAST_FORBIDDEN). Names come with the answer, pictures from Zagi's store.
  */
 export async function getPollVoters(
   accountId: string,
@@ -15223,7 +15223,7 @@ function telegramKnownAvatar(accountId: string, chatId: string, userId: string):
 
 const MEMBER_MESSAGES_BATCH = 200;
 
-/** Everything one person wrote in a supergroup was deleted on Telegram: mark Deplao's copies, in batches so the app stays responsive. */
+/** Everything one person wrote in a supergroup was deleted on Telegram: mark Zagi's copies, in batches so the app stays responsive. */
 async function markTelegramMemberMessagesDeleted(accountId: string, chatId: string, userId: string): Promise<number> {
   const db = DatabaseService.getInstance();
   if (!db) return 0;

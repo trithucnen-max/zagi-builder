@@ -4,7 +4,7 @@
  * A reply is matched to the customer the same way as the team report (DatabaseService.getResponseTimeStats): in a chat, the
  * first message we sent after the customer's latest message, timed from that customer message. The reply is credited to the
  * employee stored on it (messages.handled_by_employee, written by HttpRelayService when an employee sends from their own
- * Deplao through this computer). A reply without one was sent by the owner, from a phone or another device, or by
+ * Zagi through this computer). A reply without one was sent by the owner, from a phone or another device, or by
  * automation: it stays "not attributed", the report never guesses who wrote it.
  *
  * Conversations are not assigned to employees (an employee gets whole accounts), so the customers still waiting for an

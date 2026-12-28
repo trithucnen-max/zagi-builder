@@ -1,5 +1,5 @@
 /**
- * Extended Zalo (Deplao SRS, ZL-01 → ZL-05): access status, auto-delete messages, privacy settings, zBusiness product catalog.
+ * Extended Zalo (Zagi SRS, ZL-01 → ZL-05): access status, auto-delete messages, privacy settings, zBusiness product catalog.
  * Mirrors the UI: chat/zalo/presence/ZaloPresenceLine.tsx, ZaloAutoDeleteSection.tsx, settings/accounts/ZaloPrivacySettings.tsx,
  * chat/zalo/catalog/ZaloCatalogPicker.tsx. Every route calls the exact zalo:* IPC handler the UI uses.
  * Conversations hidden with a PIN (ZL-03) are only a display layer in the app: the API keeps the behavior as is, no separate route.

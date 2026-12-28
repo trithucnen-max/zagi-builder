@@ -378,7 +378,7 @@ async function openTelegramLink(link: TelegramLink, raw: string, ctx: ChatLinkCo
 }
 
 /**
- * Tapping a link inside the app. true = Deplao opens it itself (conversation, join box, Mini App...), false = open in the browser / ignore.
+ * Tapping a link inside the app. true = Zagi opens it itself (conversation, join box, Mini App...), false = open in the browser / ignore.
  */
 export function openChatLink(url: string, ctx: ChatLinkContext = {}): boolean {
   const raw = String(url || '').trim();

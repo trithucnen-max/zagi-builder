@@ -28,7 +28,7 @@ export interface ConversationAppointmentsFilter {
 }
 
 /**
- * "Có ghi chú" (Has notes): conversations with a note saved in Deplao; `range` = only notes written in it (null = any time).
+ * "Có ghi chú" (Has notes): conversations with a note saved in Zagi; `range` = only notes written in it (null = any time).
  * The DB filters (DatabaseService.getContactsFiltered notesOnly / notesFromTs / notesToTs, crm_notes.created_at).
  */
 export interface ConversationNotesFilter {

@@ -146,7 +146,7 @@ function stdioServerEntry(bridge: McpStdioBridge, token: string): { command: str
 /**
  * Key an agent's config file keeps its servers under: "mcpServers", except Zed ("context_servers").
  * Only the agents whose config is a JSON file are here (ChatGPT / Codex is TOML: CODEX_SERVERS_TABLE; n8n has a form). Claude
- * Code's guide is a command, but the file that command writes (~/.claude.json, user scope) is JSON, so Deplao can write it too.
+ * Code's guide is a command, but the file that command writes (~/.claude.json, user scope) is JSON, so Zagi can write it too.
  */
 const CONFIG_ROOT_KEYS: Readonly<Record<string, string>> = {
     'claude-desktop': 'mcpServers',
@@ -168,7 +168,7 @@ export function mcpConfigRootKey(agentId: string): string | null {
 
 /**
  * The object an agent's config file holds under `<root key>.<serverName>`, exactly what the "paste this" guide of the agent shows
- * and what Deplao writes itself (src/services/mcp/clients/autoConfigure.ts). null: the agent has no JSON entry, or it cannot be
+ * and what Zagi writes itself (src/services/mcp/clients/autoConfigure.ts). null: the agent has no JSON entry, or it cannot be
  * built (Claude Desktop needs the stdio bridge of this build).
  */
 export function mcpServerEntry(agentId: string, ctx: McpInstallContext): Record<string, unknown> | null {
@@ -220,7 +220,7 @@ function tomlKey(key: string): string {
 /**
  * The [mcp_servers.<name>] table of ChatGPT (Codex), line by line: the header, the address, and the token as a fixed
  * Authorization header (ChatGPT counts that as a bearer token and does not ask for a sign-in). No environment variable: the app
- * reads it the same however it was started. The guide prints these lines and Deplao writes the same ones
+ * reads it the same however it was started. The guide prints these lines and Zagi writes the same ones
  * (src/services/mcp/clients/autoConfigure.ts).
  */
 export function codexServerLines(ctx: McpInstallContext): string[] {
@@ -414,7 +414,7 @@ const claudeCode: McpAgent = {
     badges: ['paste_command'],
     buildGuide(ctx) {
         // `claude mcp add --transport http <name> <url> --header "..."`; scope user = every folder (default is local). The
-        // command writes mcpServers.deplao into ~/.claude.json: when ~/.claude exists Deplao offers to write that entry itself
+        // command writes mcpServers.deplao into ~/.claude.json: when ~/.claude exists Zagi offers to write that entry itself
         // (mcpServerEntry), and this command stays the way by hand.
         return guide('Claude Code', [
             {
@@ -548,7 +548,7 @@ const antigravity: McpAgent = {
 
 // The Codex app is now part of the ChatGPT desktop app (the id stays 'codex': saved connections use it). The CLI is still
 // `codex`, and one ~/.codex/config.toml serves the app, the CLI and the IDE extension. When ~/.codex is on the computer,
-// Deplao writes the table itself ("Ghi cấu hình vào ChatGPT…"); these steps are the way by hand.
+// Zagi writes the table itself ("Ghi cấu hình vào ChatGPT…"); these steps are the way by hand.
 const codex: McpAgent = {
     id: 'codex',
     name: 'ChatGPT',

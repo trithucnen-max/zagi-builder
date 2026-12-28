@@ -3390,7 +3390,7 @@ class WorkflowEngineService {
 
       // ── Notify: Telegram ─────────────────────────────────────────────────
       case 'notify.telegram': {
-        // 1. A Telegram Bot account connected in Deplao: sent through it, no token to paste
+        // 1. A Telegram Bot account connected in Zagi: sent through it, no token to paste
         const botAccountId = String(cfg.botAccountId || '').trim();
         if (botAccountId) {
           const botMessage = this.resolveMessageFromConfigOrUpstream(node, cfg, ctx, _wf);
@@ -4690,7 +4690,7 @@ class WorkflowEngineService {
     if (!ref.messageId) return null;
     try {
       const db = DatabaseService.getInstance();
-      // Messenger rows are stored under the numeric Facebook id, a step may hold Deplao's own id of the account
+      // Messenger rows are stored under the numeric Facebook id, a step may hold Zagi's own id of the account
       const owner = ref.channel === CHANNEL.FACEBOOK && !/^\d+$/.test(ref.accountId)
         ? String(db.getFBAccount(ref.accountId)?.facebook_id || ref.accountId)
         : ref.accountId;

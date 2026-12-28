@@ -30,7 +30,7 @@ export interface PresentedConversation {
     alias?: string;
     type: 'user' | 'group';
     unread_count: number;
-    /** Who wrote the newest message. Absent when Deplao does not know (no messages, or an older row). */
+    /** Who wrote the newest message. Absent when Zagi does not know (no messages, or an older row). */
     last_sender?: 'them' | 'me';
     last_message_time: number;
     last_message_at: string;

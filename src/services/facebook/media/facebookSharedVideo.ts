@@ -1,6 +1,6 @@
 /**
  * Shared reel / video cards (msg_type fb.template) carry only a picture and a link: Facebook does not put the video
- * file in the card (the XMA `PlayableUrl` is empty for shares). To play the video inside Deplao, the video's watch page
+ * file in the card (the XMA `PlayableUrl` is empty for shares). To play the video inside Zagi, the video's watch page
  * is loaded with the account's own Facebook session, as a browser does when the card is clicked, and the progressive
  * MP4 links are read from the data Facebook embeds in the page:
  *  - current pages: `videoDeliveryResponseFragment.videoDeliveryResponseResult.progressive_urls[]`

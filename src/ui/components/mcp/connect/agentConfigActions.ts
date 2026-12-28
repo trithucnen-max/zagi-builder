@@ -32,8 +32,8 @@ export function writeConfigIsPrimary(agentId: string): boolean {
 }
 
 /**
- * The agent is on this computer and Deplao has a config writer for it: the install guide draws the "Ghi cấu hình vào <agent>"
- * block (the button, or the reason when the file is one Deplao will not touch: `configError`).
+ * The agent is on this computer and Zagi has a config writer for it: the install guide draws the "Ghi cấu hình vào <agent>"
+ * block (the button, or the reason when the file is one Zagi will not touch: `configError`).
  */
 export function hasConfigWriter(detect: McpClientDetect | null | undefined): detect is McpClientDetect {
   return !!detect && detect.installed && detect.autoConfig === true;

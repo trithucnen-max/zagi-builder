@@ -206,7 +206,7 @@ function pancakeOrder(raw: any): ShopOrder {
   };
 }
 
-// ─── Ship Nhanh (ShipOrderView: a parcel made in Deplao) ─────────────────────
+// ─── Ship Nhanh (ShipOrderView: a parcel made in Zagi) ─────────────────────
 
 const SHIP_STAGES: Record<string, OrderStage> = {
   creating: 'new', draft: 'new', pending_pickup: 'processing', in_transit: 'shipping', delivered: 'completed', failed: 'failed',

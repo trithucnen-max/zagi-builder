@@ -2,7 +2,7 @@
  * present/: how tool results look to an agent (docs/mcp/plan.md A6).
  *
  * Every read tool builds its text and its structured data with these helpers and returns them through `finish`, which is
- * the last pass: no machine path leaves Deplao, whatever a route or a new field puts in.
+ * the last pass: no machine path leaves Zagi, whatever a route or a new field puts in.
  */
 import type { McpToolReturn } from '../tools/defineTool';
 import { stripMachinePaths } from './paths';

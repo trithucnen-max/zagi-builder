@@ -1,6 +1,6 @@
 /**
  * "Tải tin nhắn cũ" for the channels other than Zalo (Zalo has its own phone sync): Facebook, personal Telegram, Instagram
- * and WhatsApp. Every channel loads missed messages by itself after Deplao was off or offline; this is the manual download
+ * and WhatsApp. Every channel loads missed messages by itself after Zagi was off or offline; this is the manual download
  * of a time range the user picks, for every conversation active in it. One status shape for all channels (main ↔
  * renderer), pure rules shared by the services and the UI.
  *
@@ -27,7 +27,7 @@ export interface HistorySyncRange {
 
 /**
  * range = the download over a time range the user picked; catchup = an automatic run that loads the messages missed while
- * Deplao was off, the computer slept or the channel was disconnected.
+ * Zagi was off, the computer slept or the channel was disconnected.
  */
 export type HistorySyncKind = 'range' | 'catchup';
 

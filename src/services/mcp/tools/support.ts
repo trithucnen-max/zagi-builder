@@ -11,7 +11,7 @@ import { McpApiError, McpToolError } from './errors';
 /** Maximum API calls in flight for the accounts of one tool call (docs/mcp/design.md §9). */
 export const FANOUT = 4;
 
-/** Read tools: nothing changes, nothing leaves Deplao. All four hints written out (docs/mcp/tools.md §1). */
+/** Read tools: nothing changes, nothing leaves Zagi. All four hints written out (docs/mcp/tools.md §1). */
 export const READ_ANNOTATIONS: McpToolAnnotations = {
     readOnlyHint: true,
     destructiveHint: false,
@@ -21,7 +21,7 @@ export const READ_ANNOTATIONS: McpToolAnnotations = {
 
 /**
  * Write tools: something changes. None of them deletes anything (destructive false); the other three hints are set by
- * the tool (idempotent: the same call twice leaves the same state; openWorld: something leaves Deplao for a chat channel).
+ * the tool (idempotent: the same call twice leaves the same state; openWorld: something leaves Zagi for a chat channel).
  */
 export function writeAnnotations(over: Partial<McpToolAnnotations> = {}): McpToolAnnotations {
     return { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false, ...over };
@@ -170,7 +170,7 @@ export function hasScope(ctx: McpToolContext, scope: string): boolean {
 
 /**
  * The conversation a write tool acts on, as getConversation returns it (thread_id, account_id, channel, type, display_name,
- * alias, avatar_url...). A write needs a conversation that already exists in Deplao, so a 404 (unknown conversation or
+ * alias, avatar_url...). A write needs a conversation that already exists in Zagi, so a 404 (unknown conversation or
  * unknown account) becomes guidance with its own code: the generic NOT_FOUND text would not say where the ids come from.
  */
 export async function requireConversation(ctx: McpToolContext, accountId: string, threadId: string, tool: string): Promise<any> {

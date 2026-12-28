@@ -139,7 +139,7 @@ const (
 // Template is the readable form of a business / interactive message. The
 // body is Message.Text and header media is a normal attachment (or
 // Message.Location), so a client that ignores Template still shows the
-// content. Buttons are shown only: Deplao does not press them.
+// content. Buttons are shown only: Zagi does not press them.
 type Template struct {
 	Kind    string           `json:"kind"`
 	Title   string           `json:"title,omitempty"`
@@ -183,7 +183,7 @@ const (
 	TypeEventMessage = "event"
 )
 
-// Message is one chat message as Deplao stores it.
+// Message is one chat message as Zagi stores it.
 type Message struct {
 	ID          string `json:"id"`
 	Chat        string `json:"chat"`
@@ -318,7 +318,7 @@ const (
 )
 
 // ChatState is one app state change of a chat (from the phone or another
-// device, or echoed after a Deplao change).
+// device, or echoed after a Zagi change).
 type ChatState struct {
 	Chat         string `json:"chat"`
 	Action       string `json:"action"`

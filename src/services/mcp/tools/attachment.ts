@@ -1,5 +1,5 @@
 /**
- * attachment.ts: get_attachment (docs/mcp/tools.md §3.2) opens a file: one somebody sent in a chat, or one the shop keeps in Deplao
+ * attachment.ts: get_attachment (docs/mcp/tools.md §3.2) opens a file: one somebody sent in a chat, or one the shop keeps in Zagi
  * (savedFiles.ts).
  *
  *   a picture            comes back as an image, made smaller (imageResize.ts)

@@ -41,13 +41,13 @@ export interface TelegramManageDeps {
   memberLeft(accountId: string, chatId: string, userId: string): void;
   memberJoined(accountId: string, chatId: string, userIds: string[]): void;
   saveAdmins(accountId: string, chatId: string, admins: Array<{ memberId: string; role: number; rank: string }>): void;
-  /** Topics were switched off / the allowed reactions changed: drop what Deplao remembers about the chat. */
+  /** Topics were switched off / the allowed reactions changed: drop what Zagi remembers about the chat. */
   topicsTurnedOff(accountId: string, chatId: string): void;
   reactionsChanged(accountId: string, chatId: string): void;
   reactionCatalog(accountId: string, client: TelegramClient): Promise<Array<{ emoticon: string; premium: boolean }>>;
   /** A basic group became a supergroup: link both conversations. */
   groupUpgraded(accountId: string, oldId: string, newId: string, channel: any): void;
-  /** Messages of one person were deleted on Telegram: mark Deplao's copies. */
+  /** Messages of one person were deleted on Telegram: mark Zagi's copies. */
   memberMessagesDeleted(accountId: string, chatId: string, userId: string): Promise<number>;
   /** Short text of a message for the action log. */
   messageText(message: any): string;
@@ -116,7 +116,7 @@ export function requireSupergroup(ctx: TelegramChatContext): void {
   if (!ctx.channelLike) throw new TelegramManageError(tr('Cần nâng cấp nhóm lên siêu nhóm trước'), 'BASIC_GROUP');
 }
 
-/** Error of a member call as a sentence; a person who already left is marked so in Deplao. */
+/** Error of a member call as a sentence; a person who already left is marked so in Zagi. */
 export function throwMemberCall(deps: TelegramManageDeps, ctx: TelegramChatContext, userId: string, call: TelegramMemberCall<unknown>): void {
   if (call.ok) return;
   if (call.code === 'NOT_PARTICIPANT') {

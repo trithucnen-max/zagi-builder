@@ -64,7 +64,7 @@ type threadRef struct {
 	Encrypted  bool   `json:"encrypted"`
 }
 
-// handleDeplaoRequest serves the Deplao methods; false means "not one of them".
+// handleZagiRequest serves the Zagi methods; false means "not one of them".
 func handleDeplaoRequest(req *request) bool {
 	switch req.Method {
 	case "searchUsers":

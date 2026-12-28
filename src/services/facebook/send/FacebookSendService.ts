@@ -310,7 +310,7 @@ export class FacebookSendService {
 
     // ═════════════════════════════════════════════════════════════════════
     // USER ROUTING — E2EE, unless the 1:1 replies through the normal chat
-    // (the person wrote there last, or Deplao learnt it is normal):
+    // (the person wrote there last, or Zagi learnt it is normal):
     // FacebookService.preferredSendWay.
     // ═════════════════════════════════════════════════════════════════════
     if (isUserMessage && service.preferredSendWay(threadId) === 'e2ee') {

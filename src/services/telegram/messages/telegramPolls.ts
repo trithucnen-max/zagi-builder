@@ -1,7 +1,7 @@
 /**
  * Telegram poll (MessageMediaPoll): a `poll` attachment saved with the message (question, options, number of voters), and the results are updated
  * afterwards (Telegram pushes UpdateMessagePoll, messages.getPollResults while the conversation is open, as in the Telegram app).
- * Previously the results were only captured when the message arrived, so Deplao showed "0 lượt bình chọn" (0 votes) forever while Telegram already had voters.
+ * Previously the results were only captured when the message arrived, so Zagi showed "0 lượt bình chọn" (0 votes) forever while Telegram already had voters.
  */
 
 import { tr } from '../../../shared/i18n';
@@ -11,7 +11,7 @@ const optionKey = (option: unknown): string => Buffer.from((option as any) || []
 /** base64 of a poll option's bytes: the `option` key of the saved answers, what messages.sendVote / getPollVotes take. */
 export const telegramPollOptionKey = optionKey;
 
-/** Canonical id of a Telegram peer as Deplao stores users and chats: user id, -<chat id>, -100<channel id>. */
+/** Canonical id of a Telegram peer as Zagi stores users and chats: user id, -<chat id>, -100<channel id>. */
 export function telegramPeerKey(peer: any): string {
   if (peer == null) return '';
   if (typeof peer !== 'object') return String(peer);

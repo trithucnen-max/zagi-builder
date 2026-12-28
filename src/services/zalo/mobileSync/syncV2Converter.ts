@@ -106,7 +106,7 @@ export function syncedMessageToPlain(message: SyncedMessage, unknownTypes?: Set<
 }
 
 /**
- * Messages of one synced conversation inside [fromTs, toTs] (0 = no limit) in Deplao's import shape.
+ * Messages of one synced conversation inside [fromTs, toTs] (0 = no limit) in Zagi's import shape.
  * `ownId`: the account's id; the conversation must have a resolved `threadId`.
  */
 export function convertSyncedConversation(

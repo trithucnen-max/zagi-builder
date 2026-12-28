@@ -1,5 +1,5 @@
 /**
- * html.ts: task descriptions are stored as HTML (the rich text editor of Deplao), but an agent reads and writes plain text.
+ * html.ts: task descriptions are stored as HTML (the rich text editor of Zagi), but an agent reads and writes plain text.
  *
  *  - htmlToText: tags removed, paragraphs and list items kept as lines, pictures become "[image]" (their source can be a data URL
  *    or a file on this machine, so it never leaves), links keep their address, entities decoded. One linear pass, so a huge or

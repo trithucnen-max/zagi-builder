@@ -26,7 +26,7 @@ export interface WaSessionOutcome {
   retry?: boolean;
 }
 
-/** States that need a user action before Deplao connects again. */
+/** States that need a user action before Zagi connects again. */
 export const WA_BLOCKING_STATES: ReadonlySet<WaAccountState> = new Set<WaAccountState>(['loggedOut', 'streamReplaced', 'clientOutdated']);
 
 export function emptyWaStatus(accountId: string, state: WaAccountState = 'stopped'): WaAccountStatus {

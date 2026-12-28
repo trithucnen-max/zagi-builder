@@ -2,7 +2,7 @@
  * walCheckpointOps: copies the SQLite WAL back into the DB file from a worker thread instead of the app's main thread.
  *
  * In WAL mode every commit is appended to `<db>-wal`; a checkpoint copies those pages back into the DB file: random writes into a
- * multi-GB file plus two fsyncs. By default SQLite runs it inside the connection that commits, every 1000 pages (~4 MB): in Deplao
+ * multi-GB file plus two fsyncs. By default SQLite runs it inside the connection that commits, every 1000 pages (~4 MB): in Zagi
  * that is the main thread, so while the disk was busy (another program copying files, RAM full and Windows paging) every few
  * thousand saved messages froze the whole app for hundreds of ms up to seconds, most often while Telegram loaded a lot of history.
  *

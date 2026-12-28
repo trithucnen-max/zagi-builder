@@ -1,5 +1,5 @@
 /**
- * Zalo call recordings (Deplao feature): settings, the local message shape and transcript records. Shared by main and
+ * Zalo call recordings (Zagi feature): settings, the local message shape and transcript records. Shared by main and
  * renderer: no Node, no DOM.
  *
  * A recording is a local system message (`msg_type` = CALL_RECORDING_MSG_TYPE) written by the Boss when a call ends:

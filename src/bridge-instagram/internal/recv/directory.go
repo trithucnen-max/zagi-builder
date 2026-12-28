@@ -12,7 +12,7 @@ import (
 const maxDirectory = 50000
 
 // directory maps the three thread ids Instagram uses (deltas and messages
-// carry the short chat id, typing the long IG thread id, Deplao keys threads
+// carry the short chat id, typing the long IG thread id, Zagi keys threads
 // by the thread key) and user IG ids to FB ids, for the process lifetime
 // (igconnector keeps these in its database: PutFBIDForIGChat / IGThread /
 // IGUser).
@@ -47,7 +47,7 @@ func put[V any](m map[string]V, k string, v V) map[string]V {
 	return m
 }
 
-// threadKeyOf is the Deplao thread id of a thread (thread_key, else the id).
+// threadKeyOf is the Zagi thread id of a thread (thread_key, else the id).
 func threadKeyOf(t *slidetypes.ThreadInfo) string {
 	if t.ThreadKey != 0 {
 		return strconv.FormatInt(t.ThreadKey, 10)

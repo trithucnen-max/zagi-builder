@@ -1,6 +1,6 @@
 'use strict';
 /**
- * Nạp file .ts của repo Deplao trực tiếp (transpile bằng typescript, không type-check) —
+ * Nạp file .ts của repo Zagi trực tiếp (transpile bằng typescript, không type-check) —
  * để CLI và script dùng CHÍNH bộ kiểm tra manifest / router của app, không chép lại luật.
  */
 const fs = require('fs');
@@ -32,7 +32,7 @@ function register(repoRoot) {
   registered = true;
 }
 
-/** Thư mục gốc repo Deplao (chứa src/services/plugins). */
+/** Thư mục gốc repo Zagi (chứa src/services/plugins). */
 function findRepoRoot(start) {
   let dir = path.resolve(start || __dirname);
   for (;;) {

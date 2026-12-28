@@ -171,7 +171,7 @@ const SPECIAL: Record<string, any> = {
         upload: (name: string, data: Buffer | string, mime = '') => hostCall('media.upload', {
             name, mime, dataBase64: Buffer.isBuffer(data) ? data.toString('base64') : Buffer.from(String(data)).toString('base64'),
         }),
-        // JPEG stills of a video in the plugin data folder or Deplao's media folder; the host validates the path and the numbers.
+        // JPEG stills of a video in the plugin data folder or Zagi's media folder; the host validates the path and the numbers.
         extractFrames: (input: { path: string; everySec?: number; max?: number }) => hostCall('media.extractFrames', input ?? {}),
     }),
     // Like media, the group keeps working as an operationId namespace: zagi.ui.<operationId>(params).
@@ -181,9 +181,9 @@ const SPECIAL: Record<string, any> = {
     system: {
         info: () => hostCall('system.info'),
     },
-    // Cloudflare Worker + D1 already connected in Deplao (cloudflare:workers permission). The host checks the permission + name prefix;
+    // Cloudflare Worker + D1 already connected in Zagi (cloudflare:workers permission). The host checks the permission + name prefix;
     // bundleDir / dir is a relative folder inside the plugin: main reads the files itself, the contents are not sent over RPC.
-    // Attaching a domain: Deplao asks the user with its own dialog before writing DNS.
+    // Attaching a domain: Zagi asks the user with its own dialog before writing DNS.
     cloudflare: {
         status: () => hostCall('cloudflare.status'),
         zones: () => hostCall('cloudflare.zones'),

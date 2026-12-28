@@ -274,7 +274,7 @@ func TestChatTimerNoticeAndSends(t *testing.T) {
 	if client.withChatTimer(chat, nil) != nil {
 		t.Fatal("no timer known: metadata stays nil")
 	}
-	// A notice (no content) turns the timer on: reported, and Deplao's sends carry it
+	// A notice (no content) turns the timer on: reported, and Zagi's sends carry it
 	client.handleE2EEEvent(timedMessage(86400, waMsgApplication.MessageApplication_EphemeralSetting_UNKNOWN, 50))
 	notice := nextEvent(t, client)
 	if notice.Type != EventTypeDisappearing || notice.Data.(*DisappearingSetting).Seconds != 86400 {

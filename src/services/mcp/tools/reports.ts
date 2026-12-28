@@ -611,7 +611,7 @@ const employeeResponseTime: ReportSpec = {
     }),
 };
 
-// orders (Ship Nhanh delivery orders made in Deplao on this computer, cash on delivery)
+// orders (Ship Nhanh delivery orders made in Zagi on this computer, cash on delivery)
 
 const STATUS_WORDS: Record<string, string> = {
     draft: 'draft', pending_pickup: 'waiting for pickup', in_transit: 'in transit', delivered: 'delivered', failed: 'delivery failed',

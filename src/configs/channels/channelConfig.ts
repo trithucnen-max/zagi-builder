@@ -535,7 +535,7 @@ export function getChannelColor(channel: Channel): string {
 }
 
 /**
- * A channel this version of Deplao knows. A newer Deplao on the same data folder can add accounts of a channel this one has
+ * A channel this version of Zagi knows. A newer Zagi on the same data folder can add accounts of a channel this one has
  * never heard of (26.12.1 crashed on the WhatsApp / Instagram accounts of 26.12.2). Own keys only: `'toString' in` is true.
  */
 export function isKnownChannel(ch: unknown): ch is Channel {

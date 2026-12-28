@@ -97,14 +97,14 @@ export function useMessageActions(deps: {
       const contact = contactList.find(c => c.contact_id === msg.thread_id);
       const ch = msg.channel || contact?.channel || CHANNEL.ZALO;
       // Facebook: ordinary messages are removed for this account on Messenger too (the other person keeps them);
-      // encrypted ones have no such call and are hidden in Deplao only. Telegram: hidden in Deplao only (supergroups have
+      // encrypted ones have no such call and are hidden in Zagi only. Telegram: hidden in Zagi only (supergroups have
       // no "delete for me"; the unsend call would remove it for everyone).
       if (isFacebook(ch)) {
         if (!activeAccountId) return;
         const res = await ipc.fb?.deleteMessageForMe({ accountId: activeAccountId, threadId: msg.thread_id, messageId: msg.msg_id });
         if (res && res.success === false) throw new Error(res.error || tr('Messenger từ chối'));
       } else if (isZalo(ch)) {
-      // Other channels (Telegram / WhatsApp / Instagram): hidden in Deplao only, never sent through the Zalo API
+      // Other channels (Telegram / WhatsApp / Instagram): hidden in Zagi only, never sent through the Zalo API
       const auth = getAuth();
       if (!auth) return;
       const messagePayload = JSON.stringify({
@@ -349,9 +349,9 @@ export function useMessageActions(deps: {
     // Telegram pin to local-only based on the Zalo rule.
     const alreadyPinned = pins.some(p => p.msg_id === msg.msg_id);
     const overLimit = isZalo(ch) && !alreadyPinned && pins.length >= 3;
-    // Messenger accepts no pin from Deplao (its pin mutation is refused): the pin is kept in Deplao only
+    // Messenger accepts no pin from Zagi (its pin mutation is refused): the pin is kept in Zagi only
     const facebookLocalOnly = isFacebook(ch);
-    // WhatsApp / Instagram: no server pin wired yet, kept in Deplao only
+    // WhatsApp / Instagram: no server pin wired yet, kept in Zagi only
     const localOnlyPinChannel = isWhatsApp(ch) || isInstagram(ch);
 
     try {
@@ -378,8 +378,8 @@ export function useMessageActions(deps: {
         showNotification(tr('Đã ghim (chỉ áp dụng trong app - Zalo giới hạn 3 tin ghim)'), 'success');
       } else if (facebookLocalOnly) {
         showNotification(tr('Đã ghim trong Zagi (Messenger chưa nhận ghim từ Zagi)'), 'success');
-      } else if (onTelegram.deplaoOnly) {
-        showNotification(tr('Đã ghim trong Zagi, chưa ghim được trên Telegram: {{reason}}', { reason: onTelegram.deplaoOnly }), 'warning');
+      } else if (onTelegram.zagiOnly) {
+        showNotification(tr('Đã ghim trong Zagi, chưa ghim được trên Telegram: {{reason}}', { reason: onTelegram.zagiOnly }), 'warning');
       } else {
         showNotification(tr('Đã ghim tin nhắn'), 'success');
       }

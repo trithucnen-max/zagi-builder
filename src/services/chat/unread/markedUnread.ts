@@ -3,9 +3,9 @@
  * đọc" on every channel, the public API (markConversationUnread) and AI replies.
  *
  * An AI reply (a workflow with "AI tạo nội dung", a plugin answering for the owner) is sent from the account itself, so the
- * platform and Deplao count the conversation as read and the owner never sees that something was answered. With Cài đặt →
+ * platform and Zagi count the conversation as read and the owner never sees that something was answered. With Cài đặt →
  * Hội thoại → "AI trả lời xong thì để chưa đọc" (on by default) such a conversation is marked unread instead. Reading it in
- * Deplao (opening it, "Đánh dấu đã đọc", the API read call) removes the mark; reads on other devices and own messages do not.
+ * Zagi (opening it, "Đánh dấu đã đọc", the API read call) removes the mark; reads on other devices and own messages do not.
  */
 import DatabaseService from '../../database/DatabaseService';
 import EventBroadcaster from '../../event/EventBroadcaster';

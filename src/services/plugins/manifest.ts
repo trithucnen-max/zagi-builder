@@ -34,7 +34,7 @@ export const PLUGIN_PERMISSIONS: ReadonlyArray<{ id: PluginPermission; label: st
     { id: 'schedules', label: tr('Chạy định kỳ khi Zagi đang mở') },
     // zagi.cloudflare (backend only): the Cloudflare token is not given to the app; resource names = the pluginShortName prefix.
     { id: 'cloudflare:workers', label: tr('Triển khai Worker và cơ sở dữ liệu D1 lên tài khoản Cloudflare đã kết nối trong Zagi (chỉ tài nguyên mang tên của ứng dụng này), gắn tên miền con cho Worker đó khi bạn đồng ý') },
-    // contributes.aiProviders: the backend answers completions for every Deplao AI feature, so it sees prompts and chat text.
+    // contributes.aiProviders: the backend answers completions for every Zagi AI feature, so it sees prompts and chat text.
     { id: 'ai:provide', label: tr('Cung cấp trợ lý AI cho Zagi (dùng trong gợi ý trả lời, workflow, ứng dụng khác)') },
     // Disclosure only: a local backend is plain Node and can already spawn processes; this tells the user it will.
     { id: 'system:programs', label: tr('Chạy chương trình đã cài trên máy, ví dụ Claude Code') },
@@ -44,7 +44,7 @@ export const PLUGIN_PERMISSIONS: ReadonlyArray<{ id: PluginPermission; label: st
 export const FORBIDDEN_PLUGIN_SCOPES: readonly string[] = ['admin', 'plugins:manage', 'employees:manage', 'settings:write'];
 
 /**
- * Deplao's built-in node prefixes: the last part of the plugin id must not match one (to avoid overriding built-in nodes).
+ * Zagi's built-in node prefixes: the last part of the plugin id must not match one (to avoid overriding built-in nodes).
  * 'ghn' / 'ghtk' stay reserved after those integrations were removed: workflows saved by older versions still hold their steps.
  */
 export const RESERVED_SHORT_NAMES: readonly string[] = [
@@ -91,7 +91,7 @@ export interface ConfigField {
     /** Input field with workflow {{ ... }} variable suggestions. */
     'x-template'?: boolean;
     'x-multiline'?: boolean;
-    /** Uses a built-in app picker (assistant = pick a Deplao AI assistant, saves its id; empty = the app decides). */
+    /** Uses a built-in app picker (assistant = pick a Zagi AI assistant, saves its id; empty = the app decides). */
     'x-widget'?: 'account' | 'thread' | 'label' | 'assistant';
 }
 
@@ -261,9 +261,9 @@ function checkOutputs(c: Collector, where: string, outputs: any): void {
 }
 
 /**
- * Underlying Deplao engine compatibility version for Zagi v4.
+ * Underlying Zagi engine compatibility version for Zagi v4.
  * Plugins declare `minZagiVersion` (e.g. "26.11.3"), while Zagi's own app version is "4.0.0".
- * Comparing against the higher of appVersion and DEPLAO_COMPAT_VERSION ensures all Deplao 26.12.6 plugins install cleanly.
+ * Comparing against the higher of appVersion and DEPLAO_COMPAT_VERSION ensures all Zagi 26.12.6 plugins install cleanly.
  */
 export const DEPLAO_COMPAT_VERSION = '26.12.6';
 
@@ -276,7 +276,7 @@ export function effectiveDeplaoVersion(appVersion?: string): string {
 
 /**
  * Checks the manifest. `dir` (if given) is used to check that the entry file exists;
- * `appVersion` is compared with minZagiVersion (via effectiveDeplaoVersion).
+ * `appVersion` is compared with minZagiVersion (via effectiveZagiVersion).
  */
 export function validateManifest(raw: any, opts: { dir?: string; appVersion?: string } = {}): ManifestResult {
     const c = new Collector();

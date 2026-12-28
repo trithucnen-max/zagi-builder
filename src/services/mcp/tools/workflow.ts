@@ -327,7 +327,7 @@ function describeRun(workflowId: string, workflowName: string, log: any) {
 
 const durationText = (ms: number): string => (ms < 1000 ? `${ms} ms` : `${Math.round(ms / 100) / 10} s`);
 
-/** Deplao started the run but sent no log back (describeRun of null). */
+/** Zagi started the run but sent no log back (describeRun of null). */
 function noLog(data: RunData): boolean {
     return data.status === 'unknown' && !data.run_id && data.steps.total === 0;
 }
@@ -386,7 +386,7 @@ async function loadRunnable(ctx: McpToolContext, workflowId: string): Promise<{ 
     return { workflow, name, facts };
 }
 
-/** runWorkflow. Resolves with the run log (null when Deplao sent none); a refusal comes back as a McpToolError. */
+/** runWorkflow. Resolves with the run log (null when Zagi sent none); a refusal comes back as a McpToolError. */
 async function startRun(ctx: McpToolContext, workflowId: string, triggerData: Record<string, unknown> | undefined): Promise<any> {
     try {
         const done: any = await api(ctx, 'runWorkflow', { params: { workflowId }, body: { trigger_data: triggerData ?? {} } });

@@ -1,5 +1,5 @@
 /**
- * apiCaller.ts: how MCP tools reach Deplao data (docs/mcp/design.md §8).
+ * apiCaller.ts: how MCP tools reach Zagi data (docs/mcp/design.md §8).
  *
  * A tool never touches a service or the database. It calls one API v1 operation (the same ones the Public API and the
  * plugins use), so IPC, permission checks, account scope, rate limits and send queues are exactly the ones of the app.

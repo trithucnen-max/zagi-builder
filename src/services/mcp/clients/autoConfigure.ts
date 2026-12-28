@@ -1,5 +1,5 @@
 /**
- * autoConfigure.ts: puts Deplao's MCP server into the config files of the AI agents on this computer, and takes it out again
+ * autoConfigure.ts: puts Zagi's MCP server into the config files of the AI agents on this computer, and takes it out again
  * (docs/mcp/plan.md C3). Where each file is, which key holds the servers and what an entry looks like: docs/mcp/research.md
  * section 3.5. The entry itself comes from the catalog (src/shared/mcp/clientCatalog.ts, mcpServerEntry / codexServerLines): the
  * same object or lines the "paste this" guide of the agent shows.
@@ -33,7 +33,7 @@ import {
 import { MCP_TOKEN_RE, type McpClientDetect, type McpConfigError } from '../../../shared/mcp/types';
 import { TomlConfigError, inspectServerToml, removeServerToml, writeServerToml } from './tomlConfig';
 
-/** The biggest config file Deplao reads or writes. Real ones are a few KB. */
+/** The biggest config file Zagi reads or writes. Real ones are a few KB. */
 export const AUTO_CONFIGURE_MAX_BYTES = 5 * 1024 * 1024;
 /** Added to the file name for the copy of the old file made before every write. */
 export const BACKUP_SUFFIX = '.deplao-backup';
@@ -231,7 +231,7 @@ function isGeminiCliInstalled(env: AutoConfigureEnv): boolean {
     if (!isDirectory(geminiDir)) return false;
     if (!antigravityDirs(env).some(isDirectory)) return true;
     if (GEMINI_CLI_MARKERS.some(name => pathExists(path.join(geminiDir, name)))) return true;
-    // Keep Gemini CLI visible when a previous Deplao build already wrote deplao into ~/.gemini/settings.json so the user can remove it.
+    // Keep Gemini CLI visible when a previous Zagi build already wrote deplao into ~/.gemini/settings.json so the user can remove it.
     try {
         return loadDocument(path.join(geminiDir, 'settings.json'), 'mcpServers').entryExists;
     } catch {
@@ -362,7 +362,7 @@ const SPECS: readonly AgentSpec[] = [
     folderAgent('lm-studio', env => homeDot(env, '.lmstudio'), 'mcp.json'),
 ];
 
-/** The agents Deplao writes the config of, in the order of the catalog. */
+/** The agents Zagi writes the config of, in the order of the catalog. */
 export const AUTO_CONFIG_AGENT_IDS: readonly string[] = SPECS.map(spec => spec.id);
 
 export function isAutoConfigAgent(id: unknown): id is string {
@@ -486,7 +486,7 @@ function invalid(configError: McpConfigError, message: string, detail?: string):
     return new AutoConfigureError('CONFIG_INVALID', message, configError, detail);
 }
 
-/** Reads the file as UTF-8 text. Throws CONFIG_* for a file Deplao will not touch. A missing file is an empty one. */
+/** Reads the file as UTF-8 text. Throws CONFIG_* for a file Zagi will not touch. A missing file is an empty one. */
 function readConfigFile(file: string): ConfigFile {
     let stat: fs.Stats;
     try {
@@ -522,7 +522,7 @@ function readConfigFile(file: string): ConfigFile {
     return { exists: true, raw, bom, text, mode: stat.mode & 0o777 };
 }
 
-/** Reads and checks a JSON config. Throws CONFIG_* for a file Deplao will not touch. A missing file is an empty document. */
+/** Reads and checks a JSON config. Throws CONFIG_* for a file Zagi will not touch. A missing file is an empty document. */
 function loadDocument(file: string, rootKey: string): ConfigDocument {
     const found = readConfigFile(file);
     if (BLANK.test(found.text)) return { ...found, value: {}, entryExists: false };
@@ -549,7 +549,7 @@ function tomlRefusal(err: unknown): AutoConfigureError {
     return invalid('parse', 'Config file cannot be read as TOML');
 }
 
-/** Reads and checks a TOML config (ChatGPT / Codex). Throws CONFIG_* for a file Deplao will not touch. */
+/** Reads and checks a TOML config (ChatGPT / Codex). Throws CONFIG_* for a file Zagi will not touch. */
 function loadTomlDocument(file: string, spec: AgentSpec): TomlDocument {
     const found = readConfigFile(file);
     try {
@@ -773,7 +773,7 @@ function inspectAgent(spec: AgentSpec, env: AutoConfigureEnv): McpClientDetect {
 }
 
 /**
- * The agents Deplao can write, each with whether it is on this computer and whether its config already has the "deplao"
+ * The agents Zagi can write, each with whether it is on this computer and whether its config already has the "deplao"
  * entry. Reads a few small files; starts nothing. An agent that is not installed is listed with `installed: false`.
  */
 export function detectClients(given?: Partial<AutoConfigureEnv>): McpClientDetect[] {

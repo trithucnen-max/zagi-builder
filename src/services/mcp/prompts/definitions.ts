@@ -107,7 +107,7 @@ const unreadSummary: PromptDefinition = {
         const scope = accountScope(args.account, env);
         const asked = cleanPromptArg(args.since, 40);
         const askedOk = !!asked && parseSince(asked, env.now) !== null;
-        // Nothing asked, or something Deplao cannot read: the documented default (today), so the work stays bounded.
+        // Nothing asked, or something Zagi cannot read: the documented default (today), so the work stays bounded.
         const sinceRaw = askedOk ? asked : DEFAULT_UNREAD_SINCE;
         const since = JSON.stringify(sinceRaw);
         const lines = [

@@ -1,6 +1,6 @@
 /**
  * Messenger message request (contacts.fb_request = 1): the conversation is in Messenger's "Tin nhắn chờ" and in
- * Zagi's "Khác". Accept moves it to the inbox (both sides); Delete removes it from Messenger and Deplao.
+ * Zagi's "Khác". Accept moves it to the inbox (both sides); Delete removes it from Messenger and Zagi.
  */
 import React from 'react';
 import { Spinner } from '@/components/common/PageLoading';

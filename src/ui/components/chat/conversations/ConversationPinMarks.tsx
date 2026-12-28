@@ -11,7 +11,7 @@ import { tr } from '../../../../shared/i18n';
 export interface ConversationPinMarkState {
   /** Pinned on the chat app itself (Zalo, Telegram, WhatsApp, Instagram). */
   platform: boolean;
-  /** Pinned only in Deplao. */
+  /** Pinned only in Zagi. */
   inApp: boolean;
 }
 
@@ -33,7 +33,7 @@ export function pinPlatformName(channel: string | undefined): string {
   return 'Zalo';
 }
 
-/** Orange pushpin: pinned only in Deplao. */
+/** Orange pushpin: pinned only in Zagi. */
 export function InAppPinIcon({ className = 'size-4' }: { className?: string }) {
   return <PushPinIcon className={`${className} text-orange-400 fill-orange-400/20`} />;
 }

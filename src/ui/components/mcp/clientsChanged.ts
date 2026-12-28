@@ -1,5 +1,5 @@
 /**
- * "The config file of an AI agent changed" (Deplao wrote or removed its entry): every list of the agents found on this computer
+ * "The config file of an AI agent changed" (Zagi wrote or removed its entry): every list of the agents found on this computer
  * loads again. A tiny subscription list, not a store: only useMcpClients listens, only agentConfigActions announces.
  */
 const listeners = new Set<() => void>();

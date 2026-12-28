@@ -1,5 +1,5 @@
 /**
- * WhatsApp identities on the Deplao side (spec 3.2 / 3.3):
+ * WhatsApp identities on the Zagi side (spec 3.2 / 3.3):
  *  - a person is keyed by the LID when it is known, else by the phone JID (`digits@s.whatsapp.net`);
  *  - groups / newsletters / status keep their normalised JID;
  *  - wa_lid_map remembers LID <-> phone so later events that only name the phone JID land in the LID conversation;
@@ -76,7 +76,7 @@ export function phoneForLid(accountId: string, lidInput: unknown): string {
 }
 
 /**
- * Deplao id of a person: the LID when known (given, or found through the map), else the phone JID. Records the mapping
+ * Zagi id of a person: the LID when known (given, or found through the map), else the phone JID. Records the mapping
  * when both halves are given. '' for ignored servers.
  */
 export function personId(accountId: string, jid: unknown, lid?: unknown, phone?: unknown): string {

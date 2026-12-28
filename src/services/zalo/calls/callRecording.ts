@@ -1,5 +1,5 @@
 /**
- * Call recording files on the Boss machine (Deplao Zalo calls): the call window streams MediaRecorder chunks, this module
+ * Call recording files on the Boss machine (Zagi Zalo calls): the call window streams MediaRecorder chunks, this module
  * appends them to a temp WebM, remuxes it with the bundled ffmpeg so seeking works, saves a local message row and tells
  * the windows (event:callRecording). Never sent to Zalo.
  */

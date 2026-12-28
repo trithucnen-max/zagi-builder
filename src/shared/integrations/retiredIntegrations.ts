@@ -1,5 +1,5 @@
 /**
- * Integrations Deplao no longer ships: the direct GHN / GHTK connections (shipping now goes through Ship Nhanh, which
+ * Integrations Zagi no longer ships: the direct GHN / GHTK connections (shipping now goes through Ship Nhanh, which
  * carries GHN among other carriers). Connections and workflow steps saved by older versions stay in the user's data:
  * main hides the connections and never loads them, a saved step fails with retiredStepMessage() instead of being
  * skipped as an unknown node, and the workflow editor shows the same text. Pure: used by main and the renderer.

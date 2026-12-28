@@ -303,7 +303,7 @@ export interface TelegramContactItem {
   /** The two sides have saved each other's number. */
   mutual: boolean;
   presence: TelegramPresence;
-  /** A conversation already exists in Deplao. */
+  /** A conversation already exists in Zagi. */
   hasChat: boolean;
   bot: boolean;
 }

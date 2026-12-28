@@ -1,6 +1,6 @@
 /**
  * App order ids and page-id helpers for Nhanh Ship.
- * `appOrderId` is a Deplao-side id (`dpl_` + ULID) so a retry after a network drop never creates a second order.
+ * `appOrderId` is a Zagi-side id (`dpl_` + ULID) so a retry after a network drop never creates a second order.
  */
 import { SHIP_CARD_MSG_PREFIX } from './constants';
 
@@ -58,7 +58,7 @@ export function shipChannelOf(accountChannel: unknown): ShipPageChannel {
 }
 
 /**
- * Page id sent to the Deplao server. Every channel uses the account id; Telegram pages carry the
+ * Page id sent to the Zagi server. Every channel uses the account id; Telegram pages carry the
  * `telegram:` prefix (same shape as TrackingService.trackedPageIds).
  */
 export function pageIdOf(accountId: string, accountChannel?: unknown): string {

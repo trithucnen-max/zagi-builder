@@ -139,7 +139,7 @@ try {
   /* no i18n handler in main: the UI stays Vietnamese */
 }
 
-// Boot screen of index.html (#boot[data-deplao-boot], shown until React's first render replaces #root): the saved theme and
+// Boot screen of index.html (#boot[data-zagi-boot], shown until React's first render replaces #root): the saved theme and
 // the translated text are applied as soon as the HTML is parsed, before the app scripts load, so a reload after the laptop
 // wakes (or a slow cold start) shows "loading" in the user's colors instead of an empty dark window. Plain lookups: the
 // preload requires no other file at runtime. Named `tr` so scripts/i18n extracts these strings.
@@ -164,7 +164,7 @@ const BOOT_RETRY_AFTER_MS = 15_000;
 // The electron tsconfig has no DOM lib: reach the page through globalThis
 const pageDocument: any = (globalThis as any).document;
 function prepareBootScreen(): void {
-  const boot = pageDocument?.querySelector('#boot[data-deplao-boot]');
+  const boot = pageDocument?.querySelector('#boot[data-zagi-boot]');
   if (!boot) return; // not the app page: never touch another document's theme
   try {
     // Same rule as appStore (loadThemeMode / systemTheme): dark unless light was chosen, or "Hệ thống" with a light OS
@@ -630,7 +630,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     flashFrame: (active: boolean) => ipcRenderer.send('app:flashFrame', { active }),
     /** Windows: the app runs with administrator rights (dragging from File Explorer is blocked) */
     isElevated: (): Promise<boolean> => ipcRenderer.invoke('app:isElevated'),
-    /** Open Deplao automatically when the machine starts (saved per machine) */
+    /** Open Zagi automatically when the machine starts (saved per machine) */
     getAutoLaunch: () => ipcRenderer.invoke('app:getAutoLaunch'),
     setAutoLaunch: (patch: { enabled?: boolean; hidden?: boolean }) => ipcRenderer.invoke('app:setAutoLaunch', patch),
   },

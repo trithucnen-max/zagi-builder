@@ -3,7 +3,7 @@
  * is cut. Pure, shared by the main process (DatabaseService.getUnreadWindow, the employee REST route) and the tests.
  *
  * The first unread message is the `unread`-th newest row of the conversation: the unread count only grows with received rows,
- * and reading in Deplao, replying or reading on another device brings it back down. The DB finds that row on the
+ * and reading in Zagi, replying or reading on another device brings it back down. The DB finds that row on the
  * idx_messages_thread_cursor index alone; the rows around it come from two small pages (from the anchor on, before it).
  */
 import { compareMessageOrder, type OrderedMessage } from './messageOrder';

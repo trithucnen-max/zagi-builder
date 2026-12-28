@@ -87,7 +87,7 @@ export function saveIgMessage(db: IgDb, accountId: string, msg: IgWireMessage, s
       db.run(`UPDATE messages SET reactions = ? WHERE id = ?`, [reactionsJson, existing.id]);
     }
   } else if (isSelf && msg.otid) {
-    // Echo of a message sent from Deplao: the optimistic row carries the offline threading id in cli_msg_id.
+    // Echo of a message sent from Zagi: the optimistic row carries the offline threading id in cli_msg_id.
     const pending = db.queryOne<{ id: number }>(
       `SELECT id FROM messages WHERE owner_zalo_id = ? AND cli_msg_id = ? AND CAST(thread_id AS TEXT) = ? AND channel = '${IG}' LIMIT 1`,
       [accountId, String(msg.otid), threadId],

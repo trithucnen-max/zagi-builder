@@ -45,11 +45,11 @@ interface AccountStore {
   getAccountsByChannel: (channel: Channel | 'all') => AccountInfo[];
 }
 
-/** No channel = an old Zalo account; a channel this version does not know comes from a newer Deplao. */
+/** No channel = an old Zalo account; a channel this version does not know comes from a newer Zagi. */
 const usableAccount = (account: AccountInfo): boolean => !account.channel || isKnownChannel(account.channel);
 
 /**
- * Leaves out the accounts of channels this version does not know (added by a newer Deplao on the same data folder): every
+ * Leaves out the accounts of channels this version does not know (added by a newer Zagi on the same data folder): every
  * channel lookup on them (colour, label, capabilities, adapter) fails and took the whole window down. Same array back when
  * nothing is left out.
  */

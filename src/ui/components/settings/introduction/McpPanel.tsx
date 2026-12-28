@@ -1,6 +1,6 @@
 /**
  * Introduction & Guide → "Kết nối AI Agent (MCP)": guide to the Tools → Kết nối AI Agent (MCP) page, the local MCP server that lets AI agents
- * (Claude, ChatGPT, Gemini CLI, Cursor, VS Code…) work with Deplao. The wording follows the UI in src/ui/components/mcp/**
+ * (Claude, ChatGPT, Gemini CLI, Cursor, VS Code…) work with Zagi. The wording follows the UI in src/ui/components/mcp/**
  * (tabs Kết nối, Nhật ký, Cài đặt, Giới thiệu; connect dialog; approval cards). Design and rules: docs/mcp/design.md.
  */
 import React from 'react';

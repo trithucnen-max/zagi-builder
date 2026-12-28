@@ -1,5 +1,5 @@
 /**
- * Nhanh Ship status codes → status groups (same table as the Deplao server).
+ * Nhanh Ship status codes → status groups (same table as the Zagi server).
  * The app stores the raw Nhanh code and the group; the group is the identifier for filters / display names.
  */
 
@@ -25,7 +25,7 @@ export const SHIP_STATUS_GROUPS: Readonly<Record<number, string>> = Object.freez
   64: 'cancelled',
 });
 
-/** `deleted` is a Deplao mark (after shipment/delete or a delete webhook), it has no Nhanh code. */
+/** `deleted` is a Zagi mark (after shipment/delete or a delete webhook), it has no Nhanh code. */
 export const DELETED_GROUP = 'deleted';
 
 /** Group of a raw Nhanh status code; `unknown` when the code is missing or not in the table. */

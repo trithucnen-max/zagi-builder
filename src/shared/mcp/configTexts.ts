@@ -1,13 +1,13 @@
 /**
  * Sentences about writing an AI agent's config file (src/services/mcp/clients/autoConfigure.ts). Pure, so the main process
- * (answers of mcp:clients:configure / unconfigure) and the page (the line under an agent whose file Deplao will not touch) say
+ * (answers of mcp:clients:configure / unconfigure) and the page (the line under an agent whose file Zagi will not touch) say
  * the same thing. No sentence names a file or a folder, and none can hold a token. The page adds "paste the config by hand"
  * where that helps (the install guide); the removal has no such way, so it is not in these.
  */
 import { tr } from '../i18n';
 import type { McpConfigError } from './types';
 
-/** Why Deplao leaves the agent's config file alone (McpClientDetect.configError). */
+/** Why Zagi leaves the agent's config file alone (McpClientDetect.configError). */
 export function configErrorText(error: McpConfigError): string {
     switch (error) {
         case 'symlink':

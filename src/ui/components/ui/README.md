@@ -1,4 +1,4 @@
-# Deplao UI kit: token và component
+# Zagi UI kit: token và component
 
 Mục tiêu: mọi màn dùng chung **một bảng màu ngữ nghĩa** (đổi theme chỉ đổi biến CSS), **một bộ số đo** và
 **một bộ component**. Không viết `bg-gray-800`, `text-white`, mã hex, `px` hay `<select>` / `<input>` trần trong màn mới.
@@ -246,11 +246,11 @@ Chỉ chọn một thì dùng `Select` hoặc `SearchSelect`. Không dùng ô t�
 
 ### LabelMultiSelect (`common/labels/LabelMultiSelect.tsx`)
 
-Ô chọn nhãn dùng chung cho mọi bộ lọc theo nhãn Deplao + Zalo (CRM → Liên hệ, chiến dịch "Theo nhãn"). Dựng trên `MultiSelect`: một dòng, chọn 1 hiện chấm màu + tên, chọn từ 2 ghi "Đã chọn N nhãn" (đếm theo tên).
+Ô chọn nhãn dùng chung cho mọi bộ lọc theo nhãn Zagi + Zalo (CRM → Liên hệ, chiến dịch "Theo nhãn"). Dựng trên `MultiSelect`: một dòng, chọn 1 hiện chấm màu + tên, chọn từ 2 ghi "Đã chọn N nhãn" (đếm theo tên).
 
-- Props: `deplaoLabels`, `zaloLabels?` (`{ id, name, color?, emoji? }[]`, bỏ trống khi kênh không có nhãn Zalo), `value` `{ deplao: number[]; zalo: number[] }`, `onChange(next)`, `placeholder`, `controlSize`, `wrapperClassName`, `className`, `disabled`, `id`.
-- Trong danh sách có 3 tab Tất cả / Deplao / Zalo, mỗi lần mở là Tất cả. Ở Tất cả, nhãn trùng tên (Deplao + Zalo) gom một dòng, chữ phụ bên phải ghi nguồn; chọn dòng đó là chọn cả hai. Chỉ có một nguồn nhãn thì không hiện tab.
-- Lọc: giữa các tên khác nhau là "phải có đủ", trong một tên là "Deplao HOẶC Zalo" (`groupChosenLabels` trong `shared/crm/labelGroups.ts`).
+- Props: `zagiLabels`, `zaloLabels?` (`{ id, name, color?, emoji? }[]`, bỏ trống khi kênh không có nhãn Zalo), `value` `{ deplao: number[]; zalo: number[] }`, `onChange(next)`, `placeholder`, `controlSize`, `wrapperClassName`, `className`, `disabled`, `id`.
+- Trong danh sách có 3 tab Tất cả / Zagi / Zalo, mỗi lần mở là Tất cả. Ở Tất cả, nhãn trùng tên (Zagi + Zalo) gom một dòng, chữ phụ bên phải ghi nguồn; chọn dòng đó là chọn cả hai. Chỉ có một nguồn nhãn thì không hiện tab.
+- Lọc: giữa các tên khác nhau là "phải có đủ", trong một tên là "Zagi HOẶC Zalo" (`groupChosenLabels` trong `shared/crm/labelGroups.ts`).
 
 ### Checkbox, Switch (`checkbox.tsx`)
 

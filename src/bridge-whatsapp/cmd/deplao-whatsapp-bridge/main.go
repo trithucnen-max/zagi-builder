@@ -1,4 +1,4 @@
-// Command deplao-whatsapp-bridge is the WhatsApp bridge of Deplao (protocol
+// Command deplao-whatsapp-bridge is the WhatsApp bridge of Zagi (protocol
 // v3, one process per account). Node starts it, reads hello, then calls
 // open {dataDir, storeKey} before anything else. Secrets never come through
 // argv or the environment. Contract: docs/bridges/whatsapp-rpc.md.

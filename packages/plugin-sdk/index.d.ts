@@ -1,5 +1,5 @@
 /**
- * Kiểu cho SDK plugin Deplao.
+ * Kiểu cho SDK plugin Zagi.
  *  - UI (iframe): biến toàn cục `deplao` do /__zagi/sdk.js tạo.
  *  - Backend (runtime local): `ctx.zagi` trong activate/nodes/routes/handlers/commands/aiProviders.
  * Hàm API: deplao.<nhóm>.<operationId>(params) — operationId xem ở /docs (vd chat.sendMessage).
@@ -29,7 +29,7 @@ export type Paged<T> = T[] & { readonly pagination?: Pagination };
 /**
  * Hàm API trả file (qua HTTP là stream): downloadMessageMedia, downloadLibraryItem, downloadLibraryThumb.
  * Ứng dụng nhận nội dung base64, tối đa 25 MB (lớn hơn → lỗi PAYLOAD_TOO_LARGE). Cần quyền media:read.
- * Ghi âm Zalo (msg_type chat.voice) chưa có trên máy thì Deplao tự tải bằng phiên của tài khoản.
+ * Ghi âm Zalo (msg_type chat.voice) chưa có trên máy thì Zagi tự tải bằng phiên của tài khoản.
  */
 export interface FileContent {
   name: string;
@@ -58,7 +58,7 @@ export interface ChatContext {
 
 export interface ThemeInfo {
   mode: 'light' | 'dark';
-  /** CSS variables --dp-*. `--dp-font-size` is the root font size of Deplao (e.g. '16px'): set `html { font-size: var(--dp-font-size, 16px) }` and size in rem so the page follows Cài đặt → Cỡ chữ. */
+  /** CSS variables --dp-*. `--dp-font-size` is the root font size of Zagi (e.g. '16px'): set `html { font-size: var(--dp-font-size, 16px) }` and size in rem so the page follows Cài đặt → Cỡ chữ. */
   vars: Record<string, string>;
 }
 
@@ -141,12 +141,12 @@ export interface DeplaoWeb extends DeplaoCommon {
 }
 
 /**
- * Worker + D1 trên tài khoản Cloudflare đã kết nối trong Deplao (chỉ backend, quyền manifest "cloudflare:workers").
+ * Worker + D1 trên tài khoản Cloudflare đã kết nối trong Zagi (chỉ backend, quyền manifest "cloudflare:workers").
  * Token Cloudflare không bao giờ đưa cho ứng dụng. Tên Worker / D1 phải ĐÚNG BẰNG tiền tố của ứng dụng (phần cuối id,
  * vd "io.github.acme.fintrack" → "fintrack") hoặc bắt đầu bằng "<tiền tố>-" (1–63 ký tự a-z, 0-9, "-").
- * Lỗi: DeplaoApiError với code PLUGIN_PERMISSION | CF_NOT_CONNECTED | CF_PERMISSION | CF_NAME_FORBIDDEN |
+ * Lỗi: ZagiApiError với code PLUGIN_PERMISSION | CF_NOT_CONNECTED | CF_PERMISSION | CF_NAME_FORBIDDEN |
  * CF_BUNDLE_INVALID | CF_API | CF_DECLINED (+ VALIDATION_ERROR, NOT_FOUND, CONFLICT, TIMEOUT).
- * Mỗi lời gọi tốn request trong ngân sách 100 request / 5 phút dùng chung của Deplao — đừng gọi theo vòng lặp.
+ * Mỗi lời gọi tốn request trong ngân sách 100 request / 5 phút dùng chung của Zagi — đừng gọi theo vòng lặp.
  */
 export interface DeplaoCloudflare {
   /** Không gọi Cloudflare nếu chưa kết nối; kết quả nhớ ~60 giây. */
@@ -202,8 +202,8 @@ export interface DeplaoCloudflare {
     /**
      * Tên miền riêng (Workers Custom Domain) của Worker: Cloudflare tự tạo bản ghi DNS + chứng chỉ, vài phút sau tên mới
      * trả lời được (HTTPS). Chỉ tên con mới của một tên miền trong tài khoản: không gắn tên miền gốc, không đè bản ghi DNS
-     * đang có (CONFLICT), không lấy tên đang gắn cho Worker khác. Trước khi ghi, Deplao hỏi người dùng bằng hộp thoại của
-     * Deplao: bấm "Không" → CF_DECLINED (60 giây sau mới hỏi lại được). Thiếu quyền Zone / DNS của token → CF_PERMISSION.
+     * đang có (CONFLICT), không lấy tên đang gắn cho Worker khác. Trước khi ghi, Zagi hỏi người dùng bằng hộp thoại của
+     * Zagi: bấm "Không" → CF_DECLINED (60 giây sau mới hỏi lại được). Thiếu quyền Zone / DNS của token → CF_PERMISSION.
      */
     domains: {
       /** Tên miền đang gắn cho Worker `name` (nhớ ~1 phút, gắn / gỡ thì đọc lại). */
@@ -221,10 +221,10 @@ export interface DeplaoBackend extends DeplaoCommon {
   media: ApiGroup & {
     upload(name: string, data: Buffer | string, mime?: string): Promise<{ upload_id: string; name: string; kind: string; size: number; mime: string; expires_at: number }>;
     /**
-     * Tách khung hình JPEG từ video bằng ffmpeg có sẵn trong Deplao. `path` phải là đường dẫn tuyệt đối của file nằm trong thư mục dữ liệu
-     * của ứng dụng (`ctx.dataDir`) hoặc thư mục media của Deplao (cần scope media:read và tài khoản được cấp); đường dẫn khác bị từ chối.
+     * Tách khung hình JPEG từ video bằng ffmpeg có sẵn trong Zagi. `path` phải là đường dẫn tuyệt đối của file nằm trong thư mục dữ liệu
+     * của ứng dụng (`ctx.dataDir`) hoặc thư mục media của Zagi (cần scope media:read và tài khoản được cấp); đường dẫn khác bị từ chối.
      * Mỗi `everySec` giây một khung (từ 1, mặc định 5), tối đa `max` khung (1 đến 24, mặc định 12): video dài thì lấy đều để không vượt `max`.
-     * Ảnh nằm ở `<dataDir>/frames/<id>/` và Deplao tự xoá sau 24 giờ.
+     * Ảnh nằm ở `<dataDir>/frames/<id>/` và Zagi tự xoá sau 24 giờ.
      */
     extractFrames(opts: { path: string; everySec?: number; max?: number }): Promise<{ frames: Array<{ path: string; atSec: number }>; durationSec: number }>;
   };
@@ -239,7 +239,7 @@ export interface DeplaoBackend extends DeplaoCommon {
   };
   ui: ApiGroup & {
     /**
-     * Thông báo trong Deplao, hiện kèm tên ứng dụng. title tối đa 80 ký tự, body tối đa 300; mỗi ứng dụng tối đa 1 thông báo / 5 giây,
+     * Thông báo trong Zagi, hiện kèm tên ứng dụng. title tối đa 80 ký tự, body tối đa 300; mỗi ứng dụng tối đa 1 thông báo / 5 giây,
      * gọi dày hơn thì bị bỏ và trả { sent: false }.
      */
     notify(opts: { title: string; body?: string; level?: 'info' | 'warning' | 'error' }): Promise<{ sent: boolean }>;
@@ -282,7 +282,7 @@ export interface RouteRequest {
   requestId: string;
 }
 
-/** Tính năng nào của Deplao gửi yêu cầu AI, để ứng dụng ghi nhật ký hoạt động. */
+/** Tính năng nào của Zagi gửi yêu cầu AI, để ứng dụng ghi nhật ký hoạt động. */
 export interface AiRequestOrigin {
   feature: 'suggestions' | 'chat' | 'workflow' | 'plugin' | 'employee' | 'api' | 'test';
   assistantId?: string;
@@ -295,7 +295,7 @@ export interface AiRequestOrigin {
   threadId?: string;
 }
 
-/** Yêu cầu Deplao gửi tới aiProviders[id].complete. */
+/** Yêu cầu Zagi gửi tới aiProviders[id].complete. */
 export interface AiCompleteRequest {
   requestId: string;
   /** Mô hình chọn trong trợ lý; rỗng = mô hình mặc định của nguồn. */
@@ -304,7 +304,7 @@ export interface AiCompleteRequest {
   maxTokens: number;
   temperature?: number;
   origin: AiRequestOrigin;
-  /** Mốc (epoch ms) Deplao thôi chờ, tối đa 180 giây sau khi gửi. */
+  /** Mốc (epoch ms) Zagi thôi chờ, tối đa 180 giây sau khi gửi. */
   deadlineMs: number;
 }
 
@@ -315,7 +315,7 @@ export interface AiCompleteResult {
   usage?: { input?: number; output?: number };
 }
 
-/** Yêu cầu Deplao gửi tới aiProviders[id].transcribe (chép lời tin nhắn thoại / bản ghi cuộc gọi). */
+/** Yêu cầu Zagi gửi tới aiProviders[id].transcribe (chép lời tin nhắn thoại / bản ghi cuộc gọi). */
 export interface AiTranscribeRequest {
   requestId: string;
   /** Mô hình chọn trong trợ lý; rỗng = mô hình chép lời mặc định của nguồn. */
@@ -325,7 +325,7 @@ export interface AiTranscribeRequest {
   /** audio/webm, audio/ogg, audio/wav, audio/mpeg... */
   mimeType: string;
   origin: AiRequestOrigin;
-  /** Mốc (epoch ms) Deplao thôi chờ, tối đa 180 giây sau khi gửi. */
+  /** Mốc (epoch ms) Zagi thôi chờ, tối đa 180 giây sau khi gửi. */
   deadlineMs: number;
 }
 
@@ -350,7 +350,7 @@ export interface AiModelOption {
 
 /**
  * Lỗi của nguồn AI: ném Error có `code` là một mã dưới đây (mã khác được coi là AI_UNAVAILABLE), tuỳ chọn thêm
- * `retryAfterMs` khi biết bao lâu nữa hết giới hạn. Mọi mã trừ AI_BAD_REQUEST cho phép Deplao chuyển sang trợ lý dự phòng.
+ * `retryAfterMs` khi biết bao lâu nữa hết giới hạn. Mọi mã trừ AI_BAD_REQUEST cho phép Zagi chuyển sang trợ lý dự phòng.
  */
 export type AiErrorCode = 'AI_LIMIT' | 'AI_AUTH' | 'AI_NOT_ELIGIBLE' | 'AI_UNAVAILABLE' | 'AI_TIMEOUT' | 'AI_BAD_REQUEST' | 'AI_UNSUPPORTED';
 
@@ -360,7 +360,7 @@ export type AiProviderContext = BackendContext & { providerId: string };
 export interface AiProvider {
   complete(req: AiCompleteRequest, ctx: AiProviderContext): Promise<AiCompleteResult> | AiCompleteResult;
   /**
-   * Không bắt buộc: chép lời tin nhắn thoại / bản ghi cuộc gọi. Thiếu hàm này thì Deplao báo
+   * Không bắt buộc: chép lời tin nhắn thoại / bản ghi cuộc gọi. Thiếu hàm này thì Zagi báo
    * "chưa hỗ trợ chép lời" (AI_UNSUPPORTED). Tệp âm thanh là tệp cục bộ trên cùng máy với ứng dụng.
    */
   transcribe?(req: AiTranscribeRequest, ctx: AiProviderContext): Promise<AiTranscribeResult> | AiTranscribeResult;
