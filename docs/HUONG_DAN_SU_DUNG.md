@@ -1,4 +1,4 @@
-# Hướng dẫn sử dụng Zagi 4 (`v4.0.5`)
+# Hướng dẫn sử dụng Zagi 4 (`v4.0.6`)
 
 Tài liệu hướng dẫn tổng hợp toàn bộ quy trình cài đặt, kết nối đa kênh, vận hành **Zagi Web Online**, **Quét SĐT Anti-Ban**, **Nhãn local**, **Hệ sinh thái AI** và **Kho ứng dụng Zagi**.
 
@@ -8,11 +8,11 @@ Tài liệu hướng dẫn tổng hợp toàn bộ quy trình cài đặt, kết
 
 1. Tải đúng bộ cài cho máy của bạn tại [zagi.vn](https://zagi.vn) hoặc [GitHub Releases](https://github.com/trithucnen-max/zagi-builder/releases):
    - **macOS (M1–M4 / Intel):** Mở file `.dmg` (đã ký số **BASAN CORPORATION** và công chứng Apple), kéo **Zagi** vào `Applications` và mở trực tiếp.
-   - **Windows (x64 / Surface ARM64):** Chạy file `Zagi-Setup-4.0.5-*.exe`.
+   - **Windows (x64 / Surface ARM64):** Chạy file `Zagi-Setup-4.0.6-*.exe`.
    - **Linux:** Chạy `.AppImage` (`chmod +x`) hoặc cài gói `.deb`.
 2. Vào **Cài đặt → Tài khoản** để đăng nhập:
    - **Zalo cá nhân:** Quét mã QR trực tiếp.
-   - **Facebook cá nhân (E2EE), WhatsApp, Instagram:** Đăng nhập trực tiếp nhờ bộ 4 Go Bridge tích hợp sẵn trong bản cài đặt `v4.0.5`.
+   - **Facebook cá nhân (E2EE), WhatsApp, Instagram:** Đăng nhập trực tiếp nhờ bộ 4 Go Bridge tích hợp sẵn trong bản cài đặt `v4.0.6`.
    - **Telegram:** Đăng nhập bằng số điện thoại / mã QR.
 
 ---
@@ -22,7 +22,7 @@ Tài liệu hướng dẫn tổng hợp toàn bộ quy trình cài đặt, kết
 Tính năng này cho phép Admin và nhân viên mở trực tiếp giao diện Zagi từ bất kỳ trình duyệt nào (Chrome, Safari trên iPhone/Android) mà không cần cài phần mềm trên máy phụ.
 
 ### Bước 1: Bật máy chủ trên máy chủ Zagi (máy Boss)
-1. Mở **Zagi Desktop (`v4.0.5`)** trên máy chính.
+1. Mở **Zagi Desktop (`v4.0.6`)** trên máy chính.
 2. Vào **Cài đặt → Nhân viên** → bật **Máy chủ nhân viên** (cổng mặc định `9900`).
 3. Bật **Cloudflare Tunnel** trong **Cài đặt → Kết nối từ xa / Cloud** để định tuyến tên miền `https://1.zagi.vn` về `http://127.0.0.1:9900`.
 
