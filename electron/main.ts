@@ -282,7 +282,7 @@ let trayUnreadCount = 0;
 let mcpPendingApprovals = 0;
 /** "Deplao - 3 tin chưa đọc · 2 tin AI chờ duyệt": the unread part as it always was, the approvals part only while some wait. */
 function refreshTrayTooltip() {
-  const base = trayUnreadCount > 0 ? tr('Deplao - {{count}} tin chưa đọc', { count: trayUnreadCount }) : 'Deplao';
+  const base = trayUnreadCount > 0 ? tr('Zagi - {{count}} tin chưa đọc', { count: trayUnreadCount }) : 'Zagi';
   tray?.setToolTip(mcpPendingApprovals > 0 ? `${base} · ${tr('{{count}} tin AI chờ duyệt', { count: mcpPendingApprovals })}` : base);
 }
 let rendererReportedReady = false;
@@ -596,7 +596,7 @@ function createWindow() {
     // Otherwise the window opens like a normal start.
     if (startHiddenAtLogin) {
       startHiddenAtLogin = false;
-      showTrayNotification(tr('Deplao đã mở cùng máy'), tr('Đang chạy ngầm để nhận tin nhắn. Bấm biểu tượng Deplao ở khay để mở.'));
+      showTrayNotification(tr('Zagi đã mở cùng máy'), tr('Đang chạy ngầm để nhận tin nhắn. Bấm biểu tượng Zagi ở khay để mở.'));
       return;
     }
     mainWindow?.show();
@@ -877,7 +877,7 @@ function createWindow() {
 function buildTrayMenu(): Menu {
   return Menu.buildFromTemplate([
     {
-      label: tr('Mở Deplao'),
+      label: tr('Mở Zagi'),
       click: () => { mainWindow?.show(); mainWindow?.focus(); },
     },
     { type: 'separator' },
@@ -928,7 +928,7 @@ function createTray() {
 
 /** Show a system tray notification when the app is hidden to the tray */
 function showTrayNotification(
-  title = tr('Deplao đang chạy ngầm'),
+  title = tr('Zagi đang chạy ngầm'),
   body = tr('Ứng dụng vẫn đang hoạt động và nhận tin nhắn bình thường. Nhấn vào biểu tượng tray để mở lại.'),
 ) {
   if (!Notification.isSupported()) return;

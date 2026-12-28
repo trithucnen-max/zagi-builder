@@ -25,6 +25,8 @@ scripts/*
 .vscode/
 src/__tests__/*
 src/.tmp-go-build-cache/*
+src/bridge-e2ee/build/
+src/bridge-e2ee/meta/
 src/bridge-whatsapp/build/
 src/bridge-instagram/build/
 .gitmodules

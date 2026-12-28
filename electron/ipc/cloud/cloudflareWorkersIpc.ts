@@ -187,7 +187,7 @@ export function createCloudflareWorkersHandlers(deps: WorkersIpcDeps = defaultDe
             throw new CloudError('CF_DECLINED', tr('Bạn vừa chọn "Không" ở hộp thoại của Deplao, chờ 1 phút rồi thử lại'));
         }
         if (asking.has(grant.pluginId)) {
-            throw new CloudError('CONFLICT', tr('Deplao đang hỏi bạn ở một hộp thoại khác, trả lời hộp thoại đó trước'));
+            throw new CloudError('CONFLICT', tr('Zagi đang hỏi bạn ở một hộp thoại khác, trả lời hộp thoại đó trước'));
         }
         asking.add(grant.pluginId);
         try {
