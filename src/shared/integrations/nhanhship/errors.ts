@@ -63,7 +63,7 @@ export function shipErrorMessage(err: ShipErrorLike | null | undefined): string 
     case 'SHIP_KEY_REQUIRED':
       return tr('Kết nối trên máy này đã bị thu hồi. Kết nối lại');
     case 'CONNECTION_LOCKED':
-      return tr('Kết nối Ship Nhanh đang bị khoá, liên hệ Deplao');
+      return tr('Kết nối Ship Nhanh đang bị khoá, liên hệ Zagi');
     case 'CONNECTION_DISCONNECTED':
       return tr('Shop đã ngắt Ship Nhanh. Kết nối lại');
     case 'ERR_ORDER_ALREADY_SENT_CARRIER':

@@ -67,7 +67,7 @@ export function linuxDesktopEntry(launchPath: string): string {
     'Type=Application',
     'Version=1.0',
     'Name=Deplao',
-    tr('Comment=Tự mở Deplao khi bật máy để không lỡ tin nhắn'),
+    tr('Comment=Tự mở Zagi khi bật máy để không lỡ tin nhắn'),
     `Exec=${desktopExecLine(launchPath)}`,
     'Icon=deplao',
     'Terminal=false',

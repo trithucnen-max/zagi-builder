@@ -507,7 +507,7 @@ export class WorkersDeployer {
                     step(crons.length ? tr('đã đặt lịch chạy {{v1}}', { v1: crons.join(', ') }) : tr('đã tắt lịch chạy'));
                 } catch (err) {
                     cronsError = toWorkersError(err, 'workers').message;
-                    step(tr('chưa đặt được lịch chạy ({{v1}}), ứng dụng sẽ tự chạy việc định kỳ khi Deplao mở', { v1: cronsError }));
+                    step(tr('chưa đặt được lịch chạy ({{v1}}), ứng dụng sẽ tự chạy việc định kỳ khi Zagi mở', { v1: cronsError }));
                 }
             }
 
@@ -703,7 +703,7 @@ export class WorkersDeployer {
             }
             // 4. The user agrees (called by the app: Deplao's dialog), after the checks and before the write.
             if (confirm && !(await confirm({ worker: name, hostname, zoneName: zone.name }))) {
-                throw new CloudError('CF_DECLINED', tr('Chưa gắn {{hostname}}: bạn đã chọn "Không" ở hộp thoại của Deplao', { hostname }));
+                throw new CloudError('CF_DECLINED', tr('Chưa gắn {{hostname}}: bạn đã chọn "Không" ở hộp thoại của Zagi', { hostname }));
             }
             // 5. Attach: Cloudflare creates the DNS record + certificate (the new name answers a few minutes later).
             let res: any;

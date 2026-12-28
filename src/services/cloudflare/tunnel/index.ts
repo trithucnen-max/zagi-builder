@@ -205,7 +205,7 @@ async function startLegacyTunnel(service: TunnelServiceId): Promise<void> {
     const gateway = require('../../workflow/WebhookGatewayService').default.getInstance();
     const status = gateway.getStatus();
     if (!status.running) {
-        throw new CloudError('GATEWAY_NOT_RUNNING', tr('Máy chủ nhận webhook workflow (cổng {{port}}) chưa chạy — khởi động lại Deplao rồi thử lại', { port: status.port }));
+        throw new CloudError('GATEWAY_NOT_RUNNING', tr('Máy chủ nhận webhook workflow (cổng {{port}}) chưa chạy — khởi động lại Zagi rồi thử lại', { port: status.port }));
     }
     const res = await gateway.startTunnel();
     if (!res?.success) throw legacyFailure(service, true, res?.error);

@@ -87,7 +87,7 @@ export interface ParsedPosWebhook {
 
 // ─── Authentication ──────────────────────────────────────────────────────────
 
-const NO_SECRET_MESSAGE = tr('Chưa đặt khoá xác thực webhook trong Deplao — webhook bị từ chối, không chạy workflow');
+const NO_SECRET_MESSAGE = tr('Chưa đặt khoá xác thực webhook trong Zagi — webhook bị từ chối, không chạy workflow');
 
 const rejected = (reason: 'missing_signature' | 'invalid_signature', message: string): PosWebhookAuth => ({ ok: false, reason, message });
 

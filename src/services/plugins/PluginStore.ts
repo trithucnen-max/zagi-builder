@@ -342,7 +342,7 @@ export class PluginStore {
             else if (!pub) state = 'unavailable';
             else if (entry.minZagiVersion && isValidSemver(entry.minZagiVersion) && compareSemver(compatVer, entry.minZagiVersion) < 0) {
                 state = 'unavailable';
-                reason = tr('Cần Zagi/Deplao nền {{version}} trở lên', { version: entry.minZagiVersion });
+                reason = tr('Cần Zagi nền {{version}} trở lên', { version: entry.minZagiVersion });
             } else if (!installed) state = 'install';
             else if (isValidSemver(pub.version) && isValidSemver(installed.version) ? compareSemver(pub.version, installed.version) > 0 : pub.version !== installed.version) state = 'update';
             else state = 'installed';

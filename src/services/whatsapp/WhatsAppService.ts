@@ -292,7 +292,7 @@ export class WhatsAppService {
         if (!blocking) {
           this.update(e.accountId, {
             state: 'disconnected', online: false,
-            ...(e.error ? { message: tr('Thành phần WhatsApp gặp lỗi, Deplao đang khởi động lại.') } : {}),
+            ...(e.error ? { message: tr('Thành phần WhatsApp gặp lỗi, Zagi đang khởi động lại.') } : {}),
           });
         }
         break;

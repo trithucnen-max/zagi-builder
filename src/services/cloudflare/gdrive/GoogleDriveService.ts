@@ -33,7 +33,7 @@ const ABOUT_FIELDS = 'user(emailAddress,displayName),storageQuota(limit,usage,us
 const CLIENT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]*\.apps\.googleusercontent\.com$/;
 
 export const MSG_NOT_CONNECTED = tr('Chưa đăng nhập Google Drive — đăng nhập Google ở phần Kho lưu.');
-export const MSG_CLIENT_REQUIRED = tr('Bản app này chưa có sẵn client Google của Deplao — nhập client OAuth riêng (mục Nâng cao) rồi đăng nhập.');
+export const MSG_CLIENT_REQUIRED = tr('Bản app này chưa có sẵn client Google của Zagi — nhập client OAuth riêng (mục Nâng cao) rồi đăng nhập.');
 export const MSG_BAD_CLIENT_ID = tr('Client ID Google không hợp lệ (dạng …apps.googleusercontent.com)');
 
 export interface GoogleDriveDeps {

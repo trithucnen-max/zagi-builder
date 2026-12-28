@@ -26,12 +26,12 @@ export const LOGIN_TIMEOUT_MS = 5 * 60_000;
 const TOKEN_TIMEOUT_MS = 30_000;
 const REVOKE_TIMEOUT_MS = 10_000;
 
-export const MSG_DENIED = tr('Bạn đã từ chối cho Deplao truy cập Google Drive.');
-export const MSG_SCOPE_DENIED = tr('Bạn chưa cho phép Deplao xem, tạo và xoá tệp Google Drive do Deplao tạo — đăng nhập lại và đánh dấu ô quyền Google Drive.');
+export const MSG_DENIED = tr('Bạn đã từ chối cho Zagi truy cập Google Drive.');
+export const MSG_SCOPE_DENIED = tr('Bạn chưa cho phép Zagi xem, tạo và xoá tệp Google Drive do Zagi tạo — đăng nhập lại và đánh dấu ô quyền Google Drive.');
 export const MSG_TIMEOUT = tr('Quá 5 phút chưa đăng nhập xong Google — bấm Đăng nhập để thử lại.');
 export const MSG_CANCELLED = tr('Đã huỷ đăng nhập Google');
 export const MSG_SESSION_EXPIRED = tr('Phiên Google đã hết hạn hoặc bị thu hồi — đăng nhập lại Google Drive.');
-export const MSG_NO_REFRESH = tr('Google không trả về phiên đăng nhập dài hạn — vào myaccount.google.com → Bảo mật → Kết nối với ứng dụng bên thứ ba, gỡ Deplao rồi đăng nhập lại.');
+export const MSG_NO_REFRESH = tr('Google không trả về phiên đăng nhập dài hạn — vào myaccount.google.com → Bảo mật → Kết nối với ứng dụng bên thứ ba, gỡ Zagi rồi đăng nhập lại.');
 
 /** OAuth client used to sign in / refresh (the secret may be empty for a Desktop client + PKCE). */
 export interface OAuthClient {
@@ -177,7 +177,7 @@ export function startLoopbackLogin(opts: { state: string; timeoutMs?: number }):
                 return;
             }
             if (done) {
-                reply(200, page(tr('Đăng nhập đã kết thúc'), tr('Quay lại Deplao để xem kết quả.'), true));
+                reply(200, page(tr('Đăng nhập đã kết thúc'), tr('Quay lại Zagi để xem kết quả.'), true));
                 return;
             }
             const error = url.searchParams.get('error');
@@ -199,7 +199,7 @@ export function startLoopbackLogin(opts: { state: string; timeoutMs?: number }):
                 finish(failure);
                 return;
             }
-            reply(200, page(tr('Đã kết nối Google Drive — quay lại Deplao.'), tr('Có thể đóng thẻ này.'), true));
+            reply(200, page(tr('Đã kết nối Google Drive — quay lại Zagi.'), tr('Có thể đóng thẻ này.'), true));
             finish(null, { code: code as string, scope });
         });
 

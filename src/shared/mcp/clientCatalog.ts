@@ -323,7 +323,7 @@ function remoteUnavailable(agentName: string): McpInstallGuide {
         notes: [],
         sampleQuestion: sampleQuestion(),
         unavailable: {
-            message: tr('{{name}} cần địa chỉ Internet để nối vào Deplao. Tính năng này sẽ có ở bản cập nhật sau.', { name: agentName }),
+            message: tr('{{name}} cần địa chỉ Internet để nối vào Zagi. Tính năng này sẽ có ở bản cập nhật sau.', { name: agentName }),
             fallbackAgentId: 'other',
         },
     };
@@ -401,7 +401,7 @@ const claudeDesktop: McpAgent = {
             },
             { text: tr('Thoát hẳn Claude Desktop rồi mở lại.') },
         ], [
-            tr('Mục Connectors của Claude Desktop (thêm máy chủ từ xa) kết nối từ máy chủ của Anthropic, không phải từ máy bạn, nên không dùng được với địa chỉ 127.0.0.1 của Deplao.'),
+            tr('Mục Connectors của Claude Desktop (thêm máy chủ từ xa) kết nối từ máy chủ của Anthropic, không phải từ máy bạn, nên không dùng được với địa chỉ 127.0.0.1 của Zagi.'),
         ]);
     },
 };
@@ -681,7 +681,7 @@ const n8n: McpAgent = {
                 fields: [{ label: tr('Bearer Token'), value: tokenOf(ctx) }],
             },
         ], [
-            tr('n8n phải được cài trên cùng máy với Deplao.'),
+            tr('n8n phải được cài trên cùng máy với Zagi.'),
             tr('Node không có ô Server Transport thì cập nhật n8n lên bản mới.'),
         ]);
     },

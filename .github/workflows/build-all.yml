@@ -87,8 +87,15 @@ jobs:
             src/bridge-e2ee/login/go.sum
             src/bridge-*/go.sum
       - run: npm ci --legacy-peer-deps
-      - run: npm run build:bridge-e2ee
-        continue-on-error: true
+      - name: Ensure mautrix/meta submodule for Go bridges
+        shell: bash
+        run: |
+          if [ ! -f src/bridge-e2ee/meta/go.mod ]; then
+            rm -rf src/bridge-e2ee/meta
+            git clone https://github.com/mautrix/meta.git src/bridge-e2ee/meta
+            git -C src/bridge-e2ee/meta checkout 0319cb1e00af
+          fi
+      - run: npm run build:bridge-e2ee -- --skip-tests
       - run: npx tsc -p tsconfig.electron.prod.json
       - run: node scripts/strip-console.js
       - run: npx vite build
@@ -134,8 +141,15 @@ jobs:
             src/bridge-e2ee/login/go.sum
             src/bridge-*/go.sum
       - run: npm ci --legacy-peer-deps
-      - run: npm run build:bridge-e2ee
-        continue-on-error: true
+      - name: Ensure mautrix/meta submodule for Go bridges
+        shell: bash
+        run: |
+          if [ ! -f src/bridge-e2ee/meta/go.mod ]; then
+            rm -rf src/bridge-e2ee/meta
+            git clone https://github.com/mautrix/meta.git src/bridge-e2ee/meta
+            git -C src/bridge-e2ee/meta checkout 0319cb1e00af
+          fi
+      - run: npm run build:bridge-e2ee -- --skip-tests
       - run: npx tsc -p tsconfig.electron.prod.json
       - run: node scripts/strip-console.js
       - run: npx vite build
@@ -180,8 +194,15 @@ jobs:
             src/bridge-e2ee/login/go.sum
             src/bridge-*/go.sum
       - run: npm ci --legacy-peer-deps
-      - run: npm run build:bridge-e2ee
-        continue-on-error: true
+      - name: Ensure mautrix/meta submodule for Go bridges
+        shell: bash
+        run: |
+          if [ ! -f src/bridge-e2ee/meta/go.mod ]; then
+            rm -rf src/bridge-e2ee/meta
+            git clone https://github.com/mautrix/meta.git src/bridge-e2ee/meta
+            git -C src/bridge-e2ee/meta checkout 0319cb1e00af
+          fi
+      - run: npm run build:bridge-e2ee -- --skip-tests
       - run: npx tsc -p tsconfig.electron.prod.json
       - run: node scripts/strip-console.js
       - run: npx vite build

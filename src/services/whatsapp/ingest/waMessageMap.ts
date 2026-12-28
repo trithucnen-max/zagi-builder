@@ -344,7 +344,7 @@ export function mapWaMessage(m: WaMessage & Record<string, any>, ctx?: WaTextCon
       content = '';
       break;
     case 'unsupported':
-      content = tr('Tin nhắn này chưa xem được trong Deplao, hãy mở WhatsApp trên điện thoại');
+      content = tr('Tin nhắn này chưa xem được trong Zagi, hãy mở WhatsApp trên điện thoại');
       break;
     case 'unavailable':
       content = tr('Đang chờ tin nhắn này. Có thể mất một lúc.');

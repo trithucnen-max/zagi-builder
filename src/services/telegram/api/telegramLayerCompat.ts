@@ -77,4 +77,4 @@ export function chatInviteJoinOutcome(result: any): { kind: 'joined'; updates: a
 }
 
 export const TELEGRAM_BOT_VERIFICATION_ERROR =
-  tr('Nhóm này yêu cầu xác minh qua bot trước khi tham gia — hãy tham gia bằng app Telegram rồi Deplao sẽ tự cập nhật.');
+  tr('Nhóm này yêu cầu xác minh qua bot trước khi tham gia — hãy tham gia bằng app Telegram rồi Zagi sẽ tự cập nhật.');

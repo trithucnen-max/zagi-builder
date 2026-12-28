@@ -5366,7 +5366,7 @@ export class FacebookService {
         return { success: false, code: 'BRIDGE_DOWN', error: tr('Bridge Facebook chưa chạy (đang kết nối lại) — thử lại sau ít phút') };
       }
       if (!bridge.supportsCapability('fetchMessages')) {
-        return { success: false, code: 'BRIDGE_OLD', error: tr('Bridge Facebook bản cũ chưa hỗ trợ tải lịch sử — khởi động lại Deplao sau khi cập nhật') };
+        return { success: false, code: 'BRIDGE_OLD', error: tr('Bridge Facebook bản cũ chưa hỗ trợ tải lịch sử — khởi động lại Zagi sau khi cập nhật') };
       }
     }
     // A real user's pace before asking Facebook

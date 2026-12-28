@@ -94,8 +94,8 @@ function UpdateActions({ version }: { version: string }) {
   if (status === 'error') {
     const manualDownloads = isMac
       ? [
-          { label: tr('Tải cho máy chip M'), href: githubLatestDownloadUrl(`Deplao-${version}-arm64.dmg`) },
-          { label: tr('Tải cho máy Intel'), href: githubLatestDownloadUrl(`Deplao-${version}.dmg`) },
+          { label: tr('Tải cho máy chip M'), href: githubLatestDownloadUrl(`Zagi-${version}-arm64.dmg`) },
+          { label: tr('Tải cho máy Intel'), href: githubLatestDownloadUrl(`Zagi-${version}.dmg`) },
         ]
       : [{ label: tr('Tải thủ công'), href: githubReleaseTagUrl(version) }];
     return (

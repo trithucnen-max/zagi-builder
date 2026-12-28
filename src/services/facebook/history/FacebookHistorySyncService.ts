@@ -373,7 +373,7 @@ export default class FacebookHistorySyncService {
       return;
     }
     if (catchUp && job.listFailed) {
-      this.finish(job, 'failed', tr('Facebook chưa trả danh sách hội thoại, Deplao sẽ thử lại sau'));
+      this.finish(job, 'failed', tr('Facebook chưa trả danh sách hội thoại, Zagi sẽ thử lại sau'));
       return;
     }
     status.threadsTotal = threads.length;

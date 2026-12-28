@@ -7891,12 +7891,12 @@ export async function pressInlineButton(
       return { success: true, action: { kind: 'profile', userId: String(pick('userId') ?? '') } };
     }
     if (isKind('KeyboardButtonBuy', 'InlineButtonTypeBuy')) {
-      return { success: true, action: { kind: 'unsupported', reason: tr('Thanh toán của bot chưa hỗ trợ trong Deplao') } };
+      return { success: true, action: { kind: 'unsupported', reason: tr('Thanh toán của bot chưa hỗ trợ trong Zagi') } };
     }
     if (isKind('KeyboardButtonSwitchInline', 'InlineButtonTypeSwitchInline')) {
-      return { success: true, action: { kind: 'unsupported', reason: tr('Chế độ inline của bot chưa hỗ trợ trong Deplao') } };
+      return { success: true, action: { kind: 'unsupported', reason: tr('Chế độ inline của bot chưa hỗ trợ trong Zagi') } };
     }
-    return { success: true, action: { kind: 'unsupported', reason: tr('Loại nút này chưa hỗ trợ trong Deplao') } };
+    return { success: true, action: { kind: 'unsupported', reason: tr('Loại nút này chưa hỗ trợ trong Zagi') } };
   } catch (err: any) {
     return { success: false, error: err.message };
   }
@@ -11254,7 +11254,7 @@ function friendlyTelegramActionError(raw: string): string {
     const time = telegramPeriodLabel(Number(fresh[2]) || 0);
     return fresh[1] === 'PASSWORD'
       ? tr('Mật khẩu xác minh 2 bước vừa bật hoặc vừa đổi. Telegram cho chuyển sau {{time}}', { time })
-      : tr('Tài khoản vừa đăng nhập ở Deplao. Telegram cho chuyển sau {{time}}, hoặc chuyển ngay trên máy đăng nhập từ trước', { time });
+      : tr('Tài khoản vừa đăng nhập ở Zagi. Telegram cho chuyển sau {{time}}, hoặc chuyển ngay trên máy đăng nhập từ trước', { time });
   }
   return message;
 }

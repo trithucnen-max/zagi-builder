@@ -291,7 +291,7 @@ export function validateManifest(raw: any, opts: { dir?: string; appVersion?: st
         const compatVer = effectiveDeplaoVersion(opts.appVersion);
         if (!isValidSemver(raw.minZagiVersion)) c.add('minZagiVersion', tr('phải là semver'));
         else if (compareSemver(compatVer, raw.minZagiVersion) < 0) {
-            c.add('minZagiVersion', tr('cần Zagi/Deplao nền {{minZagiVersion}} trở lên (máy đang chạy nền {{appVersion}})', { minZagiVersion: raw.minZagiVersion, appVersion: compatVer }));
+            c.add('minZagiVersion', tr('cần Zagi nền {{minZagiVersion}} trở lên (máy đang chạy nền {{appVersion}})', { minZagiVersion: raw.minZagiVersion, appVersion: compatVer }));
         }
     }
     if (raw.description !== undefined && (typeof raw.description !== 'string' || raw.description.length > 500)) c.add('description', tr('tối đa 500 ký tự'));

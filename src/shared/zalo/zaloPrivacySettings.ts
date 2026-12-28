@@ -52,7 +52,7 @@ export const ZALO_PRIVACY_SETTINGS: ReadonlyArray<ZaloSettingDef> = [
   },
   {
     key: 'display_seen_status', readField: 'display_seen_status', group: 'display', kind: 'toggle', label: tr('Hiện trạng thái "Đã xem"'),
-    hint: tr('Tắt thì người gửi không thấy bạn đã xem tin; Deplao cũng có thể không nhận được dấu đã xem từ Zalo.'),
+    hint: tr('Tắt thì người gửi không thấy bạn đã xem tin; Zagi cũng có thể không nhận được dấu đã xem từ Zalo.'),
   },
   {
     key: 'receive_message', readField: 'receive_message', group: 'messaging', kind: 'select', label: tr('Cho phép nhắn tin'),

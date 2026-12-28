@@ -44,13 +44,13 @@ const GOOGLE_REFRESH_WAIT_MS = 20_000;
 /** If the remaining Cloudflare request budget is below this, do not read analytics (leave room for the tunnel / R2); use the cached figures / on-machine counts. */
 const MIN_API_BUDGET = 5;
 
-export const R2_NOTE_NO_PERMISSION = tr('Token Cloudflare chưa có quyền "Account Analytics: Read" — thêm quyền này vào token (Quản lý → Đổi token) để xem số liệu toàn tài khoản. Hiện chỉ đếm thao tác của Deplao trên máy này.', {  });
-export const R2_NOTE_NOT_CONNECTED = tr('Chưa kết nối Cloudflare — chỉ có số đếm của Deplao trên máy này.');
-export const GOOGLE_NOTE = tr('Google không cho đọc mức dùng hạn mức của project — số lượt và dung lượng tải là của Deplao trên máy này.');
-export const GOOGLE_NOTE_NOT_CONNECTED = tr('Chưa đăng nhập Google Drive — chỉ có số đếm của Deplao trên máy này.');
+export const R2_NOTE_NO_PERMISSION = tr('Token Cloudflare chưa có quyền "Account Analytics: Read" — thêm quyền này vào token (Quản lý → Đổi token) để xem số liệu toàn tài khoản. Hiện chỉ đếm thao tác của Zagi trên máy này.', {  });
+export const R2_NOTE_NOT_CONNECTED = tr('Chưa kết nối Cloudflare — chỉ có số đếm của Zagi trên máy này.');
+export const GOOGLE_NOTE = tr('Google không cho đọc mức dùng hạn mức của project — số lượt và dung lượng tải là của Zagi trên máy này.');
+export const GOOGLE_NOTE_NOT_CONNECTED = tr('Chưa đăng nhập Google Drive — chỉ có số đếm của Zagi trên máy này.');
 
 export function r2NoteFailed(reason: string): string {
-    return tr('Chưa đọc được số liệu từ Cloudflare ({{reason}}) — tạm dùng số đếm của Deplao trên máy này.', { reason });
+    return tr('Chưa đọc được số liệu từ Cloudflare ({{reason}}) — tạm dùng số đếm của Zagi trên máy này.', { reason });
 }
 
 export interface CloudUsageDeps {
@@ -282,7 +282,7 @@ class CloudUsage implements CloudUsageModule {
                 if (typeof api.budgetRemaining === 'function') budget = Number(api.budgetRemaining());
             } catch { /* cannot read → treat as still available */ }
             if (Number.isFinite(budget) && budget < MIN_API_BUDGET) {
-                return cached ?? { data: null, note: r2NoteFailed(tr('Deplao đang dùng hết lượt gọi Cloudflare, thử lại sau ít phút')) };
+                return cached ?? { data: null, note: r2NoteFailed(tr('Zagi đang dùng hết lượt gọi Cloudflare, thử lại sau ít phút')) };
             }
             promise = this.queryAccount(api, accountId, key, period, now);
         }

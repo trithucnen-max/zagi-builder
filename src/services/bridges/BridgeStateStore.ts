@@ -29,7 +29,7 @@ export interface BridgeStateStoreOptions {
 export class BridgeStateEncryptionError extends Error {
   readonly code = 'ENCRYPTION_UNAVAILABLE';
   constructor() {
-    super(tr('Máy chưa hỗ trợ mã hoá dữ liệu nên Deplao không lưu phiên đăng nhập. Bạn sẽ phải đăng nhập lại sau khi mở lại ứng dụng.'));
+    super(tr('Máy chưa hỗ trợ mã hoá dữ liệu nên Zagi không lưu phiên đăng nhập. Bạn sẽ phải đăng nhập lại sau khi mở lại ứng dụng.'));
     this.name = 'BridgeStateEncryptionError';
   }
 }

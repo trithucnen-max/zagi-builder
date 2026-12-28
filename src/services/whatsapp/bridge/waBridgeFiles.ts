@@ -19,7 +19,7 @@ export const WA_PENDING_DIR = '_pending';
 /** Path of the bridge executable; throws a user-facing error when it is missing. */
 export function resolveWhatsAppBinary(): string {
   const found = findBridgeBinary(WA_BINARY_BASENAME, WA_BINARY_ENV, ['bridge-whatsapp']);
-  if (!found) throw new Error(tr('Thiếu thành phần WhatsApp của Deplao. Cài lại hoặc cập nhật Deplao.'));
+  if (!found) throw new Error(tr('Thiếu thành phần WhatsApp của Zagi. Cài lại hoặc cập nhật Zagi.'));
   return found;
 }
 

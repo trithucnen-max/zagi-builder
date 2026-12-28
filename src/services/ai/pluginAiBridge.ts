@@ -67,6 +67,6 @@ export function getPluginAiBridge(): PluginAiBridge | null {
 export function requirePluginAiProvider(ref: string | null | undefined): { bridge: PluginAiBridge; pluginId: string; providerId: string } {
     const parsed = parsePluginAiRef(ref);
     if (!parsed) throw new PluginAiError('AI_UNAVAILABLE', tr('Trợ lý chưa chọn ứng dụng cung cấp AI'));
-    if (!bridge) throw new PluginAiError('AI_UNAVAILABLE', tr('Ứng dụng AI chưa sẵn sàng, hãy mở lại Deplao'));
+    if (!bridge) throw new PluginAiError('AI_UNAVAILABLE', tr('Ứng dụng AI chưa sẵn sàng, hãy mở lại Zagi'));
     return { bridge, ...parsed };
 }

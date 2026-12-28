@@ -104,7 +104,7 @@ export function resolveFrameSource(rawPath: unknown, roots: FrameRoot[]): FrameS
     if (!fs.statSync(real.file).isFile()) throw new ApiError(400, 'VALIDATION_ERROR', tr('path phải là file, không phải thư mục'));
     return { file: real.file, kind: root.kind, rel: path.relative(real.root, real.file) };
   }
-  throw new ApiError(403, 'PATH_FORBIDDEN', tr('Chỉ đọc được video trong thư mục media của Deplao hoặc thư mục dữ liệu của ứng dụng'));
+  throw new ApiError(403, 'PATH_FORBIDDEN', tr('Chỉ đọc được video trong thư mục media của Zagi hoặc thư mục dữ liệu của ứng dụng'));
 }
 
 /** Seconds from the "Duration: hh:mm:ss.xx" line of ffmpeg's banner (fractions kept); 0 when missing or N/A. */

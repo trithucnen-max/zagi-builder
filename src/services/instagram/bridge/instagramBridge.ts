@@ -20,7 +20,7 @@ export function findInstagramBridge(): string | null {
 export class InstagramBridgeMissingError extends Error {
   readonly code = 'BRIDGE_MISSING';
   constructor() {
-    super(tr('Thiếu thành phần kết nối Instagram. Hãy cài lại Deplao.'));
+    super(tr('Thiếu thành phần kết nối Instagram. Hãy cài lại Zagi.'));
     this.name = 'InstagramBridgeMissingError';
   }
 }

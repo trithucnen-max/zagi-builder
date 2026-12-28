@@ -15,7 +15,7 @@ export const ZALO_AUTO_DELETE_OPTIONS: ReadonlyArray<{ value: number; label: str
   { value: 1_209_600_000, label: tr('14 ngày') },
 ];
 
-export const ZALO_AUTO_DELETE_NOTE = tr('Zalo sẽ tự xoá tin nhắn mới sau thời gian này trên điện thoại và Zalo PC của mọi người trong hội thoại. Deplao vẫn giữ nguyên tin nhắn trên máy này.');
+export const ZALO_AUTO_DELETE_NOTE = tr('Zalo sẽ tự xoá tin nhắn mới sau thời gian này trên điện thoại và Zalo PC của mọi người trong hội thoại. Zagi vẫn giữ nguyên tin nhắn trên máy này.');
 
 /** Accepts only the 4 values Zalo supports. */
 export function isZaloAutoDeleteTtl(value: unknown): value is number {

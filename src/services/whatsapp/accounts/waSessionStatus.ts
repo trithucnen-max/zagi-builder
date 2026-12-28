@@ -61,7 +61,7 @@ function outdatedNotice(): WaNotice {
   return {
     kind: 'clientOutdated',
     level: 'error',
-    message: tr('WhatsApp không nhận phiên bản này nữa. Cập nhật Deplao để kết nối lại.'),
+    message: tr('WhatsApp không nhận phiên bản này nữa. Cập nhật Zagi để kết nối lại.'),
   };
 }
 
@@ -91,7 +91,7 @@ export function mapWaSessionEvent(evt: BridgeEvent, now = Date.now()): WaSession
       const notice: WaNotice = {
         kind: 'streamReplaced',
         level: 'warning',
-        message: tr('Phiên WhatsApp này đang được mở ở nơi khác nên Deplao đã ngắt kết nối. Bấm Kết nối lại khi muốn dùng tiếp trên Deplao.'),
+        message: tr('Phiên WhatsApp này đang được mở ở nơi khác nên Zagi đã ngắt kết nối. Bấm Kết nối lại khi muốn dùng tiếp trên Zagi.'),
       };
       return { patch: { state: 'streamReplaced', online: false, message: notice.message }, notice, stop: true };
     }
@@ -137,8 +137,8 @@ export function mapWaSessionEvent(evt: BridgeEvent, now = Date.now()): WaSession
         };
       }
       const message = code === 'NETWORK'
-        ? tr('Không kết nối được tới WhatsApp. Deplao sẽ thử lại.')
-        : tr('WhatsApp từ chối kết nối ({{code}}). Deplao sẽ thử lại.', { code: d.code ?? code });
+        ? tr('Không kết nối được tới WhatsApp. Zagi sẽ thử lại.')
+        : tr('WhatsApp từ chối kết nối ({{code}}). Zagi sẽ thử lại.', { code: d.code ?? code });
       return { patch: { state: 'disconnected', online: false, errorCode: code, message }, retry: true };
     }
     case 'offlineSyncPreview':
