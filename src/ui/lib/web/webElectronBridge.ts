@@ -28,6 +28,7 @@ export interface WebSessionData {
 }
 
 const SESSION_KEY = 'zagi_web_session_v1';
+const WEB_WORKSPACE_ID = 'web-remote';
 const HEARTBEAT_INTERVAL_MS = 25_000;
 
 type EventListener = (...args: any[]) => void;
@@ -40,6 +41,9 @@ let socket: Socket | null = null;
 let heartbeatTimer: ReturnType<typeof setInterval> | null = null;
 let lastSeqId = 0;
 let lastBootId: string | null = null;
+let isConnectedState = false;
+let lastLatencyMs = 0;
+let authExpiredState = false;
 
 export function isWebBrowserMode(): boolean {
   return typeof window !== 'undefined' && Boolean((window as any).__ZAGI_WEB_MODE__);
@@ -113,9 +117,13 @@ function loadPersistedSession(): WebSessionData | null {
 function buildRemoteWorkspace(session: WebSessionData | null): any {
   if (!session) return null;
   const snap = session.snapshot || {};
-  const emp = session.employee;
+  const emp: any = session.employee || {};
+  const accountsData = snap.accountsData || snap.accounts || [];
+  const assignedAccounts = snap.assignedAccounts || emp.assigned_accounts || [];
+  const permissions = snap.permissions || emp.permissions || [];
+  const employeesData = snap.employeesData || [];
   return {
-    id: 'web-remote',
+    id: WEB_WORKSPACE_ID,
     name: emp.display_name || emp.username || 'Zagi Web',
     type: 'remote',
     bossUrl: session.serverUrl,
@@ -124,10 +132,36 @@ function buildRemoteWorkspace(session: WebSessionData | null): any {
     employeeUsername: emp.username,
     employeeName: emp.display_name,
     employeeAvatar: emp.avatar_url || '',
-    cachedPermissions: snap.permissions || emp.permissions || [],
-    cachedAccounts: snap.accounts || [],
-    cachedEmployeesData: snap.employeesData || [],
+    cachedPermissions: permissions,
+    cachedAssignedAccounts: assignedAccounts,
+    cachedAccounts: accountsData,
+    cachedAccountsData: accountsData,
+    cachedEmployeesData: employeesData,
+    cachedErpRole: snap.erpRole || emp.erp_role || '',
+    cachedErpExtraJson: snap.erpExtraJson || emp.erp_extra_json || '',
   };
+}
+
+function emitConnectionStatus(status: {
+  connected: boolean;
+  latency?: number;
+  authExpired?: boolean;
+  kicked?: boolean;
+  reason?: string;
+}): void {
+  isConnectedState = status.connected;
+  if (typeof status.latency === 'number') lastLatencyMs = status.latency;
+  if (typeof status.authExpired === 'boolean') authExpiredState = status.authExpired;
+  else if (status.connected) authExpiredState = false;
+
+  emitEvent('workspace:connectionStatus', {
+    workspaceId: WEB_WORKSPACE_ID,
+    connected: status.connected,
+    latency: status.latency ?? lastLatencyMs,
+    authExpired: status.authExpired ?? authExpiredState,
+    ...(status.kicked ? { kicked: true } : {}),
+    ...(status.reason ? { reason: status.reason } : {}),
+  });
 }
 
 async function proxyAction(channel: string, params: any = {}): Promise<any> {
@@ -146,7 +180,7 @@ async function proxyAction(channel: string, params: any = {}): Promise<any> {
       body: JSON.stringify({ channel, params }),
     });
     if (res.status === 401) {
-      emitEvent('workspace:connectionStatus', { connected: false, authExpired: true });
+      emitConnectionStatus({ connected: false, authExpired: true });
       return { success: false, code: 'UNAUTHORIZED', error: 'Phiên đăng nhập đã hết hạn' };
     }
     const text = await res.text();
@@ -192,7 +226,7 @@ function startRealtime(session: WebSessionData): void {
   });
 
   socket.on('connect', () => {
-    emitEvent('workspace:connectionStatus', { connected: true, latency: 0 });
+    emitConnectionStatus({ connected: true, latency: 0, authExpired: false });
     socket?.emit('catch-up', { lastSeqId, bootId: lastBootId }, (reply: any) => {
       if (reply?.bootId) lastBootId = reply.bootId;
       if (typeof reply?.latestSeqId === 'number') lastSeqId = reply.latestSeqId;
@@ -203,15 +237,15 @@ function startRealtime(session: WebSessionData): void {
   });
 
   socket.on('disconnect', () => {
-    emitEvent('workspace:connectionStatus', { connected: false });
+    emitConnectionStatus({ connected: false });
   });
 
   socket.on('connect_error', (err: any) => {
     const msg = String(err?.message || '');
     if (msg.includes('UNAUTHORIZED') || msg.includes('TOKEN') || msg.includes('401')) {
-      emitEvent('workspace:connectionStatus', { connected: false, authExpired: true });
+      emitConnectionStatus({ connected: false, authExpired: true });
     } else {
-      emitEvent('workspace:connectionStatus', { connected: false });
+      emitConnectionStatus({ connected: false });
     }
   });
 
@@ -232,7 +266,7 @@ function startRealtime(session: WebSessionData): void {
   });
 
   socket.on('relay:kicked', (data: any) => {
-    emitEvent('workspace:connectionStatus', { connected: false, authExpired: true, reason: data?.reason });
+    emitConnectionStatus({ connected: false, authExpired: true, kicked: true, reason: data?.reason });
     void webLogout();
   });
 
@@ -251,13 +285,13 @@ function startRealtime(session: WebSessionData): void {
     })
       .then((r) => {
         if (r.status === 401) {
-          emitEvent('workspace:connectionStatus', { connected: false, authExpired: true });
+          emitConnectionStatus({ connected: false, authExpired: true });
         } else if (r.ok) {
-          emitEvent('workspace:connectionStatus', { connected: true, latency: Date.now() - t0 });
+          emitConnectionStatus({ connected: true, latency: Date.now() - t0, authExpired: false });
         }
       })
       .catch(() => {
-        emitEvent('workspace:connectionStatus', { connected: false });
+        emitConnectionStatus({ connected: false });
       });
   }, HEARTBEAT_INTERVAL_MS);
 }
@@ -265,6 +299,12 @@ function startRealtime(session: WebSessionData): void {
 function broadcastActiveWorkspace(session: WebSessionData): void {
   const ws = buildRemoteWorkspace(session);
   const snap = session.snapshot || {};
+  const emp: any = session.employee || {};
+  const accountsData = snap.accountsData || snap.accounts || [];
+  const assignedAccounts = snap.assignedAccounts || emp.assigned_accounts || [];
+  const permissions = snap.permissions || emp.permissions || [];
+  const employeesData = snap.employeesData || [];
+
   emitEvent('employee:credentials', { url: session.serverUrl, token: session.token });
   emitEvent('workspace:switched', {
     workspace: ws,
@@ -272,13 +312,17 @@ function broadcastActiveWorkspace(session: WebSessionData): void {
     bossUrl: session.serverUrl,
     token: session.token,
   });
-  emitEvent('employee:initialState', {
-    employee: session.employee,
-    permissions: snap.permissions || session.employee.permissions || [],
-    assignedAccounts: session.employee.assigned_accounts || [],
-    accounts: snap.accounts || [],
-    employeesData: snap.employeesData || [],
+  emitEvent('workspace:initialState', {
+    workspaceId: WEB_WORKSPACE_ID,
+    forced: true,
+    permissions,
+    assignedAccounts,
+    accountsData,
+    employeesData,
+    erpRole: snap.erpRole || emp.erp_role || '',
+    erpExtraJson: snap.erpExtraJson || emp.erp_extra_json || '',
   });
+  emitConnectionStatus({ connected: true, latency: 0, authExpired: false });
 }
 
 export async function webLogin(params: {
@@ -512,6 +556,80 @@ function buildWebElectronApi(): Record<string, any> {
         return { success: true, workspaces: ws ? [ws] : [] };
       },
       switch: async () => ({ success: true, workspace: buildRemoteWorkspace(currentSession) }),
+      getConnectionStatus: async () => ({
+        connected: Boolean(currentSession && (isConnectedState || socket?.connected)),
+        latency: lastLatencyMs,
+        authExpired: authExpiredState,
+      }),
+      update: async (_workspaceId: string, patch: Record<string, any> = {}) => {
+        if (currentSession && patch && typeof patch === 'object') {
+          const snap = { ...(currentSession.snapshot || {}) };
+          if (Array.isArray(patch.cachedPermissions)) snap.permissions = patch.cachedPermissions;
+          if (Array.isArray(patch.cachedAssignedAccounts)) snap.assignedAccounts = patch.cachedAssignedAccounts;
+          if (Array.isArray(patch.cachedAccountsData)) snap.accountsData = patch.cachedAccountsData;
+          if (Array.isArray(patch.cachedEmployeesData)) snap.employeesData = patch.cachedEmployeesData;
+          if (typeof patch.cachedErpRole === 'string') snap.erpRole = patch.cachedErpRole;
+          if (typeof patch.cachedErpExtraJson === 'string') snap.erpExtraJson = patch.cachedErpExtraJson;
+          const emp = { ...currentSession.employee };
+          if (patch.employeeId) emp.employee_id = patch.employeeId;
+          if (patch.employeeName) emp.display_name = patch.employeeName;
+          if (patch.employeeUsername) emp.username = patch.employeeUsername;
+          currentSession = {
+            ...currentSession,
+            serverUrl: typeof patch.bossUrl === 'string' && patch.bossUrl ? patch.bossUrl.replace(/\/+$/, '') : currentSession.serverUrl,
+            token: typeof patch.token === 'string' && patch.token ? patch.token : currentSession.token,
+            employee: emp,
+            snapshot: snap,
+          };
+          persistSession(currentSession);
+        }
+        return { success: true, workspace: buildRemoteWorkspace(currentSession) };
+      },
+      connectRemote: async (_workspaceId: string, bossUrl?: string, token?: string) => {
+        const origin = (bossUrl || currentSession?.serverUrl || window.location.origin).replace(/\/+$/, '');
+        const nextToken = token || currentSession?.token || '';
+        if (!nextToken) {
+          return { success: false, authExpired: true, error: 'Thiếu token đăng nhập' };
+        }
+        try {
+          const res = await fetch(`${origin}/api/boot`, {
+            method: 'GET',
+            credentials: 'include',
+            headers: { Authorization: `Bearer ${nextToken}` },
+          });
+          if (res.status === 401) {
+            emitConnectionStatus({ connected: false, authExpired: true });
+            return { success: false, authExpired: true, error: 'Phiên đăng nhập đã hết hạn' };
+          }
+          if (!res.ok) {
+            return { success: false, error: `HTTP ${res.status}` };
+          }
+          const boot = await res.json().catch(() => null);
+          const nextSession: WebSessionData = {
+            serverUrl: origin,
+            token: nextToken,
+            employee: currentSession?.employee || {
+              employee_id: 'web',
+              username: 'web',
+              display_name: 'Zagi Web',
+            },
+            snapshot: { ...(currentSession?.snapshot || {}), ...(boot?.data || {}) },
+          };
+          persistSession(nextSession);
+          startRealtime(nextSession);
+          broadcastActiveWorkspace(nextSession);
+          return { success: true, workspace: buildRemoteWorkspace(nextSession) };
+        } catch (err: any) {
+          return { success: false, error: err?.message || 'Không kết nối được tới máy chủ Zagi' };
+        }
+      },
+      disconnectRemote: async () => {
+        stopRealtime();
+        emitConnectionStatus({ connected: false, reason: 'user-disconnect' });
+        return { success: true };
+      },
+      rememberPassword: async () => ({ success: true, saved: false }),
+      hasSavedPassword: async () => ({ success: true, saved: false }),
       refreshSnapshot: async () => {
         if (!currentSession) return { success: false };
         const res = await fetch(`${currentSession.serverUrl}/api/sync/snapshot`, {
