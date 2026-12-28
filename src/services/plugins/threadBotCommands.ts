@@ -95,11 +95,11 @@ export function resolveThreadBotFromStorage(
 
     commands.push(
       { command: 'hoi', argHint: tr('<câu hỏi>'), description: tr('Hỏi nhanh trợ lý {{name}}', { name: assistantName }), needsArgs: true },
-      { command: 'sau', description: tr('Đào sâu lại câu hỏi vừa hỏi bằng model mạnh'), needsArgs: false },
-      { command: 'task', description: tr('Tạo công việc ERP từ câu trả lời gần nhất'), needsArgs: false },
-      { command: 'trangthai', description: tr('Kiểm tra trạng thái & lượt dùng hôm nay của trợ lý'), needsArgs: false },
-      { command: 'duan', description: tr('Xem tên trợ lý / dự án đang gắn vào hội thoại'), needsArgs: false },
-      { command: 'xong', description: tr('Đóng phiên AI hiện tại, tin sau mở phiên mới'), needsArgs: false },
+      { command: 'sau', description: tr('Đào sâu lại câu hỏi vừa hỏi bằng model mạnh'), needsArgs: true },
+      { command: 'task', description: tr('Tạo công việc ERP từ câu trả lời gần nhất'), needsArgs: true },
+      { command: 'trangthai', description: tr('Kiểm tra trạng thái & lượt dùng hôm nay của trợ lý'), needsArgs: true },
+      { command: 'duan', description: tr('Xem tên trợ lý / dự án đang gắn vào hội thoại'), needsArgs: true },
+      { command: 'xong', description: tr('Đóng phiên AI hiện tại, tin sau mở phiên mới'), needsArgs: true },
     );
 
     return { attached: true, assistantName, commands };

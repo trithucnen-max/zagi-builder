@@ -8,15 +8,10 @@ import {
 } from '../ui/lib/chat/telegram/botCommandSuggest';
 
 describe('Slash bot commands (/) and Quick message trigger (\\)', () => {
-  test('getDefaultZagiBotCommands returns the 6 Zagi Connect AI commands with accurate needsArgs flags', () => {
+  test('getDefaultZagiBotCommands returns the 6 Zagi Connect AI commands with needsArgs=true (fill into composer, never auto-send)', () => {
     const cmds = getDefaultZagiBotCommands();
     expect(cmds.map((c) => c.command)).toEqual(['hoi', 'sau', 'task', 'trangthai', 'duan', 'xong']);
-    expect(cmds.find((c) => c.command === 'hoi')?.needsArgs).toBe(true);
-    expect(cmds.find((c) => c.command === 'sau')?.needsArgs).toBe(false);
-    expect(cmds.find((c) => c.command === 'task')?.needsArgs).toBe(false);
-    expect(cmds.find((c) => c.command === 'trangthai')?.needsArgs).toBe(false);
-    expect(cmds.find((c) => c.command === 'duan')?.needsArgs).toBe(false);
-    expect(cmds.find((c) => c.command === 'xong')?.needsArgs).toBe(false);
+    expect(cmds.every((c) => c.needsArgs === true)).toBe(true);
   });
 
   test('matchSlashTrigger only triggers when / is at index 0 with no spaces', () => {
@@ -58,11 +53,10 @@ describe('Slash bot commands (/) and Quick message trigger (\\)', () => {
     expect(botCommandKeyAction('Enter', hoi, { text: '/hoi' })).toBe('fill');
     expect(botCommandKeyAction('Tab', hoi, { text: '/h' })).toBe('fill');
 
-    // /trangthai does not need args -> Enter sends immediately when partially typed, Tab fills
-    expect(botCommandKeyAction('Enter', trangthai, { text: '/tr' })).toBe('send');
+    // /trangthai also fills into composer (needsArgs=true) so user can review/edit before pressing Enter
+    expect(botCommandKeyAction('Enter', trangthai, { text: '/tr' })).toBe('fill');
     expect(botCommandKeyAction('Tab', trangthai, { text: '/tr' })).toBe('fill');
-    // Already typed in full -> null (falls through to normal Enter send)
-    expect(botCommandKeyAction('Enter', trangthai, { text: '/trangthai' })).toBeNull();
+    expect(botCommandKeyAction('Enter', trangthai, { text: '/trangthai' })).toBe('fill');
 
     // Backward-compatible string argument (Telegram bot commands)
     expect(botCommandKeyAction('Enter', 'start', { text: '/st' })).toBe('send');

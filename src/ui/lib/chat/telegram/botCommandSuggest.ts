@@ -31,27 +31,27 @@ export function getDefaultZagiBotCommands(): SlashCommandItem[] {
     {
       command: 'sau',
       description: tr('Đào sâu lại câu hỏi vừa hỏi bằng model mạnh'),
-      needsArgs: false,
+      needsArgs: true,
     },
     {
       command: 'task',
       description: tr('Tạo công việc ERP từ câu trả lời gần nhất'),
-      needsArgs: false,
+      needsArgs: true,
     },
     {
       command: 'trangthai',
       description: tr('Kiểm tra trạng thái & lượt dùng hôm nay của trợ lý'),
-      needsArgs: false,
+      needsArgs: true,
     },
     {
       command: 'duan',
       description: tr('Xem tên trợ lý / dự án đang gắn vào hội thoại'),
-      needsArgs: false,
+      needsArgs: true,
     },
     {
       command: 'xong',
       description: tr('Đóng phiên AI hiện tại, tin sau mở phiên mới'),
-      needsArgs: false,
+      needsArgs: true,
     },
   ];
 }

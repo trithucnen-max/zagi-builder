@@ -64,8 +64,7 @@ describe('resolveThreadBotFromStorage (SQLite plugin_storage lookup)', () => {
     expect(res.attached).toBe(true);
     expect(res.assistantName).toBe('Anti');
     expect(res.commands.map((c) => c.command)).toEqual(['hoi', 'sau', 'task', 'trangthai', 'duan', 'xong']);
-    expect(res.commands[0].needsArgs).toBe(true);
-    expect(res.commands[1].needsArgs).toBe(false);
+    expect(res.commands.every((c) => c.needsArgs === true)).toBe(true);
   });
 
   test('prepends custom /mentionName command when configured (e.g. /bao_cao_tong_hop)', () => {

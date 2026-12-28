@@ -4382,7 +4382,9 @@ export default function MessageInput() {
                   ? tr('Lệnh bot Telegram')
                   : `🤖 ${threadBotInfo?.assistantName || tr('Trợ lý AI')}`}
               </span>
-              <span className="flex-shrink-0 ml-2">{tr('Enter chọn · Tab điền · Esc đóng')}</span>
+              <span className="flex-shrink-0 ml-2">
+                {isTelegramBotChat ? tr('Enter gửi · Tab điền · Esc đóng') : tr('Click / Enter điền · Esc đóng')}
+              </span>
             </div>
             <div className="max-h-72 overflow-y-auto">
               {botCommandsLoading ? (
@@ -4401,7 +4403,7 @@ export default function MessageInput() {
                       key={cmd.command}
                       data-bot-cmd
                       onMouseDown={(e) => e.preventDefault()}
-                      onClick={() => handleSendBotCommand(cmd)}
+                      onClick={() => (isTelegramBotChat ? handleSendBotCommand(cmd) : fillBotCommand(cmd.command))}
                       // Not mouseenter: a pointer that only rests where the list opens must not change what Enter sends
                       onMouseMove={() => setBotCmdSelectedIdx(idx)}
                       className={`w-full flex items-start gap-3 px-4 py-2.5 text-left ${idx === botLitIdx ? 'bg-accent' : ''}`}
