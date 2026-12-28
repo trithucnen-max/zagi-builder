@@ -33,6 +33,15 @@ import FileStorageService from '../file/FileStorageService';
 import { toSafeFileName } from '../file/safeFileName';
 import { runInRuntimeScope } from '../database/dbScope';
 import {
+    buildSessionCookieHeader,
+    createLoginRateLimiter,
+    getClientIp,
+    parseCookieValue,
+    resolveWebDistDir,
+    tryServeWebUi,
+    WEB_SESSION_COOKIE,
+} from './webUiServer';
+import {
     COALESCED_POLL_CHANNELS, SPECIAL_PROXY_CHANNELS, checkProxyChannel, checkProxyFilePaths, employeeSendInfos,
     proxyChannelModules, resolveAccountChannelProxy, resolveProxyAccount, shouldSkipCoalescedPoll,
     type ProxyPathContext, type RecentPoll,
@@ -130,6 +139,15 @@ class HttpRelayService {
     private employees = new Map<string, RegisteredEmployee>(); // employeeId → employee
     private pinnedDbPath: string | null = null;
     private offlineCheckTimer: ReturnType<typeof setInterval> | null = null;
+    private loginRateLimiter = createLoginRateLimiter();
+    private webDistDir: string | null | undefined = undefined;
+
+    private getWebDistDir(): string | null {
+        if (this.webDistDir === undefined) {
+            this.webDistDir = resolveWebDistDir();
+        }
+        return this.webDistDir;
+    }
 
     /** REST API response cache (labels, flags, pins…): employees call again after EVERY message. Avoids blocking the main thread
      *  (better-sqlite3 is synchronous). An entry is only usable while the DB has not changed since it was saved (restCacheToken) and is still within the TTL;
@@ -626,6 +644,9 @@ class HttpRelayService {
         if (req.method === 'POST' && url === '/api/auth/login') {
             return this.handleLogin(req, res);
         }
+        if (req.method === 'POST' && url === '/api/auth/logout') {
+            return this.handleLogout(req, res);
+        }
         if (req.method === 'POST' && url === '/api/auth/heartbeat') {
             return this.handleHeartbeat(req, res);
         }
@@ -646,9 +667,19 @@ class HttpRelayService {
         }
 
         // ── Healthcheck ───────────────────────────────────────────────
-        if (req.method === 'GET' && (url === '/api/health' || url === '/')) {
+        if (req.method === 'GET' && url === '/api/health') {
             res.writeHead(200, { 'Content-Type': 'application/json' });
-            res.end(JSON.stringify({ status: 'ok', relay: this.running, port: this.port }));
+            res.end(JSON.stringify({ status: 'ok', relay: this.running, port: this.port, webUi: Boolean(this.getWebDistDir()) }));
+            return;
+        }
+        if (req.method === 'GET' && url === '/') {
+            const accept = String(req.headers['accept'] || '');
+            // Serve Zagi Web UI for browser visits; keep JSON healthcheck for programmatic probes without text/html
+            if (accept.includes('text/html') && tryServeWebUi(req, res, this.getWebDistDir())) {
+                return;
+            }
+            res.writeHead(200, { 'Content-Type': 'application/json' });
+            res.end(JSON.stringify({ status: 'ok', relay: this.running, port: this.port, webUi: Boolean(this.getWebDistDir()) }));
             return;
         }
 
@@ -695,6 +726,11 @@ class HttpRelayService {
             return this.handleRestApi(req, res);
         }
 
+        // ── Zagi Web Online static SPA (assets/*, favicon, client routes) ──
+        if (tryServeWebUi(req, res, this.getWebDistDir())) {
+            return;
+        }
+
         res.writeHead(404, { 'Content-Type': 'application/json' });
         res.end(JSON.stringify({ error: 'Not found' }));
     }
@@ -702,6 +738,17 @@ class HttpRelayService {
     // ─── Auth handlers ────────────────────────────────────────────────
 
     private handleLogin(req: http.IncomingMessage, res: http.ServerResponse): void {
+        const clientIp = getClientIp(req);
+        const rate = this.loginRateLimiter.check(clientIp);
+        if (!rate.allowed) {
+            res.setHeader('Retry-After', String(rate.retryAfterSec));
+            return this.json(res, 429, {
+                success: false,
+                code: 'RATE_LIMITED',
+                error: tr('Quá nhiều lần đăng nhập sai. Vui lòng thử lại sau {{sec}} giây.', { sec: rate.retryAfterSec }),
+            });
+        }
+
         this.readBody(req, async (body) => {
             try {
                 const { username, password, callbackUrl } = JSON.parse(body);
@@ -711,11 +758,12 @@ class HttpRelayService {
 
                 const result = await EmployeeService.getInstance().authenticate(username, password);
                 if (!result.success || !result.employee) {
+                    this.loginRateLimiter.recordFailure(clientIp);
                     return this.json(res, 401, result);
                 }
 
+                this.loginRateLimiter.reset(clientIp);
                 const emp = result.employee;
-                const clientIp = req.socket.remoteAddress || '';
 
                 // Register employee
                 const registered: RegisteredEmployee = {
@@ -756,6 +804,11 @@ class HttpRelayService {
 
                 this.broadcastEmployeeList();
 
+                // Set HttpOnly session cookie so browser <img>/<video>/<audio> requests to /api/media/* authenticate seamlessly
+                if (result.token) {
+                    res.setHeader('Set-Cookie', buildSessionCookieHeader(result.token, req, false));
+                }
+
                 // Return token + snapshot (strip password_hash)
                 this.json(res, 200, {
                     success: true,
@@ -768,6 +821,15 @@ class HttpRelayService {
                 this.json(res, 400, { success: false, error: tr('Request không hợp lệ') });
             }
         }, HttpRelayService.SMALL_BODY_BYTES);
+    }
+
+    private handleLogout(req: http.IncomingMessage, res: http.ServerResponse): void {
+        const emp = this.authenticateRequest(req);
+        if (emp) {
+            this.unregisterEmployee(emp.employee_id, 'web_logout');
+        }
+        res.setHeader('Set-Cookie', buildSessionCookieHeader('', req, true));
+        this.json(res, 200, { success: true });
     }
 
     private handleHeartbeat(req: http.IncomingMessage, res: http.ServerResponse): void {
@@ -3411,12 +3473,13 @@ class HttpRelayService {
     // ─── Auth helper ──────────────────────────────────────────────────
 
     /**
-     * Authenticate a request by Authorization header (Bearer token).
+     * Authenticate a request by Authorization header (Bearer token) or Web HttpOnly cookie (`zagi_web_token`).
      * Returns the registered employee or null.
      */
     private authenticateRequest(req: http.IncomingMessage): RegisteredEmployee | null {
         const authHeader = req.headers['authorization'] || '';
-        const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+        const bearerToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7) : '';
+        const token = bearerToken || parseCookieValue(req.headers['cookie'], WEB_SESSION_COOKIE);
         if (!token) return null;
 
         const validation = EmployeeService.getInstance().validateToken(token);

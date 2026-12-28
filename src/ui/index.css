@@ -2293,3 +2293,36 @@ html[data-chat-wallpaper="image"] .chat-scroll-area {
     var(--chat-wallpaper-image) center / cover no-repeat,
     rgb(var(--background));
 }
+
+/* ── Zagi Web Online & Mobile Browser Optimizations ──────────────────────── */
+html[data-web-mode="true"],
+html[data-web-mode="true"] body,
+html[data-web-mode="true"] #root {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html[data-web-mode="true"] .app-drag,
+html[data-web-mode="true"] [style*="app-region"] {
+  -webkit-app-region: no-drag !important;
+}
+
+@media (max-width: 767px) {
+  html[data-web-mode="true"] body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  html[data-web-mode="true"] button,
+  html[data-web-mode="true"] a,
+  html[data-web-mode="true"] input,
+  html[data-web-mode="true"] textarea {
+    touch-action: manipulation;
+  }
+  /* Reserve space at bottom for the mobile web bottom navigation bar */
+  html[data-web-mode="true"] .zagi-web-shell {
+    padding-bottom: calc(3.25rem + env(safe-area-inset-bottom));
+  }
+}

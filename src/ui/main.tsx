@@ -1,6 +1,8 @@
+import './lib/web/initWebBridge';
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import { WebAuthGate } from './components/auth/WebLoginScreen';
 import { RenderErrorBoundary } from './components/app/RenderErrorBoundary';
 import './index.css';
 import { installInputModality } from './lib/app/inputModality';
@@ -47,7 +49,9 @@ if (process.env.NODE_ENV !== 'production') {
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
     <RenderErrorBoundary name="app" variant="app">
-      <App />
+      <WebAuthGate>
+        <App />
+      </WebAuthGate>
     </RenderErrorBoundary>
   </React.StrictMode>
 );
