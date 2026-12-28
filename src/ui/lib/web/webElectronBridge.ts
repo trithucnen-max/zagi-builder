@@ -383,6 +383,24 @@ function createProxyNamespace(prefix: string): Record<string, any> {
     {
       get(_target, prop: string) {
         if (prop === 'then' || typeof prop === 'symbol') return undefined;
+        if (prop === 'on') {
+          return (evOrCb: string | EventListener, maybeCb?: EventListener) => {
+            if (typeof evOrCb === 'string' && typeof maybeCb === 'function') {
+              return addListener(`${prefix}:${evOrCb}`, maybeCb);
+            }
+            if (typeof evOrCb === 'function') {
+              return addListener(prefix, evOrCb);
+            }
+            return () => {};
+          };
+        }
+        if (prop === 'off' || prop === 'removeListener') {
+          return (evOrCb: string | EventListener, maybeCb?: EventListener) => {
+            if (typeof evOrCb === 'string' && typeof maybeCb === 'function') {
+              listeners.get(`${prefix}:${evOrCb}`)?.delete(maybeCb);
+            }
+          };
+        }
         // Event subscription helpers (e.g. zalo.onMessage, chat.onUpdate)
         if (prop.startsWith('on') && prop.length > 2 && prop[2] === prop[2].toUpperCase()) {
           const evName = `${prefix}:${prop.slice(2, 3).toLowerCase()}${prop.slice(3)}`;
@@ -392,6 +410,41 @@ function createProxyNamespace(prefix: string): Record<string, any> {
       },
     },
   );
+}
+
+function wrapNamespace(
+  prefix: string,
+  overrides: Record<string, any>,
+  opts: { desktopOnly?: boolean } = {},
+): Record<string, any> {
+  return new Proxy(overrides, {
+    get(target, prop: string) {
+      if (prop in target) return target[prop];
+      if (prop === 'then' || typeof prop === 'symbol') return undefined;
+      if (prop === 'on') {
+        return opts.desktopOnly
+          ? () => () => {}
+          : (evOrCb: string | EventListener, maybeCb?: EventListener) => {
+              if (typeof evOrCb === 'string' && typeof maybeCb === 'function') {
+                return addListener(`${prefix}:${evOrCb}`, maybeCb);
+              }
+              return () => {};
+            };
+      }
+      if (prop === 'off' || prop === 'removeListener') {
+        return () => {};
+      }
+      if (prop.startsWith('on') && prop.length > 2 && prop[2] === prop[2].toUpperCase()) {
+        if (opts.desktopOnly) return () => () => {};
+        const evName = `${prefix}:${prop.slice(2, 3).toLowerCase()}${prop.slice(3)}`;
+        return (cb: EventListener) => addListener(evName, cb);
+      }
+      if (opts.desktopOnly) {
+        return async () => ({ success: false, unsupportedInWeb: true });
+      }
+      return (payload?: any) => proxyAction(`${prefix}:${prop}`, payload);
+    },
+  });
 }
 
 function buildWebElectronApi(): Record<string, any> {
@@ -408,15 +461,15 @@ function buildWebElectronApi(): Record<string, any> {
     send: () => {},
     invoke: (channel: string, payload?: any) => proxyAction(channel, payload),
 
-    app: {
-      getVersion: async () => (typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '4.0.2'),
+    app: wrapNamespace('app', {
+      getVersion: async () => (typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '4.0.5'),
       getPlatform: async () => 'web',
       getPath: desktopNoop,
       relaunch: () => window.location.reload(),
       quit: () => {},
-    },
+    }),
 
-    window: {
+    window: wrapNamespace('window', {
       minimize: () => {},
       maximize: () => {},
       unmaximize: () => {},
@@ -426,9 +479,9 @@ function buildWebElectronApi(): Record<string, any> {
         if (t) document.title = t;
       },
       onMaximizeChange: () => () => {},
-    },
+    }),
 
-    shell: {
+    shell: wrapNamespace('shell', {
       openExternal: async (url: string) => {
         if (url && /^https?:\/\//i.test(url)) {
           window.open(url, '_blank', 'noopener,noreferrer');
@@ -442,14 +495,14 @@ function buildWebElectronApi(): Record<string, any> {
         return { success: true };
       },
       openPath: desktopNoop,
-    },
+    }),
 
-    i18n: {
+    i18n: wrapNamespace('i18n', {
       get: async () => ({ lang: 'vi' }),
       set: async () => ({ success: true }),
-    },
+    }),
 
-    workspace: {
+    workspace: wrapNamespace('workspace', {
       getActive: async () => {
         const ws = buildRemoteWorkspace(currentSession);
         return { success: true, workspace: ws, mode: 'employee' };
@@ -476,9 +529,9 @@ function buildWebElectronApi(): Record<string, any> {
         await webLogout();
         return { success: true };
       },
-    },
+    }),
 
-    employee: {
+    employee: wrapNamespace('employee', {
       connect: async (params: { username: string; password: string; serverUrl?: string }) => webLogin(params),
       disconnect: async () => {
         await webLogout();
@@ -488,32 +541,35 @@ function buildWebElectronApi(): Record<string, any> {
         connected: Boolean(currentSession && socket?.connected),
         employee: currentSession?.employee || null,
       }),
-    },
+    }),
 
-    log: {
+    log: wrapNamespace('log', {
       append: () => {},
-    },
+    }, { desktopOnly: true }),
 
-    // Desktop-only features gracefully stubbed
-    plugins: {
+    // Desktop-only features gracefully stubbed (Proxy fallback prevents TypeError on unstubbed methods)
+    plugins: wrapNamespace('plugins', {
       list: async () => ({ success: true, plugins: [] }),
       store: async () => ({ success: true, apps: [] }),
       onChanged: () => () => {},
-    },
-    mcp: {
+    }, { desktopOnly: true }),
+    mcp: wrapNamespace('mcp', {
       status: async () => ({ success: true, running: false }),
+      approvalsList: async () => ({ success: true, approvals: [] }),
+      approvalsDecide: desktopNoop,
+      on: () => () => {},
       onApproval: () => () => {},
-    },
-    license: {
+    }, { desktopOnly: true }),
+    license: wrapNamespace('license', {
       getStatus: async () => ({ success: true, valid: true, mode: 'employee' }),
-    },
-    updater: {
+    }, { desktopOnly: true }),
+    updater: wrapNamespace('updater', {
       check: desktopNoop,
       onStatus: () => () => {},
-    },
-    lock: {
+    }, { desktopOnly: true }),
+    lock: wrapNamespace('lock', {
       getStatus: async () => ({ locked: false, enabled: false }),
-    },
+    }, { desktopOnly: true }),
   };
 
   return new Proxy(baseApi, {

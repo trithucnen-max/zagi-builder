@@ -112,7 +112,7 @@ func (a *App) handleOpen(ctx context.Context, params json.RawMessage) (any, erro
 func configureDevice(name string, historyDays int, fullHistory bool) {
 	name = strings.TrimSpace(name)
 	if name == "" {
-		name = "Deplao"
+		name = "Zagi"
 	}
 	store.SetOSInfo(name, [3]uint32{1, 0, 0})
 	store.DeviceProps.PlatformType = waCompanionReg.DeviceProps_DESKTOP.Enum()
