@@ -39,7 +39,7 @@ tích hợp CRM · ERP · POS · Workflow · AI Assistant
 
 ## 📥 Tải xuống
 
-> **Phiên bản mới nhất: v4.0.11** — [Xem tất cả phiên bản](#changelog)
+> **Phiên bản mới nhất: v4.0.12** — [Xem tất cả phiên bản](#changelog)
 
 <table>
 <tr>
@@ -47,9 +47,9 @@ tích hợp CRM · ERP · POS · Workflow · AI Assistant
 
 ### 🪟 Windows
 
-[![Windows](https://img.shields.io/badge/Windows_10%2F11-v4.0.11-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-x64.exe)
+[![Windows](https://img.shields.io/badge/Windows_10%2F11-v4.0.12-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-x64.exe)
 
-**[Zagi-Setup-4.0.11-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-x64.exe)**
+**[Zagi-Setup-4.0.12-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-x64.exe)**
 
 NSIS Installer · ~173 MB
 
@@ -58,9 +58,9 @@ NSIS Installer · ~173 MB
 
 ### 🍎 macOS M1+
 
-[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.11-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11-arm64.dmg)
+[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.12-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12-arm64.dmg)
 
-**[Zagi-4.0.11-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11-arm64.dmg)**
+**[Zagi-4.0.12-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12-arm64.dmg)**
 
 Apple Silicon DMG · Signed & Notarized · ~224 MB
 
@@ -69,9 +69,9 @@ Apple Silicon DMG · Signed & Notarized · ~224 MB
 
 ### 🍎 macOS Intel
 
-[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.11-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.dmg)
+[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.12-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.dmg)
 
-**[Zagi-4.0.11.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.dmg)**
+**[Zagi-4.0.12.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.dmg)**
 
 Intel x64 DMG · Signed & Notarized · ~232 MB
 
@@ -80,10 +80,10 @@ Intel x64 DMG · Signed & Notarized · ~232 MB
 
 ### 🐧 Linux
 
-[![Linux](https://img.shields.io/badge/Ubuntu%2FDebian-v4.0.11-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.AppImage)
+[![Linux](https://img.shields.io/badge/Ubuntu%2FDebian-v4.0.12-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.AppImage)
 
-**[Zagi-4.0.11.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.AppImage)**  
-**[zagi_4.0.11_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/zagi_4.0.11_amd64.deb)**
+**[Zagi-4.0.12.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.AppImage)**  
+**[zagi_4.0.12_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/zagi_4.0.12_amd64.deb)**
 
 AppImage + Debian .deb
 
@@ -98,9 +98,9 @@ AppImage + Debian .deb
 > 
 > Surface Pro 7 trở xuống (Intel) → dùng bản Windows x64 phía trên.
 
-[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.11-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-arm64.exe)
+[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.12-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-arm64.exe)
 
-**[Zagi-Setup-4.0.11-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-arm64.exe)**
+**[Zagi-Setup-4.0.12-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-arm64.exe)**
 
 NSIS Installer ARM64 · ~175 MB · Tối ưu native cho Surface ARM
 
@@ -124,19 +124,19 @@ NSIS Installer ARM64 · ~175 MB · Tối ưu native cho Surface ARM
 Máy tính của bạn là loại gì?
 │
 ├─ 🖥️ PC desktop / Laptop thông thường (Dell, HP, Lenovo, Asus, Acer...)
-│   └─ → Tải: Zagi v4.0.11 Window.exe  ✅
+│   └─ → Tải: Zagi v4.0.12 Window.exe  ✅
 │
 ├─ 💻 Surface Pro 7, Surface Laptop 1-4, Surface Go 1-2, Surface Book
-│   └─ → Tải: Zagi v4.0.11 Window.exe  ✅  (chip Intel, chạy ok)
+│   └─ → Tải: Zagi v4.0.12 Window.exe  ✅  (chip Intel, chạy ok)
 │
 └─ 💻 Surface Pro X, Surface Pro 9 (5G), Surface Pro 10, Surface Pro 11,
        Surface Laptop 7 (chip Snapdragon / ARM64)
-    └─ → Tải: Zagi v4.0.11 Surface.exe  ✅ (bản native ARM64)
+    └─ → Tải: Zagi v4.0.12 Surface.exe  ✅ (bản native ARM64)
 ```
 
 > 💡 **Cách kiểm tra chip máy Surface:** Vào `Settings → System → About`, xem mục **Processor**:
-> - Có chữ `Intel` hoặc `AMD` → dùng bản `Zagi v4.0.11 Window.exe`
-> - Có chữ `Snapdragon` hoặc `ARM` → dùng bản `Zagi v4.0.11 Surface.exe`
+> - Có chữ `Intel` hoặc `AMD` → dùng bản `Zagi v4.0.12 Window.exe`
+> - Có chữ `Snapdragon` hoặc `ARM` → dùng bản `Zagi v4.0.12 Surface.exe`
 
 ---
 
@@ -146,15 +146,15 @@ Máy tính của bạn là loại gì?
 Mac của bạn là loại gì?
 │
 ├─ 🍎 MacBook Air/Pro M1, M2, M3, M4 / Mac Neo chip A18 (2020 trở về sau)
-│   └─ → Tải: Zagi v4.0.11 MacOS M1+ arm64.dmg  ✅
+│   └─ → Tải: Zagi v4.0.12 MacOS M1+ arm64.dmg  ✅
 │
 └─ 🍎 MacBook, iMac, Mac mini chip Intel (2019 trở về trước)
-    └─ → Tải: Zagi v4.0.11 MacOS Intel.dmg  ✅
+    └─ → Tải: Zagi v4.0.12 MacOS Intel.dmg  ✅
 ```
 
 > 💡 **Cách kiểm tra:** Click logo Apple → **About This Mac** → xem mục **Chip** hoặc **Processor**:
-> - Có chữ `Apple M1/M2/M3/M4/A18` → bản `Zagi v4.0.11 MacOS M1+ arm64.dmg`
-> - Có chữ `Intel` → bản `Zagi v4.0.11 MacOS Intel.dmg`
+> - Có chữ `Apple M1/M2/M3/M4/A18` → bản `Zagi v4.0.12 MacOS M1+ arm64.dmg`
+> - Có chữ `Intel` → bản `Zagi v4.0.12 MacOS Intel.dmg`
 
 ---
 
@@ -164,11 +164,11 @@ Mac của bạn là loại gì?
 Bạn dùng distro nào?
 │
 ├─ Ubuntu, Mint, PopOS, Zorin, ElementaryOS... → Tải .deb  ✅
-│   sudo dpkg -i "Zagi v4.0.11 Linux Debian.deb"
+│   sudo dpkg -i "Zagi v4.0.12 Linux Debian.deb"
 │
 └─ Fedora, Arch, openSUSE hoặc bất kỳ distro nào
     → Tải .AppImage  ✅
-    chmod +x "Zagi v4.0.11 Linux.AppImage" && ./"Zagi v4.0.11 Linux.AppImage"
+    chmod +x "Zagi v4.0.12 Linux.AppImage" && ./"Zagi v4.0.12 Linux.AppImage"
 ```
 
 ---
@@ -177,13 +177,13 @@ Bạn dùng distro nào?
 
 | Thiết bị | File cần tải | Ghi chú |
 |---|---|---|
-| PC/Laptop Windows (Intel/AMD) | `Zagi v4.0.11 Window.exe` | Phổ biến nhất |
-| Surface Pro 7 trở xuống | `Zagi v4.0.11 Window.exe` | Chip Intel |
-| Surface Pro X, 9 5G, 10, 11, Laptop 7 | `Zagi v4.0.11 Surface.exe` | 🆕 Chip ARM64 |
-| MacBook M1/M2/M3/M4 / Mac Neo A18 | `Zagi v4.0.11 MacOS M1+ arm64.dmg` | Apple Silicon (Signed & Notarized) |
-| MacBook/iMac Intel | `Zagi v4.0.11 MacOS Intel.dmg` | Intel x64 (Signed & Notarized) |
-| Ubuntu/Debian Linux | `Zagi v4.0.11 Linux Debian.deb` | Cài như package |
-| Fedora/Arch/Linux khác | `Zagi v4.0.11 Linux.AppImage` | Chạy mọi distro |
+| PC/Laptop Windows (Intel/AMD) | `Zagi v4.0.12 Window.exe` | Phổ biến nhất |
+| Surface Pro 7 trở xuống | `Zagi v4.0.12 Window.exe` | Chip Intel |
+| Surface Pro X, 9 5G, 10, 11, Laptop 7 | `Zagi v4.0.12 Surface.exe` | 🆕 Chip ARM64 |
+| MacBook M1/M2/M3/M4 / Mac Neo A18 | `Zagi v4.0.12 MacOS M1+ arm64.dmg` | Apple Silicon (Signed & Notarized) |
+| MacBook/iMac Intel | `Zagi v4.0.12 MacOS Intel.dmg` | Intel x64 (Signed & Notarized) |
+| Ubuntu/Debian Linux | `Zagi v4.0.12 Linux Debian.deb` | Cài như package |
+| Fedora/Arch/Linux khác | `Zagi v4.0.12 Linux.AppImage` | Chạy mọi distro |
 
 ---
 
@@ -210,8 +210,8 @@ Zagi là một dự án độc lập, phiên bản hiện tại chưa có chữ 
 ### 🐧 Linux (AppImage)
 
 ```bash
-chmod +x "Zagi v4.0.11 Linux.AppImage"
-./"Zagi v4.0.11 Linux.AppImage"
+chmod +x "Zagi v4.0.12 Linux.AppImage"
+./"Zagi v4.0.12 Linux.AppImage"
 ```
 
 Nếu lỗi "FUSE not available":
@@ -221,7 +221,7 @@ sudo apt install libfuse2
 
 Hoặc dùng `.deb`:
 ```bash
-sudo dpkg -i "Zagi v4.0.11 Linux Debian.deb"
+sudo dpkg -i "Zagi v4.0.12 Linux Debian.deb"
 ```
 
 </details>
@@ -634,7 +634,7 @@ npm run production
 ### 🐛 Sửa lỗi & Cải thiện ổn định
 
 - 🔧 **Sửa lỗi contextBridge Proxy & require is not defined**: Khắc phục crash runtime `TypeError: 'get' on proxy...` bằng `wrapZaloApi` plain object. Đồng thời sửa triệt để lỗi `ReferenceError: require is not defined` trong Renderer bằng cách đổi dynamic require store sang static import.
-- 🌐 **Sửa lỗi link tải thủ công (404 Error)**: Thay đổi các đường dẫn tải macOS/Linux thủ công ở giao diện trỏ trực tiếp về GitHub Releases với quy định đặt tên tệp thống nhất (`Zagi v4.0.11 MacOS M1+ arm64.dmg`, `Zagi v4.0.11 MacOS Intel.dmg`, `Zagi v4.0.11 Linux Debian.deb`).
+- 🌐 **Sửa lỗi link tải thủ công (404 Error)**: Thay đổi các đường dẫn tải macOS/Linux thủ công ở giao diện trỏ trực tiếp về GitHub Releases với quy định đặt tên tệp thống nhất (`Zagi v4.0.12 MacOS M1+ arm64.dmg`, `Zagi v4.0.12 MacOS Intel.dmg`, `Zagi v4.0.12 Linux Debian.deb`).
 - 🕵️ **Chẩn đoán lỗi Facebook Scraper**: Xác định nguyên nhân lỗi `Không thể tìm docId cho search` do Facebook thay đổi Relay Query name. Cải thiện xử lý và thông báo lỗi cho người dùng.
 - 📋 **Ghi nhận kịch bản lỗi CRM Campaign**: Phân tích và tài liệu hoá 4 tình huống khiến nhân viên không thêm được người vào chiến dịch (mất kết nối LAN, nhóm chưa sync, định dạng SĐT sai, SQLite lock).
 - 🔨 **Sửa lỗi TypeScript TS2305**: Bổ sung `hasUnseenChangelog()` và `markChangelogSeen()` vào `settingsSeenTabs.ts` — Settings.tsx đã import nhưng module chưa export.
