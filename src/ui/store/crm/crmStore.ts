@@ -90,7 +90,20 @@ export type ContactTypeFilter = 'friend' | 'group' | 'non_friend' | 'has_phone' 
 export type GenderFilter = 'all' | 'male' | 'female' | 'unknown';
 
 /** 'all' = all, 'has_birthday' = has a birthday, 'no_birthday' = none yet, 'today' = today, 'this_week' = this week, 'this_month' = this month */
-export type BirthdayFilter = 'all' | 'has_birthday' | 'no_birthday' | 'today' | 'this_week' | 'this_month';
+export type BirthdayFilter =
+  | 'all'
+  | 'has_birthday'
+  | 'no_birthday'
+  | 'today'
+  | 'this_week'
+  | 'this_month'
+  | 'gen_pre7x'
+  | 'gen_7x'
+  | 'gen_8x'
+  | 'gen_9x'
+  | 'gen_z'
+  | 'gen_alpha'
+  | 'range';
 
 interface CRMStore {
   tab: CRMTabView;
@@ -107,6 +120,8 @@ interface CRMStore {
   filterContactTypes: ContactTypeFilter[];
   filterGender: GenderFilter;
   filterBirthday: BirthdayFilter;
+  filterBirthdayFrom: string;
+  filterBirthdayTo: string;
   sortBy: 'name' | 'last_message';
   sortDir: 'asc' | 'desc';
   page: number;
@@ -127,7 +142,7 @@ interface CRMStore {
   clearSelection: () => void;
   setActiveContact: (id: string | null) => void;
   setActiveCampaign: (id: number | null) => void;
-  setFilter: (f: Partial<Pick<CRMStore, 'searchText' | 'filterLabelIds' | 'filterLocalLabelIds' | 'filterContactTypes' | 'filterGender' | 'filterBirthday' | 'sortBy' | 'sortDir' | 'page' | 'pageSize'>>) => void;
+  setFilter: (f: Partial<Pick<CRMStore, 'searchText' | 'filterLabelIds' | 'filterLocalLabelIds' | 'filterContactTypes' | 'filterGender' | 'filterBirthday' | 'filterBirthdayFrom' | 'filterBirthdayTo' | 'sortBy' | 'sortDir' | 'page' | 'pageSize'>>) => void;
   setContactsLoading: (v: boolean) => void;
   setCampaignsLoading: (v: boolean) => void;
   updateQueueStatus: (zaloId: string, status: any) => void;
@@ -150,6 +165,8 @@ export const useCRMStore = create<CRMStore>((set) => ({
   filterContactTypes: [],
   filterGender: 'all',
   filterBirthday: 'all',
+  filterBirthdayFrom: '',
+  filterBirthdayTo: '',
   sortBy: 'name',
   sortDir: 'asc',
   page: 0,

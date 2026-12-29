@@ -1021,13 +1021,14 @@ class HttpRelayService {
                     // zaloId = the account identified at the top of the function (not the first assigned account)
 
                     // Step 1: Extract video metadata & thumbnail
-                    const { execSync } = require('child_process');
+                    const { execFileSync } = require('child_process');
                     let duration = 0, width = 0, height = 0, thumbPath = '';
 
                     try {
                         const ffprobe = require('@ffprobe-installer/ffprobe')?.path || 'ffprobe';
-                        const probeOut = execSync(
-                            `"${ffprobe}" -v quiet -print_format json -show_format -show_streams "${videoPath}"`,
+                        const probeOut = execFileSync(
+                            ffprobe,
+                            ['-v', 'quiet', '-print_format', 'json', '-show_format', '-show_streams', videoPath],
                             { timeout: 10000 }
                         ).toString();
                         const probe = JSON.parse(probeOut);
@@ -1044,8 +1045,9 @@ class HttpRelayService {
                         if (!fs.existsSync(thumbPath)) {
                             const ffmpegBin = ffmpegBinary();
                             const seekSec = duration > 2 ? 1 : 0;
-                            execSync(
-                                `"${ffmpegBin}" -ss ${seekSec} -i "${videoPath}" -vframes 1 -q:v 2 "${thumbPath}" -y`,
+                            execFileSync(
+                                ffmpegBin,
+                                ['-ss', String(seekSec), '-i', videoPath, '-vframes', '1', '-q:v', '2', thumbPath, '-y'],
                                 { timeout: 15000 }
                             );
                             if (!fs.existsSync(thumbPath)) thumbPath = '';

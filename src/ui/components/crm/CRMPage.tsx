@@ -209,10 +209,10 @@ export default function CRMPage() {
    */
   const contactQuery = useCallback((range: { limit: number; offset: number }) => {
     const backendContactTypes = store.filterContactTypes.filter(t => t !== 'has_phone' && t !== 'has_notes');
+    const defaultPersonalTypes: ('friend' | 'non_friend')[] = ['friend', 'non_friend'];
     return {
       search: store.searchText,
-      contactTypes: backendContactTypes.length > 0 ? backendContactTypes : undefined,
-      contactType: backendContactTypes.length === 0 ? 'all' : undefined,
+      contactTypes: backendContactTypes.length > 0 ? backendContactTypes : defaultPersonalTypes,
       sortBy: store.sortBy,
       sortDir: store.sortDir,
       filters: buildCRMContactFilters({
@@ -221,11 +221,13 @@ export default function CRMPage() {
         filterContactTypes: store.filterContactTypes,
         filterGender: store.filterGender,
         filterBirthday: store.filterBirthday,
+        filterBirthdayFrom: store.filterBirthdayFrom,
+        filterBirthdayTo: store.filterBirthdayTo,
       }, labelsForFilter, undefined, labelFilterOn ? localLabels : NO_LOCAL_LABELS),
       ...range,
     };
   }, [store.searchText, store.filterContactTypes, store.sortBy, store.sortDir, store.filterLabelIds,
-    store.filterLocalLabelIds, store.filterGender, store.filterBirthday, labelsForFilter, labelFilterOn, localLabels]);
+    store.filterLocalLabelIds, store.filterGender, store.filterBirthday, store.filterBirthdayFrom, store.filterBirthdayTo, labelsForFilter, labelFilterOn, localLabels]);
 
   // Filters changed continuously → several loads overlapping: only accept the result of the latest one
   const contactsSeqRef = useRef(0);
@@ -317,6 +319,8 @@ export default function CRMPage() {
         filterContactTypes: store.filterContactTypes.filter(t => t !== 'friend' && t !== 'non_friend'),
         filterGender: 'all',
         filterBirthday: 'all',
+        filterBirthdayFrom: '',
+        filterBirthdayTo: '',
       });
     }
     loadContacts(); loadCampaigns(); loadGroupCount(); loadRequestCount();
@@ -974,6 +978,8 @@ export default function CRMPage() {
                   filterContactTypes={store.filterContactTypes}
                   filterGender={store.filterGender}
                   filterBirthday={store.filterBirthday}
+                  filterBirthdayFrom={store.filterBirthdayFrom}
+                  filterBirthdayTo={store.filterBirthdayTo}
                   searchText={store.searchText}
                   sortBy={store.sortBy}
                   sortDir={store.sortDir}

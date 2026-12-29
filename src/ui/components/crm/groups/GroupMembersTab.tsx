@@ -228,7 +228,9 @@ function ZaloGroupMembersTab() {
   const [linkJoinMsg, setLinkJoinMsg] = useState('');
 
   // ── Zagi Group Management state ──────────────────────────────────────────
-  const [groupFilter, setGroupFilter] = useState<'all' | 'managed' | 'not_managed'>('all');
+  const [groupFilter, setGroupFilter] = useState<'managed' | 'not_managed'>('not_managed');
+  const groupFilterTouchedRef = useRef(false);
+  const [managedIdsFromDb, setManagedIdsFromDb] = useState<Set<string>>(() => new Set());
   const [selectedGroupIds, setSelectedGroupIds] = useState<Set<string>>(new Set());
   const [showBulkGroupModal, setShowBulkGroupModal] = useState<'add' | 'remove' | null>(null);
   const [showSmartGroupModal, setShowSmartGroupModal] = useState(false);
@@ -237,24 +239,26 @@ function ZaloGroupMembersTab() {
   const [copiedLinkSuccess, setCopiedLinkSuccess] = useState(false);
 
   const managedGroupIds = useMemo(() => {
-    const set = new Set<string>();
+    const set = new Set<string>(managedIdsFromDb);
     if (!activeAccountId) return set;
+    const norm = (id: unknown) => String(id || '').replace(/_0$/, '');
+    const myId = norm(activeAccountId);
     const cache = groupInfoCache[activeAccountId] || {};
     for (const [gid, info] of Object.entries<any>(cache)) {
       if (!info) continue;
       if (
-        String(info.creatorId || '') === String(activeAccountId) ||
-        (Array.isArray(info.adminIds) && info.adminIds.map(String).includes(String(activeAccountId)))
+        norm(info.creatorId) === myId ||
+        (Array.isArray(info.adminIds) && info.adminIds.map(norm).includes(myId))
       ) {
         set.add(gid);
       }
     }
     if (selectedGroupId) {
-      const me = members.find(m => String(m.member_id) === String(activeAccountId));
+      const me = members.find(m => norm(m.member_id) === myId);
       if (me && (me.role === 1 || me.role === 2)) set.add(selectedGroupId);
     }
     return set;
-  }, [activeAccountId, groupInfoCache, selectedGroupId, members]);
+  }, [activeAccountId, groupInfoCache, managedIdsFromDb, selectedGroupId, members]);
 
   const toggleGroupSelection = (gid: string, e: React.MouseEvent) => {
     e.stopPropagation();
@@ -455,6 +459,18 @@ function ZaloGroupMembersTab() {
       }
       const sameOwner = groupsOwnerRef.current === accountId;
       const counts = countsFailed ? null : countMembersByGroup(allMembersRes?.rows);
+      if (!countsFailed && Array.isArray(allMembersRes?.rows)) {
+        const myId = String(accountId).replace(/_0$/, '');
+        const managed = new Set<string>();
+        for (const row of allMembersRes.rows) {
+          const mid = String(row?.member_id || '').replace(/_0$/, '');
+          const role = Number(row?.role);
+          if (mid === myId && (role === 1 || role === 2) && row?.group_id) {
+            managed.add(String(row.group_id));
+          }
+        }
+        setManagedIdsFromDb(managed);
+      }
       const mapped = buildGroupRows(convRes?.items, counts, sameOwner ? groupsRef.current : []);
       groupsOwnerRef.current = accountId;
       setGroups(mapped);
@@ -1084,6 +1100,10 @@ function ZaloGroupMembersTab() {
 
   // ── Filtered lists ────────────────────────────────────────────────────────
   const managedCount = useMemo(() => groups.filter(g => managedGroupIds.has(g.contact_id)).length, [groups, managedGroupIds]);
+  useEffect(() => {
+    if (groupFilterTouchedRef.current || groups.length === 0) return;
+    setGroupFilter(managedCount > 0 ? 'managed' : 'not_managed');
+  }, [managedCount, groups.length]);
   const filteredGroups = useMemo(() => groups.filter(g => {
     if (groupFilter === 'managed' && !managedGroupIds.has(g.contact_id)) return false;
     if (groupFilter === 'not_managed' && managedGroupIds.has(g.contact_id)) return false;
@@ -1421,7 +1441,7 @@ function ZaloGroupMembersTab() {
       <div className="flex flex-1 overflow-hidden relative">
 
       {/* ── Left: Groups ──────────────────────────────────────────────────── */}
-      <div className="w-72 flex-shrink-0 border-r border-border flex flex-col overflow-hidden">
+      <div className="w-80 flex-shrink-0 border-r border-border flex flex-col overflow-hidden">
         <div className="px-4 py-3 border-b border-border flex items-center gap-2 flex-shrink-0">
           <div className="flex-1 min-w-0">
             <h3 className="text-sm font-semibold text-foreground">
@@ -1483,12 +1503,11 @@ function ZaloGroupMembersTab() {
           <div className="px-3 py-2 border-b border-border/50 flex-shrink-0 space-y-2">
             <div className="flex items-center gap-1 bg-muted/60 p-0.5 rounded-lg">
               {([
-                { key: 'all', label: tr('Tất cả'), count: groups.length },
-                { key: 'managed', label: tr('Quản lý'), count: managedCount },
-                { key: 'not_managed', label: tr('Tham gia'), count: groups.length - managedCount },
+                { key: 'managed', label: tr('Nhóm Quản lý'), count: managedCount },
+                { key: 'not_managed', label: tr('Nhóm Tham gia'), count: groups.length - managedCount },
               ] as const).map(tab => (
-                <button key={tab.key} onClick={() => setGroupFilter(tab.key)}
-                  className={`flex-1 py-1 px-1.5 rounded-md text-11 font-medium transition-colors truncate ${
+                <button key={tab.key} onClick={() => { groupFilterTouchedRef.current = true; setGroupFilter(tab.key); }}
+                  className={`flex-1 py-1.5 px-2 rounded-md text-11 font-medium transition-colors whitespace-nowrap ${
                     groupFilter === tab.key
                       ? 'bg-blue-600 text-white shadow-xs'
                       : 'text-muted-foreground hover:text-foreground'

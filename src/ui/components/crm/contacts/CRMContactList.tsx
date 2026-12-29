@@ -128,6 +128,8 @@ interface CRMContactListProps {
   filterContactTypes: ContactTypeFilter[];
   filterGender: GenderFilter;
   filterBirthday: BirthdayFilter;
+  filterBirthdayFrom?: string;
+  filterBirthdayTo?: string;
   searchText: string;
   sortBy: 'name' | 'last_message';
   sortDir: 'asc' | 'desc';
@@ -212,21 +214,54 @@ function GenderFilterDropdown({ value, onChange }: {
   );
 }
 
-/** Birthday filter, same placeholder rule as the gender filter. */
-function BirthdayFilterDropdown({ value, onChange }: {
+/** Birthday filter: quick date presets, generation presets (7x/8x/9x/Gen Z/Gen Alpha), and custom date range. */
+function BirthdayFilterDropdown({ value, from, to, onChange, onRangeChange }: {
   value: BirthdayFilter;
+  from?: string;
+  to?: string;
   onChange: (v: BirthdayFilter) => void;
+  onRangeChange: (next: { filterBirthdayFrom?: string; filterBirthdayTo?: string }) => void;
 }) {
   return (
-    <Select controlSize="sm" wrapperClassName="w-40" value={value === 'all' ? '' : value}
-      onChange={e => onChange((e.target.value || 'all') as BirthdayFilter)} placeholder={tr('Sinh nhật')}>
-      <option value="all">{tr('Tất cả')}</option>
-      <option value="today">{tr('Hôm nay')}</option>
-      <option value="this_week">{tr('Tuần này')}</option>
-      <option value="this_month">{tr('Tháng này')}</option>
-      <option value="has_birthday">{tr('Có ngày sinh')}</option>
-      <option value="no_birthday">{tr('Chưa có')}</option>
-    </Select>
+    <div className="flex items-center gap-1.5">
+      <Select controlSize="sm" wrapperClassName="w-44" value={value === 'all' ? '' : value}
+        onChange={e => onChange((e.target.value || 'all') as BirthdayFilter)} placeholder={tr('Sinh nhật')}>
+        <option value="all">{tr('Tất cả')}</option>
+        <option value="today">{tr('Hôm nay')}</option>
+        <option value="this_week">{tr('Tuần này')}</option>
+        <option value="this_month">{tr('Tháng này')}</option>
+        <option value="has_birthday">{tr('Có ngày sinh')}</option>
+        <option value="no_birthday">{tr('Chưa có')}</option>
+        <option value="gen_pre7x">{tr('Trên 7x (≤1969)')}</option>
+        <option value="gen_7x">{tr('7x (1970–1979)')}</option>
+        <option value="gen_8x">{tr('8x (1980–1989)')}</option>
+        <option value="gen_9x">{tr('9x (1990–1999)')}</option>
+        <option value="gen_z">{tr('Gen Z (2000–2012)')}</option>
+        <option value="gen_alpha">{tr('Gen Alpha (2013+)')}</option>
+        <option value="range">{tr('Khoảng ngày sinh...')}</option>
+      </Select>
+      {value === 'range' && (
+        <div className="flex items-center gap-1">
+          <Input
+            controlSize="sm"
+            type="date"
+            value={from || ''}
+            onChange={e => onRangeChange({ filterBirthdayFrom: e.target.value })}
+            aria-label={tr('Từ ngày sinh')}
+            className="w-36"
+          />
+          <span className="text-xs text-muted-foreground">–</span>
+          <Input
+            controlSize="sm"
+            type="date"
+            value={to || ''}
+            onChange={e => onRangeChange({ filterBirthdayTo: e.target.value })}
+            aria-label={tr('Đến ngày sinh')}
+            className="w-36"
+          />
+        </div>
+      )}
+    </div>
   );
 }
 
@@ -300,7 +335,7 @@ function ActionsDropdown({ total, exportingCSV, onExportCSV, onImportPhones }: {
 
 export default function CRMContactList({
   contacts, total, page, pageSize, loading, selectedIds, activeContactId,
-  allLabels, filterLabelIds, filterLocalLabelIds, filterContactTypes, filterGender, filterBirthday, searchText, sortBy, sortDir,
+  allLabels, filterLabelIds, filterLocalLabelIds, filterContactTypes, filterGender, filterBirthday, filterBirthdayFrom, filterBirthdayTo, searchText, sortBy, sortDir,
   activeAccountId, channel = CHANNEL.ZALO, localLabels, localLabelThreadMap,
   onSelectContact, onActivateContact, onSelectAll, onClearAll,
   onExportAll,
@@ -423,7 +458,10 @@ export default function CRMContactList({
         {/* Birthday filter */}
         {isZalo && <BirthdayFilterDropdown
           value={filterBirthday}
+          from={filterBirthdayFrom}
+          to={filterBirthdayTo}
           onChange={v => onFilterChange({ filterBirthday: v, page: 0 })}
+          onRangeChange={next => onFilterChange({ ...next, page: 0 })}
         />}
 
         {/* Salutation filter */}

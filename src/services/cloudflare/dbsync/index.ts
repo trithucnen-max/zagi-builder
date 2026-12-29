@@ -1,7 +1,7 @@
 /**
  * dbsync: syncs the workspace DB to Cloudflare R2 (optional, off by default). Contract: CloudDbModule (../contracts).
  *
- *  - One SyncEngine per LOCAL workspace that has a DB file; the machine's bucket: deplao-backup-<8 characters of machineId>.
+ *  - One SyncEngine per LOCAL workspace that has a DB file; the machine's bucket: zagi-backup-<8 characters of machineId>.
  *  - All SQLite operations run in worker_threads (their own connection), so main does not wait on SQLite for long.
  *  - 'off' = no triggers (removed when turned off), no timers, no worker.
  *  - pauseFor(): wraps an operation that replaces the DB file (changing the storage folder, changing/deleting a workspace, restoring).

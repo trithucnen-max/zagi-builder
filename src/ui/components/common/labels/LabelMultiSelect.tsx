@@ -38,7 +38,7 @@ export interface LabelMultiSelectProps {
   id?: string;
 }
 
-type Tab = 'all' | 'deplao' | 'zalo';
+type Tab = 'deplao' | 'zalo';
 
 const NO_LABELS: LabelLike[] = [];
 
@@ -67,19 +67,18 @@ export default function LabelMultiSelect({
   disabled,
   id,
 }: LabelMultiSelectProps) {
-  const [tab, setTab] = useState<Tab>('all');
+  const [tab, setTab] = useState<Tab>('deplao');
   const hasBoth = zagiLabels.length > 0 && zaloLabels.length > 0;
   const activeTab: Tab = hasBoth ? tab : zaloLabels.length > 0 ? 'zalo' : 'deplao';
 
   const merged = useMemo(() => mergeLabelsByName(zagiLabels, zaloLabels), [zagiLabels, zaloLabels]);
 
   const rows = useMemo<Row[]>(() => {
-    if (activeTab === 'all') return merged.map((m) => ({ ...m, key: `n:${m.key}` }));
     if (activeTab === 'deplao') {
       return zagiLabels.map((l) => ({ key: `l:${l.id}`, name: l.name, color: l.color, deplaoIds: [l.id], zaloIds: [] }));
     }
     return zaloLabels.map((l) => ({ key: `z:${l.id}`, name: l.name, color: l.color, deplaoIds: [], zaloIds: [l.id] }));
-  }, [activeTab, merged, zagiLabels, zaloLabels]);
+  }, [activeTab, zagiLabels, zaloLabels]);
 
   const deplaoSet = useMemo(() => new Set(value.deplao), [value.deplao]);
   const zaloSet = useMemo(() => new Set(value.zalo), [value.zalo]);
@@ -92,18 +91,13 @@ export default function LabelMultiSelect({
 
   const items = useMemo<MultiSelectItem<string>[]>(() => rows.map((row) => {
     const state = rowState(row);
-    let meta: string | undefined;
-    if (activeTab === 'all' && hasBoth) {
-      meta = row.deplaoIds.length > 0 && row.zaloIds.length > 0 ? `${tr('Zagi')} + ${tr('Zalo')}` : row.deplaoIds.length > 0 ? tr('Zagi') : tr('Zalo');
-    }
     return {
       value: row.key,
       label: row.name || tr('Nhãn không tên'),
       icon: <LabelDot color={row.color} />,
       mixed: state === 'some',
-      meta,
     };
-  }), [rows, rowState, activeTab, hasBoth]);
+  }), [rows, rowState]);
 
   const fullKeys = useMemo(() => rows.filter((row) => rowState(row) === 'full').map((row) => row.key), [rows, rowState]);
 
@@ -147,7 +141,6 @@ export default function LabelMultiSelect({
         value={tab}
         onValueChange={setTab}
         items={[
-          { value: 'all', label: tr('Tất cả') },
           { value: 'deplao', label: tr('Zagi') },
           { value: 'zalo', label: tr('Zalo') },
         ]}
@@ -166,7 +159,7 @@ export default function LabelMultiSelect({
       selected={selected}
       header={header}
       popoverClassName="min-w-[18rem]"
-      onOpenChange={(open) => { if (open) setTab('all'); }}
+      onOpenChange={(open) => { if (open) setTab('deplao'); }}
       onChooseOnly={(key) => {
         const row = rows.find((r) => r.key === key);
         if (row) onChange({ deplao: [...row.deplaoIds], zalo: [...row.zaloIds] });

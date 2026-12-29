@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import DOMPurify from 'dompurify';
 import ipc, {buildZaloAuth} from '@/lib/ipc';
 import { rem, uiScale } from '@/lib/app/uiScale';
 import DataAccessor from '@/lib/data/DataAccessor';
@@ -3473,7 +3474,7 @@ function HtmlEditorField({ value, onChange, placeholder, templateVars }: {
           {value?.trim() ? (
             <div
               className="px-4 py-3 text-sm text-foreground prose prose-sm max-w-none"
-              dangerouslySetInnerHTML={{ __html: value }}
+              dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(value) }}
             />
           ) : (
             <div className="px-4 py-6 text-center text-muted-foreground text-xs italic">

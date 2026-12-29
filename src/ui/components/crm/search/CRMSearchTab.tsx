@@ -10,6 +10,7 @@ import { extractApiError } from '@/lib/app/apiError';
 import { UserProfilePopup } from '../../common/profile/UserProfilePopup';
 import AddFriendModal from '../../common/profile/AddFriendModal';
 import LoadFailedNotice from '../LoadFailedNotice';
+import { CRMAvatar } from './CRMRequestsTab';
 import { CloseIcon} from '@/components/common/icons';
 import { tr } from '../../../../shared/i18n';
 import { trx } from '@/lib/i18n/trx';
@@ -193,11 +194,12 @@ export default function CRMSearchTab() {
               className="flex-shrink-0 focus:outline-none"
               title={tr('Xem thông tin')}
             >
-              {searchResult.avatar
-                ? <img src={searchResult.avatar} alt="" className="w-12 h-12 rounded-full object-cover hover:ring-2 hover:ring-blue-400 transition-shadow" />
-                : <div className="w-12 h-12 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold hover:ring-2 hover:ring-blue-400 transition-shadow">
-                    {(searchResult.display_name || searchResult.zalo_name || 'U').charAt(0).toUpperCase()}
-                  </div>}
+              <CRMAvatar
+                src={searchResult.avatar}
+                name={searchResult.display_name || searchResult.zalo_name || 'U'}
+                sizeClass="w-12 h-12"
+                bgClass="bg-blue-600 text-white"
+              />
             </button>
             <div className="flex-1 min-w-0">
               {(() => {
@@ -288,11 +290,12 @@ export default function CRMSearchTab() {
                       className="focus:outline-none mt-1"
                       title={tr('Xem thông tin')}
                     >
-                      {rec.avatar
-                        ? <img src={rec.avatar} alt="" className="w-14 h-14 rounded-full object-cover hover:ring-2 hover:ring-blue-400 transition-shadow" />
-                        : <div className="w-14 h-14 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white text-xl font-bold hover:ring-2 hover:ring-blue-400 transition-shadow">
-                            {(name || 'U').charAt(0).toUpperCase()}
-                          </div>}
+                      <CRMAvatar
+                        src={rec.avatar}
+                        name={name}
+                        sizeClass="w-14 h-14"
+                        bgClass="bg-gradient-to-br from-blue-500 to-purple-600 text-white text-xl"
+                      />
                     </button>
                     <div className="text-center w-full min-w-0">
                       <p className="text-xs font-semibold text-foreground truncate leading-tight">{name}</p>

@@ -4,7 +4,7 @@
  *  - rel_path (the key of the cloud_media table): path inside the workspace's media/ folder, separated by '/', KEEPS the name exactly as on disk
  *    (case, Unicode form) so the right file can be read back.
  *  - R2 object key: `<workspaceUid>/<rel_path>` normalized to Unicode NFC (R2 keys are case-sensitive → keep the letters as they are).
- *  - Bucket: `deplao-media-<first 8 characters of machineId>`.
+ *  - Bucket: `zagi-media-<first 8 characters of machineId>`.
  *  - Skipped: temp files / half-written files, system files, the sticker cache folder, hidden folders.
  *  - Storage scope (account + from date + shared files): accountOfRelPath / relInScope / dirMayHaveInScope.
  */

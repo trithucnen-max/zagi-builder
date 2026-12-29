@@ -12,7 +12,20 @@ import { localDayKey } from '../analytics/localTimeBuckets';
 import { groupChosenLabels } from './labelGroups';
 
 export type CRMGenderFilter = 'all' | 'male' | 'female' | 'unknown';
-export type CRMBirthdayFilter = 'all' | 'has_birthday' | 'no_birthday' | 'today' | 'this_week' | 'this_month';
+export type CRMBirthdayFilter =
+  | 'all'
+  | 'has_birthday'
+  | 'no_birthday'
+  | 'today'
+  | 'this_week'
+  | 'this_month'
+  | 'gen_pre7x'
+  | 'gen_7x'
+  | 'gen_8x'
+  | 'gen_9x'
+  | 'gen_z'
+  | 'gen_alpha'
+  | 'range';
 
 export interface CRMContactFilters {
   /** Each item = the conversation list of ONE selected Zalo label; a contact must belong to all of them. */
@@ -29,6 +42,9 @@ export interface CRMContactFilters {
   hasNotes?: boolean;
   gender?: CRMGenderFilter;
   birthday?: CRMBirthdayFilter;
+  /** Custom birthday range ('YYYY-MM-DD') used when birthday === 'range'. */
+  birthdayFrom?: string;
+  birthdayTo?: string;
   /** "Hôm nay" (today) date by the viewer's machine ('YYYY-MM-DD'), used for Today / This week / This month; missing → the date of the querying machine. */
   today?: string;
 }
@@ -56,6 +72,8 @@ export interface CRMFilterState {
   filterContactTypes: readonly string[];
   filterGender: CRMGenderFilter;
   filterBirthday: CRMBirthdayFilter;
+  filterBirthdayFrom?: string;
+  filterBirthdayTo?: string;
 }
 
 const pad2 = (value: number) => String(value).padStart(2, '0');
@@ -92,7 +110,12 @@ export function buildCRMContactFilters(
   if (state.filterGender !== 'all') filters.gender = state.filterGender;
   if (state.filterBirthday !== 'all') {
     filters.birthday = state.filterBirthday;
-    filters.today = localDayKey(now.getTime());
+    if (state.filterBirthday === 'range') {
+      if (state.filterBirthdayFrom) filters.birthdayFrom = state.filterBirthdayFrom;
+      if (state.filterBirthdayTo) filters.birthdayTo = state.filterBirthdayTo;
+    } else {
+      filters.today = localDayKey(now.getTime());
+    }
   }
   return hasCRMContactFilters(filters) ? filters : undefined;
 }
@@ -113,14 +136,48 @@ function birthdayDayMonth(birthday: string | null | undefined): string | null {
   return `${pad2(day)}/${pad2(month)}`;
 }
 
+/** Birth year parsed from DD/MM/YYYY (or YYYY-MM-DD); null if missing or invalid. */
+function birthdayYear(birthday: string | null | undefined): number | null {
+  if (!birthday) return null;
+  const s = String(birthday).trim();
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (iso) return Number(iso[1]);
+  const parts = s.split('/');
+  if (parts.length === 3) {
+    const year = Number(parts[2]);
+    if (Number.isInteger(year) && year >= 1900 && year <= 2100) return year;
+  }
+  return null;
+}
+
+/** Canonical 'YYYY-MM-DD' string for range comparisons; null if year/month/day cannot be read. */
+function birthdayIsoKey(birthday: string | null | undefined): string | null {
+  if (!birthday) return null;
+  const s = String(birthday).trim();
+  const iso = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(s);
+  if (iso) return `${iso[1]}-${pad2(Number(iso[2]))}-${pad2(Number(iso[3]))}`;
+  const parts = s.split('/');
+  if (parts.length === 3) {
+    const day = Number(parts[0]);
+    const month = Number(parts[1]);
+    const year = Number(parts[2]);
+    if (Number.isInteger(day) && Number.isInteger(month) && Number.isInteger(year) && year >= 1900 && year <= 2100 && month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      return `${year}-${pad2(month)}-${pad2(day)}`;
+    }
+  }
+  return null;
+}
+
 function dayMonthKey(date: Date): string {
   return `${pad2(date.getDate())}/${pad2(date.getMonth() + 1)}`;
 }
 
-/** Today = same day/month; This week = the 7 days from today; This month = same month. */
+/** Today = same day/month; This week = the 7 days from today; This month = same month; generations = birth year ranges; range = custom YYYY-MM-DD. */
 export function birthdayMatcher(
   filter: CRMBirthdayFilter | undefined,
   today: Date,
+  from?: string,
+  to?: string,
 ): ((birthday: string | null | undefined) => boolean) | null {
   switch (filter) {
     case 'has_birthday': return birthday => !!birthday;
@@ -142,6 +199,24 @@ export function birthdayMatcher(
     case 'this_month': {
       const month = pad2(today.getMonth() + 1);
       return birthday => birthdayDayMonth(birthday)?.slice(3) === month;
+    }
+    case 'gen_pre7x': return birthday => { const y = birthdayYear(birthday); return y !== null && y <= 1969; };
+    case 'gen_7x': return birthday => { const y = birthdayYear(birthday); return y !== null && y >= 1970 && y <= 1979; };
+    case 'gen_8x': return birthday => { const y = birthdayYear(birthday); return y !== null && y >= 1980 && y <= 1989; };
+    case 'gen_9x': return birthday => { const y = birthdayYear(birthday); return y !== null && y >= 1990 && y <= 1999; };
+    case 'gen_z': return birthday => { const y = birthdayYear(birthday); return y !== null && y >= 2000 && y <= 2012; };
+    case 'gen_alpha': return birthday => { const y = birthdayYear(birthday); return y !== null && y >= 2013; };
+    case 'range': {
+      const fromKey = from && /^\d{4}-\d{2}-\d{2}$/.test(from) ? from : '';
+      const toKey = to && /^\d{4}-\d{2}-\d{2}$/.test(to) ? to : '';
+      if (!fromKey && !toKey) return birthday => birthdayIsoKey(birthday) !== null;
+      return birthday => {
+        const key = birthdayIsoKey(birthday);
+        if (!key) return false;
+        if (fromKey && key < fromKey) return false;
+        if (toKey && key > toKey) return false;
+        return true;
+      };
     }
     default: return null;
   }
@@ -169,7 +244,7 @@ export function createCRMContactFilter(
     zalo: new Set((group.zaloConversations || []).map(String)),
   }));
   const gender = filters.gender && filters.gender !== 'all' ? filters.gender : null;
-  const birthday = birthdayMatcher(filters.birthday, dateFromKey(filters.today, now));
+  const birthday = birthdayMatcher(filters.birthday, dateFromKey(filters.today, now), filters.birthdayFrom, filters.birthdayTo);
   return (row) => {
     const id = String(row.contact_id ?? '');
     if (labelSets.length > 0) {

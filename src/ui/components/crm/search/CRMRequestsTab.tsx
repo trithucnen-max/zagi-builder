@@ -7,6 +7,29 @@ import { useEmployeeResync } from '@/hooks/accounts/useEmployeeResync';
 import ipc, { buildZaloAuth } from '@/lib/ipc';
 import { extractApiError } from '@/lib/app/apiError';
 import { UserProfilePopup } from '../../common/profile/UserProfilePopup';
+import { toLocalMediaUrl } from '@/lib/media/localMedia';
+
+/** Avatar with automatic fallback to initials when a Zalo avatar URL expires or fails to load. */
+export function CRMAvatar({ src, name, sizeClass = 'w-10 h-10', bgClass = 'bg-blue-600 text-white' }: { src?: string; name: string; sizeClass?: string; bgClass?: string }) {
+  const [failed, setFailed] = useState(false);
+  const resolved = src ? toLocalMediaUrl(src) : '';
+  useEffect(() => { setFailed(false); }, [resolved]);
+  if (resolved && !failed) {
+    return (
+      <img
+        src={resolved}
+        alt=""
+        onError={() => setFailed(true)}
+        className={`${sizeClass} rounded-full object-cover hover:ring-2 hover:ring-blue-400 transition-shadow`}
+      />
+    );
+  }
+  return (
+    <div className={`${sizeClass} rounded-full ${bgClass} flex items-center justify-center font-bold hover:ring-2 hover:ring-blue-400 transition-shadow`}>
+      {(name || 'U').charAt(0).toUpperCase()}
+    </div>
+  );
+}
 import {ClockIcon, InboxIcon, SendIcon, UsersIcon} from '@/components/common/icons';
 import { tr } from '../../../../shared/i18n';
 import { trx } from '@/lib/i18n/trx';
@@ -331,11 +354,7 @@ export default function CRMRequestsTab() {
                       className="flex-shrink-0 focus:outline-none"
                       title={tr('Xem thông tin')}
                     >
-                      {req.avatar
-                        ? <img src={req.avatar} alt="" className="w-10 h-10 rounded-full object-cover hover:ring-2 hover:ring-blue-400 transition-shadow" />
-                        : <div className="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white font-bold hover:ring-2 hover:ring-blue-400 transition-shadow">
-                            {(name || 'U').charAt(0).toUpperCase()}
-                          </div>}
+                      <CRMAvatar src={req.avatar} name={name} bgClass="bg-blue-600 text-white" />
                     </button>
                     {/* Info */}
                     <div className="flex-1 min-w-0">
@@ -391,11 +410,7 @@ export default function CRMRequestsTab() {
                       className="flex-shrink-0 focus:outline-none"
                       title={tr('Xem thông tin')}
                     >
-                      {req.avatar
-                        ? <img src={req.avatar} alt="" className="w-10 h-10 rounded-full object-cover hover:ring-2 hover:ring-blue-400 transition-shadow" />
-                        : <div className="w-10 h-10 rounded-full bg-accent flex items-center justify-center text-foreground font-bold hover:ring-2 hover:ring-blue-400 transition-shadow">
-                            {(name || 'U').charAt(0).toUpperCase()}
-                          </div>}
+                      <CRMAvatar src={req.avatar} name={name} bgClass="bg-accent text-foreground" />
                     </button>
                     {/* Info */}
                     <div className="flex-1 min-w-0">
