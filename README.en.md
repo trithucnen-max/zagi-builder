@@ -39,7 +39,7 @@ with CRM · ERP · POS · Workflow Automation · AI Assistant
 
 ## 📥 Download
 
-> **Latest version: v4.0.11** — [View all versions](#changelog)
+> **Latest version: v4.0.12** — [View all versions](#changelog)
 
 <table>
 <tr>
@@ -47,9 +47,9 @@ with CRM · ERP · POS · Workflow Automation · AI Assistant
 
 ### 🪟 Windows
 
-[![Windows](https://img.shields.io/badge/Windows_10%2F11-v4.0.11-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-x64.exe)
+[![Windows](https://img.shields.io/badge/Windows_10%2F11-v4.0.12-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-x64.exe)
 
-**[Zagi-Setup-4.0.11-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-x64.exe)**
+**[Zagi-Setup-4.0.12-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-x64.exe)**
 
 NSIS Installer · ~173 MB
 
@@ -58,9 +58,9 @@ NSIS Installer · ~173 MB
 
 ### 🍎 macOS M1+
 
-[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.11-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11-arm64.dmg)
+[![macOS ARM](https://img.shields.io/badge/macOS_M1%2FM2%2FM3-v4.0.12-000000?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12-arm64.dmg)
 
-**[Zagi-4.0.11-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11-arm64.dmg)**
+**[Zagi-4.0.12-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12-arm64.dmg)**
 
 Apple Silicon DMG · Signed & Notarized · ~224 MB
 
@@ -69,9 +69,9 @@ Apple Silicon DMG · Signed & Notarized · ~224 MB
 
 ### 🍎 macOS Intel
 
-[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.11-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.dmg)
+[![macOS Intel](https://img.shields.io/badge/macOS_Intel-v4.0.12-555555?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.dmg)
 
-**[Zagi-4.0.11.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.dmg)**
+**[Zagi-4.0.12.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.dmg)**
 
 Intel x64 DMG · Signed & Notarized · ~232 MB
 
@@ -80,10 +80,10 @@ Intel x64 DMG · Signed & Notarized · ~232 MB
 
 ### 🐧 Linux
 
-[![Linux](https://img.shields.io/badge/Ubuntu%2FDebian-v4.0.11-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.AppImage)
+[![Linux](https://img.shields.io/badge/Ubuntu%2FDebian-v4.0.12-e95420?style=for-the-badge&logo=ubuntu&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.AppImage)
 
-**[Zagi-4.0.11.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-4.0.11.AppImage)**  
-**[zagi_4.0.11_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/zagi_4.0.11_amd64.deb)**
+**[Zagi-4.0.12.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.AppImage)**  
+**[zagi_4.0.12_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/zagi_4.0.12_amd64.deb)**
 
 AppImage + Debian .deb
 
@@ -98,9 +98,9 @@ AppImage + Debian .deb
 > 
 > Surface Pro 7 and older (Intel) → use the Windows x64 build above.
 
-[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.11-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-arm64.exe)
+[![Surface ARM64](https://img.shields.io/badge/💻_Surface_ARM64-v4.0.12-0078d4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-arm64.exe)
 
-**[Zagi-Setup-4.0.11-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.11/Zagi-Setup-4.0.11-arm64.exe)**
+**[Zagi-Setup-4.0.12-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-arm64.exe)**
 
 NSIS Installer ARM64 · ~175 MB · Native optimization for Surface ARM
 
@@ -122,9 +122,9 @@ Zagi is not code-signed (we're bootstrapped), so your OS may show a warning when
 1. Click **More info**
 2. Click **Run anyway**
 
-> ⚠️ **Surface ARM64**: If you use **Surface Pro X / Pro 9 5G / Pro 10 / Pro 11 / Laptop 7**, download `Zagi v4.0.11 Surface.exe` for native ARM64 performance — better battery life and faster than running the x64 build under emulation.
+> ⚠️ **Surface ARM64**: If you use **Surface Pro X / Pro 9 5G / Pro 10 / Pro 11 / Laptop 7**, download `Zagi v4.0.12 Surface.exe` for native ARM64 performance — better battery life and faster than running the x64 build under emulation.
 > 
-> **Surface Pro 7 and older (Intel x64)**: use the standard `Zagi v4.0.11 Window.exe`.
+> **Surface Pro 7 and older (Intel x64)**: use the standard `Zagi v4.0.12 Window.exe`.
 
 ### 🍎 macOS — "cannot be opened because it is from an unidentified developer"
 
@@ -135,8 +135,8 @@ Zagi is not code-signed (we're bootstrapped), so your OS may show a warning when
 ### 🐧 Linux (AppImage)
 
 ```bash
-chmod +x "Zagi v4.0.11 Linux.AppImage"
-./"Zagi v4.0.11 Linux.AppImage"
+chmod +x "Zagi v4.0.12 Linux.AppImage"
+./"Zagi v4.0.12 Linux.AppImage"
 ```
 
 If you get "FUSE not available":
@@ -146,7 +146,7 @@ sudo apt install libfuse2
 
 Or use `.deb`:
 ```bash
-sudo dpkg -i "Zagi v4.0.11 Linux Debian.deb"
+sudo dpkg -i "Zagi v4.0.12 Linux Debian.deb"
 ```
 
 </details>
