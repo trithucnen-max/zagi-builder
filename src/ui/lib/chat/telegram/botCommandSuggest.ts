@@ -1,59 +1,21 @@
 /**
  * "/" slash command suggestions in the composer (Telegram-style):
  * - In a Telegram Bot 1-1 chat: offers that bot's dynamic commands from Telegram.
- * - In all other conversations (Zalo, Facebook, WhatsApp, Instagram, Telegram groups/1-1):
- *   offers Zagi's default AI assistant commands (/hoi, /sau, /task, /trangthai, /duan, /xong).
+ * - In conversations with an attached AI plugin assistant (e.g. Zagi Connect AI):
+ *   offers the dynamic commands published by that plugin (`botCommands` in storage or `contributes.botCommands`).
  *
  * Quick messages are triggered separately with "\" at the start of the composer so they
  * never collide with "/" bot commands on any channel.
  */
-import { tr } from '../../../../shared/i18n';
 
 export interface SlashCommandItem {
   /** Command name without leading "/". */
   command: string;
   description: string;
-  /** When true (e.g. /hoi, /sau, /task), Enter/click fills "/cmd " so the user can type arguments instead of sending an empty command. */
+  /** When true, Enter/click fills "/cmd " so the user can type/edit arguments instead of auto-sending immediately. */
   needsArgs?: boolean;
   /** Optional inline hint shown next to /command in the popup (e.g. "<câu hỏi>"). */
   argHint?: string;
-}
-
-/** Default Zagi AI / Zagi Connect AI slash commands offered when typing "/" in non-Telegram-bot chats. */
-export function getDefaultZagiBotCommands(): SlashCommandItem[] {
-  return [
-    {
-      command: 'hoi',
-      argHint: tr('<câu hỏi>'),
-      description: tr('Hỏi nhanh trợ lý AI trong hội thoại'),
-      needsArgs: true,
-    },
-    {
-      command: 'sau',
-      description: tr('Đào sâu lại câu hỏi vừa hỏi bằng model mạnh'),
-      needsArgs: true,
-    },
-    {
-      command: 'task',
-      description: tr('Tạo công việc ERP từ câu trả lời gần nhất'),
-      needsArgs: true,
-    },
-    {
-      command: 'trangthai',
-      description: tr('Kiểm tra trạng thái & lượt dùng hôm nay của trợ lý'),
-      needsArgs: true,
-    },
-    {
-      command: 'duan',
-      description: tr('Xem tên trợ lý / dự án đang gắn vào hội thoại'),
-      needsArgs: true,
-    },
-    {
-      command: 'xong',
-      description: tr('Đóng phiên AI hiện tại, tin sau mở phiên mới'),
-      needsArgs: true,
-    },
-  ];
 }
 
 /** Matches "/" at the very start of text with no spaces yet (never triggers on URLs or dates like 28/12/2026). */

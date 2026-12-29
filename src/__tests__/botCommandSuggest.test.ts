@@ -1,23 +1,29 @@
 import {
   botCommandKeyAction,
-  getDefaultZagiBotCommands,
   matchQuickMessageTrigger,
   matchSlashTrigger,
   suggestBotCommands,
   typedBotCommand,
+  type SlashCommandItem,
 } from '../ui/lib/chat/telegram/botCommandSuggest';
 
-describe('Slash bot commands (/) and Quick message trigger (\\)', () => {
-  test('getDefaultZagiBotCommands returns the 6 Zagi Connect AI commands with needsArgs=true (fill into composer, never auto-send)', () => {
-    const cmds = getDefaultZagiBotCommands();
-    expect(cmds.map((c) => c.command)).toEqual(['hoi', 'sau', 'task', 'trangthai', 'duan', 'xong']);
-    expect(cmds.every((c) => c.needsArgs === true)).toBe(true);
-  });
+const DYNAMIC_PLUGIN_COMMANDS: SlashCommandItem[] = [
+  { command: 'hoi', argHint: '<câu hỏi>', description: 'Hỏi nhanh trợ lý Anti', needsArgs: true },
+  { command: 'tomtat', argHint: '[2h | 40 | hôm nay]', description: 'Tóm tắt nhanh tin nhắn trôi', needsArgs: true },
+  { command: 'nhac', argHint: '<giờ> <nội dung>', description: 'Đặt nhắc hẹn đồng bộ Zalo', needsArgs: true },
+  { command: 'nho', argHint: '<kiến thức>', description: 'Dạy nhanh kiến thức mới', needsArgs: true },
+  { command: 'sau', description: 'Đào sâu lại câu hỏi', needsArgs: true },
+  { command: 'task', description: 'Tạo công việc ERP', needsArgs: true },
+  { command: 'trangthai', description: 'Kiểm tra trạng thái', needsArgs: true },
+  { command: 'duan', description: 'Xem tên trợ lý', needsArgs: true },
+  { command: 'xong', description: 'Đóng phiên AI hiện tại', needsArgs: true },
+];
 
+describe('Slash bot commands (/) and Quick message trigger (\\)', () => {
   test('matchSlashTrigger only triggers when / is at index 0 with no spaces', () => {
     expect(matchSlashTrigger('/')).toBe('');
     expect(matchSlashTrigger('/hoi')).toBe('hoi');
-    expect(matchSlashTrigger('/t')).toBe('t');
+    expect(matchSlashTrigger('/nhac')).toBe('nhac');
     expect(matchSlashTrigger('/hoi câu hỏi')).toBeNull();
     expect(matchSlashTrigger('28/12/2026')).toBeNull();
     expect(matchSlashTrigger('https://zagi.vn')).toBeNull();
@@ -33,34 +39,29 @@ describe('Slash bot commands (/) and Quick message trigger (\\)', () => {
     expect(matchQuickMessageTrigger('/hoi')).toBeNull();
   });
 
-  test('suggestBotCommands filters default Zagi commands by prefix', () => {
-    const cmds = getDefaultZagiBotCommands();
-    expect(suggestBotCommands(cmds, '/')).toHaveLength(6);
-    expect(suggestBotCommands(cmds, '/h').map((c) => c.command)).toEqual(['hoi']);
-    expect(suggestBotCommands(cmds, '/t').map((c) => c.command)).toEqual(['task', 'trangthai']);
-    expect(suggestBotCommands(cmds, '/tr').map((c) => c.command)).toEqual(['trangthai']);
-    expect(suggestBotCommands(cmds, '/xyz')).toEqual([]);
-    expect(suggestBotCommands(cmds, '/hoi nội dung')).toEqual([]);
+  test('suggestBotCommands filters any dynamic plugin commands by prefix', () => {
+    expect(suggestBotCommands(DYNAMIC_PLUGIN_COMMANDS, '/')).toHaveLength(9);
+    expect(suggestBotCommands(DYNAMIC_PLUGIN_COMMANDS, '/n').map((c) => c.command)).toEqual(['nhac', 'nho']);
+    expect(suggestBotCommands(DYNAMIC_PLUGIN_COMMANDS, '/t').map((c) => c.command)).toEqual(['tomtat', 'task', 'trangthai']);
+    expect(suggestBotCommands(DYNAMIC_PLUGIN_COMMANDS, '/to').map((c) => c.command)).toEqual(['tomtat']);
+    expect(suggestBotCommands(DYNAMIC_PLUGIN_COMMANDS, '/xyz')).toEqual([]);
+    expect(suggestBotCommands(DYNAMIC_PLUGIN_COMMANDS, '/hoi nội dung')).toEqual([]);
   });
 
   test('botCommandKeyAction fills commands with needsArgs=true on Enter and sends parameterless commands on Enter', () => {
-    const cmds = getDefaultZagiBotCommands();
-    const hoi = cmds.find((c) => c.command === 'hoi')!;
-    const trangthai = cmds.find((c) => c.command === 'trangthai')!;
+    const hoi = DYNAMIC_PLUGIN_COMMANDS.find((c) => c.command === 'hoi')!;
+    const nhac = DYNAMIC_PLUGIN_COMMANDS.find((c) => c.command === 'nhac')!;
 
-    // /hoi needsArgs -> Enter fills "/hoi " instead of sending empty "/hoi"
     expect(botCommandKeyAction('Enter', hoi, { text: '/h' })).toBe('fill');
     expect(botCommandKeyAction('Enter', hoi, { text: '/hoi' })).toBe('fill');
     expect(botCommandKeyAction('Tab', hoi, { text: '/h' })).toBe('fill');
 
-    // /trangthai also fills into composer (needsArgs=true) so user can review/edit before pressing Enter
-    expect(botCommandKeyAction('Enter', trangthai, { text: '/tr' })).toBe('fill');
-    expect(botCommandKeyAction('Tab', trangthai, { text: '/tr' })).toBe('fill');
-    expect(botCommandKeyAction('Enter', trangthai, { text: '/trangthai' })).toBe('fill');
+    expect(botCommandKeyAction('Enter', nhac, { text: '/nh' })).toBe('fill');
+    expect(botCommandKeyAction('Tab', nhac, { text: '/nh' })).toBe('fill');
 
     // Backward-compatible string argument (Telegram bot commands)
     expect(botCommandKeyAction('Enter', 'start', { text: '/st' })).toBe('send');
     expect(botCommandKeyAction('Tab', 'start', { text: '/st' })).toBe('fill');
-    expect(typedBotCommand('/Hoi')).toBe('hoi');
+    expect(typedBotCommand('/Nhac')).toBe('nhac');
   });
 });

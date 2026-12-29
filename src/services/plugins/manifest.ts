@@ -141,6 +141,13 @@ export interface AiProviderContribution {
     sharedUse?: boolean;
 }
 
+export interface BotCommandContribution {
+    command: string;
+    argHint?: string;
+    description: string;
+    needsArgs?: boolean;
+}
+
 export interface PluginManifest {
     id: string;
     name: string;
@@ -168,6 +175,7 @@ export interface PluginManifest {
         schedules?: ScheduleContribution[];
         events?: string[];
         aiProviders?: AiProviderContribution[];
+        botCommands?: BotCommandContribution[];
     };
 }
 
@@ -480,6 +488,15 @@ export function validateManifest(raw: any, opts: { dir?: string; appVersion?: st
                 if (p?.sharedUse !== undefined && typeof p.sharedUse !== 'boolean') c.add(`contributes.aiProviders[${i}].sharedUse`, 'true | false');
             });
             uniq('contributes.aiProviders', aiProviders.map(p => String(p?.id)));
+
+            const botCommands = list('botCommands', 40);
+            botCommands.forEach((cmd, i) => {
+                if (!/^[a-z0-9][a-z0-9_-]{0,39}$/i.test(String(cmd?.command || ''))) c.add(`contributes.botCommands[${i}].command`, tr('chữ, số, "-", "_" (≤ 40)'));
+                if (!str(cmd?.description, 200)) c.add(`contributes.botCommands[${i}].description`, tr('bắt buộc, ≤ 200 ký tự'));
+                if (cmd?.argHint !== undefined && (typeof cmd.argHint !== 'string' || cmd.argHint.length > 80)) c.add(`contributes.botCommands[${i}].argHint`, tr('tối đa 80 ký tự'));
+                if (cmd?.needsArgs !== undefined && typeof cmd.needsArgs !== 'boolean') c.add(`contributes.botCommands[${i}].needsArgs`, 'true | false');
+            });
+            uniq('contributes.botCommands', botCommands.map(cmd => String(cmd?.command || '').toLowerCase()));
         }
     }
 

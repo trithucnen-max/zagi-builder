@@ -295,18 +295,22 @@ export function registerPluginIpc(): void {
                 return await proxyToBossWithResult('plugins:getThreadBotCommands', { accountId, threadId, topicId });
             }
 
-            const enabledIds = new Set<string>(
-                platform().manager.list()
-                    .filter((rec) => rec.status === 'enabled' || rec.running)
-                    .map((rec) => String(rec.id)),
-            );
+            const activePlugins = platform().manager.list().filter((rec) => rec.status === 'enabled' || rec.running);
+            const enabledIds = new Set<string>(activePlugins.map((rec) => String(rec.id)));
             if (enabledIds.size === 0) {
                 return { success: true, attached: false, assistantName: '', commands: [] };
+            }
+            const manifestCommandsByPlugin = new Map<string, readonly any[]>();
+            for (const rec of activePlugins) {
+                const manifestCmds = (rec.manifest as any)?.contributes?.botCommands;
+                if (Array.isArray(manifestCmds) && manifestCmds.length > 0) {
+                    manifestCommandsByPlugin.set(String(rec.id), manifestCmds);
+                }
             }
 
             const db = DatabaseService.getInstance();
             const rows = db.query<PluginStorageRow>(
-                `SELECT plugin_id, key, value_json FROM plugin_storage WHERE key IN ('groups', 'assistants')`,
+                `SELECT plugin_id, key, value_json FROM plugin_storage WHERE key IN ('groups', 'assistants', 'botCommands')`,
                 [],
             );
             const resolved = resolveThreadBotFromStorage(rows || [], {
@@ -314,6 +318,7 @@ export function registerPluginIpc(): void {
                 threadId,
                 topicId,
                 enabledPluginIds: enabledIds,
+                manifestCommandsByPlugin,
             });
             return { success: true, ...resolved };
         } catch (err) {
