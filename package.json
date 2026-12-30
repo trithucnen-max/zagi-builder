@@ -1,6 +1,6 @@
 {
   "name": "zagi",
-  "version": "4.0.12",
+  "version": "4.1.0",
   "description": "Phần mềm desktop Zagi v4 (trên nền Deplao 26.12.6) quản lý Zalo, Facebook, Instagram, WhatsApp & Telegram Đa tài khoản tích hợp Xưng hô thông minh, CRM mở rộng, Bản quyền Basancorp, ERP, Workflow, Plugin SDK và Native MCP.",
   "main": "dist-electron/electron/bootstrap.js",
   "scripts": {
