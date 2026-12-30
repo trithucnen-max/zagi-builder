@@ -44,6 +44,19 @@ export const BUNDLED_CATALOG: PluginCatalogEntry[] = [
         },
     },
     {
+        id: 'io.github.trithucnen-max.call-transcriber',
+        name: 'Zagi Call Transcriber (tinyasr)',
+        repo: 'trithucnen-max/zagi-call-transcriber',
+        summary: 'Chép lời ghi âm cuộc gọi & tin nhắn thoại cục bộ (0 token) bằng tinyasr, tổng hợp AI, lưu CRM, tạo Task ERP có hạn xử lý và node Workflow.',
+        author: 'Zagi Community',
+        category: 'ai',
+        featured: true,
+        i18n: {
+            en: { name: 'Zagi Call Transcriber (tinyasr)', summary: 'Transcribe call recordings & voice notes locally (0 tokens) with tinyasr, AI summary, CRM notes, ERP tasks with due dates, and a Workflow node.' },
+            'zh-CN': { name: 'Zagi Call Transcriber (tinyasr)', summary: '使用 tinyasr 本地转录通话录音和语音消息（零 token），支持 AI 总结、CRM 备注、带截止日期的 ERP 任务及工作流节点。' },
+        },
+    },
+    {
         id: 'io.github.trithucnen-max.fintrack',
         name: 'FinTrack',
         repo: 'trithucnen-max/fintrack-zagi-app',
