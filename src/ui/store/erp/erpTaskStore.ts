@@ -130,8 +130,14 @@ export const useErpTaskStore = create<ErpTaskState>((set) => ({
   deleteTask: async (id) => {
     try {
       const res: any = withErpDeniedNotice(await DataAccessor.erpDeleteTask(id));
-      if (res && res.success === false) return;
-    } catch { return; }
+      if (res && res.success === false) {
+        set({ error: res.error || 'Không xoá được task.' });
+        return;
+      }
+    } catch (err: any) {
+      set({ error: err?.message || 'Không xoá được task.' });
+      return;
+    }
     set(state => removeTaskFromState(state, id));
   },
 

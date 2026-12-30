@@ -82,6 +82,8 @@ export default function TaskBoardPage({ initialAction, onActionConsumed }: Props
   const [dateFilter, setDateFilter] = useState<'' | ErpDateFilterPreset>('');
   const [customDateRange, setCustomDateRange] = useState(() => getDefaultCustomRange());
   const [deleteTarget, setDeleteTarget] = useState<ErpTask | null>(null);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [bulkDeleteConfirm, setBulkDeleteConfirm] = useState(false);
   const [cancelConfirm, setCancelConfirm] = useState<{ task: ErpTask } | null>(null);
   const newProjectInputRef = useRef<HTMLInputElement>(null);
   const boardScrollRef = useRef<HTMLDivElement>(null);
@@ -351,21 +353,51 @@ export default function TaskBoardPage({ initialAction, onActionConsumed }: Props
   const renderList = () => {
     // Newest first by creation time (the due-date order lives in "Của tôi").
     const rows = projectTasks.slice().sort(newestFirst);
+    const visibleSelected = rows.filter(t => selectedIds.has(t.id));
+    const allSelected = rows.length > 0 && visibleSelected.length === rows.length;
+    const toggleAll = () => {
+      setSelectedIds(allSelected ? new Set() : new Set(rows.map(t => t.id)));
+    };
+    const toggleOne = (id: string) => {
+      setSelectedIds(prev => {
+        const next = new Set(prev);
+        if (next.has(id)) next.delete(id);
+        else next.add(id);
+        return next;
+      });
+    };
     return (
       <div className="flex-1 overflow-auto px-6 pb-6 [scrollbar-width:thin]">
+        {visibleSelected.length > 0 && (
+          <div className="mb-3 flex items-center justify-between gap-3 rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-2 text-13">
+            <span className="font-medium text-foreground">
+              {tr('Đã chọn {{count}} task', { count: visibleSelected.length })}
+            </span>
+            <div className="flex items-center gap-2">
+              <Button variant="ghost" size="sm" onClick={() => setSelectedIds(new Set())}>{tr('Bỏ chọn')}</Button>
+              <Button variant="destructive" size="sm" onClick={() => setBulkDeleteConfirm(true)}>
+                {tr('Xoá {{count}} task đã chọn', { count: visibleSelected.length })}
+              </Button>
+            </div>
+          </div>
+        )}
         {rows.length === 0 ? (
           <EmptyState icon={<BoardI className="size-6" />} title={tr('Chưa có task')} description={tr('Thêm task mới hoặc đổi bộ lọc')} />
         ) : (
-          <div className="min-w-[44rem] overflow-hidden rounded-xl border border-border bg-card">
-            <div className="grid grid-cols-[minmax(0,1fr)_9rem_10rem_8rem_8rem_2.5rem] gap-3 border-b border-border px-4 py-2 text-13 text-muted-foreground">
+          <div className="min-w-[46rem] overflow-hidden rounded-xl border border-border bg-card">
+            <div className="grid grid-cols-[2rem_minmax(0,1fr)_9rem_10rem_8rem_8rem_2.5rem] items-center gap-3 border-b border-border px-4 py-2 text-13 text-muted-foreground">
+              <input type="checkbox" checked={allSelected} onChange={toggleAll} aria-label={tr('Chọn tất cả')} className="size-4 cursor-pointer accent-primary" />
               <span>{tr('Task')}</span><span>{tr('Dự án')}</span><span>{tr('Người phụ trách')}</span><span>{tr('Hạn')}</span><span>{tr('Trạng thái')}</span><span />
             </div>
             {rows.map(task => (
               <div
                 key={task.id}
                 onClick={() => setEditorState({ taskId: task.id })}
-                className="grid cursor-pointer grid-cols-[minmax(0,1fr)_9rem_10rem_8rem_8rem_2.5rem] items-center gap-3 border-b border-border px-4 py-2.5 last:border-b-0 hover:bg-muted"
+                className={`grid cursor-pointer grid-cols-[2rem_minmax(0,1fr)_9rem_10rem_8rem_8rem_2.5rem] items-center gap-3 border-b border-border px-4 py-2.5 last:border-b-0 hover:bg-muted ${selectedIds.has(task.id) ? 'bg-primary/5' : ''}`}
               >
+                <div onClick={e => e.stopPropagation()} className="flex items-center">
+                  <input type="checkbox" checked={selectedIds.has(task.id)} onChange={() => toggleOne(task.id)} aria-label={task.title} className="size-4 cursor-pointer accent-primary" />
+                </div>
                 <div className="flex min-w-0 items-center gap-2">
                   <span className="truncate text-sm text-foreground" title={task.title}>{task.title}</span>
                   <PriorityBadge value={task.priority} />
@@ -374,7 +406,7 @@ export default function TaskBoardPage({ initialAction, onActionConsumed }: Props
                 <div className="min-w-0">{task.assignees?.length ? <EmployeeAvatar employeeId={task.assignees[0]} size={20} showName /> : <span className="text-13 text-muted-foreground">-</span>}</div>
                 <div>{renderDue(task) ?? <span className="text-13 text-muted-foreground">-</span>}</div>
                 <div><StatusBadge value={task.status} /></div>
-                <div className="flex justify-end">{renderCardMenu(task)}</div>
+                <div className="flex justify-end" onClick={e => e.stopPropagation()}>{renderCardMenu(task)}</div>
               </div>
             ))}
           </div>
@@ -474,8 +506,25 @@ export default function TaskBoardPage({ initialAction, onActionConsumed }: Props
       {deleteTarget && (
         <ConfirmDialog
           message={tr('Xoá task "{{title}}"? Hành động không thể hoàn tác.', { title: deleteTarget.title })}
-          onConfirm={async () => { await deleteTask(deleteTarget.id); setDeleteTarget(null); }}
+          onConfirm={async () => { await deleteTask(deleteTarget.id); setSelectedIds(prev => { const next = new Set(prev); next.delete(deleteTarget.id); return next; }); setDeleteTarget(null); }}
           onCancel={() => setDeleteTarget(null)}
+        />
+      )}
+
+      {bulkDeleteConfirm && (
+        <ConfirmDialog
+          message={tr('Xoá {{count}} task đã chọn? Hành động không thể hoàn tác.', { count: selectedIds.size })}
+          confirmLabel={tr('Xoá tất cả')}
+          danger
+          onConfirm={async () => {
+            const ids = Array.from(selectedIds);
+            setBulkDeleteConfirm(false);
+            for (const id of ids) {
+              await deleteTask(id);
+            }
+            setSelectedIds(new Set());
+          }}
+          onCancel={() => setBulkDeleteConfirm(false)}
         />
       )}
 

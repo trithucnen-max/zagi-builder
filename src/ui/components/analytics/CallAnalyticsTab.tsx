@@ -9,6 +9,7 @@ import ipc from '@/lib/ipc';
 import { toLocalMediaUrl } from '@/lib/media/localMedia';
 import { csvLine } from '@/lib/app/csvExport';
 import UnifiedLabelPickerModal, { type LoadedLabelOption } from '../crm/modals/UnifiedLabelPickerModal';
+import { ConfirmDialog } from '../common/ConfirmDialog';
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 interface CallTotals {
@@ -183,6 +184,7 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
   const transcriber = useCallTranscriber();
   const hasTranscriber = transcriber.installed;
   const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [deleteRecTarget, setDeleteRecTarget] = useState<CallRecordingItem | null>(null);
   const [transcripts, setTranscripts] = useState<Record<string, TranscriberEntry>>({});
   // Transcript & summary blocks start collapsed by default so the recording list stays compact
   const [expandedTranscripts, setExpandedTranscripts] = useState<Record<string, boolean>>({});
@@ -334,8 +336,14 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
     }
   }, [showNotification]);
 
-  const handleDeleteRecording = useCallback(async (rec: CallRecordingItem) => {
-    if (!window.confirm(`Xoá bản ghi âm cuộc gọi với "${rec.contactName}"?`)) return;
+  const handleDeleteRecording = useCallback((rec: CallRecordingItem) => {
+    setDeleteRecTarget(rec);
+  }, []);
+
+  const confirmDeleteRecording = useCallback(async () => {
+    const rec = deleteRecTarget;
+    if (!rec) return;
+    setDeleteRecTarget(null);
     setBusyKey(`del:${rec.msgId}`);
     try {
       await ipc.db?.deleteMessages?.({
@@ -343,6 +351,9 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
         threadId: rec.threadId,
         msgIds: [rec.msgId],
       });
+      if (hasTranscriber && rec.filePath) {
+        await transcriber.deleteRecordings([rec.filePath], true).catch(() => null);
+      }
       setData(prev => prev ? {
         ...prev,
         recordings: prev.recordings.filter(r => r.msgId !== rec.msgId),
@@ -353,14 +364,20 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
           totalBytes: Math.max(0, prev.recordingStats.totalBytes - (rec.fileSizeBytes || 0)),
         },
       } : prev);
+      setTranscripts(prev => {
+        if (!prev[rec.msgId]) return prev;
+        const next = { ...prev };
+        delete next[rec.msgId];
+        return next;
+      });
       if (playingMsgId === rec.msgId) setPlayingMsgId(null);
-      showNotification('Đã xoá bản ghi âm khỏi danh sách.', 'success');
+      showNotification('Đã xoá đồng bộ bản ghi âm, file âm thanh và bản chép lời.', 'success');
     } catch (err: any) {
       showNotification(err?.message || 'Xoá bản ghi âm thất bại', 'error');
     } finally {
       setBusyKey(null);
     }
-  }, [playingMsgId, showNotification]);
+  }, [deleteRecTarget, hasTranscriber, transcriber.deleteRecordings, playingMsgId, showNotification]);
 
   // Label filters
   const [localLabels, setLocalLabels] = useState<any[]>([]);
@@ -1039,6 +1056,19 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
           )
         )}
       </div>
+
+      {deleteRecTarget && (
+        <ConfirmDialog
+          open
+          title="Xoá bản ghi âm"
+          message={`Xoá bản ghi âm cuộc gọi với "${deleteRecTarget.contactName}"? Thao tác này sẽ xoá đồng bộ cả file âm thanh, bản chép lời và bản tóm tắt.`}
+          confirmText="Xoá"
+          cancelText="Huỷ"
+          variant="danger"
+          onConfirm={() => void confirmDeleteRecording()}
+          onCancel={() => setDeleteRecTarget(null)}
+        />
+      )}
 
       {/* Label filter modal */}
       {showLabelPickerModal && (

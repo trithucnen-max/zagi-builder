@@ -107,5 +107,9 @@ export function useCallTranscriber() {
     return call('createErpTask', params);
   }, [call]);
 
-  return { installed, getCached, transcribe, refineTranscript, summarize, saveCrmNote, createTask };
+  const deleteRecordings = useCallback(async (filePaths: string[], skipDbSync = true) => {
+    return call('deleteRecordings', { filePaths, skipDbSync });
+  }, [call]);
+
+  return { installed, getCached, transcribe, refineTranscript, summarize, saveCrmNote, createTask, deleteRecordings };
 }
