@@ -24,6 +24,8 @@
   - `hub/PluginDevPanel.tsx` — local dev loader (`zagi-plugin.json`, `zagi-plugin` CLI docs)
   - `runtime/PluginFrame.tsx` — isolated `zagi-plugin://<id>` iframe + JSON-RPC 2.0 bridge
 - **Workflow / AI / MCP / ERP / Analytics:** `src/ui/components/{workflow,integration,mcp,erp,analytics}/`
+  - **Call Analytics & Transcriber (`src/ui/components/analytics/CallAnalyticsTab.tsx`, `src/ui/components/chat/window/rows/CallRecordingRow.tsx`, `src/ui/hooks/plugins/useCallTranscriber.ts`):** integrates `io.github.trithucnen-max.call-transcriber` (`Chép lời`, `Chuẩn hoá`, `Tóm tắt`, `Lưu CRM`, `Tạo Task`), hidden automatically when plugin is absent/disabled; transcripts and summaries default to collapsed, `Mở thư mục` uses `ipc.file.showItemInFolder`, and `Xoá` calls `ipc.db.deleteMessages`.
+- **ERP Task Rich Editor (`src/ui/components/erp/tasks/TaskEditorDrawer.tsx`):** uses `ReactQuill` (`theme="snow"`) storing HTML in `description`.
 - **Landing Page (`landing/`):** Standalone Vite + React site (`landing/src/components/AppStoreShowcase.tsx`, `landing/src/constants.ts`) + production static HTML on `main` (`landing/index.html`).
 
 ## Zustand Stores (`src/ui/store/`)

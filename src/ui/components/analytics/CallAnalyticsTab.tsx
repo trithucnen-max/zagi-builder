@@ -558,7 +558,7 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
               onClick={() => { setSelectedLocalLabelIds([]); setSelectedZaloLabelIds([]); }}
               className="text-xs text-muted-foreground hover:text-foreground cursor-pointer"
             >
-              Xóa bộ lọc
+              Xoá bộ lọc
             </button>
           )}
         </div>

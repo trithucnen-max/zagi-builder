@@ -25,3 +25,7 @@
 - **Never send bulk Zalo phone lookups without pacing:** Always preserve `PhoneScanService` Anti-Ban rules (max 5/chunk, 90–120s pacing, 60m single fallback on `-216`, 3m cooldown on `50004`).
 - **Never commit `.env.local`:** It holds `APPLE_ID` and `APPLE_APP_SPECIFIC_PASSWORD` for macOS notarization and is gitignored.
 - **Never put `fetch`/`axios` in Electron main process for Zalo/store calls:** Use Electron `net.request` / `electronNetFetch` to avoid native `c-ares` crashes.
+- **Plugin Theme Tokens (`src/ui/components/plugins/runtime/pluginTheme.ts`):** Always reference `--dp-bg`, `--dp-surface`, `--dp-surface-2`, `--dp-border`, `--dp-text`, `--dp-text-muted`, `--dp-accent` (NOT `--dp-card`/`--dp-fg`/`--dp-muted`), otherwise dark mode mixes dark backgrounds with light cards and black text.
+- **Plugin `ctx.zagi.http.fetch` Limits:** Returns `{ status, url, headers, truncated, text | base64 }` (no `.ok` or `.arrayBuffer()`) and caps response size at **5 MB** (`HTTP_MAX_BYTES`). Large binary downloads (e.g. ASR models) must use native Node `globalThis.fetch` in the plugin worker.
+- **Plugin 30s RPC Timeout:** Long-running CLI/AI calls inside plugin workers MUST use async `childProcess.spawn()` and return a background job ID (`startJob` / `getJob`) instead of `spawnSync()`.
+- **`call.recording` Not Indexed in `searchMessages`:** Call recording rows have `msg_type = 'call.recording'`, so resolve `thread_id` via `listConversations({ type: 'user' })` + `listMessages` using `startedAt` from `call_<callId>_<startedAt>.webm`.
