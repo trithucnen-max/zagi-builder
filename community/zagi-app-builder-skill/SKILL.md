@@ -1,120 +1,81 @@
 ---
 name: zagi-app-builder
-description: Tạo, kiểm tra, đóng gói và đăng ứng dụng (Plugin / Mini-App) cho Kho ứng dụng Zagi 4 (zagi-plugin.json, UI iframe SDK, local backend, Workflow nodes, AI provider, Cloudflare Workers). Dùng khi người dùng muốn tạo plugin Zagi 4, viết mini-app chạy trong Zagi, thêm panel cạnh khung chat, tạo node workflow mới, hoặc đăng app lên Kho ứng dụng cộng đồng Zagi.
-version: 1.0.0
+description: Tạo, kiểm tra, đóng gói và xuất bản ứng dụng (Plugin / Mini-App) chuẩn Zagi 4 (zagi-plugin.json, iframe SDK, theme --dp-*, local backend bất đồng bộ, Workflow nodes kèm outputs, Public REST routes, tích hợp ERP/CRM/Chat, ẩn/hiện tự động khi bật/tắt plugin). Dùng khi tạo plugin Zagi 4 mới, nâng cấp plugin cũ, thêm panel cạnh khung chat, tạo node Workflow, mở REST API cho n8n/MCP hoặc đăng lên Kho ứng dụng cộng đồng Zagi.
+version: 2.0.0
 ---
 
-# Zagi 4 App Builder Skill (`zagi-app-builder`)
+# Zagi 4 App Builder Skill (`v2.0.0`)
 
-Kỹ năng chuẩn giúp AI Agent (Antigravity, Claude Code, Cursor) thiết kế, lập trình, kiểm tra hợp lệ và đóng gói ứng dụng chạy bên trong **Zagi 4** từ mô tả tự nhiên của người dùng.
+Quy chuẩn chính xác theo mã nguồn **Zagi 4** để AI Agent thiết kế, lập trình, kiểm thử và xuất bản plugin tương thích 100% ngay từ lần đầu — không vấp lỗi CSP, sandbox, theme tối, timeout 30s hay giới hạn 5 MB.
 
 ---
 
-## 1. Cấu trúc tối thiểu của một Zagi 4 Plugin
+## 1. Tài liệu tham chiếu theo chủ đề
+
+Đọc đúng file cần dùng trước khi viết code:
+- **Manifest & quyền:** [references/manifest-and-permissions.md](./references/manifest-and-permissions.md)
+- **Giao diện iframe, CSP, theme sáng/tối & modal:** [references/iframe-ui-and-theme.md](./references/iframe-ui-and-theme.md)
+- **Backend Node.js, async job, `http.fetch`, bảo mật file:** [references/backend-runtime-patterns.md](./references/backend-runtime-patterns.md)
+- **Tích hợp Workflow, REST API, ERP/CRM/Chat & ẩn/hiện UI:** [references/cross-module-integration.md](./references/cross-module-integration.md)
+- **Kiểm thử tự động, đóng gói `.zip` & đăng Kho ứng dụng:** [references/testing-and-publishing.md](./references/testing-and-publishing.md)
+
+---
+
+## 2. Cấu trúc thư mục chuẩn
 
 ```text
 my-zagi-app/
-├── zagi-plugin.json   # BẮT BUỘC ở thư mục gốc (tên tệp phải là zagi-plugin.json)
+├── zagi-plugin.json   # BẮT BUỘC ở root của repo & root của file .zip
+├── package.json       # scripts: test ("node --test test/*.test.js"), pack
+├── icon.svg           # Icon vuông hiển thị trên Kho ứng dụng
 ├── ui/
-│   ├── page.html        # Trang riêng (nếu khai báo ui:pages)
-│   └── chat-panel.html  # Panel cạnh khung chat (nếu khai báo ui:chat-panel)
+│   ├── shared.js      # Helper dùng chung: copySafe, escapeHtml, renderMarkdownSafe
+│   ├── page.html      # Trang riêng (nếu có ui:pages)
+│   ├── page.js        # JS ngoài — CẤM inline <script>
+│   ├── chat-panel.html
+│   └── chat-panel.js
 ├── backend/
-│   └── index.js         # Backend Node.js cục bộ (nếu runtime = "local")
+│   └── index.js       # exports: { activate, commands, nodes, routes }
+├── test/
+│   └── plugin.test.js # Contract test: manifest, commands, nodes, routes, guards
 └── scripts/
-    └── pack.mjs         # Đóng gói .zip cho GitHub Release
+    └── pack.mjs       # Đóng gói .zip sạch (bỏ dist/, .data/, .git/, test/)
 ```
 
-> **Bộ mẫu tham khảo chuẩn:** `community/zagi-plugin-starter/` trong repo Zagi 4.
+---
+
+## 3. Ba nguyên tắc bắt buộc
+
+1. **Không cài = Không hiện (Zero-Leak Host Integration):** mọi nút, cột thông số, badge hoặc panel gắn vào UI lõi Zagi phải đi qua hook `use<PluginName>.ts` kiểm tra `p.id === PLUGIN_ID && (p.status === 'enabled' || p.enabled === true)`. Khi tắt hoặc gỡ plugin, giao diện lõi không hiện bất kỳ thành phần thừa nào và không phát sinh lỗi console.
+2. **1 dữ liệu — dùng được khắp nơi:** mọi tính năng sinh dữ liệu mới nên mở đồng bộ qua:
+   - UI plugin (`ui/page.html`, `ui/chat-panel.html`),
+   - **Workflow nodes** (`contributes.workflowNodes` kèm `outputs[]` để nối biến `{{ $node.* }}`),
+   - **Public REST API** (`contributes.routes` tại `/api/v1/plugins/<pluginId>/*` cho n8n/Zapier/MCP),
+   - Phân hệ lõi Zagi (ERP Task HTML `ReactQuill` + Unix ms `due_date`, CRM Note, xoá đồng bộ 2 chiều).
+3. **An toàn & tương thích sandbox:** không dùng inline `<script>`, không dùng `window.confirm/alert/prompt`, không gọi thẳng `navigator.clipboard.writeText`, không dùng `spawnSync` cho tác vụ có thể chạy quá 30 giây, và không dùng `ctx.zagi.http.fetch` cho file nhị phân > 5 MB.
 
 ---
 
-## 2. Quy chuẩn tệp `zagi-plugin.json` (BẮT BUỘC tuân thủ)
+## 4. Quy trình 6 bước khi xây dựng Plugin
 
-1. **`id`**: Reverse-DNS chữ thường, tối thiểu 2 đoạn (`^[a-z0-9][a-z0-9-]*(\.[a-z0-9][a-z0-9-]*)+$`), ví dụ: `io.github.<username>.<shortName>` hoặc `vn.<company>.<shortName>`.
-   - **Cấm trùng tên hệ thống ở đoạn cuối (`shortName`):** `trigger`, `action`, `logic`, `output`, `data`, `ai`, `notify`, `sheets`, `payment`, `integration`, `crm`, `erp`, `zalo`, `fb`, `facebook`, `tg`, `tgbot`, `telegram`, `workflow`, `api`, `plugin`, `plugins`, `system`, `deplao`, `sapo`, `pancake`, `nhanh`, `kiotviet`, `haravan`, `casso`, `sepay`, `viettelpost`, `jt`.
-2. **`apiVersion`**: luôn là `1`.
-3. **`runtime`**:
-   - `"web"`: chỉ có giao diện HTML/CSS/JS trong iframe.
-   - `"local"`: có thêm backend Node.js chạy trong worker cô lập (cần `backend.entry`).
-   - `"remote"`: kết nối server ngoài (cần `remote.baseUrl`).
-4. **Quyền (`permissions`) — chỉ xin đúng quyền cần dùng:**
-   - Giao diện: `ui:pages`, `ui:chat-panel`, `ui:composer`, `ui:microphone`
-   - Dữ liệu & nền: `storage`, `schedules`, `network`, `events:emit`
-   - Mở rộng sâu: `workflow:nodes`, `ai:provide`, `cloudflare:workers`, `system:programs`
-   - Phạm vi API Zagi: `accounts:read`, `chat:read`, `chat:send`, `chat:manage`, `crm:read`, `crm:write`, `media:read`, `erp:read`, `erp:write`...
-   - **Cấm tuyệt đối:** `admin`, `plugins:manage`, `employees:manage`, `settings:write`.
-5. **Quy tắc tiền tố Workflow node / trigger:**
-   - Nếu `id` là `io.github.user.spa` → `shortName` là `spa` → mọi `workflowNodes[].type` và `triggers[].type` **phải bắt đầu bằng `spa.`** (VD `spa.bookAppointment`).
-6. **Cài đặt & bí mật (`contributes.settings.schema`):**
-   - Dùng `"x-secret": true` cho API key / mã bản quyền (Zagi tự mã hoá, không hiển thị lại).
-   - Dùng `"x-template": true` cho ô nhận biến Workflow `{{ $trigger... }}`.
-   - Dùng `"x-widget": "account" | "thread" | "label" | "assistant"` để dùng bộ chọn sẵn của Zagi.
+1. **Chốt phạm vi (hỏi nếu mô tả chưa rõ):** plugin chạy ở đâu (Trang riêng / Panel chat / Workflow / REST API / AI Provider), có chạm dữ liệu CRM/ERP/Chat không, `id` reverse-DNS mong muốn.
+2. **Khai báo `zagi-plugin.json`:** chỉ xin đúng quyền tối thiểu (nhớ `events:subscribe` nếu gọi `ctx.zagi.events.on`, `workflow:nodes` nếu có `workflowNodes`/`triggers`, `erp:read`/`erp:write` nếu thao tác Task ERP).
+3. **Viết backend (`backend/index.js`):** tách logic thuần sang `helpers.js`, dùng `createWriteQueue()` cho thao tác đọc/ghi `storage`, dùng `isPathInsideDir()` cho mọi lệnh đọc/xoá file, dùng async `spawn()` + job nền cho tác vụ AI/CLI dài.
+4. **Viết giao diện (`ui/`):** nhúng `<script src="/__zagi/sdk.js"></script>`, dùng callback `window.zagi.ready(() => ...)`, dùng đúng biến theme `--dp-surface`, `--dp-surface-2`, `--dp-text`, `--dp-text-muted`, `--dp-border`, `--dp-accent`.
+5. **Viết & chạy test:** `npm test` phải kiểm tra toàn bộ contract của `zagi-plugin.json`, `commands`, `nodes`, `routes` và đường dẫn bảo mật.
+6. **Đóng gói & phát hành:** chạy `node scripts/pack.mjs`, tạo GitHub Release tag `vX.Y.Z` đính kèm `.zip`, và thêm entry vào `catalog.json` tại `https://github.com/trithucnen-max/zagi-apps`.
 
 ---
 
-## 3. Lập trình Giao diện (UI iframe SDK)
+## 5. Checklist bắt buộc trước khi xuất bản
 
-- **Không cần cài npm package** cho UI thuần: chỉ cần thêm `<script src="/__zagi/sdk.js"></script>` vào `<head>`.
-- **Đồng bộ theme Sáng/Tối & cỡ chữ:**
-  ```css
-  html { font-size: var(--dp-font-size, 15px); }
-  body { background: var(--dp-bg, #fff); color: var(--dp-fg, #111); }
-  ```
-- **Gọi lệnh backend & nhận ngữ cảnh chat đang mở:**
-  ```js
-  window.zagi.ready().then(async () => {
-    const res = await window.zagi.backend.call('myCommand', { foo: 'bar' });
-    // Trong chatPanel: lắng nghe khi người dùng đổi hội thoại
-    window.zagi.ui.onContext((ctx) => {
-      console.log(ctx.accountId, ctx.threadId, ctx.threadName);
-    });
-  });
-  ```
-
----
-
-## 4. Lập trình Backend cục bộ (`backend/index.js`)
-
-```js
-module.exports = {
-  async activate({ zagi, settings }) {
-    // Khởi tạo khi plugin bật
-  },
-  commands: {
-    async myCommand(params, { zagi, settings }) {
-      const saved = await zagi.storage.get('key');
-      await zagi.ui.notify({ title: 'Thành công', body: 'Đã xử lý xong', level: 'info' });
-      return { ok: true, saved };
-    },
-  },
-  nodes: {
-    'myshort.doWork': async (cfg, run, { zagi }) => {
-      return { result: 'done' };
-    },
-  },
-};
-```
-
-Các tiện ích sẵn có trên `ctx.zagi`:
-- `storage.get/set/delete/list` (quyền `storage`)
-- `secrets.get/set/delete` (mã hoá cục bộ, quyền `storage`)
-- `ui.notify({ title, body, level })` (tối đa 1 lần / 5 giây)
-- `http.fetch(url, init)` (quyền `network`)
-- `cloudflare.status / d1 / workers` (quyền `cloudflare:workers`)
-- `chat.*`, `crm.*`, `erp.*` (theo đúng API scopes đã duyệt)
-
----
-
-## 5. Quy trình làm việc cho AI Agent khi người dùng nhờ tạo Plugin
-
-1. **Hỏi rõ 3 ý trước khi viết code** (nếu người dùng mô tả ngắn):
-   - Ứng dụng xuất hiện ở đâu? (*Trang riêng / Panel cạnh chat / Node Workflow / Nguồn AI*)
-   - Có cần gọi API ngoài hay lưu dữ liệu cục bộ?
-   - Tên & tiền tố `id` mong muốn (VD `io.github.<user>.<tenapp>`).
-2. **Sinh đủ cấu trúc file** theo mục 1 & 2, đảm bảo `zagi-plugin.json` không vi phạm bất kỳ quy tắc tên/quyền nào.
-3. **Hướng dẫn người dùng test ngay** trong Zagi 4:
-   - Mở **Ứng dụng, API & Webhook → Phát triển ứng dụng** → chọn thư mục plugin.
-4. **Đóng gói phát hành lên Kho ứng dụng Zagi:**
-   - Chạy `node scripts/pack.mjs` để tạo `.zip` (có `zagi-plugin.json` ngay ở root của file zip).
-   - Tạo GitHub Release (tag Semver như `v1.0.0`) và đính kèm `.zip`.
-   - Mở Pull Request thêm entry vào `catalog.json` tại `https://github.com/trithucnen-max/zagi-apps`.
+- [ ] `zagi-plugin.json` đúng tên, `apiVersion: 1`, `id` reverse-DNS, `shortName` không trùng tên hệ thống.
+- [ ] Không có inline `<script>` trong HTML; mọi JS nằm ở file `.js` ngoài.
+- [ ] Dùng `window.zagi.ready(() => ...)` (callback), không dùng `.then()`.
+- [ ] Không có `window.confirm` / `window.alert` / `window.prompt`; dùng modal HTML trong trang.
+- [ ] Mọi nút Copy đi qua `copySafe()` (`execCommand` + backend native clipboard fallback).
+- [ ] Giao diện đọc rõ ở **cả chế độ Sáng lẫn Tối** (dùng đúng token `pluginTheme.ts`).
+- [ ] Mọi `workflowNodes[].outputs` khớp đúng field object hàm `nodes[type]` trả về.
+- [ ] Mọi `contributes.routes` có hàm tương ứng ở `module.exports.routes["METHOD /path"]`.
+- [ ] Mọi regex tiếng Việt có dấu dùng Unicode boundary `[^\p{L}\p{N}]` + cờ `/gu` (không dùng `\b`).
+- [ ] File binary đi kèm (nếu có) được tự `fs.chmodSync(bin, 0o755)` sau khi giải nén `.zip`.
