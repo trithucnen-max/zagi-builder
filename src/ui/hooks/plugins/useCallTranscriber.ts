@@ -81,6 +81,10 @@ export function useCallTranscriber() {
     return call('summarize', { filePath, transcript });
   }, [call]);
 
+  const refineTranscript = useCallback(async (filePath: string, transcript: string) => {
+    return call('refineTranscript', { filePath, transcript });
+  }, [call]);
+
   const saveCrmNote = useCallback(async (params: {
     accountId: string;
     contactId: string;
@@ -103,5 +107,5 @@ export function useCallTranscriber() {
     return call('createErpTask', params);
   }, [call]);
 
-  return { installed, getCached, transcribe, summarize, saveCrmNote, createTask };
+  return { installed, getCached, transcribe, refineTranscript, summarize, saveCrmNote, createTask };
 }

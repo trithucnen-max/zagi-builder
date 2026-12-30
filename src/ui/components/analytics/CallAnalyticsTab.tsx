@@ -217,10 +217,36 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
     }
   }, [transcriber.transcribe, showNotification]);
 
+  const handleRefine = useCallback(async (rec: CallRecordingItem) => {
+    const cur = transcripts[rec.msgId]?.text || rec.transcript;
+    if (!cur) {
+      showNotification('Hãy bấm "Chép lời" trước khi chuẩn hoá.', 'info');
+      return;
+    }
+    setBusyKey(`ref:${rec.msgId}`);
+    try {
+      const res = await transcriber.refineTranscript(rec.filePath, cur);
+      if (res?.mode === 'prompt_only') {
+        showNotification('Chưa có AI cục bộ/API Key để chuẩn hoá bản chép lời.', 'info');
+        return;
+      }
+      setTranscripts(prev => ({
+        ...prev,
+        [rec.msgId]: { ...prev[rec.msgId], text: res?.transcript || cur },
+      }));
+      setExpandedTranscripts(prev => ({ ...prev, [rec.msgId]: true }));
+      showNotification(`Đã chuẩn hoá chép lời bằng ${res?.model || 'AI'}`, 'success');
+    } catch (err: any) {
+      showNotification(err?.message || 'Chuẩn hoá thất bại', 'error');
+    } finally {
+      setBusyKey(null);
+    }
+  }, [transcriber.refineTranscript, transcripts, showNotification]);
+
   const handleSummarize = useCallback(async (rec: CallRecordingItem) => {
     const cur = transcripts[rec.msgId]?.text || rec.transcript;
     if (!cur) {
-      showNotification('Hãy bấm "Chép lời" trước khi tổng hợp AI.', 'info');
+      showNotification('Hãy bấm "Chép lời" trước khi tóm tắt.', 'info');
       return;
     }
     setBusyKey(`sum:${rec.msgId}`);
@@ -235,11 +261,11 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
       showNotification(
         res?.mode === 'prompt_only'
           ? 'Chưa có AI cục bộ/API Key — đã tạo prompt sẵn bên dưới!'
-          : `Đã tổng hợp bằng ${res?.model || 'AI'}`,
+          : `Đã tóm tắt bằng ${res?.model || 'AI'}`,
         'success'
       );
     } catch (err: any) {
-      showNotification(err?.message || 'Tổng hợp AI thất bại', 'error');
+      showNotification(err?.message || 'Tóm tắt thất bại', 'error');
     } finally {
       setBusyKey(null);
     }
@@ -799,11 +825,19 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                             </button>
                             <button
                               type="button"
+                              disabled={busyKey === `ref:${rec.msgId}` || !(transcripts[rec.msgId]?.text || rec.transcript)}
+                              onClick={() => void handleRefine(rec)}
+                              className="px-2.5 py-1.5 rounded-lg bg-indigo-500/12 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/20 disabled:opacity-50 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              {busyKey === `ref:${rec.msgId}` ? '⏳ Đang sửa…' : '✨ Chuẩn hoá'}
+                            </button>
+                            <button
+                              type="button"
                               disabled={busyKey === `sum:${rec.msgId}` || !(transcripts[rec.msgId]?.text || rec.transcript)}
                               onClick={() => void handleSummarize(rec)}
                               className="px-2.5 py-1.5 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 disabled:opacity-50 text-xs font-semibold transition-colors cursor-pointer"
                             >
-                              {busyKey === `sum:${rec.msgId}` ? '⏳ Đang tóm tắt…' : '✨ Tóm tắt AI'}
+                              {busyKey === `sum:${rec.msgId}` ? '⏳ Đang tóm tắt…' : '📋 Tóm tắt'}
                             </button>
                             <button
                               type="button"
@@ -901,7 +935,7 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                             className="w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-emerald-500/10 transition-colors cursor-pointer"
                           >
                             <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                              {isSumOpen ? '▾' : '▸'} ✨ Tổng hợp AI
+                              {isSumOpen ? '▾' : '▸'} 📋 Tóm tắt cuộc gọi
                             </span>
                             <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
                               {isSumOpen ? 'Thu gọn' : 'Xem tóm tắt'}
