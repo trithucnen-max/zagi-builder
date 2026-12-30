@@ -13,7 +13,7 @@ CRM · Anti-Ban Phone Scan · ERP · POS · 76+ Node Workflow · AI Assistant ·
   <a href="./openwiki/README.md">🧠 OpenWiki</a>
 </p>
 
-![Version](https://img.shields.io/badge/version-v4.1.0-22c55e?style=flat-square)
+![Version](https://img.shields.io/badge/version-v4.1.1-22c55e?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Surface%20ARM64%20%7C%20macOS%20%7C%20Linux-3b82f6?style=flat-square)
 ![Electron](https://img.shields.io/badge/Electron-41-47848f?logo=electron&logoColor=white&style=flat-square)
 ![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white&style=flat-square)
@@ -24,17 +24,17 @@ CRM · Anti-Ban Phone Scan · ERP · POS · 76+ Node Workflow · AI Assistant ·
 
 ---
 
-## ⬇️ Download Zagi v4.1.0
+## ⬇️ Download Zagi v4.1.1
 
-> **Latest release: `v4.1.0`** — [View all releases](https://github.com/trithucnen-max/zagi-builder/releases)
+> **Latest release: `v4.1.1`** — [View all releases](https://github.com/trithucnen-max/zagi-builder/releases)
 
 | Platform | Installer | Notes |
 |---|---|---|
-| 🪟 **Windows 10/11 (x64)** | [Zagi-Setup-4.1.0-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-Setup-4.1.0-x64.exe) | NSIS Installer · Bundles all 4 Go bridges (FB/WA/IG) |
-| 🪟 **Surface / Windows ARM64** | [Zagi-Setup-4.1.0-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-Setup-4.1.0-arm64.exe) | Native ARM64 build for Snapdragon / Surface |
-| 🍎 **macOS Apple Silicon (M1–M4)** | [Zagi-4.1.0-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-4.1.0-arm64.dmg) | Signed (**BASAN CORPORATION**) & Apple Notarized |
-| 🍎 **macOS Intel (x64)** | [Zagi-4.1.0.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-4.1.0.dmg) | Signed (**BASAN CORPORATION**) & Apple Notarized |
-| 🐧 **Linux (AppImage / .deb)** | [Zagi-4.1.0.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-4.1.0.AppImage) · [zagi_4.1.0_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/zagi_4.1.0_amd64.deb) | Universal AppImage (`chmod +x`) + Debian/Ubuntu `.deb` |
+| 🪟 **Windows 10/11 (x64)** | [Zagi-Setup-4.1.1-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.1/Zagi-Setup-4.1.1-x64.exe) | NSIS Installer · Bundles all 4 Go bridges (FB/WA/IG) |
+| 🪟 **Surface / Windows ARM64** | [Zagi-Setup-4.1.1-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.1/Zagi-Setup-4.1.1-arm64.exe) | Native ARM64 build for Snapdragon / Surface |
+| 🍎 **macOS Apple Silicon (M1–M4)** | [Zagi-4.1.1-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.1/Zagi-4.1.1-arm64.dmg) | Signed (**BASAN CORPORATION**) & Apple Notarized |
+| 🍎 **macOS Intel (x64)** | [Zagi-4.1.1.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.1/Zagi-4.1.1.dmg) | Signed (**BASAN CORPORATION**) & Apple Notarized |
+| 🐧 **Linux (AppImage / .deb)** | [Zagi-4.1.1.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.1/Zagi-4.1.1.AppImage) · [zagi_4.1.1_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.1/zagi_4.1.1_amd64.deb) | Universal AppImage (`chmod +x`) + Debian/Ubuntu `.deb` |
 
 ---
 
@@ -71,7 +71,7 @@ npx jest
 npx tsc --noEmit -p tsconfig.electron.json && npx tsc --noEmit -p tsconfig.electron.prod.json
 
 # 4. Full multi-platform release (local signed/notarized macOS + CI Win/Surface/Linux + Landing)
-caffeinate -di ./release-all.sh 4.1.0
+caffeinate -di ./release-all.sh 4.1.1
 ```
 
 ---

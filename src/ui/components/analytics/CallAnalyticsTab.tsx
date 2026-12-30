@@ -4,6 +4,7 @@ import {
 } from 'recharts';
 import { useAccountStore } from '@/store/accounts/accountStore';
 import { useAppStore } from '@/store/app/appStore';
+import { useCallTranscriber, type TranscriberEntry } from '@/hooks/plugins/useCallTranscriber';
 import ipc from '@/lib/ipc';
 import { toLocalMediaUrl } from '@/lib/media/localMedia';
 import { csvLine } from '@/lib/app/csvExport';
@@ -177,6 +178,111 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
   const [playingMsgId, setPlayingMsgId] = useState<string | null>(null);
   const [autoPlayNext, setAutoPlayNext] = useState(true);
   const recordingsSectionRef = React.useRef<HTMLDivElement>(null);
+
+  // Zagi Call Transcriber (tinyasr) plugin integration — hidden when plugin not installed
+  const transcriber = useCallTranscriber();
+  const hasTranscriber = transcriber.installed;
+  const [busyKey, setBusyKey] = useState<string | null>(null);
+  const [transcripts, setTranscripts] = useState<Record<string, TranscriberEntry>>({});
+
+  useEffect(() => {
+    if (!hasTranscriber || !data?.recordings?.length) return;
+    let alive = true;
+    for (const rec of data.recordings) {
+      if (!rec.filePath || transcripts[rec.msgId]) continue;
+      void transcriber.getCached(rec.filePath).then((entry) => {
+        if (alive && entry) {
+          setTranscripts(prev => (prev[rec.msgId] ? prev : { ...prev, [rec.msgId]: entry }));
+        }
+      });
+    }
+    return () => { alive = false; };
+  }, [hasTranscriber, data?.recordings, transcriber.getCached]);
+
+  const handleTranscribe = useCallback(async (rec: CallRecordingItem) => {
+    if (!rec.filePath) return;
+    setBusyKey(`tr:${rec.msgId}`);
+    try {
+      const entry = await transcriber.transcribe(rec.filePath, rec.contactName || 'Khách hàng');
+      setTranscripts(prev => ({ ...prev, [rec.msgId]: entry }));
+      showNotification(`Đã chép lời (${entry.elapsedSec}s · ${entry.realtimeFactor}× realtime)`, 'success');
+    } catch (err: any) {
+      showNotification(err?.message || 'Chép lời thất bại', 'error');
+    } finally {
+      setBusyKey(null);
+    }
+  }, [transcriber.transcribe, showNotification]);
+
+  const handleSummarize = useCallback(async (rec: CallRecordingItem) => {
+    const cur = transcripts[rec.msgId]?.text || rec.transcript;
+    if (!cur) {
+      showNotification('Hãy bấm "Chép lời" trước khi tổng hợp AI.', 'info');
+      return;
+    }
+    setBusyKey(`sum:${rec.msgId}`);
+    try {
+      const res = await transcriber.summarize(rec.filePath, cur);
+      const summary = res?.mode === 'prompt_only' ? res.promptText : res?.summary;
+      setTranscripts(prev => ({
+        ...prev,
+        [rec.msgId]: { ...prev[rec.msgId], text: cur, summary, summaryModel: res?.model },
+      }));
+      showNotification(
+        res?.mode === 'prompt_only'
+          ? 'Chưa có AI cục bộ/API Key — đã tạo prompt sẵn bên dưới!'
+          : `Đã tổng hợp bằng ${res?.model || 'AI'}`,
+        'success'
+      );
+    } catch (err: any) {
+      showNotification(err?.message || 'Tổng hợp AI thất bại', 'error');
+    } finally {
+      setBusyKey(null);
+    }
+  }, [transcriber.summarize, transcripts, showNotification]);
+
+  const handleSaveCrm = useCallback(async (rec: CallRecordingItem) => {
+    const cur = transcripts[rec.msgId];
+    const text = cur?.text || rec.transcript;
+    if (!text || !rec.ownerZaloId || !rec.threadId) return;
+    setBusyKey(`crm:${rec.msgId}`);
+    try {
+      await transcriber.saveCrmNote({
+        accountId: rec.ownerZaloId,
+        contactId: rec.threadId,
+        fileName: `${rec.contactName || 'Cuộc gọi'}`,
+        transcript: text,
+        summary: cur?.summary && !cur.summary.startsWith('Bạn là trợ lý') ? cur.summary : '',
+        durationSec: Math.round(rec.durationSec || 0),
+      });
+      showNotification('Đã lưu vào Ghi chú CRM của khách!', 'success');
+    } catch (err: any) {
+      showNotification(err?.message || 'Lưu Ghi chú CRM thất bại', 'error');
+    } finally {
+      setBusyKey(null);
+    }
+  }, [transcriber.saveCrmNote, transcripts, showNotification]);
+
+  const handleCreateTask = useCallback(async (rec: CallRecordingItem) => {
+    const cur = transcripts[rec.msgId];
+    const text = cur?.text || rec.transcript;
+    if (!text) {
+      showNotification('Hãy bấm "Chép lời" trước khi tạo Task.', 'info');
+      return;
+    }
+    setBusyKey(`task:${rec.msgId}`);
+    try {
+      const res = await transcriber.createTask({
+        fileName: `${rec.contactName || 'Cuộc gọi'}`,
+        transcript: text,
+        summary: cur?.summary && !cur.summary.startsWith('Bạn là trợ lý') ? cur.summary : '',
+      });
+      showNotification(`Đã tạo Task ERP: "${res?.payload?.title || ''}"`, 'success');
+    } catch (err: any) {
+      showNotification(err?.message || 'Tạo Task thất bại', 'error');
+    } finally {
+      setBusyKey(null);
+    }
+  }, [transcriber.createTask, transcripts, showNotification]);
 
   // Label filters
   const [localLabels, setLocalLabels] = useState<any[]>([]);
@@ -629,6 +735,42 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                             {isPlaying ? '⏹️ Đóng trình phát' : '▶️ Nghe lại'}
                           </button>
                         )}
+                        {hasTranscriber && rec.fileExists && rec.filePath && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={busyKey === `tr:${rec.msgId}`}
+                              onClick={() => void handleTranscribe(rec)}
+                              className="px-2.5 py-1.5 rounded-lg bg-blue-500/12 text-blue-600 dark:text-blue-400 hover:bg-blue-500/20 disabled:opacity-50 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              {busyKey === `tr:${rec.msgId}` ? '⏳ Đang chép…' : '📝 Chép lời'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={busyKey === `sum:${rec.msgId}` || !(transcripts[rec.msgId]?.text || rec.transcript)}
+                              onClick={() => void handleSummarize(rec)}
+                              className="px-2.5 py-1.5 rounded-lg bg-emerald-500/12 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/20 disabled:opacity-50 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              {busyKey === `sum:${rec.msgId}` ? '⏳ Đang tóm tắt…' : '✨ Tóm tắt AI'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={busyKey === `crm:${rec.msgId}` || !(transcripts[rec.msgId]?.text || rec.transcript)}
+                              onClick={() => void handleSaveCrm(rec)}
+                              className="px-2.5 py-1.5 rounded-lg bg-violet-500/12 text-violet-600 dark:text-violet-400 hover:bg-violet-500/20 disabled:opacity-50 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              {busyKey === `crm:${rec.msgId}` ? '⏳ Đang lưu…' : '💾 Lưu CRM'}
+                            </button>
+                            <button
+                              type="button"
+                              disabled={busyKey === `task:${rec.msgId}` || !(transcripts[rec.msgId]?.text || rec.transcript)}
+                              onClick={() => void handleCreateTask(rec)}
+                              className="px-2.5 py-1.5 rounded-lg bg-amber-500/12 text-amber-700 dark:text-amber-400 hover:bg-amber-500/20 disabled:opacity-50 text-xs font-semibold transition-colors cursor-pointer"
+                            >
+                              {busyKey === `task:${rec.msgId}` ? '⏳ Đang tạo…' : '✅ Tạo Task'}
+                            </button>
+                          </>
+                        )}
                         {rec.filePath && rec.fileExists && (
                           <button
                             type="button"
@@ -662,10 +804,21 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                       </div>
                     )}
 
-                    {rec.transcript && (
-                      <div className="ml-12 px-3 py-2 rounded-lg bg-muted/40 border border-border text-xs text-foreground/80 leading-relaxed">
-                        <span className="font-semibold text-muted-foreground mr-1">📝 Bản chép lời:</span>
-                        {rec.transcript}
+                    {(transcripts[rec.msgId]?.text || rec.transcript) && (
+                      <div className="ml-12 px-3 py-2 rounded-lg bg-muted/40 border border-border text-xs text-foreground/85 leading-relaxed whitespace-pre-wrap space-y-1.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-semibold text-muted-foreground">
+                            📝 Bản chép lời {transcripts[rec.msgId]?.stereo ? '(đã tách 2 loa)' : ''}
+                            {transcripts[rec.msgId]?.realtimeFactor ? ` · ${transcripts[rec.msgId]?.elapsedSec}s (${transcripts[rec.msgId]?.realtimeFactor}×)` : ''}
+                          </span>
+                        </div>
+                        <div>{transcripts[rec.msgId]?.text || rec.transcript}</div>
+                      </div>
+                    )}
+                    {transcripts[rec.msgId]?.summary && (
+                      <div className="ml-12 px-3 py-2 rounded-lg bg-emerald-500/5 border border-emerald-500/25 text-xs text-foreground/85 leading-relaxed whitespace-pre-wrap">
+                        <div className="font-semibold text-emerald-700 dark:text-emerald-400 mb-1">✨ Tổng hợp AI</div>
+                        <div>{transcripts[rec.msgId]?.summary}</div>
                       </div>
                     )}
                   </div>

@@ -11,6 +11,7 @@ import { toLocalMediaUrl } from '@/lib/media/localMedia';
 import { ensureMediaLocal } from '@/lib/media/employeeMediaSync';
 import { useAppStore } from '@/store/app/appStore';
 import { useEmployeeStore } from '@/store/employee/employeeStore';
+import { useCallTranscriber, type TranscriberEntry } from '@/hooks/plugins/useCallTranscriber';
 import { DownloadIcon, FolderIcon, PauseIcon, PlayIcon, TrashIcon, PhoneIcon, VideoIcon } from '@/components/common/icons';
 
 function formatDuration(seconds: number): string {
@@ -25,6 +26,9 @@ export function CallRecordingRow({ msg }: { msg: any }) {
     const [duration, setDuration] = React.useState(0);
     const audioRef = React.useRef<HTMLAudioElement | null>(null);
     const notify = useAppStore((s) => s.showNotification);
+    const transcriber = useCallTranscriber();
+    const [trEntry, setTrEntry] = React.useState<TranscriberEntry | null>(null);
+    const [trBusy, setTrBusy] = React.useState<string | null>(null);
 
     const { content, localPath, callType, callRole } = React.useMemo(() => {
         let parsed: any = {};
@@ -40,6 +44,56 @@ export function CallRecordingRow({ msg }: { msg: any }) {
     }, [msg.content, msg.local_paths]);
 
     const src = localPath ? toLocalMediaUrl(localPath, msg.owner_zalo_id) : '';
+
+    React.useEffect(() => {
+        if (!transcriber.installed || !localPath) return;
+        let alive = true;
+        void transcriber.getCached(localPath).then((entry) => {
+            if (alive && entry) setTrEntry(entry);
+        });
+        return () => { alive = false; };
+    }, [transcriber.installed, transcriber.getCached, localPath]);
+
+    const runTrAction = async (kind: 'tr' | 'sum' | 'crm' | 'task') => {
+        if (!localPath) return;
+        setTrBusy(kind);
+        try {
+            if (kind === 'tr') {
+                const entry = await transcriber.transcribe(localPath, String(content.peerName || 'Khách hàng'));
+                setTrEntry(entry);
+                notify(tr('Đã chép lời xong'), 'success');
+            } else if (kind === 'sum') {
+                if (!trEntry?.text) return;
+                const res = await transcriber.summarize(localPath, trEntry.text);
+                const summary = res?.mode === 'prompt_only' ? res.promptText : res?.summary;
+                setTrEntry((prev) => (prev ? { ...prev, summary, summaryModel: res?.model } : prev));
+                notify(res?.mode === 'prompt_only' ? tr('Đã tạo sẵn prompt tóm tắt') : `Đã tổng hợp (${res?.model || 'AI'})`, 'success');
+            } else if (kind === 'crm') {
+                if (!trEntry?.text || !msg.owner_zalo_id || !msg.thread_id) return;
+                await transcriber.saveCrmNote({
+                    accountId: String(msg.owner_zalo_id),
+                    contactId: String(msg.thread_id),
+                    fileName: `call_${content.callId || msg.msg_id}.webm`,
+                    transcript: trEntry.text,
+                    summary: trEntry.summary && !trEntry.summary.startsWith('Bạn là trợ lý') ? trEntry.summary : '',
+                    durationSec: Math.round(shownDuration),
+                });
+                notify(tr('Đã lưu vào Ghi chú CRM'), 'success');
+            } else if (kind === 'task') {
+                if (!trEntry?.text) return;
+                const res = await transcriber.createTask({
+                    fileName: `call_${content.callId || msg.msg_id}.webm`,
+                    transcript: trEntry.text,
+                    summary: trEntry.summary && !trEntry.summary.startsWith('Bạn là trợ lý') ? trEntry.summary : '',
+                });
+                notify(`Đã tạo Task ERP: "${res?.payload?.title || ''}"`, 'success');
+            }
+        } catch (err: any) {
+            notify(err?.message || tr('Thao tác thất bại'), 'error');
+        } finally {
+            setTrBusy(null);
+        }
+    };
     const fallbackDuration = Number(content.durationSec) || 0;
     const shownDuration = duration > 0 ? duration : fallbackDuration;
     const title = callType === 'video' ? tr('Ghi âm cuộc gọi video') : tr('Ghi âm cuộc gọi thoại');
@@ -164,6 +218,41 @@ export function CallRecordingRow({ msg }: { msg: any }) {
                         </div>
                     </div>
                 </div>
+                {transcriber.installed && localPath && (
+                    <div className="mt-2 space-y-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
+                            <button type="button" disabled={!!trBusy} onClick={() => { void runTrAction('tr'); }}
+                                className="rounded-md bg-blue-500/12 px-2 py-1 text-11 font-semibold text-blue-600 hover:bg-blue-500/20 disabled:opacity-50 dark:text-blue-400">
+                                {trBusy === 'tr' ? '⏳ Đang chép…' : '📝 Chép lời'}
+                            </button>
+                            <button type="button" disabled={!!trBusy || !trEntry?.text} onClick={() => { void runTrAction('sum'); }}
+                                className="rounded-md bg-emerald-500/12 px-2 py-1 text-11 font-semibold text-emerald-600 hover:bg-emerald-500/20 disabled:opacity-50 dark:text-emerald-400">
+                                {trBusy === 'sum' ? '⏳ Đang tóm tắt…' : '✨ Tóm tắt AI'}
+                            </button>
+                            <button type="button" disabled={!!trBusy || !trEntry?.text} onClick={() => { void runTrAction('crm'); }}
+                                className="rounded-md bg-violet-500/12 px-2 py-1 text-11 font-semibold text-violet-600 hover:bg-violet-500/20 disabled:opacity-50 dark:text-violet-400">
+                                {trBusy === 'crm' ? '⏳ Đang lưu…' : '💾 Lưu CRM'}
+                            </button>
+                            <button type="button" disabled={!!trBusy || !trEntry?.text} onClick={() => { void runTrAction('task'); }}
+                                className="rounded-md bg-amber-500/12 px-2 py-1 text-11 font-semibold text-amber-700 hover:bg-amber-500/20 disabled:opacity-50 dark:text-amber-400">
+                                {trBusy === 'task' ? '⏳ Đang tạo…' : '✅ Tạo Task'}
+                            </button>
+                        </div>
+                        {trEntry?.text && (
+                            <div className="max-h-36 overflow-y-auto whitespace-pre-wrap rounded-lg border border-border bg-muted/40 px-2.5 py-1.5 text-11 leading-relaxed text-foreground/85">
+                                {trEntry.text}
+                            </div>
+                        )}
+                        {trEntry?.summary && (
+                            <div className="max-h-40 overflow-y-auto whitespace-pre-wrap rounded-lg border border-emerald-500/25 bg-emerald-500/5 px-2.5 py-1.5 text-11 leading-relaxed text-foreground/85">
+                                <div className="mb-0.5 font-semibold text-emerald-700 dark:text-emerald-400">
+                                    ✨ {trEntry.summaryModel ? `Tổng hợp (${trEntry.summaryModel})` : 'Tổng hợp AI'}
+                                </div>
+                                {trEntry.summary}
+                            </div>
+                        )}
+                    </div>
+                )}
                 <div className="mt-2">
                     <p className="text-10 text-muted-foreground">{tr('Chỉ mình bạn xem được vì là tin hệ thống')}</p>
                 </div>
