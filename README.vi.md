@@ -13,7 +13,7 @@ CRM · Quét SĐT Anti-Ban · ERP · POS · Workflow 76+ Node · Trợ lý AI ·
   <a href="./openwiki/README.md">🧠 OpenWiki</a>
 </p>
 
-![Version](https://img.shields.io/badge/phiên%20bản-v4.0.12-22c55e?style=flat-square)
+![Version](https://img.shields.io/badge/phiên%20bản-v4.1.0-22c55e?style=flat-square)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Surface%20ARM64%20%7C%20macOS%20%7C%20Linux-3b82f6?style=flat-square)
 ![Electron](https://img.shields.io/badge/Electron-41-47848f?logo=electron&logoColor=white&style=flat-square)
 ![React](https://img.shields.io/badge/React-18-61dafb?logo=react&logoColor=white&style=flat-square)
@@ -24,17 +24,17 @@ CRM · Quét SĐT Anti-Ban · ERP · POS · Workflow 76+ Node · Trợ lý AI ·
 
 ---
 
-## ⬇️ Tải xuống Zagi v4.0.12
+## ⬇️ Tải xuống Zagi v4.1.0
 
-> **Phiên bản mới nhất: `v4.0.12`** — [Xem tất cả bản phát hành](https://github.com/trithucnen-max/zagi-builder/releases)
+> **Phiên bản mới nhất: `v4.1.0`** — [Xem tất cả bản phát hành](https://github.com/trithucnen-max/zagi-builder/releases)
 
 | Nền tảng | Bộ cài | Ghi chú |
 |---|---|---|
-| 🪟 **Windows 10/11 (x64)** | [Zagi-Setup-4.0.12-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-x64.exe) | NSIS Installer · Tích hợp đủ 4 Go Bridge (FB/WA/IG) |
-| 🪟 **Surface / Windows ARM64** | [Zagi-Setup-4.0.12-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-Setup-4.0.12-arm64.exe) | Bản native ARM64 cho Snapdragon / Surface |
-| 🍎 **macOS Apple Silicon (M1–M4)** | [Zagi-4.0.12-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12-arm64.dmg) | Đã ký số **BASAN CORPORATION** & công chứng Apple |
-| 🍎 **macOS Intel (x64)** | [Zagi-4.0.12.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.dmg) | Đã ký số **BASAN CORPORATION** & công chứng Apple |
-| 🐧 **Linux (AppImage / .deb)** | [Zagi-4.0.12.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/Zagi-4.0.12.AppImage) · [zagi_4.0.12_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.0.12/zagi_4.0.12_amd64.deb) | Ubuntu / Debian & mọi distro (`chmod +x`) |
+| 🪟 **Windows 10/11 (x64)** | [Zagi-Setup-4.1.0-x64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-Setup-4.1.0-x64.exe) | NSIS Installer · Tích hợp đủ 4 Go Bridge (FB/WA/IG) |
+| 🪟 **Surface / Windows ARM64** | [Zagi-Setup-4.1.0-arm64.exe](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-Setup-4.1.0-arm64.exe) | Bản native ARM64 cho Snapdragon / Surface |
+| 🍎 **macOS Apple Silicon (M1–M4)** | [Zagi-4.1.0-arm64.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-4.1.0-arm64.dmg) | Đã ký số **BASAN CORPORATION** & công chứng Apple |
+| 🍎 **macOS Intel (x64)** | [Zagi-4.1.0.dmg](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-4.1.0.dmg) | Đã ký số **BASAN CORPORATION** & công chứng Apple |
+| 🐧 **Linux (AppImage / .deb)** | [Zagi-4.1.0.AppImage](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/Zagi-4.1.0.AppImage) · [zagi_4.1.0_amd64.deb](https://github.com/trithucnen-max/zagi-builder/releases/download/v4.1.0/zagi_4.1.0_amd64.deb) | Ubuntu / Debian & mọi distro (`chmod +x`) |
 
 ---
 
@@ -75,7 +75,7 @@ npx jest
 npx tsc --noEmit -p tsconfig.electron.json && npx tsc --noEmit -p tsconfig.electron.prod.json
 
 # 4. Phát hành trọn gói đa nền tảng (macOS ký số + công chứng Apple + CI Win/Surface/Linux + Landing)
-caffeinate -di ./release-all.sh 4.0.12
+caffeinate -di ./release-all.sh 4.1.0
 ```
 
 ---
