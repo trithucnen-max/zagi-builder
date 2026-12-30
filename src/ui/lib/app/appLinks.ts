@@ -17,7 +17,8 @@ export const GITHUB_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_RE
 /** Basancorp / Zagi support & website. */
 export const SUPPORT_TELEGRAM_URL = 'https://basancorp.com';
 export const COMMUNITY_TELEGRAM_URL = 'https://basancorp.com';
-export const USER_GUIDE_URL = 'https://basancorp.com';
+export const USER_GUIDE_URL = 'https://zagi.vn';
+export const TERMS_URL = 'https://zagi.vn';
 
 /** One GitHub issue (a known problem a guide points to). */
 export function githubIssueUrl(issue: number): string {

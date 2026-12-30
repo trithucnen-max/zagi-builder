@@ -28,7 +28,7 @@ import { loadSdk, passthroughSchema, PASSTHROUGH_VALIDATOR, type McpSdk } from '
 export const MCP_SERVER_NAME = 'zagi';
 export const MCP_SERVER_TITLE = 'Zagi';
 export const MCP_WEBSITE_URL = 'https://basancorp.com';
-const SERVER_DESCRIPTION = 'Zagi desktop app: customer chats from Zalo, Telegram, Facebook, WhatsApp and Instagram, with CRM and tasks.';
+const SERVER_DESCRIPTION = 'Zagi desktop app: customer chats from Zalo, Telegram, Facebook, Facebook Pages, WhatsApp and Instagram, with CRM and tasks.';
 /** Open `subscriptions/listen` streams (2026-07-28 era) one process will hold. Zagi has nothing to push, so this is small. */
 const MAX_SUBSCRIPTIONS = 64;
 

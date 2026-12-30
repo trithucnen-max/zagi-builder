@@ -51,6 +51,7 @@ import {
     checkRestCommand, commandExtraAccountIds, commandPathParams, defaultCommandAccount, positiveInt, workflowPageIds, workflowPagesAllowed,
 } from './restCommandPolicy';
 import { canAccessLibraryOwner, checkMediaAccess, classifyMediaPath } from './bossFileAccess';
+import { sendJson } from './sendJson';
 import ApiPlatform from '../api/ApiPlatform';
 import { getApiSettingBool } from '../api/settings';
 import { withNhanhShipScope } from '../integrations/nhanhship/shipScope';
@@ -107,7 +108,7 @@ interface EmployeeSnapshot {
         phone: string;
         is_business: number;
         is_active: number;
-        /** zalo | facebook | telegram_user | telegram_bot | whatsapp | instagram */
+        /** zalo | facebook | telegram_user | telegram_bot | whatsapp | instagram | facebook_page */
         channel: string;
         /** 1 = session is running on Boss (per channel: isAccountSessionOnline) */
         listener_active: number;
@@ -299,6 +300,13 @@ class HttpRelayService {
     }
 
     // ─── Pinned DB helper ─────────────────────────────────────────────
+
+    /** The data folder changed (Settings → data folder): the DB the employees are served from is now in another place. */
+    public movePinnedDb(moved: (dbPath: string) => string): void {
+        if (!this.pinnedDbPath) return;
+        this.pinnedDbPath = moved(this.pinnedDbPath);
+        EmployeeService.getInstance().movePinnedDb(moved);
+    }
 
     private runOnPinnedDb<T>(fn: (db: DatabaseService) => T): T {
         const db = DatabaseService.getInstance();
@@ -1733,9 +1741,10 @@ class HttpRelayService {
             if (method === 'GET' && pathname === '/api/query/conversations/flags') {
                 const zaloId = params.zaloId || employee.assigned_accounts[0];
                 if (!zaloId) return this.json(res, 400, { error: 'Missing zaloId' });
-                const rows = this.getCachedRestResult(method, pathname, employee.employee_id,
-                    () => DatabaseService.getInstance().getContactsWithFlags(zaloId) || [], params);
-                return this.json(res, 200, { success: true, data: { items: rows } });
+                return this.json(res, 200, this.getCachedRestResult(method, pathname, employee.employee_id, async () => {
+                    const rows = await DatabaseService.getInstance().getContactsWithFlagsAsync(zaloId);
+                    return { success: true, data: { items: rows || [] } };
+                }, params));
             }
             // Unread conversations, "Tự động đánh dấu đã đọc" (auto mark as read): MUST come before the /conversations/:id regex below
             // (previously placed after it → read as the conversation id "unread" → always empty in employee mode)
@@ -2316,7 +2325,8 @@ class HttpRelayService {
             }
             const viaIpc = await this.executeRestCommandViaIpc(employee, pathname, params, httpMethod);
             if (viaIpc !== undefined) return viaIpc;
-            return this.runOnPinnedDb(() => this.executeRestCommandOnDb(employee, pathname, params, httpMethod));
+            // Awaited here: a longer write that fails is answered below, and the cache is cleared after it
+            return await this.runOnPinnedDb(() => this.executeRestCommandOnDb(employee, pathname, params, httpMethod));
         } catch (err: any) {
             Logger.error(`[HttpRelayService] Command error (${httpMethod} ${pathname}): ${err.message}`);
             return { success: false, error: err.message };
@@ -2463,7 +2473,7 @@ class HttpRelayService {
             return this.invokeBossIpc('db:updateContactProfile', {
                 zaloId, contactId: params.contactId, displayName: params.displayName, avatarUrl: params.avatarUrl,
                 phone: params.phone, contactType: params.contactType, gender: params.gender, birthday: params.birthday,
-                isBot: null, manualDetails: !!params.manualDetails,
+                isBot: null, manualDetails: params.manualDetails || false,
             });
         }
         // Mark as replied / unmark in bulk (the handler emits db:replyStateChanged like the Boss UI): before the delete regex
@@ -2706,7 +2716,7 @@ class HttpRelayService {
         return undefined;
     }
 
-    /** Writes directly to Boss's DB (synchronous; executeRestCommand calls it inside runOnPinnedDb). */
+    /** Writes directly to Boss's DB (executeRestCommand calls it inside runOnPinnedDb). A list written in slices returns a promise. */
     private executeRestCommandOnDb(employee: any, pathname: string, params: any, httpMethod: string): any {
         const zaloId = defaultCommandAccount(params, employee.assigned_accounts);
         const db = DatabaseService.getInstance();
@@ -2884,8 +2894,8 @@ class HttpRelayService {
         if (pathname === '/api/command/groups/members') {
             if (!zaloId) return accountRequired();
             if (!params.groupId) return { success: false, error: tr('Thiếu groupId') };
-            db.saveGroupMembers(zaloId, String(params.groupId), Array.isArray(params.members) ? params.members : []);
-            return { success: true };
+            return db.saveGroupMembersAsync(zaloId, String(params.groupId), Array.isArray(params.members) ? params.members : [])
+                .then(() => ({ success: true }));
         }
         if (pathname === '/api/command/groups/members/upsert') {
             if (!zaloId) return accountRequired();
@@ -3742,13 +3752,12 @@ class HttpRelayService {
     static readonly SMALL_BODY_BYTES = 256 * 1024;
 
     private json(res: http.ServerResponse, status: number, data: any): void {
-        res.writeHead(status, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify(data));
+        sendJson(res, status, data);
     }
 
-    /** Cache-aware REST result - skips the synchronous better-sqlite3 query
-     *  if a fresh cached response exists. This prevents main-thread blocking
-     *  when the employee calls many GET endpoints after every message.
+    /** Cache-aware REST result (a value or a promise) - skips the read
+     *  if a fresh cached response exists: the employee calls many GET
+     *  endpoints after every message.
      *  Runs inside runOnPinnedDb (the relay's DB). An entry is reused only while the DB HAS NOT changed since it was saved: Boss pins / labels /
      *  mutes → writes to the DB → emits an event → the employee reloads right away. Previously, within 1.5 s it got back the OLD cached value and
      *  kept it wrong until the next event. Error results are not cached. */
@@ -3760,6 +3769,10 @@ class HttpRelayService {
         const cached = this.restApiCache.get(cacheKey, token);
         if (cached !== undefined) return cached;
         const data = fetchFn();
+        if (data instanceof Promise) {
+            // The marker is from before the read: anything written meanwhile makes this entry useless at once
+            return data.then((value) => { this.restApiCache.set(cacheKey, token, value); return value; });
+        }
         this.restApiCache.set(cacheKey, token, data);
         return data;
     }

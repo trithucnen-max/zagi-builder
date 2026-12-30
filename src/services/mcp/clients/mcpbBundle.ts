@@ -86,9 +86,9 @@ export function buildMcpbManifest(appVersion: string, options: { icon: boolean }
         name: 'zagi',
         display_name: 'Zagi',
         version: mcpbVersion(appVersion),
-        description: 'Connects Claude to Zagi, the desktop app for Zalo, Messenger, Telegram, WhatsApp and Instagram chats. '
+        description: 'Connects Claude to Zagi, the desktop app for Zalo, Messenger, Facebook Page, Telegram, WhatsApp and Instagram chats. '
             + 'Zagi must be open on this computer; what Claude may do is set in Zagi.',
-        author: { name: 'Zagi (Basancorp)', url: HOMEPAGE },
+        author: { name: 'Zagi', url: HOMEPAGE },
         homepage: HOMEPAGE,
         license: 'PolyForm-Shield-1.0.0',
         ...(options.icon ? { icon: ICON_ENTRY } : {}),

@@ -2215,7 +2215,6 @@ function ZaloGroupMembersTab() {
       {/* ── Shared Groups Category Popup ──────────────────────────────── */}
       {showSharedGroupsPopup && (
         <SharedGroupsCategoryPopup
-          pageId={activeAccountId}
           onClose={() => setShowSharedGroupsPopup(false)}
           onShareGroup={() => {
             setShowSharedGroupsPopup(false);
