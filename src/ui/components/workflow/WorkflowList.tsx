@@ -736,6 +736,7 @@ export default function WorkflowList({ onEdit, onOpenStore }: Props) {
     'trigger.groupEvent':    tr('Sự kiện nhóm'),
     'trigger.reaction':      tr('Cảm xúc'),
     'trigger.labelAssigned': tr('Gán nhãn'),
+    'trigger.callRecording': tr('Ghi âm cuộc gọi'),
     'trigger.schedule':      tr('Lịch trình'),
     'trigger.manual':        tr('Thủ công'),
   };

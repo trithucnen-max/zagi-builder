@@ -423,6 +423,45 @@ export const CONFIG_SCHEMA: Record<string, Field[]> = {
       desc: tr('Để trống = kích hoạt với mọi nhãn. Có thể chọn nhiều nhãn - workflow chạy khi bất kỳ nhãn nào được gán/gỡ.'),
     },
   ],
+  'trigger.callRecording': [
+    {
+      key: 'accountId', label: tr('Tài khoản Zalo gọi'), type: 'text',
+      placeholder: tr('Để trống = tất cả tài khoản'),
+      desc: tr('Chỉ kích hoạt cho cuộc gọi từ tài khoản Zalo có mã (zaloId) này.'),
+    },
+    {
+      key: 'direction', label: tr('Hướng cuộc gọi'), type: 'select',
+      desc: tr('Chọn loại cuộc gọi sẽ kích hoạt workflow.'),
+      options: [
+        { value: 'all', label: tr('Cả gọi đi và gọi đến') },
+        { value: 'out', label: tr('Chỉ cuộc gọi đi') },
+        { value: 'in',  label: tr('Chỉ cuộc gọi đến') },
+      ],
+    },
+    {
+      key: 'callType', label: tr('Loại hội thoại'), type: 'select',
+      options: [
+        { value: 'all',   label: tr('Tất cả (1-1 và nhóm)') },
+        { value: 'user',  label: tr('Chỉ cuộc gọi 1-1') },
+        { value: 'group', label: tr('Chỉ cuộc gọi nhóm') },
+      ],
+    },
+    {
+      key: 'minDurationSec', label: tr('Thời lượng tối thiểu (giây)'), type: 'number',
+      placeholder: '10',
+      desc: tr('Bỏ qua cuộc gọi ngắn hơn số giây này để tránh báo cáo nhầm máy (0 = lấy tất cả).'),
+    },
+    {
+      key: 'threadIds', label: tr('Chỉ áp dụng cho khách / nhóm (Thread ID)'), type: 'text',
+      placeholder: tr('Để trống = tất cả (nhiều mã cách nhau bằng dấu phẩy)'),
+      desc: tr('Nhập Thread ID khách hàng hoặc nhóm cần theo dõi riêng.'),
+      advanced: true,
+    },
+    {
+      key: 'labelIds', label: tr('Chỉ áp dụng cho khách có nhãn CRM'), type: 'label-picker', labelMode: 'multi',
+      desc: tr('Để trống = mọi khách. Chọn nhãn để chỉ báo cáo cuộc gọi của nhóm khách hàng này.'),
+    },
+  ],
   'trigger.telegramCommand': [
     {
       key: 'integrationId', label: tr('Chọn Bot Telegram'), type: 'integration-picker',
@@ -4675,7 +4714,7 @@ export default function NodeConfigPanel({ node, nodes, edges, onConfigChange, on
 
   useEffect(() => {
     const isAudience = node.type === 'logic.forEachContact';
-    if (node.type !== 'trigger.labelAssigned' && node.type !== 'zalo.assignLabel' && node.type !== 'zalo.removeLabel' && !isAudience) {
+    if (node.type !== 'trigger.labelAssigned' && node.type !== 'trigger.callRecording' && node.type !== 'zalo.assignLabel' && node.type !== 'zalo.removeLabel' && !isAudience) {
       setLoadedLabelOptions([]);
       return;
     }

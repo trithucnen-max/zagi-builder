@@ -431,7 +431,12 @@ export default class ErpTaskService {
     this._notifyAssigned(id, task?.title ?? '(Task)', task?.due_date, employeeIds, previousAssignees, actorId);
   }
 
-  deleteTask(id: string): void {
+  deleteTask(id: string, actorId?: string): void {
+    const existingTask = this.db().queryOne<any>(`SELECT title, status, reporter_id FROM erp_tasks WHERE id = ?`, [id]);
+    const existingAssignees = this.getTaskAssignees(id);
+    const existingWatchers = this.db()
+      .query<{ employee_id: string }>(`SELECT employee_id FROM erp_task_watchers WHERE task_id = ?`, [id])
+      .map(r => r.employee_id);
     const existingAttachments = this.db().query<any>(`SELECT file_path FROM erp_task_attachments WHERE task_id = ?`, [id]);
     this.db().transaction(() => {
       this.db().run(`DELETE FROM erp_task_assignees WHERE task_id = ?`, [id]);
@@ -445,6 +450,25 @@ export default class ErpTaskService {
     });
     for (const attachment of existingAttachments) {
       this._deleteOwnedAttachmentFile(id, attachment.file_path);
+    }
+    if (existingTask && (existingTask.status === 'doing' || existingTask.status === 'review')) {
+      const recipients = new Set<string>([
+        ...existingAssignees,
+        ...existingWatchers,
+        ...(existingTask.reporter_id ? [existingTask.reporter_id] : []),
+      ]);
+      if (actorId) recipients.delete(actorId);
+      const statusLabel = existingTask.status === 'doing' ? tr('Đang làm') : tr('Xem xét');
+      const title = tr('Task đang làm đã bị xoá: {{title}}', { title: existingTask.title || '(Task)' });
+      const body = tr('Task ở trạng thái "{{status}}" vừa bị xoá khỏi hệ thống.', { status: statusLabel });
+      for (const empId of recipients) {
+        if (!empId) continue;
+        try {
+          ErpNotificationService.getInstance().notify(empId, 'task_deleted', title, body, '');
+        } catch (err: any) {
+          Logger.warn(`[ErpTaskService] notify task_deleted ${empId} failed: ${err.message}`);
+        }
+      }
     }
     EventBroadcaster.emit('erp:event:taskDeleted', { taskId: id });
   }

@@ -283,6 +283,11 @@ function getTriggerSummary(data: any): string {
       const labelPart = count ? tr(' {{count}} nhãn', { count }) : tr(' nhãn bất kỳ');
       return `${action}${labelPart}`;
     }
+    case 'trigger.callRecording': {
+      const dir = cfg.direction === 'out' ? tr('Gọi đi') : cfg.direction === 'in' ? tr('Gọi đến') : tr('Mọi cuộc gọi');
+      const minSec = Number(cfg.minDurationSec) || 0;
+      return minSec > 0 ? `${dir} · ≥${minSec}s` : dir;
+    }
     case 'trigger.schedule': return cfg.cronExpression || 'Cron';
     case 'trigger.manual': return tr('Chạy thủ công');
     case 'trigger.posWebhook': {

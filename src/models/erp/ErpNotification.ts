@@ -3,6 +3,7 @@ export type ErpNotificationType =
   | 'task_mentioned'
   | 'task_due_soon'
   | 'task_overdue'
+  | 'task_deleted'
   | 'event_reminder'
   | 'event_invited'
   | 'leave_request_new'

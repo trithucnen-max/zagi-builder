@@ -166,6 +166,7 @@ const TRIGGER_FIELDS: Record<string, string[]> = {
   'trigger.groupEvent':     ['eventType', 'groupId', 'threadId', 'threadType', 'memberNames', 'memberIds', 'actorName', 'targetNames', 'systemText', 'zaloId'],
   'trigger.reaction':       ['react', 'fromName', 'fromId', 'threadId', 'threadType', 'msgId', 'zaloId'],
   'trigger.labelAssigned':  ['labelText', 'action', 'threadId', 'threadType', 'labelId', 'labelSource', 'labelEmoji', 'labelColor', 'zaloId'],
+  'trigger.callRecording':  ['filePath', 'displayName', 'accountId', 'accountName', 'threadId', 'peerName', 'callType', 'direction', 'durationSec', 'startedAt', 'endedAt', 'callId', 'msgId'],
   'trigger.payment':        ['amount', 'description', 'bankName', 'accountNumber', 'transactionId', 'transactionDate', 'integrationType', 'integrationId', 'raw'],
   'trigger.posWebhook':     ['event', 'entity', 'code', 'status', 'customerName', 'customerPhone', 'total', 'fromPhone', 'data', 'data.<field>', 'integrationType', 'integrationName', 'integrationId'],
   'trigger.webhook':        ['webhookBody', 'body.<field>', 'method', 'query', 'headers', 'rawBody'],

@@ -61,7 +61,7 @@ const formatDay = (ts: number, withYear = true) =>
   new Intl.DateTimeFormat(appLocale(), { day: '2-digit', month: '2-digit', ...(withYear ? { year: 'numeric' as const } : {}) }).format(new Date(ts)).replace(/-/g, '/'); // vi gives dd-MM without a year; the app writes dd/MM
 
 export default function TaskBoardPage({ initialAction, onActionConsumed }: Props = {}) {
-  const { projects, tasks, loadProjects, loadTasks, createProject, activeProjectId, setActiveProject, updateTaskStatus, deleteTask } = useErpTaskStore();
+  const { projects, tasks, error: taskError, loadProjects, loadTasks, createProject, activeProjectId, setActiveProject, updateTaskStatus, deleteTask } = useErpTaskStore();
   const { employees, loadEmployees } = useEmployeeStore();
   const loadProfiles = useErpEmployeeStore(s => s.loadProfiles);
   const perms = useErpPermissions();
@@ -491,6 +491,13 @@ export default function TaskBoardPage({ initialAction, onActionConsumed }: Props
         </div>
       </div>
 
+      {taskError && (
+        <div className="mx-6 mb-3 flex items-center justify-between gap-3 rounded-lg border border-destructive/40 bg-destructive/10 px-4 py-2 text-13 text-destructive">
+          <span className="min-w-0 truncate">{taskError}</span>
+          <Button variant="ghost" size="sm" onClick={() => useErpTaskStore.setState({ error: null })}>{tr('Đóng')}</Button>
+        </div>
+      )}
+
       {view === 'board' ? renderBoard() : renderList()}
 
       {editorState && (
@@ -503,30 +510,48 @@ export default function TaskBoardPage({ initialAction, onActionConsumed }: Props
         />
       )}
 
-      {deleteTarget && (
-        <ConfirmDialog
-          message={tr('Xoá task "{{title}}"? Hành động không thể hoàn tác.', { title: deleteTarget.title })}
-          onConfirm={async () => { await deleteTask(deleteTarget.id); setSelectedIds(prev => { const next = new Set(prev); next.delete(deleteTarget.id); return next; }); setDeleteTarget(null); }}
-          onCancel={() => setDeleteTarget(null)}
-        />
-      )}
+      {deleteTarget && (() => {
+        const isActive = deleteTarget.status === 'doing' || deleteTarget.status === 'review';
+        const statusLabel = deleteTarget.status === 'doing' ? tr('Đang làm') : tr('Xem xét');
+        const msg = isActive
+          ? tr('⚠️ Task "{{title}}" đang ở trạng thái "{{status}}". Khi xoá, hệ thống sẽ gửi cảnh báo tới những người liên quan. Hành động không thể hoàn tác.', { title: deleteTarget.title, status: statusLabel })
+          : tr('Xoá task "{{title}}"? Hành động không thể hoàn tác.', { title: deleteTarget.title });
+        return (
+          <ConfirmDialog
+            message={msg}
+            confirmLabel={isActive ? tr('Vẫn xoá & cảnh báo') : tr('Xoá')}
+            danger
+            onConfirm={async () => { await deleteTask(deleteTarget.id); setSelectedIds(prev => { const next = new Set(prev); next.delete(deleteTarget.id); return next; }); setDeleteTarget(null); }}
+            onCancel={() => setDeleteTarget(null)}
+          />
+        );
+      })()}
 
-      {bulkDeleteConfirm && (
-        <ConfirmDialog
-          message={tr('Xoá {{count}} task đã chọn? Hành động không thể hoàn tác.', { count: selectedIds.size })}
-          confirmLabel={tr('Xoá tất cả')}
-          danger
-          onConfirm={async () => {
-            const ids = Array.from(selectedIds);
-            setBulkDeleteConfirm(false);
-            for (const id of ids) {
-              await deleteTask(id);
-            }
-            setSelectedIds(new Set());
-          }}
-          onCancel={() => setBulkDeleteConfirm(false)}
-        />
-      )}
+      {bulkDeleteConfirm && (() => {
+        const activeCount = Array.from(selectedIds).filter(id => {
+          const t = tasks[id];
+          return t && (t.status === 'doing' || t.status === 'review');
+        }).length;
+        const msg = activeCount > 0
+          ? tr('⚠️ Trong {{count}} task đã chọn có {{active}} task đang làm/xem xét. Khi xoá, hệ thống sẽ gửi cảnh báo tới những người liên quan. Hành động không thể hoàn tác.', { count: selectedIds.size, active: activeCount })
+          : tr('Xoá {{count}} task đã chọn? Hành động không thể hoàn tác.', { count: selectedIds.size });
+        return (
+          <ConfirmDialog
+            message={msg}
+            confirmLabel={activeCount > 0 ? tr('Vẫn xoá & cảnh báo') : tr('Xoá tất cả')}
+            danger
+            onConfirm={async () => {
+              const ids = Array.from(selectedIds);
+              setBulkDeleteConfirm(false);
+              for (const id of ids) {
+                await deleteTask(id);
+              }
+              setSelectedIds(new Set());
+            }}
+            onCancel={() => setBulkDeleteConfirm(false)}
+          />
+        );
+      })()}
 
       {cancelConfirm && (
         <ConfirmDialog

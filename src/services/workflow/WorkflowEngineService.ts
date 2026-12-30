@@ -97,7 +97,7 @@ function resolveZaloWorkflowReaction(value: unknown): string | null {
 export type NodeType =
   | 'trigger.message' | 'trigger.friendRequest' | 'trigger.groupEvent'
   | 'trigger.reaction' | 'trigger.undo' | 'trigger.schedule' | 'trigger.manual'
-  | 'trigger.labelAssigned' | 'trigger.telegramCommand'
+  | 'trigger.labelAssigned' | 'trigger.callRecording' | 'trigger.telegramCommand'
   | 'zalo.sendMessage' | 'zalo.sendImage' | 'zalo.sendFile' | 'zalo.sendVoice'
   | 'zalo.sendVideo' | 'zalo.sendSticker'
   | 'zalo.forwardMessage' | 'zalo.addReaction' | 'zalo.undoMessage'
@@ -627,6 +627,7 @@ class WorkflowEngineService {
       'event:reaction':      'trigger.reaction',
       'event:undo':          'trigger.undo',
       'event:labelAssigned': 'trigger.labelAssigned',
+      'event:callRecording': 'trigger.callRecording',
       'integration:payment': 'trigger.payment',
       'integration:posWebhook': 'trigger.posWebhook',
     };
@@ -1493,6 +1494,28 @@ class WorkflowEngineService {
       }
     }
 
+    if (triggerNode.type === 'trigger.callRecording') {
+      const flat = this.flattenTriggerData(data, 'trigger.callRecording');
+      if (cfg.accountId && String(cfg.accountId) !== String(flat.accountId)) return false;
+      if (cfg.direction && cfg.direction !== 'all' && String(flat.direction) !== String(cfg.direction)) return false;
+      if (cfg.callType && cfg.callType !== 'all' && String(flat.callType) !== String(cfg.callType)) return false;
+      const minSec = Number(cfg.minDurationSec) || 0;
+      if (minSec > 0 && Number(flat.durationSec) < minSec) return false;
+      const includeRaw = String(cfg.threadIds || cfg.threadId || '').trim();
+      if (includeRaw) {
+        const wanted = includeRaw.split(/[\s,;]+/).map(s => s.trim()).filter(Boolean);
+        if (wanted.length && !wanted.includes(String(flat.threadId))) return false;
+      }
+      if (Array.isArray(cfg.labelIds) && cfg.labelIds.length > 0) {
+        const attached = this.getThreadLabelKeys(String(flat.accountId), String(flat.threadId));
+        const matched = cfg.labelIds.some((item: string) => {
+          const s = String(item || '');
+          return attached.has(s) || (s.includes(':') && attached.has(s.split(':')[1]));
+        });
+        if (!matched) return false;
+      }
+    }
+
     if (triggerNode.type === 'trigger.payment') {
       // Casso (amount) and SePay (transferAmount / transferType) are already normalized in IntegrationRegistry
       const payment = paymentFromEvent(data);
@@ -2192,6 +2215,45 @@ class WorkflowEngineService {
         action:      data.action || 'assigned',   // 'assigned' | 'removed'
       };
     }
+    if (triggerType === 'trigger.callRecording') {
+      const msg = data.message || {};
+      let content: Record<string, any> = {};
+      let localPaths: Record<string, any> = {};
+      try { content = typeof msg.content === 'string' ? JSON.parse(msg.content) : (msg.content || {}); } catch { content = {}; }
+      try { localPaths = typeof msg.local_paths === 'string' ? JSON.parse(msg.local_paths) : (msg.local_paths || {}); } catch { localPaths = {}; }
+      const accountId = String(data.zaloId || msg.owner_zalo_id || '');
+      const threadId = String(data.threadId || msg.thread_id || content.peerId || '');
+      const startedAt = Number(content.startedAt || msg.timestamp) || 0;
+      const endedAt = Number(content.endedAt || msg.timestamp) || 0;
+      const durationSec = Number(content.durationSec) || 0;
+      const direction = content.role === 'callee' ? 'in' : 'out';
+      const callType = Number(msg.thread_type) === 1 ? 'group' : 'user';
+      const filePath = String(data.filePath || localPaths.main || '');
+      const meta = this.lookupCallRecordingMeta(accountId, threadId);
+      const d = startedAt ? new Date(startedAt) : new Date();
+      const dd = String(d.getDate()).padStart(2, '0');
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const yyyy = d.getFullYear();
+      const safePeer = (meta.peerName || threadId || 'Khach').replace(/[\\/:*?"<>|\s]+/g, '_').replace(/^_+|_+$/g, '');
+      return {
+        filePath,
+        displayName: `${safePeer}_${dd}_${mm}_${yyyy}`,
+        accountId,
+        zaloId: accountId,
+        accountName: meta.accountName,
+        threadId,
+        threadType: callType === 'group' ? 1 : 0,
+        callType,
+        peerName: meta.peerName,
+        direction,
+        video: !!content.video,
+        durationSec,
+        startedAt,
+        endedAt,
+        callId: String(content.callId || ''),
+        msgId: String(msg.msg_id || data.msgId || ''),
+      };
+    }
     if (triggerType === 'trigger.payment' || triggerType === 'integration:payment') {
       const payment = paymentFromEvent(data);
       return {
@@ -2477,6 +2539,7 @@ class WorkflowEngineService {
       case 'trigger.schedule':
       case 'trigger.manual':
       case 'trigger.labelAssigned':
+      case 'trigger.callRecording':
       case 'trigger.webhook':
       case 'trigger.api':
       case 'tgbot.trigger.message':
@@ -4663,6 +4726,56 @@ class WorkflowEngineService {
     }
     if (!conn || !conn.api) throw new Error(tr('Account {{v1}} không connected', { v1: pageId || 'unknown' }));
     return conn.api;
+  }
+
+  private lookupCallRecordingMeta(accountId: string, threadId: string): { accountName: string; peerName: string } {
+    let accountName = '';
+    let peerName = '';
+    try {
+      const db = DatabaseService.getInstance();
+      const acc = (db.getAccounts?.() || []).find((a: any) => String(a.zalo_id) === String(accountId));
+      if (acc) accountName = String(acc.full_name || acc.zalo_id || '');
+      if (threadId && accountId) {
+        const contact = db.queryOne<any>(
+          `SELECT display_name, alias FROM contacts WHERE owner_zalo_id = ? AND thread_id = ? LIMIT 1`,
+          [accountId, threadId],
+        );
+        if (contact) peerName = String(contact.alias || contact.display_name || '');
+      }
+    } catch { /* best-effort metadata lookup */ }
+    return { accountName, peerName };
+  }
+
+  private getThreadLabelKeys(accountId: string, threadId: string): Set<string> {
+    const out = new Set<string>();
+    if (!accountId || !threadId) return out;
+    try {
+      const db = DatabaseService.getInstance();
+      const localRows = db.query?.<any>(
+        `SELECT label_id FROM local_label_threads WHERE owner_zalo_id = ? AND thread_id = ?`,
+        [accountId, threadId],
+      ) || [];
+      for (const r of localRows) {
+        if (r?.label_id !== undefined && r?.label_id !== null) {
+          out.add(String(r.label_id));
+          out.add(`local:${r.label_id}`);
+        }
+      }
+      const zaloRow = db.queryOne?.<any>(
+        `SELECT labels FROM contacts WHERE owner_zalo_id = ? AND thread_id = ? LIMIT 1`,
+        [accountId, threadId],
+      );
+      if (zaloRow?.labels) {
+        const parsed = typeof zaloRow.labels === 'string' ? JSON.parse(zaloRow.labels) : zaloRow.labels;
+        if (Array.isArray(parsed)) {
+          for (const id of parsed) {
+            out.add(String(id));
+            out.add(`zalo:${id}`);
+          }
+        }
+      }
+    } catch { /* best-effort label lookup */ }
+    return out;
   }
 
   private getAccountChannel(accountId: string): string {

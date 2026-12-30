@@ -22,6 +22,7 @@ export const ERP_ZALO_NOTIFY_TYPES: readonly ErpZaloNotifyTypeOption[] = [
   { type: 'task_assigned', label: tr('Được giao task') },
   { type: 'task_due_soon', label: tr('Task sắp đến hạn'), hint: tr('Trước hạn 1 giờ') },
   { type: 'task_overdue', label: tr('Task quá hạn'), hint: tr('Tóm tắt lúc 9 giờ sáng') },
+  { type: 'task_deleted', label: tr('Task đang làm bị xoá'), hint: tr('Cảnh báo người phụ trách & người theo dõi') },
   { type: 'event_invited', label: tr('Được mời tham dự lịch') },
   { type: 'event_reminder', label: tr('Nhắc lịch'), hint: tr('Theo mốc nhắc của lịch') },
   { type: 'leave_request_new', label: tr('Đơn nghỉ phép mới'), hint: tr('Gửi quản lý trực tiếp') },
@@ -31,7 +32,7 @@ export const ERP_ZALO_NOTIFY_TYPES: readonly ErpZaloNotifyTypeOption[] = [
 
 /** On by default: exactly the notifications that were previously tied to the Zalo channel (due soon, overdue, calendar invitation, leave). */
 export const DEFAULT_ERP_ZALO_TYPES: readonly ErpNotificationType[] = [
-  'task_due_soon', 'task_overdue', 'event_invited', 'leave_request_new', 'leave_request_decided',
+  'task_due_soon', 'task_overdue', 'task_deleted', 'event_invited', 'leave_request_new', 'leave_request_decided',
 ];
 
 /** Key in Boss's app_settings. */

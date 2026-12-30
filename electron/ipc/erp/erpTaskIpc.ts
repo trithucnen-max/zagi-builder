@@ -101,7 +101,7 @@ export function registerErpTaskIpc(): void {
     if (reporterId === undefined) throw new Error(tr('Không tìm thấy task'));
     const action = taskDeleteAction(reporterId, ctx.employeeId, erpAllowed('task.update', ctx));
     if (action) requireErpPermission(action, ctx);
-    svc().deleteTask(input.id);
+    svc().deleteTask(input.id, ctx.employeeId);
     return {};
   }));
 

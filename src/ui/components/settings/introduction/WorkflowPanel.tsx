@@ -121,7 +121,7 @@ export function WorkflowPanel() {
       <Card>
         <SectionTitle>{trx('<0/> Workflow tự động - không cần viết code', { 0: <LightningIcon className="w-4 h-4 inline" /> })}</SectionTitle>
         <Paragraph>
-          {trx('Workflow là kịch bản tự động dạng sơ đồ kéo-thả: một <0>Kích hoạt</0> (có tin nhắn, đến giờ hẹn, có webhook...) nối tới các bước <1>điều kiện, xử lý và hành động</1> (gửi tin, gắn nhãn, hỏi AI, ghi Google Sheets...). Workflow đang bật tự chạy nền mỗi khi có sự kiện, miễn là Zagi đang mở. Mở ở menu chính <2>Công cụ → Workflow (n8n)</2> (hoặc nút <3>Tất cả tính năng</3> → Workflow).', { 0: <strong className="text-foreground font-semibold" />, 1: <strong className="text-foreground font-semibold" />, 2: <strong className="text-foreground font-semibold" />, 3: <strong className="text-foreground font-semibold" /> })}
+          {trx('Workflow là kịch bản tự động dạng sơ đồ kéo-thả: một <0>Kích hoạt</0> (có tin nhắn, đến giờ hẹn, có webhook...) nối tới các bước <1>điều kiện, xử lý và hành động</1> (gửi tin, gắn nhãn, hỏi AI, ghi Google Sheets...). Workflow đang bật tự chạy nền mỗi khi có sự kiện, miễn là Zagi đang mở. Mở ở menu chính <2>Công cụ → Workflow</2> (hoặc nút <3>Tất cả tính năng</3> → Workflow).', { 0: <strong className="text-foreground font-semibold" />, 1: <strong className="text-foreground font-semibold" />, 2: <strong className="text-foreground font-semibold" />, 3: <strong className="text-foreground font-semibold" /> })}
         </Paragraph>
         <StepList steps={[
           {

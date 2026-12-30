@@ -97,7 +97,7 @@ export function useMainNav(): MainNavEntry[] {
   // ERP gated by module permission AND ERP RBAC (`erp.access`); fine-grained writes enforced via
   // `useErpPermissions().can(...)` + IPC middleware `withErpAuth`.
   const toolItems: MainNavItem[] = [
-    ...(featureVisibility.workflow && hasPerm('workflow') ? [{ id: 'workflow', icon: 'workflow', label: tr('Workflow (n8n)'), active: view === 'workflow', onSelect: go('workflow') }] : []),
+    ...(featureVisibility.workflow && hasPerm('workflow') ? [{ id: 'workflow', icon: 'workflow', label: tr('Workflow'), active: view === 'workflow', onSelect: go('workflow') }] : []),
     ...(featureVisibility.integration && hasPerm('integration') ? [{ id: 'integration', icon: 'integration', label: tr('Tích hợp'), active: view === 'integration', onSelect: go('integration') }] : []),
     ...(featureVisibility.erp && hasPerm('erp') && canErpAccess ? [{ id: 'erp', icon: 'erp', label: tr('Quản lý công việc'), active: view === 'erp', onSelect: go('erp') }] : []),
     ...(featureVisibility.plugins && empMode !== 'employee' && ipc.plugins ? [{ id: 'plugin', icon: 'plugin', label: tr('Ứng dụng, API & Webhook'), active: view === 'plugin', onSelect: openPluginHub, dot: !pluginsSeen || !apiSeen || !webhooksSeen }] : []),
