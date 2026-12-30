@@ -62,7 +62,6 @@ export function useCallTranscriber() {
   const transcribe = useCallback(async (filePath: string, rightLabel?: string): Promise<TranscriberEntry> => {
     const res = await call('transcribe', {
       filePath,
-      leftLabel: 'Tôi (Mic)',
       rightLabel: rightLabel || 'Khách hàng',
       splitStereo: true,
     });
@@ -95,6 +94,8 @@ export function useCallTranscriber() {
 
   const createTask = useCallback(async (params: {
     fileName: string;
+    filePath?: string;
+    durationSec?: number;
     transcript: string;
     summary?: string;
     priority?: 'low' | 'normal' | 'high' | 'urgent';

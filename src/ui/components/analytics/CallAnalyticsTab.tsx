@@ -184,6 +184,9 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
   const hasTranscriber = transcriber.installed;
   const [busyKey, setBusyKey] = useState<string | null>(null);
   const [transcripts, setTranscripts] = useState<Record<string, TranscriberEntry>>({});
+  // Transcript & summary blocks start collapsed by default so the recording list stays compact
+  const [expandedTranscripts, setExpandedTranscripts] = useState<Record<string, boolean>>({});
+  const [expandedSummaries, setExpandedSummaries] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     if (!hasTranscriber || !data?.recordings?.length) return;
@@ -205,6 +208,7 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
     try {
       const entry = await transcriber.transcribe(rec.filePath, rec.contactName || 'Khách hàng');
       setTranscripts(prev => ({ ...prev, [rec.msgId]: entry }));
+      setExpandedTranscripts(prev => ({ ...prev, [rec.msgId]: true }));
       showNotification(`Đã chép lời (${entry.elapsedSec}s · ${entry.realtimeFactor}× realtime)`, 'success');
     } catch (err: any) {
       showNotification(err?.message || 'Chép lời thất bại', 'error');
@@ -227,6 +231,7 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
         ...prev,
         [rec.msgId]: { ...prev[rec.msgId], text: cur, summary, summaryModel: res?.model },
       }));
+      setExpandedSummaries(prev => ({ ...prev, [rec.msgId]: true }));
       showNotification(
         res?.mode === 'prompt_only'
           ? 'Chưa có AI cục bộ/API Key — đã tạo prompt sẵn bên dưới!'
@@ -273,6 +278,8 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
     try {
       const res = await transcriber.createTask({
         fileName: `${rec.contactName || 'Cuộc gọi'}`,
+        filePath: rec.filePath,
+        durationSec: Math.round(rec.durationSec || 0),
         transcript: text,
         summary: cur?.summary && !cur.summary.startsWith('Bạn là trợ lý') ? cur.summary : '',
       });
@@ -283,6 +290,51 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
       setBusyKey(null);
     }
   }, [transcriber.createTask, transcripts, showNotification]);
+
+  const handleRevealFile = useCallback(async (rec: CallRecordingItem) => {
+    if (!rec.filePath) return;
+    try {
+      const fn = ipc.file?.showItemInFolder;
+      if (fn) {
+        const res = await fn(rec.filePath);
+        if (res && typeof res === 'object' && res.success === false) {
+          throw new Error(res.error || 'Không mở được thư mục.');
+        }
+        return;
+      }
+      await ipc.shell?.openPath?.(rec.filePath);
+    } catch (err: any) {
+      showNotification(err?.message || 'Không mở được thư mục chứa file ghi âm', 'error');
+    }
+  }, [showNotification]);
+
+  const handleDeleteRecording = useCallback(async (rec: CallRecordingItem) => {
+    if (!window.confirm(`Xoá bản ghi âm cuộc gọi với "${rec.contactName}"?`)) return;
+    setBusyKey(`del:${rec.msgId}`);
+    try {
+      await ipc.db?.deleteMessages?.({
+        zaloId: rec.ownerZaloId,
+        threadId: rec.threadId,
+        msgIds: [rec.msgId],
+      });
+      setData(prev => prev ? {
+        ...prev,
+        recordings: prev.recordings.filter(r => r.msgId !== rec.msgId),
+        recordingStats: {
+          ...prev.recordingStats,
+          count: Math.max(0, prev.recordingStats.count - 1),
+          totalDurationSec: Math.max(0, prev.recordingStats.totalDurationSec - (rec.durationSec || 0)),
+          totalBytes: Math.max(0, prev.recordingStats.totalBytes - (rec.fileSizeBytes || 0)),
+        },
+      } : prev);
+      if (playingMsgId === rec.msgId) setPlayingMsgId(null);
+      showNotification('Đã xoá bản ghi âm khỏi danh sách.', 'success');
+    } catch (err: any) {
+      showNotification(err?.message || 'Xoá bản ghi âm thất bại', 'error');
+    } finally {
+      setBusyKey(null);
+    }
+  }, [playingMsgId, showNotification]);
 
   // Label filters
   const [localLabels, setLocalLabels] = useState<any[]>([]);
@@ -774,13 +826,22 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                         {rec.filePath && rec.fileExists && (
                           <button
                             type="button"
-                            onClick={() => ipc.shell?.openPath?.(rec.filePath)}
+                            onClick={() => void handleRevealFile(rec)}
                             title="Mở vị trí file ghi âm trong Finder / Explorer"
                             className="px-2.5 py-1.5 rounded-lg border border-border bg-card hover:bg-muted text-xs text-foreground/80 transition-colors cursor-pointer"
                           >
                             📂 Mở thư mục
                           </button>
                         )}
+                        <button
+                          type="button"
+                          disabled={busyKey === `del:${rec.msgId}`}
+                          onClick={() => void handleDeleteRecording(rec)}
+                          title="Xoá bản ghi âm này"
+                          className="px-2.5 py-1.5 rounded-lg border border-rose-500/25 bg-rose-500/5 hover:bg-rose-500/15 disabled:opacity-50 text-xs text-rose-600 dark:text-rose-400 transition-colors cursor-pointer"
+                        >
+                          {busyKey === `del:${rec.msgId}` ? '⏳' : '🗑️ Xoá'}
+                        </button>
                       </div>
                     </div>
 
@@ -804,23 +865,56 @@ export default function CallAnalyticsTab({ sinceTs, untilTs, zaloIds, refreshKey
                       </div>
                     )}
 
-                    {(transcripts[rec.msgId]?.text || rec.transcript) && (
-                      <div className="ml-12 px-3 py-2 rounded-lg bg-muted/40 border border-border text-xs text-foreground/85 leading-relaxed whitespace-pre-wrap space-y-1.5">
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="font-semibold text-muted-foreground">
-                            📝 Bản chép lời {transcripts[rec.msgId]?.stereo ? '(đã tách 2 loa)' : ''}
-                            {transcripts[rec.msgId]?.realtimeFactor ? ` · ${transcripts[rec.msgId]?.elapsedSec}s (${transcripts[rec.msgId]?.realtimeFactor}×)` : ''}
-                          </span>
+                    {(transcripts[rec.msgId]?.text || rec.transcript) && (() => {
+                      const isExpanded = Boolean(expandedTranscripts[rec.msgId]);
+                      const trText = transcripts[rec.msgId]?.text || rec.transcript;
+                      return (
+                        <div className="ml-12 rounded-lg bg-muted/40 border border-border text-xs text-foreground/85 overflow-hidden">
+                          <button
+                            type="button"
+                            onClick={() => setExpandedTranscripts(prev => ({ ...prev, [rec.msgId]: !prev[rec.msgId] }))}
+                            className="w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-muted/60 transition-colors cursor-pointer"
+                          >
+                            <span className="font-semibold text-muted-foreground">
+                              {isExpanded ? '▾' : '▸'} 📝 Bản chép lời {transcripts[rec.msgId]?.stereo ? '(đã tách 2 loa)' : ''}
+                              {transcripts[rec.msgId]?.realtimeFactor ? ` · ${transcripts[rec.msgId]?.elapsedSec}s (${transcripts[rec.msgId]?.realtimeFactor}×)` : ''}
+                            </span>
+                            <span className="text-[11px] text-blue-600 dark:text-blue-400 font-medium">
+                              {isExpanded ? 'Thu gọn' : 'Xem đầy đủ'}
+                            </span>
+                          </button>
+                          {isExpanded && (
+                            <div className="px-3 pb-2.5 pt-1 leading-relaxed whitespace-pre-wrap border-t border-border/60">
+                              {trText}
+                            </div>
+                          )}
                         </div>
-                        <div>{transcripts[rec.msgId]?.text || rec.transcript}</div>
-                      </div>
-                    )}
-                    {transcripts[rec.msgId]?.summary && (
-                      <div className="ml-12 px-3 py-2 rounded-lg bg-emerald-500/5 border border-emerald-500/25 text-xs text-foreground/85 leading-relaxed whitespace-pre-wrap">
-                        <div className="font-semibold text-emerald-700 dark:text-emerald-400 mb-1">✨ Tổng hợp AI</div>
-                        <div>{transcripts[rec.msgId]?.summary}</div>
-                      </div>
-                    )}
+                      );
+                    })()}
+                    {transcripts[rec.msgId]?.summary && (() => {
+                      const isSumOpen = Boolean(expandedSummaries[rec.msgId]);
+                      return (
+                        <div className="ml-12 rounded-lg bg-emerald-500/5 border border-emerald-500/25 text-xs text-foreground/85 overflow-hidden">
+                          <button
+                            type="button"
+                            onClick={() => setExpandedSummaries(prev => ({ ...prev, [rec.msgId]: !prev[rec.msgId] }))}
+                            className="w-full px-3 py-2 flex items-center justify-between gap-2 text-left hover:bg-emerald-500/10 transition-colors cursor-pointer"
+                          >
+                            <span className="font-semibold text-emerald-700 dark:text-emerald-400">
+                              {isSumOpen ? '▾' : '▸'} ✨ Tổng hợp AI
+                            </span>
+                            <span className="text-[11px] text-emerald-700 dark:text-emerald-400 font-medium">
+                              {isSumOpen ? 'Thu gọn' : 'Xem tóm tắt'}
+                            </span>
+                          </button>
+                          {isSumOpen && (
+                            <div className="px-3 pb-2.5 pt-1 leading-relaxed whitespace-pre-wrap border-t border-emerald-500/20">
+                              {transcripts[rec.msgId]?.summary}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
                 );
               })}
