@@ -41,7 +41,7 @@ CRM · Quét SĐT Anti-Ban · ERP · POS · Workflow 76+ Node · Trợ lý AI ·
 ## ✨ Tính năng nổi bật trong Zagi 4
 
 - **Chat đa kênh tập trung (5 nền tảng):** Quản lý song song nhiều tài khoản **Zalo**, **Facebook Messenger (hỗ trợ E2EE qua Go Bridge)**, **WhatsApp**, **Instagram** và **Telegram** trong một cửa sổ duy nhất.
-- **Zagi Web Online (`https://1.zagi.vn`):** Truy cập trực tiếp giao diện Zagi trên trình duyệt máy tính & điện thoại qua Cloudflare Tunnel + cổng `9900`, phân quyền Admin (full quyền) và tài khoản Nhân viên riêng, tối ưu giao diện mobile.
+- **Zagi Web Online (`https://<tên-miền-của-bạn>`):** Truy cập trực tiếp giao diện Zagi trên trình duyệt máy tính & điện thoại qua Cloudflare Tunnel + cổng `9900`, phân quyền Admin (full quyền) và tài khoản Nhân viên riêng, tối ưu giao diện mobile.
 - **CRM & Quét SĐT đa tài khoản Anti-Ban:** Phân bổ trọng số theo % giữa nhiều tài khoản Zalo, tự động giãn cách `90–120 giây`, tự chuyển chế độ Single `60 phút` khi gặp `-216`, tạm nghỉ `3 phút` khi gặp `50004`, tự gắn nhãn, lưu CRM, đẩy chiến dịch nháp và xuất Excel.
 - **Quản lý Nhãn Local thống nhất:** Hỗ trợ cả nhãn theo tài khoản và nhãn dùng chung (`global`), chống trùng lặp không phân biệt hoa thường, tự dọn nhãn mồ côi khi xoá tài khoản.
 - **Công cụ AI tích hợp:**

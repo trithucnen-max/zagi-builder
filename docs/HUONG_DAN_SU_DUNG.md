@@ -17,17 +17,17 @@ Tài liệu hướng dẫn tổng hợp toàn bộ quy trình cài đặt, kết
 
 ---
 
-## 2. Truy cập Zagi Web Online (`https://1.zagi.vn`) trên máy tính & điện thoại
+## 2. Truy cập Zagi Web Online (`https://<tên-miền-của-bạn>`) trên máy tính & điện thoại
 
 Tính năng này cho phép Admin và nhân viên mở trực tiếp giao diện Zagi từ bất kỳ trình duyệt nào (Chrome, Safari trên iPhone/Android) mà không cần cài phần mềm trên máy phụ.
 
 ### Bước 1: Bật máy chủ trên máy chủ Zagi (máy Boss)
 1. Mở **Zagi Desktop (`v4.0.10`)** trên máy chính.
 2. Vào **Cài đặt → Nhân viên** → bật **Máy chủ nhân viên** (cổng mặc định `9900`).
-3. Bật **Cloudflare Tunnel** trong **Cài đặt → Kết nối từ xa / Cloud** để định tuyến tên miền `https://1.zagi.vn` về `http://127.0.0.1:9900`.
+3. Bật **Cloudflare Tunnel** trong **Cài đặt → Kết nối từ xa / Cloud** để định tuyến tên miền `https://<tên-miền-của-bạn>` về `http://127.0.0.1:9900`.
 
 ### Bước 2: Đăng nhập trên trình duyệt / điện thoại
-1. Mở trình duyệt và truy cập `https://1.zagi.vn`.
+1. Mở trình duyệt và truy cập `https://<tên-miền-của-bạn>`.
 2. Đăng nhập bằng:
    - **Tài khoản Admin:** Toàn quyền quản trị, xem đủ mọi kênh, CRM, báo cáo và cài đặt.
    - **Tài khoản Nhân viên:** Chỉ nhìn thấy các tài khoản/hội thoại được phân quyền trong *Cài đặt → Nhân viên*.

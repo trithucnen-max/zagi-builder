@@ -41,7 +41,7 @@ CRM · Anti-Ban Phone Scan · ERP · POS · 76+ Node Workflow · AI Assistant ·
 ## ✨ Key Highlights in Zagi 4
 
 - **Unified 5-Channel Messaging:** Run multiple **Zalo**, **Facebook Messenger (E2EE via Go Bridge)**, **WhatsApp**, **Instagram**, and **Telegram** accounts side by side with local-first SQLite storage.
-- **Zagi Web Online (`https://1.zagi.vn`):** Access your Zagi workspace from any desktop or mobile browser via Cloudflare Tunnel + Employee Server (port `9900`), with HttpOnly cookie auth (Admin full-access + Employee roles) and mobile-optimized navigation.
+- **Zagi Web Online (`https://<your-domain>`):** Access your Zagi workspace from any desktop or mobile browser via Cloudflare Tunnel + Employee Server (port `9900`), with HttpOnly cookie auth (Admin full-access + Employee roles) and mobile-optimized navigation.
 - **CRM & Multi-Account Anti-Ban Phone Scan:** Weighted percentage load-balancing across Zalo accounts, 90–120s pacing, automatic 60-minute single-lookup fallback on `-216`, 3-minute cooldown on `50004`, auto-tagging, draft campaign creation, and Excel export.
 - **Unified Local Labels:** Manage both per-account and global local labels with case-insensitive deduplication and automatic cleanup on account deletion.
 - **Full AI Ecosystem:** Core AI Assistants (8 API providers + PDF/Word/Excel knowledge base), in-chat reply suggestions & voice transcription, 76+ node Workflow Engine with AI Copilot, and **Native MCP Server (`127.0.0.1:9920`, server name `zagi`, 34+ tools)** for Antigravity, Claude Desktop, and Cursor.

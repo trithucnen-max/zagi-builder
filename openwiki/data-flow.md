@@ -71,9 +71,9 @@ Internal API v1 / PhoneScanService -> structuredContent + concise text
            and update README.md, README.en.md & landing/index.html on main
 ```
 
-## 5. Zagi Web Online Flow (`https://1.zagi.vn`)
+## 5. Zagi Web Online Flow (`https://<your-domain>`)
 ```text
-Mobile / Desktop Browser -> https://1.zagi.vn (Cloudflare Tunnel -> 127.0.0.1:9900)
+Mobile / Desktop Browser -> https://<your-domain> (Cloudflare Tunnel -> 127.0.0.1:9900)
   │  GET / -> HttpRelayService serves static dist/index.html + assets
   ▼
 src/ui/main.tsx

@@ -1,6 +1,6 @@
 /**
  * webElectronBridge: Browser runtime shim for `window.electronAPI` when Zagi is
- * opened directly in a web browser (e.g. https://1.zagi.vn) without Electron.
+ * opened directly in a web browser (e.g. https://<your-domain>) without Electron.
  *
  * - Never activates inside Electron Desktop (exits immediately if preload already
  *   exposed `window.electronAPI`).

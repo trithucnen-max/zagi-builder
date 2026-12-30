@@ -36,6 +36,6 @@
 - `create_phone_scan_batch` (`contacts` / `create`) — always creates batch with `status: 'paused'` for user review.
 
 ## HttpRelayService (`src/services/http/HttpRelayService.ts`) — Zagi Web Online
-- Serves the built Vite SPA (`dist/`) on the Boss Employee Server (default port `9900`, exposed via Cloudflare Tunnel at `https://1.zagi.vn`).
+- Serves the built Vite SPA (`dist/`) on the Boss Employee Server (default port `9900`, exposed via Cloudflare Tunnel at `https://<your-domain>`).
 - Auth endpoints: `POST /api/web/login` (with login rate-limiting), `POST /api/web/logout`, `GET /api/web/me` using `HttpOnly; SameSite=Lax` cookies; supports both Admin (full access) and Employee accounts.
 - Proxies browser `window.electronAPI` calls through `POST /api/proxy/action` and streams realtime push events over Socket.IO.
